@@ -105,6 +105,29 @@ public class SemgrexTextTest {
                  text(0, "{} >obj {}=o", -1, -1));
   }
 
+  /**
+   * A match's variables and named edges come between the id and the
+   * words, as the semgrex comment writes them, so the lines sort by them
+   */
+  @Test
+  public void namedValues() throws IOException {
+    // a pattern shaped like {word:/(?i:generale)/;cpos:__#0%cpos} - {word:/(?i:in)/}
+    assertEquals(Collections.singletonList("id\t%cpos:NOUN\t... big [[cake]] in ..."),
+                 text(0, "{word:/(?i:cake)/;cpos:__#0%cpos} - {word:/(?i:big)/}", 1, 1));
+    // variables in the order of their names; the matches come in the
+    // order the search finds them, so they are sorted to compare them
+    List<String> lines = new ArrayList<>(text(0, "{lemma:/(the)/#1%l} </(det)/#1%r {lemma:/cake|kitchen/}", 1, 1));
+    Collections.sort(lines);
+    assertEquals(Arrays.asList("id\t%l:the  %r:det\t... ate [[the]] very ...",
+                               "id\t%l:the  %r:det\t... in [[the]] kitchen ..."),
+                 lines);
+    // a named edge, and a variable from it
+    assertEquals(Collections.singletonList("id\t=e:obj(ate-5, cake-9)  %rel:obj\t... quickly [[ate]] the ... big [[cake]] in ..."),
+                 text(0, "{} >/(obj)/#1%rel=e {}=o", 1, 1));
+    // with neither, just the id and the words
+    assertEquals(Collections.singletonList("id\t... big [[cake]] in ..."), text(0, "{word:cake}", 1, 1));
+  }
+
   @Test
   public void context() throws IOException {
     assertEquals(Collections.singletonList("id\t... very big [[cake]] in the ..."),
