@@ -128,6 +128,50 @@ public class SemgrexTextTest {
     assertEquals(Collections.singletonList("id\t... big [[cake]] in ..."), text(0, "{word:cake}", 1, 1));
   }
 
+  /** The markdown rows of each match of the pattern in one sentence */
+  private static List<SemgrexPattern.MarkdownRow> markdownRows(int sentence, String pattern, int before, int after) throws IOException {
+    CoreMap read = readSentences().get(sentence);
+    List<SemgrexPattern.MarkdownRow> rows = new ArrayList<>();
+    for (Pair<CoreMap, List<SemgrexMatch>> matches : SemgrexPattern.compile(pattern).matchSentences(Collections.singletonList(read), false)) {
+      for (SemgrexMatch match : matches.second()) {
+        rows.add(new SemgrexPattern.MarkdownRow("id", read, match, before, after));
+      }
+    }
+    return rows;
+  }
+
+  /**
+   * A markdown table has a column for each named edge and variable any
+   * match has, an empty cell where a match has none, and padded columns
+   */
+  @Test
+  public void markdownTable() throws IOException {
+    List<SemgrexPattern.MarkdownRow> rows = new ArrayList<>();
+    rows.addAll(markdownRows(0, "{word:/(?i:cake)/;cpos:__#0%cpos} - {word:/(?i:big)/}", 1, 1));
+    rows.addAll(markdownRows(0, "{word:kitchen}", 1, 1));
+    String nl = System.lineSeparator();
+    assertEquals("| sentence | %cpos | text                    |" + nl +
+                 "| -------- | ----- | ----------------------- |" + nl +
+                 "| id       | NOUN  | ... big [[cake]] in ... |" + nl +
+                 "| id       |       | ... the [[kitchen]] .   |" + nl,
+                 SemgrexPattern.markdownTable(rows));
+
+    // edges come before variables
+    String table = SemgrexPattern.markdownTable(markdownRows(0, "{} >/(obj)/#1%rel=e {}=o", 1, 1));
+    assertTrue(table, table.startsWith("| sentence | =e                 | %rel | text "));
+    assertTrue(table, table.contains("| obj(ate-5, cake-9) | obj  | ... quickly [[ate]] the ... big [[cake]] in ... |"));
+
+    // no matches, no table
+    assertEquals("", SemgrexPattern.markdownTable(Collections.emptyList()));
+  }
+
+  /** A | would end a cell, and * ` < would change how it is shown; _ inside a word is fine */
+  @Test
+  public void escapeMarkdown() {
+    assertEquals("a\\|b \\*c\\* \\`d\\` \\<e> f\\\\g isst_tanl-1230", SemgrexPattern.escapeMarkdown("a|b *c* `d` <e> f\\g isst_tanl-1230"));
+    assertEquals("one two", SemgrexPattern.escapeMarkdown("one\ttwo"));
+  }
+
   @Test
   public void context() throws IOException {
     assertEquals(Collections.singletonList("id\t... very big [[cake]] in the ..."),
