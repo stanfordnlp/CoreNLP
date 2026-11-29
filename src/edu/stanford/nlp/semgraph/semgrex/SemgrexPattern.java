@@ -888,7 +888,13 @@ public abstract class SemgrexPattern implements Serializable  {
      * A match with named edges or variables has them between the id and
      * the words, as {@code %cpos:NOUN}, so the lines can be sorted by them.
      */
-    TEXT
+    TEXT,
+    /**
+     * Print the matches as a markdown table, a row each, with the same
+     * fields as {@link #TEXT}: the sentence's id, a column for each named
+     * edge and variable, and the words, with the match marked
+     */
+    MARKDOWN
   }
 
   private static final String PATTERN = "-pattern";
@@ -1070,17 +1076,160 @@ public abstract class SemgrexPattern implements Serializable  {
     Set<IndexedWord> marked = markedWords(Collections.singletonList(match));
     StringBuilder line = new StringBuilder(label).append("\t");
     List<String> named = new ArrayList<>();
-    for (Pair<String, String> edge : matchEdges(match)) {
-      named.add("=" + edge.first() + ":" + edge.second());
-    }
-    for (Pair<String, String> variable : matchVariables(match)) {
-      named.add("%" + variable.first() + ":" + variable.second());
+    for (Pair<String, String> value : matchNamedValues(match)) {
+      named.add(value.first() + ":" + value.second());
     }
     if (!named.isEmpty()) {
       // a value with a tab or newline in it would break the line
       line.append(String.join("  ", named).replaceAll("[\\t\\r\\n]", " ")).append("\t");
     }
     return line.append(SemgrexUtils.markedText(sentence, marked, before, after)).toString();
+  }
+
+  /**
+   * The named edges and variables of a match, each with its name marked as
+   * the other output formats mark it, {@code =edge} or {@code %variable},
+   * the edges first, each kind in the order of their names.
+   *
+   * @param match the match
+   * @return each name, marked, with its value
+   */
+  static List<Pair<String, String>> matchNamedValues(SemgrexMatch match) {
+    List<Pair<String, String>> values = new ArrayList<>();
+    for (Pair<String, String> edge : matchEdges(match)) {
+      values.add(new Pair<>("=" + edge.first(), edge.second()));
+    }
+    for (Pair<String, String> variable : matchVariables(match)) {
+      values.add(new Pair<>("%" + variable.first(), variable.second()));
+    }
+    return values;
+  }
+
+  /**
+   * One row of the markdown table {@link #main} writes: the sentence's
+   * label, the named edges and variables of the match, and its words, with
+   * the match marked as {@link #matchText} marks them.
+   */
+  static final class MarkdownRow {
+    final String label;
+    final Map<String, String> named;
+    final String text;
+
+    MarkdownRow(String label, CoreMap sentence, SemgrexMatch match, int before, int after) {
+      this.label = label;
+      this.named = new HashMap<>();
+      for (Pair<String, String> value : matchNamedValues(match)) {
+        named.put(value.first(), value.second());
+      }
+      this.text = SemgrexUtils.markedText(sentence, markedWords(Collections.singletonList(match)), before, after);
+    }
+  }
+
+  /**
+   * Lays out matches as a markdown table, with a header line naming the
+   * columns: {@code sentence}, a column for each named edge and variable
+   * any match has, edges first, and {@code text}.  A match without one of
+   * them leaves its cell empty.  The cells are escaped, so a {@code |} in
+   * a word does not end its cell, and padded, so the columns line up in
+   * the markdown itself as well as when it is rendered.
+   *
+   * @param rows the matches
+   * @return the table, each line ending with a line separator, or nothing if there are no rows
+   */
+  static String markdownTable(List<MarkdownRow> rows) {
+    if (rows.isEmpty()) {
+      return "";
+    }
+    Set<String> edges = new TreeSet<>();
+    Set<String> variables = new TreeSet<>();
+    for (MarkdownRow row : rows) {
+      for (String name : row.named.keySet()) {
+        (name.startsWith("=") ? edges : variables).add(name);
+      }
+    }
+    List<String> header = new ArrayList<>();
+    header.add("sentence");
+    header.addAll(edges);
+    header.addAll(variables);
+    header.add("text");
+
+    List<List<String>> cells = new ArrayList<>();
+    cells.add(header);
+    for (MarkdownRow row : rows) {
+      List<String> line = new ArrayList<>();
+      line.add(row.label);
+      for (String name : header.subList(1, header.size() - 1)) {
+        line.add(row.named.getOrDefault(name, ""));
+      }
+      line.add(row.text);
+      cells.add(line);
+    }
+    for (List<String> line : cells) {
+      line.replaceAll(SemgrexPattern::escapeMarkdown);
+    }
+
+    // markdown needs at least three dashes under each header
+    int[] widths = new int[header.size()];
+    Arrays.fill(widths, 3);
+    for (List<String> line : cells) {
+      for (int c = 0; c < line.size(); ++c) {
+        widths[c] = Math.max(widths[c], line.get(c).length());
+      }
+    }
+    StringBuilder sb = new StringBuilder();
+    for (int idx = 0; idx < cells.size(); ++idx) {
+      appendMarkdownLine(sb, cells.get(idx), widths);
+      if (idx == 0) {
+        List<String> rule = new ArrayList<>();
+        for (int width : widths) {
+          rule.add(String.join("", Collections.nCopies(width, "-")));
+        }
+        appendMarkdownLine(sb, rule, widths);
+      }
+    }
+    return sb.toString();
+  }
+
+  /** One line of a markdown table, with each cell padded to its column's width, so the pipes line up */
+  private static void appendMarkdownLine(StringBuilder sb, List<String> cells, int[] widths) {
+    sb.append("|");
+    for (int c = 0; c < cells.size(); ++c) {
+      String cell = cells.get(c);
+      sb.append(" ").append(cell);
+      for (int i = cell.length(); i < widths[c]; ++i) {
+        sb.append(' ');
+      }
+      sb.append(" |");
+    }
+    sb.append(System.lineSeparator());
+  }
+
+  /**
+   * Escapes what would break a markdown table cell or change how it is
+   * shown: a {@code |} would end the cell, and {@code *}, a backquote or
+   * {@code <} could start emphasis, code or HTML.  An underscore inside a
+   * word, as in {@code isst_tanl-1230}, does not start emphasis, so it is
+   * left as it is, to keep the markdown readable.
+   *
+   * @param text the text of a cell
+   * @return the text, escaped, on one line
+   */
+  static String escapeMarkdown(String text) {
+    StringBuilder sb = new StringBuilder();
+    for (int i = 0; i < text.length(); ++i) {
+      char c = text.charAt(i);
+      switch (c) {
+        case '\\': case '|': case '*': case '`': case '<':
+          sb.append('\\').append(c);
+          break;
+        case '\t': case '\r': case '\n':
+          sb.append(' ');
+          break;
+        default:
+          sb.append(c);
+      }
+    }
+    return sb.toString();
   }
 
   /**
@@ -1268,8 +1417,9 @@ public abstract class SemgrexPattern implements Serializable  {
                          + "'offset' prints the filename and the line offset in the ConLL-U file, "
                          + "'conllu' prints the sentence in CoNLL-U with each match as a comment, "
                          + "and 'text' prints each match on a line: the sent_id, a tab, and the words, with the match marked as [[word]].  "
-                         + "A match's named edges and variables, if it has any, come between the sent_id and the words, such as %cpos:NOUN");
-    log.info(CONTEXT + " N: with text or conllu, keep only N words before and after each word of a match, "
+                         + "A match's named edges and variables, if it has any, come between the sent_id and the words, such as %cpos:NOUN.  "
+                         + "'markdown' prints the same as a markdown table, with a header line and a column for each named edge and variable");
+    log.info(CONTEXT + " N: with text, markdown or conllu, keep only N words before and after each word of a match, "
                          + "as grep -C does for lines.  A multi-word token is kept whole.  "
                          + "Implies text if no " + OUTPUT_FORMAT_OPTION + " is given");
     log.info(BEFORE_CONTEXT + " N, " + AFTER_CONTEXT + " N: as " + CONTEXT + ", for the words before or after the match.  "
@@ -1329,9 +1479,9 @@ public abstract class SemgrexPattern implements Serializable  {
     int before;
     int after;
     try {
-      if (contextGiven && outputFormat != OutputFormat.TEXT && outputFormat != OutputFormat.CONLLU) {
+      if (contextGiven && outputFormat != OutputFormat.TEXT && outputFormat != OutputFormat.MARKDOWN && outputFormat != OutputFormat.CONLLU) {
         throw new IllegalArgumentException(CONTEXT + ", " + BEFORE_CONTEXT + " and " + AFTER_CONTEXT + " only apply to " +
-                                           OUTPUT_FORMAT_OPTION + " text or conllu, not " + outputFormatString.toLowerCase(Locale.ROOT));
+                                           OUTPUT_FORMAT_OPTION + " text, markdown or conllu, not " + outputFormatString.toLowerCase(Locale.ROOT));
       }
       before = contextWords(argsMap, BEFORE_CONTEXT);
       after = contextWords(argsMap, AFTER_CONTEXT);
@@ -1379,7 +1529,7 @@ public abstract class SemgrexPattern implements Serializable  {
     List<Pair<CoreMap, List<SemgrexMatch>>> matches = matchAll(patterns, sentences);
     // where each sentence is among those read, for a sentence with no other name
     Map<CoreMap, Integer> positions = new IdentityHashMap<>();
-    if (outputFormat == OutputFormat.TEXT) {
+    if (outputFormat == OutputFormat.TEXT || outputFormat == OutputFormat.MARKDOWN) {
       for (int idx = 0; idx < sentences.size(); ++idx) {
         positions.put(sentences.get(idx), idx + 1);
       }
@@ -1388,6 +1538,8 @@ public abstract class SemgrexPattern implements Serializable  {
     // UTF-8 whatever the locale, as the treebanks are, rather than letting
     // a terminal in the C locale turn every accented letter into ?
     PrintStream stdout = new PrintStream(new FileOutputStream(FileDescriptor.out), true, "utf-8");
+    // the columns of a markdown table are only known once every match is
+    List<MarkdownRow> markdownRows = new ArrayList<>();
     for (Pair<CoreMap, List<SemgrexMatch>> sentenceMatches : matches) {
       CoreMap sentence = sentenceMatches.first();
       SemanticGraph graph = sentence.get(SemanticGraphCoreAnnotations.BasicDependenciesAnnotation.class);
@@ -1441,8 +1593,14 @@ public abstract class SemgrexPattern implements Serializable  {
         for (SemgrexMatch matcher : sentenceMatches.second()) {
           stdout.println(matchText(label, sentence, matcher, before, after));
         }
+      } else if (outputFormat == OutputFormat.MARKDOWN) {
+        String label = sentenceLabel(sentence, sentenceFiles.get(sentence), positions.get(sentence));
+        for (SemgrexMatch matcher : sentenceMatches.second()) {
+          markdownRows.add(new MarkdownRow(label, sentence, matcher, before, after));
+        }
       }
     }
+    stdout.print(markdownTable(markdownRows));
     stdout.flush();
   }
 
