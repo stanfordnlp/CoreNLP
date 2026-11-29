@@ -884,7 +884,9 @@ public abstract class SemgrexPattern implements Serializable  {
     CONLLU,
     /**
      * Print each match on a line of its own: the sentence's id, a tab, and
-     * its words, with the match and its named nodes marked as {@code [[word]]}
+     * its words, with the match and its named nodes marked as {@code [[word]]}.
+     * A match with named edges or variables has them between the id and
+     * the words, as {@code %cpos:NOUN}, so the lines can be sorted by them.
      */
     TEXT
   }
@@ -1046,6 +1048,16 @@ public abstract class SemgrexPattern implements Serializable  {
    * The line {@link #main} writes for a match as text: the sentence's
    * label, a tab, and its words, with the word the match is at and its
    * named nodes marked, as {@link SemgrexUtils#markedText} writes them.
+   *<br>
+   * If the match has named edges or variables, they come between the
+   * label and the words, with a tab after them, as the
+   * {@code # semgrex pattern} comment writes them:
+   *<pre>{@code
+   * tut-3314    %cpos:NOUN    in [[generale]] , una realtà decantata da la mente umana .
+   * }</pre>
+   * They come before the words so that {@code sort -t$'\t' -k2} groups
+   * the matches by them.  A pattern which names neither gives the label
+   * and the words alone.
    *
    * @param label what the sentence is called, such as its {@code sent_id}
    * @param sentence the sentence
@@ -1056,7 +1068,19 @@ public abstract class SemgrexPattern implements Serializable  {
    */
   static String matchText(String label, CoreMap sentence, SemgrexMatch match, int before, int after) {
     Set<IndexedWord> marked = markedWords(Collections.singletonList(match));
-    return label + "\t" + SemgrexUtils.markedText(sentence, marked, before, after);
+    StringBuilder line = new StringBuilder(label).append("\t");
+    List<String> named = new ArrayList<>();
+    for (Pair<String, String> edge : matchEdges(match)) {
+      named.add("=" + edge.first() + ":" + edge.second());
+    }
+    for (Pair<String, String> variable : matchVariables(match)) {
+      named.add("%" + variable.first() + ":" + variable.second());
+    }
+    if (!named.isEmpty()) {
+      // a value with a tab or newline in it would break the line
+      line.append(String.join("  ", named).replaceAll("[\\t\\r\\n]", " ")).append("\t");
+    }
+    return line.append(SemgrexUtils.markedText(sentence, marked, before, after)).toString();
   }
 
   /**
@@ -1243,7 +1267,8 @@ public abstract class SemgrexPattern implements Serializable  {
     log.info(OUTPUT_FORMAT_OPTION + ": output format of matches. list, offset, conllu, or text. 'list' prints the graph as a list of dependencies, "
                          + "'offset' prints the filename and the line offset in the ConLL-U file, "
                          + "'conllu' prints the sentence in CoNLL-U with each match as a comment, "
-                         + "and 'text' prints each match on a line: the sent_id, a tab, and the words, with the match marked as [[word]].");
+                         + "and 'text' prints each match on a line: the sent_id, a tab, and the words, with the match marked as [[word]].  "
+                         + "A match's named edges and variables, if it has any, come between the sent_id and the words, such as %cpos:NOUN");
     log.info(CONTEXT + " N: with text or conllu, keep only N words before and after each word of a match, "
                          + "as grep -C does for lines.  A multi-word token is kept whole.  "
                          + "Implies text if no " + OUTPUT_FORMAT_OPTION + " is given");
