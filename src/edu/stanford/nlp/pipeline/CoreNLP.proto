@@ -227,6 +227,8 @@ message Token {
   // for another, it's a pain to correctly parse, since different treebanks
   // can have different standards for how to write out the misc field
   optional string mwtMisc = 78;
+  // features on the MWT line itself, such as Typo=Yes
+  optional MapStringString mwtFeatures = 81;
 
   // number info
   optional uint64 numericValue = 70;

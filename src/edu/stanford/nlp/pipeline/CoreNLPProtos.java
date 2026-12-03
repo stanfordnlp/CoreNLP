@@ -18484,6 +18484,33 @@ public final class CoreNLPProtos {
 
     /**
      * <pre>
+     * features on the MWT line itself, such as Typo=Yes
+     * </pre>
+     *
+     * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+     * @return Whether the mwtFeatures field is set.
+     */
+    boolean hasMwtFeatures();
+    /**
+     * <pre>
+     * features on the MWT line itself, such as Typo=Yes
+     * </pre>
+     *
+     * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+     * @return The mwtFeatures.
+     */
+    edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString getMwtFeatures();
+    /**
+     * <pre>
+     * features on the MWT line itself, such as Typo=Yes
+     * </pre>
+     *
+     * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+     */
+    edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringStringOrBuilder getMwtFeaturesOrBuilder();
+
+    /**
+     * <pre>
      * number info
      * </pre>
      *
@@ -18698,6 +18725,7 @@ public final class CoreNLPProtos {
 
     private int bitField0_;
     private int bitField1_;
+    private int bitField2_;
     public static final int WORD_FIELD_NUMBER = 1;
     @SuppressWarnings("serial")
     private volatile java.lang.Object word_ = "";
@@ -21443,6 +21471,44 @@ public final class CoreNLPProtos {
       }
     }
 
+    public static final int MWTFEATURES_FIELD_NUMBER = 81;
+    private edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString mwtFeatures_;
+    /**
+     * <pre>
+     * features on the MWT line itself, such as Typo=Yes
+     * </pre>
+     *
+     * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+     * @return Whether the mwtFeatures field is set.
+     */
+    @java.lang.Override
+    public boolean hasMwtFeatures() {
+      return ((bitField1_ & 0x01000000) != 0);
+    }
+    /**
+     * <pre>
+     * features on the MWT line itself, such as Typo=Yes
+     * </pre>
+     *
+     * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+     * @return The mwtFeatures.
+     */
+    @java.lang.Override
+    public edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString getMwtFeatures() {
+      return mwtFeatures_ == null ? edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.getDefaultInstance() : mwtFeatures_;
+    }
+    /**
+     * <pre>
+     * features on the MWT line itself, such as Typo=Yes
+     * </pre>
+     *
+     * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+     */
+    @java.lang.Override
+    public edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringStringOrBuilder getMwtFeaturesOrBuilder() {
+      return mwtFeatures_ == null ? edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.getDefaultInstance() : mwtFeatures_;
+    }
+
     public static final int NUMERICVALUE_FIELD_NUMBER = 70;
     private long numericValue_ = 0L;
     /**
@@ -21455,7 +21521,7 @@ public final class CoreNLPProtos {
      */
     @java.lang.Override
     public boolean hasNumericValue() {
-      return ((bitField1_ & 0x01000000) != 0);
+      return ((bitField1_ & 0x02000000) != 0);
     }
     /**
      * <pre>
@@ -21479,7 +21545,7 @@ public final class CoreNLPProtos {
      */
     @java.lang.Override
     public boolean hasNumericType() {
-      return ((bitField1_ & 0x02000000) != 0);
+      return ((bitField1_ & 0x04000000) != 0);
     }
     /**
      * <code>optional string numericType = 71;</code>
@@ -21527,7 +21593,7 @@ public final class CoreNLPProtos {
      */
     @java.lang.Override
     public boolean hasNumericCompositeValue() {
-      return ((bitField1_ & 0x04000000) != 0);
+      return ((bitField1_ & 0x08000000) != 0);
     }
     /**
      * <code>optional uint64 numericCompositeValue = 72;</code>
@@ -21547,7 +21613,7 @@ public final class CoreNLPProtos {
      */
     @java.lang.Override
     public boolean hasNumericCompositeType() {
-      return ((bitField1_ & 0x08000000) != 0);
+      return ((bitField1_ & 0x10000000) != 0);
     }
     /**
      * <code>optional string numericCompositeType = 73;</code>
@@ -21595,7 +21661,7 @@ public final class CoreNLPProtos {
      */
     @java.lang.Override
     public boolean hasCodepointOffsetBegin() {
-      return ((bitField1_ & 0x10000000) != 0);
+      return ((bitField1_ & 0x20000000) != 0);
     }
     /**
      * <code>optional uint32 codepointOffsetBegin = 74;</code>
@@ -21614,7 +21680,7 @@ public final class CoreNLPProtos {
      */
     @java.lang.Override
     public boolean hasCodepointOffsetEnd() {
-      return ((bitField1_ & 0x20000000) != 0);
+      return ((bitField1_ & 0x40000000) != 0);
     }
     /**
      * <code>optional uint32 codepointOffsetEnd = 75;</code>
@@ -21645,7 +21711,7 @@ public final class CoreNLPProtos {
      */
     @java.lang.Override
     public boolean hasIndex() {
-      return ((bitField1_ & 0x40000000) != 0);
+      return ((bitField1_ & 0x80000000) != 0);
     }
     /**
      * <pre>
@@ -21676,7 +21742,7 @@ public final class CoreNLPProtos {
      */
     @java.lang.Override
     public boolean hasEmptyIndex() {
-      return ((bitField1_ & 0x80000000) != 0);
+      return ((bitField2_ & 0x00000001) != 0);
     }
     /**
      * <code>optional uint32 emptyIndex = 80;</code>
@@ -21900,22 +21966,22 @@ public final class CoreNLPProtos {
       if (((bitField1_ & 0x00400000) != 0)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 69, mwtText_);
       }
-      if (((bitField1_ & 0x01000000) != 0)) {
+      if (((bitField1_ & 0x02000000) != 0)) {
         output.writeUInt64(70, numericValue_);
       }
-      if (((bitField1_ & 0x02000000) != 0)) {
+      if (((bitField1_ & 0x04000000) != 0)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 71, numericType_);
       }
-      if (((bitField1_ & 0x04000000) != 0)) {
+      if (((bitField1_ & 0x08000000) != 0)) {
         output.writeUInt64(72, numericCompositeValue_);
       }
-      if (((bitField1_ & 0x08000000) != 0)) {
+      if (((bitField1_ & 0x10000000) != 0)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 73, numericCompositeType_);
       }
-      if (((bitField1_ & 0x10000000) != 0)) {
+      if (((bitField1_ & 0x20000000) != 0)) {
         output.writeUInt32(74, codepointOffsetBegin_);
       }
-      if (((bitField1_ & 0x20000000) != 0)) {
+      if (((bitField1_ & 0x40000000) != 0)) {
         output.writeUInt32(75, codepointOffsetEnd_);
       }
       if (((bitField1_ & 0x00002000) != 0)) {
@@ -21927,11 +21993,14 @@ public final class CoreNLPProtos {
       if (((bitField1_ & 0x00800000) != 0)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 78, mwtMisc_);
       }
-      if (((bitField1_ & 0x40000000) != 0)) {
+      if (((bitField1_ & 0x80000000) != 0)) {
         output.writeUInt32(79, index_);
       }
-      if (((bitField1_ & 0x80000000) != 0)) {
+      if (((bitField2_ & 0x00000001) != 0)) {
         output.writeUInt32(80, emptyIndex_);
+      }
+      if (((bitField1_ & 0x01000000) != 0)) {
+        output.writeMessage(81, getMwtFeatures());
       }
       extensionWriter.writeUntil(256, output);
       getUnknownFields().writeTo(output);
@@ -22149,25 +22218,25 @@ public final class CoreNLPProtos {
       if (((bitField1_ & 0x00400000) != 0)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(69, mwtText_);
       }
-      if (((bitField1_ & 0x01000000) != 0)) {
+      if (((bitField1_ & 0x02000000) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(70, numericValue_);
       }
-      if (((bitField1_ & 0x02000000) != 0)) {
+      if (((bitField1_ & 0x04000000) != 0)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(71, numericType_);
       }
-      if (((bitField1_ & 0x04000000) != 0)) {
+      if (((bitField1_ & 0x08000000) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(72, numericCompositeValue_);
       }
-      if (((bitField1_ & 0x08000000) != 0)) {
+      if (((bitField1_ & 0x10000000) != 0)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(73, numericCompositeType_);
       }
-      if (((bitField1_ & 0x10000000) != 0)) {
+      if (((bitField1_ & 0x20000000) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(74, codepointOffsetBegin_);
       }
-      if (((bitField1_ & 0x20000000) != 0)) {
+      if (((bitField1_ & 0x40000000) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(75, codepointOffsetEnd_);
       }
@@ -22180,13 +22249,17 @@ public final class CoreNLPProtos {
       if (((bitField1_ & 0x00800000) != 0)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(78, mwtMisc_);
       }
-      if (((bitField1_ & 0x40000000) != 0)) {
+      if (((bitField1_ & 0x80000000) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(79, index_);
       }
-      if (((bitField1_ & 0x80000000) != 0)) {
+      if (((bitField2_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(80, emptyIndex_);
+      }
+      if (((bitField1_ & 0x01000000) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(81, getMwtFeatures());
       }
       size += extensionsSerializedSize();
       size += getUnknownFields().getSerializedSize();
@@ -22490,6 +22563,11 @@ public final class CoreNLPProtos {
         if (!getMwtMisc()
             .equals(other.getMwtMisc())) return false;
       }
+      if (hasMwtFeatures() != other.hasMwtFeatures()) return false;
+      if (hasMwtFeatures()) {
+        if (!getMwtFeatures()
+            .equals(other.getMwtFeatures())) return false;
+      }
       if (hasNumericValue() != other.hasNumericValue()) return false;
       if (hasNumericValue()) {
         if (getNumericValue()
@@ -22783,6 +22861,10 @@ public final class CoreNLPProtos {
         hash = (37 * hash) + MWTMISC_FIELD_NUMBER;
         hash = (53 * hash) + getMwtMisc().hashCode();
       }
+      if (hasMwtFeatures()) {
+        hash = (37 * hash) + MWTFEATURES_FIELD_NUMBER;
+        hash = (53 * hash) + getMwtFeatures().hashCode();
+      }
       if (hasNumericValue()) {
         hash = (37 * hash) + NUMERICVALUE_FIELD_NUMBER;
         hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
@@ -22961,6 +23043,7 @@ public final class CoreNLPProtos {
           getConllUFeaturesFieldBuilder();
           getConllUTokenSpanFieldBuilder();
           getConllUSecondaryDepsFieldBuilder();
+          getMwtFeaturesFieldBuilder();
         }
       }
       @java.lang.Override
@@ -23058,6 +23141,11 @@ public final class CoreNLPProtos {
         isFirstMWT_ = false;
         mwtText_ = "";
         mwtMisc_ = "";
+        mwtFeatures_ = null;
+        if (mwtFeaturesBuilder_ != null) {
+          mwtFeaturesBuilder_.dispose();
+          mwtFeaturesBuilder_ = null;
+        }
         numericValue_ = 0L;
         numericType_ = "";
         numericCompositeValue_ = 0L;
@@ -23360,23 +23448,25 @@ public final class CoreNLPProtos {
           to_bitField1_ |= 0x00800000;
         }
         if (((from_bitField1_ & 0x08000000) != 0)) {
-          result.numericValue_ = numericValue_;
+          result.mwtFeatures_ = mwtFeaturesBuilder_ == null
+              ? mwtFeatures_
+              : mwtFeaturesBuilder_.build();
           to_bitField1_ |= 0x01000000;
         }
         if (((from_bitField1_ & 0x10000000) != 0)) {
-          result.numericType_ = numericType_;
+          result.numericValue_ = numericValue_;
           to_bitField1_ |= 0x02000000;
         }
         if (((from_bitField1_ & 0x20000000) != 0)) {
-          result.numericCompositeValue_ = numericCompositeValue_;
+          result.numericType_ = numericType_;
           to_bitField1_ |= 0x04000000;
         }
         if (((from_bitField1_ & 0x40000000) != 0)) {
-          result.numericCompositeType_ = numericCompositeType_;
+          result.numericCompositeValue_ = numericCompositeValue_;
           to_bitField1_ |= 0x08000000;
         }
         if (((from_bitField1_ & 0x80000000) != 0)) {
-          result.codepointOffsetBegin_ = codepointOffsetBegin_;
+          result.numericCompositeType_ = numericCompositeType_;
           to_bitField1_ |= 0x10000000;
         }
         result.bitField0_ |= to_bitField0_;
@@ -23387,18 +23477,24 @@ public final class CoreNLPProtos {
         int from_bitField2_ = bitField2_;
         int to_bitField1_ = 0;
         if (((from_bitField2_ & 0x00000001) != 0)) {
-          result.codepointOffsetEnd_ = codepointOffsetEnd_;
+          result.codepointOffsetBegin_ = codepointOffsetBegin_;
           to_bitField1_ |= 0x20000000;
         }
         if (((from_bitField2_ & 0x00000002) != 0)) {
-          result.index_ = index_;
+          result.codepointOffsetEnd_ = codepointOffsetEnd_;
           to_bitField1_ |= 0x40000000;
         }
         if (((from_bitField2_ & 0x00000004) != 0)) {
-          result.emptyIndex_ = emptyIndex_;
+          result.index_ = index_;
           to_bitField1_ |= 0x80000000;
         }
+        int to_bitField2_ = 0;
+        if (((from_bitField2_ & 0x00000008) != 0)) {
+          result.emptyIndex_ = emptyIndex_;
+          to_bitField2_ |= 0x00000001;
+        }
         result.bitField1_ |= to_bitField1_;
+        result.bitField2_ |= to_bitField2_;
       }
 
       @java.lang.Override
@@ -23739,12 +23835,15 @@ public final class CoreNLPProtos {
           bitField1_ |= 0x04000000;
           onChanged();
         }
+        if (other.hasMwtFeatures()) {
+          mergeMwtFeatures(other.getMwtFeatures());
+        }
         if (other.hasNumericValue()) {
           setNumericValue(other.getNumericValue());
         }
         if (other.hasNumericType()) {
           numericType_ = other.numericType_;
-          bitField1_ |= 0x10000000;
+          bitField1_ |= 0x20000000;
           onChanged();
         }
         if (other.hasNumericCompositeValue()) {
@@ -23752,7 +23851,7 @@ public final class CoreNLPProtos {
         }
         if (other.hasNumericCompositeType()) {
           numericCompositeType_ = other.numericCompositeType_;
-          bitField1_ |= 0x40000000;
+          bitField1_ |= 0x80000000;
           onChanged();
         }
         if (other.hasCodepointOffsetBegin()) {
@@ -24126,32 +24225,32 @@ public final class CoreNLPProtos {
               } // case 554
               case 560: {
                 numericValue_ = input.readUInt64();
-                bitField1_ |= 0x08000000;
+                bitField1_ |= 0x10000000;
                 break;
               } // case 560
               case 570: {
                 numericType_ = input.readBytes();
-                bitField1_ |= 0x10000000;
+                bitField1_ |= 0x20000000;
                 break;
               } // case 570
               case 576: {
                 numericCompositeValue_ = input.readUInt64();
-                bitField1_ |= 0x20000000;
+                bitField1_ |= 0x40000000;
                 break;
               } // case 576
               case 586: {
                 numericCompositeType_ = input.readBytes();
-                bitField1_ |= 0x40000000;
+                bitField1_ |= 0x80000000;
                 break;
               } // case 586
               case 592: {
                 codepointOffsetBegin_ = input.readUInt32();
-                bitField1_ |= 0x80000000;
+                bitField2_ |= 0x00000001;
                 break;
               } // case 592
               case 600: {
                 codepointOffsetEnd_ = input.readUInt32();
-                bitField2_ |= 0x00000001;
+                bitField2_ |= 0x00000002;
                 break;
               } // case 600
               case 610: {
@@ -24171,14 +24270,21 @@ public final class CoreNLPProtos {
               } // case 626
               case 632: {
                 index_ = input.readUInt32();
-                bitField2_ |= 0x00000002;
+                bitField2_ |= 0x00000004;
                 break;
               } // case 632
               case 640: {
                 emptyIndex_ = input.readUInt32();
-                bitField2_ |= 0x00000004;
+                bitField2_ |= 0x00000008;
                 break;
               } // case 640
+              case 650: {
+                input.readMessage(
+                    getMwtFeaturesFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField1_ |= 0x08000000;
+                break;
+              } // case 650
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -29747,6 +29853,163 @@ public final class CoreNLPProtos {
         return this;
       }
 
+      private edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString mwtFeatures_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString, edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.Builder, edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringStringOrBuilder> mwtFeaturesBuilder_;
+      /**
+       * <pre>
+       * features on the MWT line itself, such as Typo=Yes
+       * </pre>
+       *
+       * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+       * @return Whether the mwtFeatures field is set.
+       */
+      public boolean hasMwtFeatures() {
+        return ((bitField1_ & 0x08000000) != 0);
+      }
+      /**
+       * <pre>
+       * features on the MWT line itself, such as Typo=Yes
+       * </pre>
+       *
+       * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+       * @return The mwtFeatures.
+       */
+      public edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString getMwtFeatures() {
+        if (mwtFeaturesBuilder_ == null) {
+          return mwtFeatures_ == null ? edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.getDefaultInstance() : mwtFeatures_;
+        } else {
+          return mwtFeaturesBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * features on the MWT line itself, such as Typo=Yes
+       * </pre>
+       *
+       * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+       */
+      public Builder setMwtFeatures(edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString value) {
+        if (mwtFeaturesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          mwtFeatures_ = value;
+        } else {
+          mwtFeaturesBuilder_.setMessage(value);
+        }
+        bitField1_ |= 0x08000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * features on the MWT line itself, such as Typo=Yes
+       * </pre>
+       *
+       * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+       */
+      public Builder setMwtFeatures(
+          edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.Builder builderForValue) {
+        if (mwtFeaturesBuilder_ == null) {
+          mwtFeatures_ = builderForValue.build();
+        } else {
+          mwtFeaturesBuilder_.setMessage(builderForValue.build());
+        }
+        bitField1_ |= 0x08000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * features on the MWT line itself, such as Typo=Yes
+       * </pre>
+       *
+       * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+       */
+      public Builder mergeMwtFeatures(edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString value) {
+        if (mwtFeaturesBuilder_ == null) {
+          if (((bitField1_ & 0x08000000) != 0) &&
+            mwtFeatures_ != null &&
+            mwtFeatures_ != edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.getDefaultInstance()) {
+            getMwtFeaturesBuilder().mergeFrom(value);
+          } else {
+            mwtFeatures_ = value;
+          }
+        } else {
+          mwtFeaturesBuilder_.mergeFrom(value);
+        }
+        if (mwtFeatures_ != null) {
+          bitField1_ |= 0x08000000;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * features on the MWT line itself, such as Typo=Yes
+       * </pre>
+       *
+       * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+       */
+      public Builder clearMwtFeatures() {
+        bitField1_ = (bitField1_ & ~0x08000000);
+        mwtFeatures_ = null;
+        if (mwtFeaturesBuilder_ != null) {
+          mwtFeaturesBuilder_.dispose();
+          mwtFeaturesBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * features on the MWT line itself, such as Typo=Yes
+       * </pre>
+       *
+       * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+       */
+      public edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.Builder getMwtFeaturesBuilder() {
+        bitField1_ |= 0x08000000;
+        onChanged();
+        return getMwtFeaturesFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * features on the MWT line itself, such as Typo=Yes
+       * </pre>
+       *
+       * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+       */
+      public edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringStringOrBuilder getMwtFeaturesOrBuilder() {
+        if (mwtFeaturesBuilder_ != null) {
+          return mwtFeaturesBuilder_.getMessageOrBuilder();
+        } else {
+          return mwtFeatures_ == null ?
+              edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.getDefaultInstance() : mwtFeatures_;
+        }
+      }
+      /**
+       * <pre>
+       * features on the MWT line itself, such as Typo=Yes
+       * </pre>
+       *
+       * <code>optional .edu.stanford.nlp.pipeline.MapStringString mwtFeatures = 81;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString, edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.Builder, edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringStringOrBuilder> 
+          getMwtFeaturesFieldBuilder() {
+        if (mwtFeaturesBuilder_ == null) {
+          mwtFeaturesBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString, edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringString.Builder, edu.stanford.nlp.pipeline.CoreNLPProtos.MapStringStringOrBuilder>(
+                  getMwtFeatures(),
+                  getParentForChildren(),
+                  isClean());
+          mwtFeatures_ = null;
+        }
+        return mwtFeaturesBuilder_;
+      }
+
       private long numericValue_ ;
       /**
        * <pre>
@@ -29758,7 +30021,7 @@ public final class CoreNLPProtos {
        */
       @java.lang.Override
       public boolean hasNumericValue() {
-        return ((bitField1_ & 0x08000000) != 0);
+        return ((bitField1_ & 0x10000000) != 0);
       }
       /**
        * <pre>
@@ -29784,7 +30047,7 @@ public final class CoreNLPProtos {
       public Builder setNumericValue(long value) {
 
         numericValue_ = value;
-        bitField1_ |= 0x08000000;
+        bitField1_ |= 0x10000000;
         onChanged();
         return this;
       }
@@ -29797,7 +30060,7 @@ public final class CoreNLPProtos {
        * @return This builder for chaining.
        */
       public Builder clearNumericValue() {
-        bitField1_ = (bitField1_ & ~0x08000000);
+        bitField1_ = (bitField1_ & ~0x10000000);
         numericValue_ = 0L;
         onChanged();
         return this;
@@ -29809,7 +30072,7 @@ public final class CoreNLPProtos {
        * @return Whether the numericType field is set.
        */
       public boolean hasNumericType() {
-        return ((bitField1_ & 0x10000000) != 0);
+        return ((bitField1_ & 0x20000000) != 0);
       }
       /**
        * <code>optional string numericType = 71;</code>
@@ -29855,7 +30118,7 @@ public final class CoreNLPProtos {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         numericType_ = value;
-        bitField1_ |= 0x10000000;
+        bitField1_ |= 0x20000000;
         onChanged();
         return this;
       }
@@ -29865,7 +30128,7 @@ public final class CoreNLPProtos {
        */
       public Builder clearNumericType() {
         numericType_ = getDefaultInstance().getNumericType();
-        bitField1_ = (bitField1_ & ~0x10000000);
+        bitField1_ = (bitField1_ & ~0x20000000);
         onChanged();
         return this;
       }
@@ -29878,7 +30141,7 @@ public final class CoreNLPProtos {
           com.google.protobuf.ByteString value) {
         if (value == null) { throw new NullPointerException(); }
         numericType_ = value;
-        bitField1_ |= 0x10000000;
+        bitField1_ |= 0x20000000;
         onChanged();
         return this;
       }
@@ -29890,7 +30153,7 @@ public final class CoreNLPProtos {
        */
       @java.lang.Override
       public boolean hasNumericCompositeValue() {
-        return ((bitField1_ & 0x20000000) != 0);
+        return ((bitField1_ & 0x40000000) != 0);
       }
       /**
        * <code>optional uint64 numericCompositeValue = 72;</code>
@@ -29908,7 +30171,7 @@ public final class CoreNLPProtos {
       public Builder setNumericCompositeValue(long value) {
 
         numericCompositeValue_ = value;
-        bitField1_ |= 0x20000000;
+        bitField1_ |= 0x40000000;
         onChanged();
         return this;
       }
@@ -29917,7 +30180,7 @@ public final class CoreNLPProtos {
        * @return This builder for chaining.
        */
       public Builder clearNumericCompositeValue() {
-        bitField1_ = (bitField1_ & ~0x20000000);
+        bitField1_ = (bitField1_ & ~0x40000000);
         numericCompositeValue_ = 0L;
         onChanged();
         return this;
@@ -29929,7 +30192,7 @@ public final class CoreNLPProtos {
        * @return Whether the numericCompositeType field is set.
        */
       public boolean hasNumericCompositeType() {
-        return ((bitField1_ & 0x40000000) != 0);
+        return ((bitField1_ & 0x80000000) != 0);
       }
       /**
        * <code>optional string numericCompositeType = 73;</code>
@@ -29975,7 +30238,7 @@ public final class CoreNLPProtos {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         numericCompositeType_ = value;
-        bitField1_ |= 0x40000000;
+        bitField1_ |= 0x80000000;
         onChanged();
         return this;
       }
@@ -29985,7 +30248,7 @@ public final class CoreNLPProtos {
        */
       public Builder clearNumericCompositeType() {
         numericCompositeType_ = getDefaultInstance().getNumericCompositeType();
-        bitField1_ = (bitField1_ & ~0x40000000);
+        bitField1_ = (bitField1_ & ~0x80000000);
         onChanged();
         return this;
       }
@@ -29998,7 +30261,7 @@ public final class CoreNLPProtos {
           com.google.protobuf.ByteString value) {
         if (value == null) { throw new NullPointerException(); }
         numericCompositeType_ = value;
-        bitField1_ |= 0x40000000;
+        bitField1_ |= 0x80000000;
         onChanged();
         return this;
       }
@@ -30010,7 +30273,7 @@ public final class CoreNLPProtos {
        */
       @java.lang.Override
       public boolean hasCodepointOffsetBegin() {
-        return ((bitField1_ & 0x80000000) != 0);
+        return ((bitField2_ & 0x00000001) != 0);
       }
       /**
        * <code>optional uint32 codepointOffsetBegin = 74;</code>
@@ -30028,7 +30291,7 @@ public final class CoreNLPProtos {
       public Builder setCodepointOffsetBegin(int value) {
 
         codepointOffsetBegin_ = value;
-        bitField1_ |= 0x80000000;
+        bitField2_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -30037,7 +30300,7 @@ public final class CoreNLPProtos {
        * @return This builder for chaining.
        */
       public Builder clearCodepointOffsetBegin() {
-        bitField1_ = (bitField1_ & ~0x80000000);
+        bitField2_ = (bitField2_ & ~0x00000001);
         codepointOffsetBegin_ = 0;
         onChanged();
         return this;
@@ -30050,7 +30313,7 @@ public final class CoreNLPProtos {
        */
       @java.lang.Override
       public boolean hasCodepointOffsetEnd() {
-        return ((bitField2_ & 0x00000001) != 0);
+        return ((bitField2_ & 0x00000002) != 0);
       }
       /**
        * <code>optional uint32 codepointOffsetEnd = 75;</code>
@@ -30068,7 +30331,7 @@ public final class CoreNLPProtos {
       public Builder setCodepointOffsetEnd(int value) {
 
         codepointOffsetEnd_ = value;
-        bitField2_ |= 0x00000001;
+        bitField2_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -30077,7 +30340,7 @@ public final class CoreNLPProtos {
        * @return This builder for chaining.
        */
       public Builder clearCodepointOffsetEnd() {
-        bitField2_ = (bitField2_ & ~0x00000001);
+        bitField2_ = (bitField2_ & ~0x00000002);
         codepointOffsetEnd_ = 0;
         onChanged();
         return this;
@@ -30102,7 +30365,7 @@ public final class CoreNLPProtos {
        */
       @java.lang.Override
       public boolean hasIndex() {
-        return ((bitField2_ & 0x00000002) != 0);
+        return ((bitField2_ & 0x00000004) != 0);
       }
       /**
        * <pre>
@@ -30144,7 +30407,7 @@ public final class CoreNLPProtos {
       public Builder setIndex(int value) {
 
         index_ = value;
-        bitField2_ |= 0x00000002;
+        bitField2_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -30165,7 +30428,7 @@ public final class CoreNLPProtos {
        * @return This builder for chaining.
        */
       public Builder clearIndex() {
-        bitField2_ = (bitField2_ & ~0x00000002);
+        bitField2_ = (bitField2_ & ~0x00000004);
         index_ = 0;
         onChanged();
         return this;
@@ -30178,7 +30441,7 @@ public final class CoreNLPProtos {
        */
       @java.lang.Override
       public boolean hasEmptyIndex() {
-        return ((bitField2_ & 0x00000004) != 0);
+        return ((bitField2_ & 0x00000008) != 0);
       }
       /**
        * <code>optional uint32 emptyIndex = 80;</code>
@@ -30196,7 +30459,7 @@ public final class CoreNLPProtos {
       public Builder setEmptyIndex(int value) {
 
         emptyIndex_ = value;
-        bitField2_ |= 0x00000004;
+        bitField2_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -30205,7 +30468,7 @@ public final class CoreNLPProtos {
        * @return This builder for chaining.
        */
       public Builder clearEmptyIndex() {
-        bitField2_ = (bitField2_ & ~0x00000004);
+        bitField2_ = (bitField2_ & ~0x00000008);
         emptyIndex_ = 0;
         onChanged();
         return this;
@@ -108799,7 +109062,7 @@ public final class CoreNLPProtos {
       "ex\030B \001(\r\022\026\n\016paragraphIndex\030C \001(\r\022=\n\020enha" +
       "ncedSentence\030F \001(\0132#.edu.stanford.nlp.pi" +
       "peline.Sentence\022\017\n\007speaker\030G \001(\t\022\023\n\013spea" +
-      "kerType\030H \001(\t*\005\010d\020\200\002\"\366\014\n\005Token\022\014\n\004word\030\001" +
+      "kerType\030H \001(\t*\005\010d\020\200\002\"\267\r\n\005Token\022\014\n\004word\030\001" +
       " \001(\t\022\013\n\003pos\030\002 \001(\t\022\r\n\005value\030\003 \001(\t\022\020\n\010cate" +
       "gory\030\004 \001(\t\022\016\n\006before\030\005 \001(\t\022\r\n\005after\030\006 \001(" +
       "\t\022\024\n\014originalText\030\007 \001(\t\022\013\n\003ner\030\010 \001(\t\022\021\n\t" +
@@ -108835,272 +109098,273 @@ public final class CoreNLPProtos {
       "ndLabel\030; \001(\t\022\016\n\006parent\030= \001(\t\022\031\n\021corefMe" +
       "ntionIndex\030@ \003(\r\022\032\n\022entityMentionIndex\030A" +
       " \001(\r\022\r\n\005isMWT\030C \001(\010\022\022\n\nisFirstMWT\030D \001(\010\022" +
-      "\017\n\007mwtText\030E \001(\t\022\017\n\007mwtMisc\030N \001(\t\022\024\n\014num" +
-      "ericValue\030F \001(\004\022\023\n\013numericType\030G \001(\t\022\035\n\025" +
-      "numericCompositeValue\030H \001(\004\022\034\n\024numericCo" +
-      "mpositeType\030I \001(\t\022\034\n\024codepointOffsetBegi" +
-      "n\030J \001(\r\022\032\n\022codepointOffsetEnd\030K \001(\r\022\r\n\005i" +
-      "ndex\030O \001(\r\022\022\n\nemptyIndex\030P \001(\r*\005\010d\020\200\002\"\344\003" +
-      "\n\005Quote\022\014\n\004text\030\001 \001(\t\022\r\n\005begin\030\002 \001(\r\022\013\n\003" +
-      "end\030\003 \001(\r\022\025\n\rsentenceBegin\030\005 \001(\r\022\023\n\013sent" +
-      "enceEnd\030\006 \001(\r\022\022\n\ntokenBegin\030\007 \001(\r\022\020\n\010tok" +
-      "enEnd\030\010 \001(\r\022\r\n\005docid\030\t \001(\t\022\r\n\005index\030\n \001(" +
-      "\r\022\016\n\006author\030\013 \001(\t\022\017\n\007mention\030\014 \001(\t\022\024\n\014me" +
-      "ntionBegin\030\r \001(\r\022\022\n\nmentionEnd\030\016 \001(\r\022\023\n\013" +
-      "mentionType\030\017 \001(\t\022\024\n\014mentionSieve\030\020 \001(\t\022" +
-      "\017\n\007speaker\030\021 \001(\t\022\024\n\014speakerSieve\030\022 \001(\t\022\030" +
-      "\n\020canonicalMention\030\023 \001(\t\022\035\n\025canonicalMen" +
-      "tionBegin\030\024 \001(\r\022\033\n\023canonicalMentionEnd\030\025" +
-      " \001(\r\022N\n\032attributionDependencyGraph\030\026 \001(\013" +
-      "2*.edu.stanford.nlp.pipeline.DependencyG" +
-      "raph\"\307\001\n\tParseTree\0223\n\005child\030\001 \003(\0132$.edu." +
-      "stanford.nlp.pipeline.ParseTree\022\r\n\005value" +
-      "\030\002 \001(\t\022\027\n\017yieldBeginIndex\030\003 \001(\r\022\025\n\ryield" +
-      "EndIndex\030\004 \001(\r\022\r\n\005score\030\005 \001(\001\0227\n\tsentime" +
-      "nt\030\006 \001(\0162$.edu.stanford.nlp.pipeline.Sen" +
-      "timent\"\233\004\n\017DependencyGraph\022=\n\004node\030\001 \003(\013" +
-      "2/.edu.stanford.nlp.pipeline.DependencyG" +
-      "raph.Node\022=\n\004edge\030\002 \003(\0132/.edu.stanford.n" +
-      "lp.pipeline.DependencyGraph.Edge\022\020\n\004root" +
-      "\030\003 \003(\rB\002\020\001\022/\n\005token\030\004 \003(\0132 .edu.stanford" +
-      ".nlp.pipeline.Token\022\024\n\010rootNode\030\005 \003(\rB\002\020" +
-      "\001\032X\n\004Node\022\025\n\rsentenceIndex\030\001 \002(\r\022\r\n\005inde" +
-      "x\030\002 \002(\r\022\026\n\016copyAnnotation\030\003 \001(\r\022\022\n\nempty" +
-      "Index\030\004 \001(\r\032\326\001\n\004Edge\022\016\n\006source\030\001 \002(\r\022\016\n\006" +
-      "target\030\002 \002(\r\022\013\n\003dep\030\003 \001(\t\022\017\n\007isExtra\030\004 \001" +
-      "(\010\022\022\n\nsourceCopy\030\005 \001(\r\022\022\n\ntargetCopy\030\006 \001" +
-      "(\r\022\023\n\013sourceEmpty\030\010 \001(\r\022\023\n\013targetEmpty\030\t" +
-      " \001(\r\022>\n\010language\030\007 \001(\0162#.edu.stanford.nl" +
-      "p.pipeline.Language:\007Unknown\"\306\002\n\nCorefCh" +
-      "ain\022\017\n\007chainID\030\001 \002(\005\022C\n\007mention\030\002 \003(\01322." +
-      "edu.stanford.nlp.pipeline.CorefChain.Cor" +
-      "efMention\022\026\n\016representative\030\003 \002(\r\032\311\001\n\014Co" +
-      "refMention\022\021\n\tmentionID\030\001 \001(\005\022\023\n\013mention" +
-      "Type\030\002 \001(\t\022\016\n\006number\030\003 \001(\t\022\016\n\006gender\030\004 \001" +
-      "(\t\022\017\n\007animacy\030\005 \001(\t\022\022\n\nbeginIndex\030\006 \001(\r\022" +
-      "\020\n\010endIndex\030\007 \001(\r\022\021\n\theadIndex\030\t \001(\r\022\025\n\r" +
-      "sentenceIndex\030\n \001(\r\022\020\n\010position\030\013 \001(\r\"\357\010" +
-      "\n\007Mention\022\021\n\tmentionID\030\001 \001(\005\022\023\n\013mentionT" +
-      "ype\030\002 \001(\t\022\016\n\006number\030\003 \001(\t\022\016\n\006gender\030\004 \001(" +
-      "\t\022\017\n\007animacy\030\005 \001(\t\022\016\n\006person\030\006 \001(\t\022\022\n\nst" +
-      "artIndex\030\007 \001(\r\022\020\n\010endIndex\030\t \001(\r\022\021\n\thead" +
-      "Index\030\n \001(\005\022\022\n\nheadString\030\013 \001(\t\022\021\n\tnerSt" +
-      "ring\030\014 \001(\t\022\023\n\013originalRef\030\r \001(\005\022\032\n\022goldC" +
-      "orefClusterID\030\016 \001(\005\022\026\n\016corefClusterID\030\017 " +
-      "\001(\005\022\022\n\nmentionNum\030\020 \001(\005\022\017\n\007sentNum\030\021 \001(\005" +
-      "\022\r\n\005utter\030\022 \001(\005\022\021\n\tparagraph\030\023 \001(\005\022\021\n\tis" +
-      "Subject\030\024 \001(\010\022\026\n\016isDirectObject\030\025 \001(\010\022\030\n" +
-      "\020isIndirectObject\030\026 \001(\010\022\033\n\023isPreposition" +
-      "Object\030\027 \001(\010\022\017\n\007hasTwin\030\030 \001(\010\022\017\n\007generic" +
-      "\030\031 \001(\010\022\023\n\013isSingleton\030\032 \001(\010\022\032\n\022hasBasicD" +
-      "ependency\030\033 \001(\010\022\035\n\025hasEnhancedDependency" +
-      "\030\034 \001(\010\022\033\n\023hasContextParseTree\030\035 \001(\010\022?\n\017h" +
-      "eadIndexedWord\030\036 \001(\0132&.edu.stanford.nlp." +
-      "pipeline.IndexedWord\022=\n\rdependingVerb\030\037 " +
-      "\001(\0132&.edu.stanford.nlp.pipeline.IndexedW" +
-      "ord\0228\n\010headWord\030  \001(\0132&.edu.stanford.nlp" +
-      ".pipeline.IndexedWord\022;\n\013speakerInfo\030! \001" +
-      "(\0132&.edu.stanford.nlp.pipeline.SpeakerIn" +
-      "fo\022=\n\rsentenceWords\0302 \003(\0132&.edu.stanford" +
-      ".nlp.pipeline.IndexedWord\022<\n\014originalSpa" +
-      "n\0303 \003(\0132&.edu.stanford.nlp.pipeline.Inde" +
-      "xedWord\022\022\n\ndependents\0304 \003(\t\022\031\n\021preproces" +
-      "sedTerms\0305 \003(\t\022\023\n\013appositions\0306 \003(\005\022\034\n\024p" +
-      "redicateNominatives\0307 \003(\005\022\030\n\020relativePro" +
-      "nouns\0308 \003(\005\022\023\n\013listMembers\0309 \003(\005\022\025\n\rbelo" +
-      "ngToLists\030: \003(\005\"X\n\013IndexedWord\022\023\n\013senten" +
-      "ceNum\030\001 \001(\005\022\022\n\ntokenIndex\030\002 \001(\005\022\r\n\005docID" +
-      "\030\003 \001(\005\022\021\n\tcopyCount\030\004 \001(\r\"4\n\013SpeakerInfo" +
-      "\022\023\n\013speakerName\030\001 \001(\t\022\020\n\010mentions\030\002 \003(\005\"" +
-      "\"\n\004Span\022\r\n\005begin\030\001 \002(\r\022\013\n\003end\030\002 \002(\r\"w\n\005T" +
-      "imex\022\r\n\005value\030\001 \001(\t\022\020\n\010altValue\030\002 \001(\t\022\014\n" +
-      "\004text\030\003 \001(\t\022\014\n\004type\030\004 \001(\t\022\013\n\003tid\030\005 \001(\t\022\022" +
-      "\n\nbeginPoint\030\006 \001(\r\022\020\n\010endPoint\030\007 \001(\r\"\333\001\n" +
-      "\006Entity\022\021\n\theadStart\030\006 \001(\r\022\017\n\007headEnd\030\007 " +
-      "\001(\r\022\023\n\013mentionType\030\010 \001(\t\022\026\n\016normalizedNa" +
-      "me\030\t \001(\t\022\026\n\016headTokenIndex\030\n \001(\r\022\017\n\007core" +
-      "fID\030\013 \001(\t\022\020\n\010objectID\030\001 \001(\t\022\023\n\013extentSta" +
-      "rt\030\002 \001(\r\022\021\n\textentEnd\030\003 \001(\r\022\014\n\004type\030\004 \001(" +
-      "\t\022\017\n\007subtype\030\005 \001(\t\"\267\001\n\010Relation\022\017\n\007argNa" +
-      "me\030\006 \003(\t\022.\n\003arg\030\007 \003(\0132!.edu.stanford.nlp" +
-      ".pipeline.Entity\022\021\n\tsignature\030\010 \001(\t\022\020\n\010o" +
-      "bjectID\030\001 \001(\t\022\023\n\013extentStart\030\002 \001(\r\022\021\n\tex" +
-      "tentEnd\030\003 \001(\r\022\014\n\004type\030\004 \001(\t\022\017\n\007subtype\030\005" +
-      " \001(\t\"\262\001\n\010Operator\022\014\n\004name\030\001 \002(\t\022\033\n\023quant" +
-      "ifierSpanBegin\030\002 \002(\005\022\031\n\021quantifierSpanEn" +
-      "d\030\003 \002(\005\022\030\n\020subjectSpanBegin\030\004 \002(\005\022\026\n\016sub" +
-      "jectSpanEnd\030\005 \002(\005\022\027\n\017objectSpanBegin\030\006 \002" +
-      "(\005\022\025\n\robjectSpanEnd\030\007 \002(\005\"\251\004\n\010Polarity\022K" +
-      "\n\022projectEquivalence\030\001 \002(\0162/.edu.stanfor" +
-      "d.nlp.pipeline.NaturalLogicRelation\022Q\n\030p" +
-      "rojectForwardEntailment\030\002 \002(\0162/.edu.stan" +
-      "ford.nlp.pipeline.NaturalLogicRelation\022Q" +
-      "\n\030projectReverseEntailment\030\003 \002(\0162/.edu.s" +
-      "tanford.nlp.pipeline.NaturalLogicRelatio" +
-      "n\022H\n\017projectNegation\030\004 \002(\0162/.edu.stanfor" +
-      "d.nlp.pipeline.NaturalLogicRelation\022K\n\022p" +
-      "rojectAlternation\030\005 \002(\0162/.edu.stanford.n" +
-      "lp.pipeline.NaturalLogicRelation\022E\n\014proj" +
-      "ectCover\030\006 \002(\0162/.edu.stanford.nlp.pipeli" +
-      "ne.NaturalLogicRelation\022L\n\023projectIndepe" +
-      "ndence\030\007 \002(\0162/.edu.stanford.nlp.pipeline" +
-      ".NaturalLogicRelation\"\335\002\n\nNERMention\022\025\n\r" +
-      "sentenceIndex\030\001 \001(\r\022%\n\035tokenStartInSente" +
-      "nceInclusive\030\002 \002(\r\022#\n\033tokenEndInSentence" +
-      "Exclusive\030\003 \002(\r\022\013\n\003ner\030\004 \002(\t\022\025\n\rnormaliz" +
-      "edNER\030\005 \001(\t\022\022\n\nentityType\030\006 \001(\t\022/\n\005timex" +
-      "\030\007 \001(\0132 .edu.stanford.nlp.pipeline.Timex" +
-      "\022\027\n\017wikipediaEntity\030\010 \001(\t\022\016\n\006gender\030\t \001(" +
-      "\t\022\032\n\022entityMentionIndex\030\n \001(\r\022#\n\033canonic" +
-      "alEntityMentionIndex\030\013 \001(\r\022\031\n\021entityMent" +
-      "ionText\030\014 \001(\t\"Y\n\020SentenceFragment\022\022\n\ntok" +
-      "enIndex\030\001 \003(\r\022\014\n\004root\030\002 \001(\r\022\024\n\014assumedTr" +
-      "uth\030\003 \001(\010\022\r\n\005score\030\004 \001(\001\":\n\rTokenLocatio" +
-      "n\022\025\n\rsentenceIndex\030\001 \001(\r\022\022\n\ntokenIndex\030\002" +
-      " \001(\r\"\232\003\n\016RelationTriple\022\017\n\007subject\030\001 \001(\t" +
-      "\022\020\n\010relation\030\002 \001(\t\022\016\n\006object\030\003 \001(\t\022\022\n\nco" +
-      "nfidence\030\004 \001(\001\022?\n\rsubjectTokens\030\r \003(\0132(." +
-      "edu.stanford.nlp.pipeline.TokenLocation\022" +
-      "@\n\016relationTokens\030\016 \003(\0132(.edu.stanford.n" +
-      "lp.pipeline.TokenLocation\022>\n\014objectToken" +
-      "s\030\017 \003(\0132(.edu.stanford.nlp.pipeline.Toke" +
-      "nLocation\0228\n\004tree\030\010 \001(\0132*.edu.stanford.n" +
-      "lp.pipeline.DependencyGraph\022\016\n\006istmod\030\t " +
-      "\001(\010\022\020\n\010prefixBe\030\n \001(\010\022\020\n\010suffixBe\030\013 \001(\010\022" +
-      "\020\n\010suffixOf\030\014 \001(\010\"-\n\017MapStringString\022\013\n\003" +
-      "key\030\001 \003(\t\022\r\n\005value\030\002 \003(\t\"*\n\014MapIntString" +
-      "\022\013\n\003key\030\001 \003(\r\022\r\n\005value\030\002 \003(\t\"\374\001\n\007Section" +
-      "\022\021\n\tcharBegin\030\001 \002(\r\022\017\n\007charEnd\030\002 \002(\r\022\016\n\006" +
-      "author\030\003 \001(\t\022\027\n\017sentenceIndexes\030\004 \003(\r\022\020\n" +
-      "\010datetime\030\005 \001(\t\0220\n\006quotes\030\006 \003(\0132 .edu.st" +
-      "anford.nlp.pipeline.Quote\022\027\n\017authorCharB" +
-      "egin\030\007 \001(\r\022\025\n\rauthorCharEnd\030\010 \001(\r\0220\n\006xml" +
-      "Tag\030\t \002(\0132 .edu.stanford.nlp.pipeline.To" +
-      "ken\"\274\002\n\016SemgrexRequest\022\017\n\007semgrex\030\001 \003(\t\022" +
-      "E\n\005query\030\002 \003(\01326.edu.stanford.nlp.pipeli" +
-      "ne.SemgrexRequest.Dependencies\032\321\001\n\014Depen" +
-      "dencies\022/\n\005token\030\001 \003(\0132 .edu.stanford.nl" +
-      "p.pipeline.Token\0229\n\005graph\030\002 \002(\0132*.edu.st" +
-      "anford.nlp.pipeline.DependencyGraph\022A\n\re" +
-      "nhancedGraph\030\003 \001(\0132*.edu.stanford.nlp.pi" +
-      "peline.DependencyGraph\022\022\n\nsentenceID\030\004 \001" +
-      "(\t\"\224\t\n\017SemgrexResponse\022K\n\010sentence\030\001 \003(\013" +
+      "\017\n\007mwtText\030E \001(\t\022\017\n\007mwtMisc\030N \001(\t\022?\n\013mwt" +
+      "Features\030Q \001(\0132*.edu.stanford.nlp.pipeli" +
+      "ne.MapStringString\022\024\n\014numericValue\030F \001(\004" +
+      "\022\023\n\013numericType\030G \001(\t\022\035\n\025numericComposit" +
+      "eValue\030H \001(\004\022\034\n\024numericCompositeType\030I \001" +
+      "(\t\022\034\n\024codepointOffsetBegin\030J \001(\r\022\032\n\022code" +
+      "pointOffsetEnd\030K \001(\r\022\r\n\005index\030O \001(\r\022\022\n\ne" +
+      "mptyIndex\030P \001(\r*\005\010d\020\200\002\"\344\003\n\005Quote\022\014\n\004text" +
+      "\030\001 \001(\t\022\r\n\005begin\030\002 \001(\r\022\013\n\003end\030\003 \001(\r\022\025\n\rse" +
+      "ntenceBegin\030\005 \001(\r\022\023\n\013sentenceEnd\030\006 \001(\r\022\022" +
+      "\n\ntokenBegin\030\007 \001(\r\022\020\n\010tokenEnd\030\010 \001(\r\022\r\n\005" +
+      "docid\030\t \001(\t\022\r\n\005index\030\n \001(\r\022\016\n\006author\030\013 \001" +
+      "(\t\022\017\n\007mention\030\014 \001(\t\022\024\n\014mentionBegin\030\r \001(" +
+      "\r\022\022\n\nmentionEnd\030\016 \001(\r\022\023\n\013mentionType\030\017 \001" +
+      "(\t\022\024\n\014mentionSieve\030\020 \001(\t\022\017\n\007speaker\030\021 \001(" +
+      "\t\022\024\n\014speakerSieve\030\022 \001(\t\022\030\n\020canonicalMent" +
+      "ion\030\023 \001(\t\022\035\n\025canonicalMentionBegin\030\024 \001(\r" +
+      "\022\033\n\023canonicalMentionEnd\030\025 \001(\r\022N\n\032attribu" +
+      "tionDependencyGraph\030\026 \001(\0132*.edu.stanford" +
+      ".nlp.pipeline.DependencyGraph\"\307\001\n\tParseT" +
+      "ree\0223\n\005child\030\001 \003(\0132$.edu.stanford.nlp.pi" +
+      "peline.ParseTree\022\r\n\005value\030\002 \001(\t\022\027\n\017yield" +
+      "BeginIndex\030\003 \001(\r\022\025\n\ryieldEndIndex\030\004 \001(\r\022" +
+      "\r\n\005score\030\005 \001(\001\0227\n\tsentiment\030\006 \001(\0162$.edu." +
+      "stanford.nlp.pipeline.Sentiment\"\233\004\n\017Depe" +
+      "ndencyGraph\022=\n\004node\030\001 \003(\0132/.edu.stanford" +
+      ".nlp.pipeline.DependencyGraph.Node\022=\n\004ed" +
+      "ge\030\002 \003(\0132/.edu.stanford.nlp.pipeline.Dep" +
+      "endencyGraph.Edge\022\020\n\004root\030\003 \003(\rB\002\020\001\022/\n\005t" +
+      "oken\030\004 \003(\0132 .edu.stanford.nlp.pipeline.T" +
+      "oken\022\024\n\010rootNode\030\005 \003(\rB\002\020\001\032X\n\004Node\022\025\n\rse" +
+      "ntenceIndex\030\001 \002(\r\022\r\n\005index\030\002 \002(\r\022\026\n\016copy" +
+      "Annotation\030\003 \001(\r\022\022\n\nemptyIndex\030\004 \001(\r\032\326\001\n" +
+      "\004Edge\022\016\n\006source\030\001 \002(\r\022\016\n\006target\030\002 \002(\r\022\013\n" +
+      "\003dep\030\003 \001(\t\022\017\n\007isExtra\030\004 \001(\010\022\022\n\nsourceCop" +
+      "y\030\005 \001(\r\022\022\n\ntargetCopy\030\006 \001(\r\022\023\n\013sourceEmp" +
+      "ty\030\010 \001(\r\022\023\n\013targetEmpty\030\t \001(\r\022>\n\010languag" +
+      "e\030\007 \001(\0162#.edu.stanford.nlp.pipeline.Lang" +
+      "uage:\007Unknown\"\306\002\n\nCorefChain\022\017\n\007chainID\030" +
+      "\001 \002(\005\022C\n\007mention\030\002 \003(\01322.edu.stanford.nl" +
+      "p.pipeline.CorefChain.CorefMention\022\026\n\016re" +
+      "presentative\030\003 \002(\r\032\311\001\n\014CorefMention\022\021\n\tm" +
+      "entionID\030\001 \001(\005\022\023\n\013mentionType\030\002 \001(\t\022\016\n\006n" +
+      "umber\030\003 \001(\t\022\016\n\006gender\030\004 \001(\t\022\017\n\007animacy\030\005" +
+      " \001(\t\022\022\n\nbeginIndex\030\006 \001(\r\022\020\n\010endIndex\030\007 \001" +
+      "(\r\022\021\n\theadIndex\030\t \001(\r\022\025\n\rsentenceIndex\030\n" +
+      " \001(\r\022\020\n\010position\030\013 \001(\r\"\357\010\n\007Mention\022\021\n\tme" +
+      "ntionID\030\001 \001(\005\022\023\n\013mentionType\030\002 \001(\t\022\016\n\006nu" +
+      "mber\030\003 \001(\t\022\016\n\006gender\030\004 \001(\t\022\017\n\007animacy\030\005 " +
+      "\001(\t\022\016\n\006person\030\006 \001(\t\022\022\n\nstartIndex\030\007 \001(\r\022" +
+      "\020\n\010endIndex\030\t \001(\r\022\021\n\theadIndex\030\n \001(\005\022\022\n\n" +
+      "headString\030\013 \001(\t\022\021\n\tnerString\030\014 \001(\t\022\023\n\013o" +
+      "riginalRef\030\r \001(\005\022\032\n\022goldCorefClusterID\030\016" +
+      " \001(\005\022\026\n\016corefClusterID\030\017 \001(\005\022\022\n\nmentionN" +
+      "um\030\020 \001(\005\022\017\n\007sentNum\030\021 \001(\005\022\r\n\005utter\030\022 \001(\005" +
+      "\022\021\n\tparagraph\030\023 \001(\005\022\021\n\tisSubject\030\024 \001(\010\022\026" +
+      "\n\016isDirectObject\030\025 \001(\010\022\030\n\020isIndirectObje" +
+      "ct\030\026 \001(\010\022\033\n\023isPrepositionObject\030\027 \001(\010\022\017\n" +
+      "\007hasTwin\030\030 \001(\010\022\017\n\007generic\030\031 \001(\010\022\023\n\013isSin" +
+      "gleton\030\032 \001(\010\022\032\n\022hasBasicDependency\030\033 \001(\010" +
+      "\022\035\n\025hasEnhancedDependency\030\034 \001(\010\022\033\n\023hasCo" +
+      "ntextParseTree\030\035 \001(\010\022?\n\017headIndexedWord\030" +
+      "\036 \001(\0132&.edu.stanford.nlp.pipeline.Indexe" +
+      "dWord\022=\n\rdependingVerb\030\037 \001(\0132&.edu.stanf" +
+      "ord.nlp.pipeline.IndexedWord\0228\n\010headWord" +
+      "\030  \001(\0132&.edu.stanford.nlp.pipeline.Index" +
+      "edWord\022;\n\013speakerInfo\030! \001(\0132&.edu.stanfo" +
+      "rd.nlp.pipeline.SpeakerInfo\022=\n\rsentenceW" +
+      "ords\0302 \003(\0132&.edu.stanford.nlp.pipeline.I" +
+      "ndexedWord\022<\n\014originalSpan\0303 \003(\0132&.edu.s" +
+      "tanford.nlp.pipeline.IndexedWord\022\022\n\ndepe" +
+      "ndents\0304 \003(\t\022\031\n\021preprocessedTerms\0305 \003(\t\022" +
+      "\023\n\013appositions\0306 \003(\005\022\034\n\024predicateNominat" +
+      "ives\0307 \003(\005\022\030\n\020relativePronouns\0308 \003(\005\022\023\n\013" +
+      "listMembers\0309 \003(\005\022\025\n\rbelongToLists\030: \003(\005" +
+      "\"X\n\013IndexedWord\022\023\n\013sentenceNum\030\001 \001(\005\022\022\n\n" +
+      "tokenIndex\030\002 \001(\005\022\r\n\005docID\030\003 \001(\005\022\021\n\tcopyC" +
+      "ount\030\004 \001(\r\"4\n\013SpeakerInfo\022\023\n\013speakerName" +
+      "\030\001 \001(\t\022\020\n\010mentions\030\002 \003(\005\"\"\n\004Span\022\r\n\005begi" +
+      "n\030\001 \002(\r\022\013\n\003end\030\002 \002(\r\"w\n\005Timex\022\r\n\005value\030\001" +
+      " \001(\t\022\020\n\010altValue\030\002 \001(\t\022\014\n\004text\030\003 \001(\t\022\014\n\004" +
+      "type\030\004 \001(\t\022\013\n\003tid\030\005 \001(\t\022\022\n\nbeginPoint\030\006 " +
+      "\001(\r\022\020\n\010endPoint\030\007 \001(\r\"\333\001\n\006Entity\022\021\n\thead" +
+      "Start\030\006 \001(\r\022\017\n\007headEnd\030\007 \001(\r\022\023\n\013mentionT" +
+      "ype\030\010 \001(\t\022\026\n\016normalizedName\030\t \001(\t\022\026\n\016hea" +
+      "dTokenIndex\030\n \001(\r\022\017\n\007corefID\030\013 \001(\t\022\020\n\010ob" +
+      "jectID\030\001 \001(\t\022\023\n\013extentStart\030\002 \001(\r\022\021\n\text" +
+      "entEnd\030\003 \001(\r\022\014\n\004type\030\004 \001(\t\022\017\n\007subtype\030\005 " +
+      "\001(\t\"\267\001\n\010Relation\022\017\n\007argName\030\006 \003(\t\022.\n\003arg" +
+      "\030\007 \003(\0132!.edu.stanford.nlp.pipeline.Entit" +
+      "y\022\021\n\tsignature\030\010 \001(\t\022\020\n\010objectID\030\001 \001(\t\022\023" +
+      "\n\013extentStart\030\002 \001(\r\022\021\n\textentEnd\030\003 \001(\r\022\014" +
+      "\n\004type\030\004 \001(\t\022\017\n\007subtype\030\005 \001(\t\"\262\001\n\010Operat" +
+      "or\022\014\n\004name\030\001 \002(\t\022\033\n\023quantifierSpanBegin\030" +
+      "\002 \002(\005\022\031\n\021quantifierSpanEnd\030\003 \002(\005\022\030\n\020subj" +
+      "ectSpanBegin\030\004 \002(\005\022\026\n\016subjectSpanEnd\030\005 \002" +
+      "(\005\022\027\n\017objectSpanBegin\030\006 \002(\005\022\025\n\robjectSpa" +
+      "nEnd\030\007 \002(\005\"\251\004\n\010Polarity\022K\n\022projectEquiva" +
+      "lence\030\001 \002(\0162/.edu.stanford.nlp.pipeline." +
+      "NaturalLogicRelation\022Q\n\030projectForwardEn" +
+      "tailment\030\002 \002(\0162/.edu.stanford.nlp.pipeli" +
+      "ne.NaturalLogicRelation\022Q\n\030projectRevers" +
+      "eEntailment\030\003 \002(\0162/.edu.stanford.nlp.pip" +
+      "eline.NaturalLogicRelation\022H\n\017projectNeg" +
+      "ation\030\004 \002(\0162/.edu.stanford.nlp.pipeline." +
+      "NaturalLogicRelation\022K\n\022projectAlternati" +
+      "on\030\005 \002(\0162/.edu.stanford.nlp.pipeline.Nat" +
+      "uralLogicRelation\022E\n\014projectCover\030\006 \002(\0162" +
+      "/.edu.stanford.nlp.pipeline.NaturalLogic" +
+      "Relation\022L\n\023projectIndependence\030\007 \002(\0162/." +
+      "edu.stanford.nlp.pipeline.NaturalLogicRe" +
+      "lation\"\335\002\n\nNERMention\022\025\n\rsentenceIndex\030\001" +
+      " \001(\r\022%\n\035tokenStartInSentenceInclusive\030\002 " +
+      "\002(\r\022#\n\033tokenEndInSentenceExclusive\030\003 \002(\r" +
+      "\022\013\n\003ner\030\004 \002(\t\022\025\n\rnormalizedNER\030\005 \001(\t\022\022\n\n" +
+      "entityType\030\006 \001(\t\022/\n\005timex\030\007 \001(\0132 .edu.st" +
+      "anford.nlp.pipeline.Timex\022\027\n\017wikipediaEn" +
+      "tity\030\010 \001(\t\022\016\n\006gender\030\t \001(\t\022\032\n\022entityMent" +
+      "ionIndex\030\n \001(\r\022#\n\033canonicalEntityMention" +
+      "Index\030\013 \001(\r\022\031\n\021entityMentionText\030\014 \001(\t\"Y" +
+      "\n\020SentenceFragment\022\022\n\ntokenIndex\030\001 \003(\r\022\014" +
+      "\n\004root\030\002 \001(\r\022\024\n\014assumedTruth\030\003 \001(\010\022\r\n\005sc" +
+      "ore\030\004 \001(\001\":\n\rTokenLocation\022\025\n\rsentenceIn" +
+      "dex\030\001 \001(\r\022\022\n\ntokenIndex\030\002 \001(\r\"\232\003\n\016Relati" +
+      "onTriple\022\017\n\007subject\030\001 \001(\t\022\020\n\010relation\030\002 " +
+      "\001(\t\022\016\n\006object\030\003 \001(\t\022\022\n\nconfidence\030\004 \001(\001\022" +
+      "?\n\rsubjectTokens\030\r \003(\0132(.edu.stanford.nl" +
+      "p.pipeline.TokenLocation\022@\n\016relationToke" +
+      "ns\030\016 \003(\0132(.edu.stanford.nlp.pipeline.Tok" +
+      "enLocation\022>\n\014objectTokens\030\017 \003(\0132(.edu.s" +
+      "tanford.nlp.pipeline.TokenLocation\0228\n\004tr" +
+      "ee\030\010 \001(\0132*.edu.stanford.nlp.pipeline.Dep" +
+      "endencyGraph\022\016\n\006istmod\030\t \001(\010\022\020\n\010prefixBe" +
+      "\030\n \001(\010\022\020\n\010suffixBe\030\013 \001(\010\022\020\n\010suffixOf\030\014 \001" +
+      "(\010\"-\n\017MapStringString\022\013\n\003key\030\001 \003(\t\022\r\n\005va" +
+      "lue\030\002 \003(\t\"*\n\014MapIntString\022\013\n\003key\030\001 \003(\r\022\r" +
+      "\n\005value\030\002 \003(\t\"\374\001\n\007Section\022\021\n\tcharBegin\030\001" +
+      " \002(\r\022\017\n\007charEnd\030\002 \002(\r\022\016\n\006author\030\003 \001(\t\022\027\n" +
+      "\017sentenceIndexes\030\004 \003(\r\022\020\n\010datetime\030\005 \001(\t" +
+      "\0220\n\006quotes\030\006 \003(\0132 .edu.stanford.nlp.pipe" +
+      "line.Quote\022\027\n\017authorCharBegin\030\007 \001(\r\022\025\n\ra" +
+      "uthorCharEnd\030\010 \001(\r\0220\n\006xmlTag\030\t \002(\0132 .edu" +
+      ".stanford.nlp.pipeline.Token\"\274\002\n\016Semgrex" +
+      "Request\022\017\n\007semgrex\030\001 \003(\t\022E\n\005query\030\002 \003(\0132" +
+      "6.edu.stanford.nlp.pipeline.SemgrexReque" +
+      "st.Dependencies\032\321\001\n\014Dependencies\022/\n\005toke" +
+      "n\030\001 \003(\0132 .edu.stanford.nlp.pipeline.Toke" +
+      "n\0229\n\005graph\030\002 \002(\0132*.edu.stanford.nlp.pipe" +
+      "line.DependencyGraph\022A\n\renhancedGraph\030\003 " +
+      "\001(\0132*.edu.stanford.nlp.pipeline.Dependen" +
+      "cyGraph\022\022\n\nsentenceID\030\004 \001(\t\"\224\t\n\017SemgrexR" +
+      "esponse\022K\n\010sentence\030\001 \003(\01329.edu.stanford" +
+      ".nlp.pipeline.SemgrexResponse.SentenceRe" +
+      "sult\032O\n\tNamedNode\022\014\n\004name\030\001 \002(\t\022\022\n\nmatch" +
+      "Index\030\002 \002(\005\022\014\n\004copy\030\003 \001(\r\022\022\n\nemptyIndex\030" +
+      "\004 \001(\r\032+\n\rNamedRelation\022\014\n\004name\030\001 \002(\t\022\014\n\004" +
+      "reln\030\002 \002(\t\032\357\001\n\tNamedEdge\022\014\n\004name\030\001 \002(\t\022\016" +
+      "\n\006source\030\002 \002(\005\022\016\n\006target\030\003 \002(\005\022\014\n\004reln\030\004" +
+      " \001(\t\022\017\n\007isExtra\030\005 \001(\010\022\022\n\nsourceCopy\030\006 \001(" +
+      "\r\022\022\n\ntargetCopy\030\007 \001(\r\022\023\n\013sourceEmpty\030\010 \001" +
+      "(\r\022\023\n\013targetEmpty\030\t \001(\r\022C\n\005graph\030\n \001(\01624" +
+      ".edu.stanford.nlp.pipeline.SemgrexRespon" +
+      "se.GraphName\032-\n\016VariableString\022\014\n\004name\030\001" +
+      " \002(\t\022\r\n\005value\030\002 \002(\t\032\222\003\n\005Match\022\022\n\nmatchIn" +
+      "dex\030\001 \002(\005\022\021\n\tmatchCopy\030\010 \001(\r\022\027\n\017matchEmp" +
+      "tyIndex\030\t \001(\r\022B\n\004node\030\002 \003(\01324.edu.stanfo" +
+      "rd.nlp.pipeline.SemgrexResponse.NamedNod" +
+      "e\022F\n\004reln\030\003 \003(\01328.edu.stanford.nlp.pipel" +
+      "ine.SemgrexResponse.NamedRelation\022B\n\004edg" +
+      "e\030\006 \003(\01324.edu.stanford.nlp.pipeline.Semg" +
+      "rexResponse.NamedEdge\022L\n\tvarstring\030\007 \003(\013" +
       "29.edu.stanford.nlp.pipeline.SemgrexResp" +
-      "onse.SentenceResult\032O\n\tNamedNode\022\014\n\004name" +
-      "\030\001 \002(\t\022\022\n\nmatchIndex\030\002 \002(\005\022\014\n\004copy\030\003 \001(\r" +
-      "\022\022\n\nemptyIndex\030\004 \001(\r\032+\n\rNamedRelation\022\014\n" +
-      "\004name\030\001 \002(\t\022\014\n\004reln\030\002 \002(\t\032\357\001\n\tNamedEdge\022" +
-      "\014\n\004name\030\001 \002(\t\022\016\n\006source\030\002 \002(\005\022\016\n\006target\030" +
-      "\003 \002(\005\022\014\n\004reln\030\004 \001(\t\022\017\n\007isExtra\030\005 \001(\010\022\022\n\n" +
-      "sourceCopy\030\006 \001(\r\022\022\n\ntargetCopy\030\007 \001(\r\022\023\n\013" +
-      "sourceEmpty\030\010 \001(\r\022\023\n\013targetEmpty\030\t \001(\r\022C" +
-      "\n\005graph\030\n \001(\01624.edu.stanford.nlp.pipelin" +
-      "e.SemgrexResponse.GraphName\032-\n\016VariableS" +
-      "tring\022\014\n\004name\030\001 \002(\t\022\r\n\005value\030\002 \002(\t\032\222\003\n\005M" +
-      "atch\022\022\n\nmatchIndex\030\001 \002(\005\022\021\n\tmatchCopy\030\010 " +
-      "\001(\r\022\027\n\017matchEmptyIndex\030\t \001(\r\022B\n\004node\030\002 \003" +
-      "(\01324.edu.stanford.nlp.pipeline.SemgrexRe" +
-      "sponse.NamedNode\022F\n\004reln\030\003 \003(\01328.edu.sta" +
-      "nford.nlp.pipeline.SemgrexResponse.Named" +
-      "Relation\022B\n\004edge\030\006 \003(\01324.edu.stanford.nl" +
-      "p.pipeline.SemgrexResponse.NamedEdge\022L\n\t" +
-      "varstring\030\007 \003(\01329.edu.stanford.nlp.pipel" +
-      "ine.SemgrexResponse.VariableString\022\025\n\rse" +
-      "ntenceIndex\030\004 \001(\005\022\024\n\014semgrexIndex\030\005 \001(\005\032" +
-      "f\n\rPatternResult\022?\n\005match\030\001 \003(\01320.edu.st" +
-      "anford.nlp.pipeline.SemgrexResponse.Matc" +
-      "h\022\024\n\014semgrexIndex\030\002 \001(\005\032r\n\016SentenceResul" +
-      "t\022I\n\007pattern\030\001 \003(\01328.edu.stanford.nlp.pi" +
-      "peline.SemgrexResponse.PatternResult\022\025\n\r" +
-      "sentenceIndex\030\002 \001(\005\"$\n\tGraphName\022\t\n\005BASI" +
-      "C\020\000\022\014\n\010ENHANCED\020\001\"\377\003\n\017SsurgeonRequest\022E\n" +
-      "\010ssurgeon\030\001 \003(\01323.edu.stanford.nlp.pipel" +
-      "ine.SsurgeonRequest.Ssurgeon\0229\n\005graph\030\002 " +
-      "\003(\0132*.edu.stanford.nlp.pipeline.Dependen" +
-      "cyGraph\022H\n\010sentence\030\003 \003(\01326.edu.stanford" +
-      ".nlp.pipeline.SemgrexRequest.Dependencie" +
-      "s\022?\n\005table\030\004 \003(\01320.edu.stanford.nlp.pipe" +
-      "line.SsurgeonRequest.Table\032[\n\010Ssurgeon\022\017" +
-      "\n\007semgrex\030\001 \001(\t\022\021\n\toperation\030\002 \003(\t\022\n\n\002id" +
-      "\030\003 \001(\t\022\r\n\005notes\030\004 \001(\t\022\020\n\010language\030\005 \001(\t\032" +
-      "\201\001\n\005Table\022\014\n\004name\030\001 \001(\t\022E\n\005entry\030\002 \003(\01326" +
-      ".edu.stanford.nlp.pipeline.SsurgeonReque" +
-      "st.Table.Entry\032#\n\005Entry\022\013\n\003key\030\001 \001(\t\022\r\n\005" +
-      "value\030\002 \001(\t\"\333\002\n\020SsurgeonResponse\022J\n\006resu" +
-      "lt\030\001 \003(\0132:.edu.stanford.nlp.pipeline.Ssu" +
-      "rgeonResponse.SsurgeonResult\022R\n\016sentence" +
-      "Result\030\002 \003(\0132:.edu.stanford.nlp.pipeline" +
-      ".SsurgeonResponse.SsurgeonResult\032\246\001\n\016Ssu" +
-      "rgeonResult\0229\n\005graph\030\001 \001(\0132*.edu.stanfor" +
-      "d.nlp.pipeline.DependencyGraph\022\017\n\007change" +
-      "d\030\002 \001(\010\022H\n\010sentence\030\003 \001(\01326.edu.stanford" +
-      ".nlp.pipeline.SemgrexRequest.Dependencie" +
-      "s\"W\n\022TokensRegexRequest\0220\n\003doc\030\001 \002(\0132#.e" +
-      "du.stanford.nlp.pipeline.Document\022\017\n\007pat" +
-      "tern\030\002 \003(\t\"\247\003\n\023TokensRegexResponse\022J\n\005ma" +
-      "tch\030\001 \003(\0132;.edu.stanford.nlp.pipeline.To" +
-      "kensRegexResponse.PatternMatch\0329\n\rMatchL" +
-      "ocation\022\014\n\004text\030\001 \001(\t\022\r\n\005begin\030\002 \001(\005\022\013\n\003" +
-      "end\030\003 \001(\005\032\263\001\n\005Match\022\020\n\010sentence\030\001 \002(\005\022K\n" +
-      "\005match\030\002 \002(\0132<.edu.stanford.nlp.pipeline" +
-      ".TokensRegexResponse.MatchLocation\022K\n\005gr" +
-      "oup\030\003 \003(\0132<.edu.stanford.nlp.pipeline.To" +
-      "kensRegexResponse.MatchLocation\032S\n\014Patte" +
-      "rnMatch\022C\n\005match\030\001 \003(\01324.edu.stanford.nl" +
-      "p.pipeline.TokensRegexResponse.Match\"\256\001\n" +
-      "\031DependencyEnhancerRequest\0225\n\010document\030\001" +
-      " \002(\0132#.edu.stanford.nlp.pipeline.Documen" +
-      "t\0227\n\010language\030\002 \001(\0162#.edu.stanford.nlp.p" +
-      "ipeline.LanguageH\000\022\032\n\020relativePronouns\030\003" +
-      " \001(\tH\000B\005\n\003ref\"\264\001\n\022FlattenedParseTree\022A\n\005" +
-      "nodes\030\001 \003(\01322.edu.stanford.nlp.pipeline." +
-      "FlattenedParseTree.Node\032[\n\004Node\022\022\n\010openN" +
-      "ode\030\001 \001(\010H\000\022\023\n\tcloseNode\030\002 \001(\010H\000\022\017\n\005valu" +
-      "e\030\003 \001(\tH\000\022\r\n\005score\030\004 \001(\001B\n\n\010contents\"\366\001\n" +
-      "\025EvaluateParserRequest\022N\n\010treebank\030\001 \003(\013" +
-      "2<.edu.stanford.nlp.pipeline.EvaluatePar" +
-      "serRequest.ParseResult\032\214\001\n\013ParseResult\022;" +
-      "\n\004gold\030\001 \002(\0132-.edu.stanford.nlp.pipeline" +
-      ".FlattenedParseTree\022@\n\tpredicted\030\002 \003(\0132-" +
-      ".edu.stanford.nlp.pipeline.FlattenedPars" +
-      "eTree\"E\n\026EvaluateParserResponse\022\n\n\002f1\030\001 " +
-      "\002(\001\022\017\n\007kbestF1\030\002 \001(\001\022\016\n\006treeF1\030\003 \003(\001\"\310\001\n" +
-      "\017TsurgeonRequest\022H\n\noperations\030\001 \003(\01324.e" +
-      "du.stanford.nlp.pipeline.TsurgeonRequest" +
-      ".Operation\022<\n\005trees\030\002 \003(\0132-.edu.stanford" +
-      ".nlp.pipeline.FlattenedParseTree\032-\n\tOper" +
-      "ation\022\016\n\006tregex\030\001 \002(\t\022\020\n\010tsurgeon\030\002 \003(\t\"" +
-      "P\n\020TsurgeonResponse\022<\n\005trees\030\001 \003(\0132-.edu" +
-      ".stanford.nlp.pipeline.FlattenedParseTre" +
-      "e\"\205\001\n\021MorphologyRequest\022F\n\005words\030\001 \003(\01327" +
-      ".edu.stanford.nlp.pipeline.MorphologyReq" +
-      "uest.TaggedWord\032(\n\nTaggedWord\022\014\n\004word\030\001 " +
-      "\002(\t\022\014\n\004xpos\030\002 \001(\t\"\232\001\n\022MorphologyResponse" +
-      "\022I\n\005words\030\001 \003(\0132:.edu.stanford.nlp.pipel" +
-      "ine.MorphologyResponse.WordTagLemma\0329\n\014W" +
-      "ordTagLemma\022\014\n\004word\030\001 \002(\t\022\014\n\004xpos\030\002 \001(\t\022" +
-      "\r\n\005lemma\030\003 \002(\t\"Z\n\032DependencyConverterReq" +
-      "uest\022<\n\005trees\030\001 \003(\0132-.edu.stanford.nlp.p" +
-      "ipeline.FlattenedParseTree\"\220\002\n\033Dependenc" +
-      "yConverterResponse\022`\n\013conversions\030\001 \003(\0132" +
-      "K.edu.stanford.nlp.pipeline.DependencyCo" +
-      "nverterResponse.DependencyConversion\032\216\001\n" +
-      "\024DependencyConversion\0229\n\005graph\030\001 \002(\0132*.e" +
-      "du.stanford.nlp.pipeline.DependencyGraph" +
-      "\022;\n\004tree\030\002 \001(\0132-.edu.stanford.nlp.pipeli" +
-      "ne.FlattenedParseTree*\243\001\n\010Language\022\013\n\007Un" +
-      "known\020\000\022\007\n\003Any\020\001\022\n\n\006Arabic\020\002\022\013\n\007Chinese\020" +
-      "\003\022\013\n\007English\020\004\022\n\n\006German\020\005\022\n\n\006French\020\006\022\n" +
-      "\n\006Hebrew\020\007\022\013\n\007Spanish\020\010\022\024\n\020UniversalEngl" +
-      "ish\020\t\022\024\n\020UniversalChinese\020\n*h\n\tSentiment" +
-      "\022\023\n\017STRONG_NEGATIVE\020\000\022\021\n\rWEAK_NEGATIVE\020\001" +
-      "\022\013\n\007NEUTRAL\020\002\022\021\n\rWEAK_POSITIVE\020\003\022\023\n\017STRO" +
-      "NG_POSITIVE\020\004*\223\001\n\024NaturalLogicRelation\022\017" +
-      "\n\013EQUIVALENCE\020\000\022\026\n\022FORWARD_ENTAILMENT\020\001\022" +
-      "\026\n\022REVERSE_ENTAILMENT\020\002\022\014\n\010NEGATION\020\003\022\017\n" +
-      "\013ALTERNATION\020\004\022\t\n\005COVER\020\005\022\020\n\014INDEPENDENC" +
-      "E\020\006B*\n\031edu.stanford.nlp.pipelineB\rCoreNL" +
-      "PProtos"
+      "onse.VariableString\022\025\n\rsentenceIndex\030\004 \001" +
+      "(\005\022\024\n\014semgrexIndex\030\005 \001(\005\032f\n\rPatternResul" +
+      "t\022?\n\005match\030\001 \003(\01320.edu.stanford.nlp.pipe" +
+      "line.SemgrexResponse.Match\022\024\n\014semgrexInd" +
+      "ex\030\002 \001(\005\032r\n\016SentenceResult\022I\n\007pattern\030\001 " +
+      "\003(\01328.edu.stanford.nlp.pipeline.SemgrexR" +
+      "esponse.PatternResult\022\025\n\rsentenceIndex\030\002" +
+      " \001(\005\"$\n\tGraphName\022\t\n\005BASIC\020\000\022\014\n\010ENHANCED" +
+      "\020\001\"\377\003\n\017SsurgeonRequest\022E\n\010ssurgeon\030\001 \003(\013" +
+      "23.edu.stanford.nlp.pipeline.SsurgeonReq" +
+      "uest.Ssurgeon\0229\n\005graph\030\002 \003(\0132*.edu.stanf" +
+      "ord.nlp.pipeline.DependencyGraph\022H\n\010sent" +
+      "ence\030\003 \003(\01326.edu.stanford.nlp.pipeline.S" +
+      "emgrexRequest.Dependencies\022?\n\005table\030\004 \003(" +
+      "\01320.edu.stanford.nlp.pipeline.SsurgeonRe" +
+      "quest.Table\032[\n\010Ssurgeon\022\017\n\007semgrex\030\001 \001(\t" +
+      "\022\021\n\toperation\030\002 \003(\t\022\n\n\002id\030\003 \001(\t\022\r\n\005notes" +
+      "\030\004 \001(\t\022\020\n\010language\030\005 \001(\t\032\201\001\n\005Table\022\014\n\004na" +
+      "me\030\001 \001(\t\022E\n\005entry\030\002 \003(\01326.edu.stanford.n" +
+      "lp.pipeline.SsurgeonRequest.Table.Entry\032" +
+      "#\n\005Entry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t\"\333\002\n" +
+      "\020SsurgeonResponse\022J\n\006result\030\001 \003(\0132:.edu." +
+      "stanford.nlp.pipeline.SsurgeonResponse.S" +
+      "surgeonResult\022R\n\016sentenceResult\030\002 \003(\0132:." +
+      "edu.stanford.nlp.pipeline.SsurgeonRespon" +
+      "se.SsurgeonResult\032\246\001\n\016SsurgeonResult\0229\n\005" +
+      "graph\030\001 \001(\0132*.edu.stanford.nlp.pipeline." +
+      "DependencyGraph\022\017\n\007changed\030\002 \001(\010\022H\n\010sent" +
+      "ence\030\003 \001(\01326.edu.stanford.nlp.pipeline.S" +
+      "emgrexRequest.Dependencies\"W\n\022TokensRege" +
+      "xRequest\0220\n\003doc\030\001 \002(\0132#.edu.stanford.nlp" +
+      ".pipeline.Document\022\017\n\007pattern\030\002 \003(\t\"\247\003\n\023" +
+      "TokensRegexResponse\022J\n\005match\030\001 \003(\0132;.edu" +
+      ".stanford.nlp.pipeline.TokensRegexRespon" +
+      "se.PatternMatch\0329\n\rMatchLocation\022\014\n\004text" +
+      "\030\001 \001(\t\022\r\n\005begin\030\002 \001(\005\022\013\n\003end\030\003 \001(\005\032\263\001\n\005M" +
+      "atch\022\020\n\010sentence\030\001 \002(\005\022K\n\005match\030\002 \002(\0132<." +
+      "edu.stanford.nlp.pipeline.TokensRegexRes" +
+      "ponse.MatchLocation\022K\n\005group\030\003 \003(\0132<.edu" +
+      ".stanford.nlp.pipeline.TokensRegexRespon" +
+      "se.MatchLocation\032S\n\014PatternMatch\022C\n\005matc" +
+      "h\030\001 \003(\01324.edu.stanford.nlp.pipeline.Toke" +
+      "nsRegexResponse.Match\"\256\001\n\031DependencyEnha" +
+      "ncerRequest\0225\n\010document\030\001 \002(\0132#.edu.stan" +
+      "ford.nlp.pipeline.Document\0227\n\010language\030\002" +
+      " \001(\0162#.edu.stanford.nlp.pipeline.Languag" +
+      "eH\000\022\032\n\020relativePronouns\030\003 \001(\tH\000B\005\n\003ref\"\264" +
+      "\001\n\022FlattenedParseTree\022A\n\005nodes\030\001 \003(\01322.e" +
+      "du.stanford.nlp.pipeline.FlattenedParseT" +
+      "ree.Node\032[\n\004Node\022\022\n\010openNode\030\001 \001(\010H\000\022\023\n\t" +
+      "closeNode\030\002 \001(\010H\000\022\017\n\005value\030\003 \001(\tH\000\022\r\n\005sc" +
+      "ore\030\004 \001(\001B\n\n\010contents\"\366\001\n\025EvaluateParser" +
+      "Request\022N\n\010treebank\030\001 \003(\0132<.edu.stanford" +
+      ".nlp.pipeline.EvaluateParserRequest.Pars" +
+      "eResult\032\214\001\n\013ParseResult\022;\n\004gold\030\001 \002(\0132-." +
+      "edu.stanford.nlp.pipeline.FlattenedParse" +
+      "Tree\022@\n\tpredicted\030\002 \003(\0132-.edu.stanford.n" +
+      "lp.pipeline.FlattenedParseTree\"E\n\026Evalua" +
+      "teParserResponse\022\n\n\002f1\030\001 \002(\001\022\017\n\007kbestF1\030" +
+      "\002 \001(\001\022\016\n\006treeF1\030\003 \003(\001\"\310\001\n\017TsurgeonReques" +
+      "t\022H\n\noperations\030\001 \003(\01324.edu.stanford.nlp" +
+      ".pipeline.TsurgeonRequest.Operation\022<\n\005t" +
+      "rees\030\002 \003(\0132-.edu.stanford.nlp.pipeline.F" +
+      "lattenedParseTree\032-\n\tOperation\022\016\n\006tregex" +
+      "\030\001 \002(\t\022\020\n\010tsurgeon\030\002 \003(\t\"P\n\020TsurgeonResp" +
+      "onse\022<\n\005trees\030\001 \003(\0132-.edu.stanford.nlp.p" +
+      "ipeline.FlattenedParseTree\"\205\001\n\021Morpholog" +
+      "yRequest\022F\n\005words\030\001 \003(\01327.edu.stanford.n" +
+      "lp.pipeline.MorphologyRequest.TaggedWord" +
+      "\032(\n\nTaggedWord\022\014\n\004word\030\001 \002(\t\022\014\n\004xpos\030\002 \001" +
+      "(\t\"\232\001\n\022MorphologyResponse\022I\n\005words\030\001 \003(\013" +
+      "2:.edu.stanford.nlp.pipeline.MorphologyR" +
+      "esponse.WordTagLemma\0329\n\014WordTagLemma\022\014\n\004" +
+      "word\030\001 \002(\t\022\014\n\004xpos\030\002 \001(\t\022\r\n\005lemma\030\003 \002(\t\"" +
+      "Z\n\032DependencyConverterRequest\022<\n\005trees\030\001" +
+      " \003(\0132-.edu.stanford.nlp.pipeline.Flatten" +
+      "edParseTree\"\220\002\n\033DependencyConverterRespo" +
+      "nse\022`\n\013conversions\030\001 \003(\0132K.edu.stanford." +
+      "nlp.pipeline.DependencyConverterResponse" +
+      ".DependencyConversion\032\216\001\n\024DependencyConv" +
+      "ersion\0229\n\005graph\030\001 \002(\0132*.edu.stanford.nlp" +
+      ".pipeline.DependencyGraph\022;\n\004tree\030\002 \001(\0132" +
+      "-.edu.stanford.nlp.pipeline.FlattenedPar" +
+      "seTree*\243\001\n\010Language\022\013\n\007Unknown\020\000\022\007\n\003Any\020" +
+      "\001\022\n\n\006Arabic\020\002\022\013\n\007Chinese\020\003\022\013\n\007English\020\004\022" +
+      "\n\n\006German\020\005\022\n\n\006French\020\006\022\n\n\006Hebrew\020\007\022\013\n\007S" +
+      "panish\020\010\022\024\n\020UniversalEnglish\020\t\022\024\n\020Univer" +
+      "salChinese\020\n*h\n\tSentiment\022\023\n\017STRONG_NEGA" +
+      "TIVE\020\000\022\021\n\rWEAK_NEGATIVE\020\001\022\013\n\007NEUTRAL\020\002\022\021" +
+      "\n\rWEAK_POSITIVE\020\003\022\023\n\017STRONG_POSITIVE\020\004*\223" +
+      "\001\n\024NaturalLogicRelation\022\017\n\013EQUIVALENCE\020\000" +
+      "\022\026\n\022FORWARD_ENTAILMENT\020\001\022\026\n\022REVERSE_ENTA" +
+      "ILMENT\020\002\022\014\n\010NEGATION\020\003\022\017\n\013ALTERNATION\020\004\022" +
+      "\t\n\005COVER\020\005\022\020\n\014INDEPENDENCE\020\006B*\n\031edu.stan" +
+      "ford.nlp.pipelineB\rCoreNLPProtos"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -109123,7 +109387,7 @@ public final class CoreNLPProtos {
     internal_static_edu_stanford_nlp_pipeline_Token_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_edu_stanford_nlp_pipeline_Token_descriptor,
-        new java.lang.String[] { "Word", "Pos", "Value", "Category", "Before", "After", "OriginalText", "Ner", "CoarseNER", "FineGrainedNER", "NerLabelProbs", "NormalizedNER", "Lemma", "BeginChar", "EndChar", "Utterance", "Speaker", "SpeakerType", "BeginIndex", "EndIndex", "TokenBeginIndex", "TokenEndIndex", "TimexValue", "HasXmlContext", "XmlContext", "CorefClusterID", "Answer", "HeadWordIndex", "Operator", "Polarity", "PolarityDir", "Span", "Sentiment", "QuotationIndex", "ConllUFeatures", "CoarseTag", "ConllUTokenSpan", "ConllUMisc", "ConllUSecondaryDeps", "WikipediaEntity", "IsNewline", "Gender", "TrueCase", "TrueCaseText", "ChineseChar", "ChineseSeg", "ChineseXMLChar", "ArabicSeg", "SectionName", "SectionAuthor", "SectionDate", "SectionEndLabel", "Parent", "CorefMentionIndex", "EntityMentionIndex", "IsMWT", "IsFirstMWT", "MwtText", "MwtMisc", "NumericValue", "NumericType", "NumericCompositeValue", "NumericCompositeType", "CodepointOffsetBegin", "CodepointOffsetEnd", "Index", "EmptyIndex", });
+        new java.lang.String[] { "Word", "Pos", "Value", "Category", "Before", "After", "OriginalText", "Ner", "CoarseNER", "FineGrainedNER", "NerLabelProbs", "NormalizedNER", "Lemma", "BeginChar", "EndChar", "Utterance", "Speaker", "SpeakerType", "BeginIndex", "EndIndex", "TokenBeginIndex", "TokenEndIndex", "TimexValue", "HasXmlContext", "XmlContext", "CorefClusterID", "Answer", "HeadWordIndex", "Operator", "Polarity", "PolarityDir", "Span", "Sentiment", "QuotationIndex", "ConllUFeatures", "CoarseTag", "ConllUTokenSpan", "ConllUMisc", "ConllUSecondaryDeps", "WikipediaEntity", "IsNewline", "Gender", "TrueCase", "TrueCaseText", "ChineseChar", "ChineseSeg", "ChineseXMLChar", "ArabicSeg", "SectionName", "SectionAuthor", "SectionDate", "SectionEndLabel", "Parent", "CorefMentionIndex", "EntityMentionIndex", "IsMWT", "IsFirstMWT", "MwtText", "MwtMisc", "MwtFeatures", "NumericValue", "NumericType", "NumericCompositeValue", "NumericCompositeType", "CodepointOffsetBegin", "CodepointOffsetEnd", "Index", "EmptyIndex", });
     internal_static_edu_stanford_nlp_pipeline_Quote_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_edu_stanford_nlp_pipeline_Quote_fieldAccessorTable = new

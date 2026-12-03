@@ -25,6 +25,8 @@ import edu.stanford.nlp.pipeline.CoNLLUReader.LineType;
 import edu.stanford.nlp.semgraph.SemanticGraph;
 import edu.stanford.nlp.semgraph.SemanticGraphCoreAnnotations;
 import edu.stanford.nlp.semgraph.SemanticGraphEdge;
+import edu.stanford.nlp.trees.ud.CoNLLUDocumentWriter;
+import edu.stanford.nlp.trees.ud.CoNLLUFeatures;
 import edu.stanford.nlp.util.CoreMap;
 import edu.stanford.nlp.util.RuntimeClassNotFoundException;
 import edu.stanford.nlp.util.Pair;
@@ -70,6 +72,17 @@ public class CoNLLUReaderTest {
       "2-3\tal\t_\t_\t_\t_\t_\t_\t_\t_",
       "2\ta\ta\tADP\t_\t_\t4\tcase\t_\t_",
       "3\tel\tel\tDET\t_\t_\t4\tdet\t_\t_",
+      "4\tparque\tparque\tNOUN\t_\t_\t1\tobl\t_\tSpaceAfter=No",
+      "",
+      "");
+
+  /** "Vamos al parque" again, with Typo=Yes on the MWT line, a word feature on "el", and a misc on the MWT */
+  private static final String MWT_TYPO = String.join("\n",
+      "# text = Vamos al parque",
+      "1\tVamos\tir\tVERB\t_\t_\t0\troot\t_\t_",
+      "2-3\tal\t_\t_\t_\tTypo=Yes\t_\t_\t_\tFoo=Bar",
+      "2\ta\ta\tADP\t_\t_\t4\tcase\t_\t_",
+      "3\tel\tel\tDET\t_\tGender=Masc\t4\tdet\t_\t_",
       "4\tparque\tparque\tNOUN\t_\t_\t1\tobl\t_\tSpaceAfter=No",
       "",
       "");
@@ -640,6 +653,7 @@ public class CoNLLUReaderTest {
         " mwt " + token.isMWT() + " first " + token.isMWTFirst() +
         " mwtText " + token.get(CoreAnnotations.MWTTokenTextAnnotation.class) +
         " mwtMisc " + token.get(CoreAnnotations.MWTTokenMiscAnnotation.class) +
+        " mwtFeats " + token.get(CoreAnnotations.MWTTokenFeatsAnnotation.class) +
         " misc " + token.get(CoreAnnotations.CoNLLUMisc.class) +
         " feats " + token.get(CoreAnnotations.CoNLLUFeats.class);
   }
@@ -1219,6 +1233,48 @@ public class CoNLLUReaderTest {
     assertEquals(4, graph.size());
     assertEquals(sorted("case(parque-4, a-2)", "det(parque-4, el-3)", "obl(Vamos-1, parque-4)"),
                  describeEdges(graph));
+  }
+
+  @Test
+  public void testMWTWithoutFeats() throws Exception {
+    for (CoreLabel token : tokens(readSentences(MWT).get(0))) {
+      assertNull(token.get(CoreAnnotations.MWTTokenFeatsAnnotation.class));
+    }
+  }
+
+  @Test
+  public void testMWTFeats() throws Exception {
+    List<CoreLabel> tokens = tokens(readSentences(MWT_TYPO).get(0));
+    CoreLabel a = tokens.get(1);
+    CoreLabel el = tokens.get(2);
+
+    // the MWT features go on the first word, same as the MWT misc
+    assertEquals(new CoNLLUFeatures("Typo=Yes"), a.get(CoreAnnotations.MWTTokenFeatsAnnotation.class));
+    assertNull(el.get(CoreAnnotations.MWTTokenFeatsAnnotation.class));
+    assertEquals("Foo=Bar", a.get(CoreAnnotations.MWTTokenMiscAnnotation.class));
+
+    // the features of the words themselves are separate from the MWT
+    assertNull(a.get(CoreAnnotations.CoNLLUFeats.class));
+    assertEquals(new CoNLLUFeatures("Gender=Masc"), el.get(CoreAnnotations.CoNLLUFeats.class));
+
+    // words outside the MWT get nothing
+    assertNull(tokens.get(0).get(CoreAnnotations.MWTTokenFeatsAnnotation.class));
+    assertNull(tokens.get(3).get(CoreAnnotations.MWTTokenFeatsAnnotation.class));
+  }
+
+  @Test
+  public void testMWTFeatsRoundTrip() throws Exception {
+    SemanticGraph graph = readSentences(MWT_TYPO).get(0)
+        .get(SemanticGraphCoreAnnotations.BasicDependenciesAnnotation.class);
+    String written = new CoNLLUDocumentWriter().printSemanticGraph(graph, null);
+    assertTrue(written, written.contains("2-3\tal\t_\t_\t_\tTypo=Yes\t_\t_\t_\tFoo=Bar\n"));
+    assertTrue(written, written.contains("3\tel\tel\tDET\t_\tGender=Masc\t4\tdet\t_\t_\n"));
+
+    // and an MWT with no features still writes out _
+    graph = readSentences(MWT).get(0)
+        .get(SemanticGraphCoreAnnotations.BasicDependenciesAnnotation.class);
+    written = new CoNLLUDocumentWriter().printSemanticGraph(graph, null);
+    assertTrue(written, written.contains("2-3\tal\t_\t_\t_\t_\t_\t_\t_\t_\n"));
   }
 
   // ------------------------------------------------------------------

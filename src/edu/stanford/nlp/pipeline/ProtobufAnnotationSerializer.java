@@ -435,6 +435,9 @@ public class ProtobufAnnotationSerializer extends AnnotationSerializer {
     if (keySet.contains(MWTTokenMiscAnnotation.class)) {
       builder.setMwtMisc(getAndRegister(coreLabel, keysToSerialize, MWTTokenMiscAnnotation.class));
     }
+    if (keySet.contains(MWTTokenFeatsAnnotation.class)) {
+      builder.setMwtFeatures(toMapStringStringProto(getAndRegister(coreLabel, keysToSerialize, MWTTokenFeatsAnnotation.class)));
+    }
 
     // handle numeric stuff
     if (keySet.contains(NumericValueAnnotation.class)) {
@@ -1527,6 +1530,9 @@ public class ProtobufAnnotationSerializer extends AnnotationSerializer {
     }
     if (proto.hasMwtMisc()) {
       word.set(MWTTokenMiscAnnotation.class, proto.getMwtMisc());
+    }
+    if (proto.hasMwtFeatures()) {
+      word.set(MWTTokenFeatsAnnotation.class, new CoNLLUFeatures(fromProto(proto.getMwtFeatures())));
     }
 
     // Numeric info

@@ -32,6 +32,7 @@ import edu.stanford.nlp.semgraph.semgrex.SemgrexMatch;
 import edu.stanford.nlp.semgraph.semgrex.SemgrexMatcher;
 import edu.stanford.nlp.semgraph.semgrex.SemgrexPattern;
 import edu.stanford.nlp.trees.GrammaticalRelation;
+import edu.stanford.nlp.trees.ud.CoNLLUDocumentWriter;
 import edu.stanford.nlp.util.CoreMap;
 import edu.stanford.nlp.util.Pair;
 
@@ -76,6 +77,37 @@ public class SsurgeonPatternTest {
     List<SsurgeonPattern> patterns = Ssurgeon.readFromEditText("{word:mercado}=m\nEditNode -node m -word supermercado", "UniversalEnglish");
     SemanticGraph edited = patterns.get(0).iterate(graph).first();
     assertEquals("Vamos al supermercado, ¿no?", SsurgeonPattern.sentenceText(edited));
+  }
+
+  /** An MWT with Typo=Yes on the MWT line itself, after a word to split */
+  private static final String MWT_TYPO_SENTENCE = String.join("\n",
+    "# text = Puede haberse ido dle pueblo",
+    "1\tPuede\tpoder\tAUX\t_\t_\t3\taux\t_\t_",
+    "2\thaberse\thaber\tAUX\t_\t_\t3\taux\t_\t_",
+    "3\tido\tir\tVERB\t_\t_\t0\troot\t_\t_",
+    "4-5\tdle\t_\t_\t_\tTypo=Yes\t_\t_\t_\t_",
+    "4\tde\tde\tADP\t_\t_\t6\tcase\t_\t_",
+    "5\tel\tel\tDET\t_\t_\t6\tdet\t_\t_",
+    "6\tpueblo\tpueblo\tNOUN\t_\t_\t3\tobl\t_\t_",
+    "",
+    "");
+
+  /**
+   * The features on an MWT line survive an edit and the trip back out to
+   * CoNLL-U, even when the MWT is renumbered by a split earlier in the sentence
+   */
+  @Test
+  public void mwtFeatsSurviveSplitWord() throws IOException {
+    SemanticGraph graph = readGraph(MWT_TYPO_SENTENCE);
+    String edit = String.join("\n",
+      "{word:haberse}=word",
+      "splitWord -node word -exact haber -exact se -reln det -siblings true -name 0=haber,1=se -edge 0=hedge,1=sedge -headIndex 0");
+    SsurgeonPattern pattern = Ssurgeon.readFromEditText(edit, "UniversalEnglish").get(0);
+    Pair<SemanticGraph, Boolean> result = pattern.iterate(graph);
+    assertTrue(result.second());
+
+    String written = new CoNLLUDocumentWriter().printSemanticGraph(result.first(), null);
+    assertTrue(written, written.contains("5-6\tdle\t_\t_\t_\tTypo=Yes\t_\t_\t_\t_\n"));
   }
 
   /** "I" is the subject of "go" only in the enhanced graph */
