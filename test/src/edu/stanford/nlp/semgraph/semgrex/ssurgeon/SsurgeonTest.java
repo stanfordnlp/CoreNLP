@@ -115,6 +115,61 @@ public class SsurgeonTest {
   }
 
   /**
+   * With -siblings, the head piece's edge can be named as well, as it hangs
+   * from the same governor as the new pieces, and a later edit can change it
+   */
+  @Test
+  public void readXMLSplitWordSiblingsHeadEdge() {
+    String doc = String.join(newline,
+                             "<ssurgeon-pattern-list>",
+                             "  <ssurgeon-pattern>",
+                             "    <uid>38</uid>",
+                             "    <notes>Split a contraction, then relabel the edges of both pieces</notes>",
+                             "    <language>UniversalEnglish</language>",
+                             "    <semgrex>" + XMLUtils.escapeXML("{word:yla}=split") + "</semgrex>",
+                             "    <edit-list>splitWord -node split -exact y -exact la -reln dep -headIndex 0 -siblings true -edge 0=first,1=second</edit-list>",
+                             "    <edit-list>relabelNamedEdge -edge first -reln cc</edit-list>",
+                             "    <edit-list>relabelNamedEdge -edge second -reln det</edit-list>",
+                             "  </ssurgeon-pattern>",
+                             "</ssurgeon-pattern-list>");
+    List<SsurgeonPattern> patterns = readFromString(doc);
+    assertEquals(patterns.size(), 1);
+    SsurgeonPattern pattern = patterns.get(0);
+
+    SemanticGraph sg = SemanticGraph.valueOf("[comieron-1 nsubj> Juan-2 obj> [manzana-4 det> yla-3]]");
+    SemanticGraph newSG = pattern.iterate(sg).first;
+    SemanticGraph expected = SemanticGraph.valueOf("[comieron-1 nsubj> Juan-2 obj> [manzana-5 cc> y-3 det> la-4]]");
+    assertEquals(expected, newSG);
+  }
+
+  /**
+   * Without -siblings, the head piece's named edge is the one it kept
+   * from the matched node, and the new piece hangs from the head piece
+   */
+  @Test
+  public void readXMLSplitWordHeadEdge() {
+    String doc = String.join(newline,
+                             "<ssurgeon-pattern-list>",
+                             "  <ssurgeon-pattern>",
+                             "    <uid>38</uid>",
+                             "    <notes>Split a word, then relabel the edge the head piece kept</notes>",
+                             "    <language>UniversalEnglish</language>",
+                             "    <semgrex>" + XMLUtils.escapeXML("{word:yla}=split") + "</semgrex>",
+                             "    <edit-list>splitWord -node split -exact y -exact la -reln dep -headIndex 0 -edge 0=first</edit-list>",
+                             "    <edit-list>relabelNamedEdge -edge first -reln cc</edit-list>",
+                             "  </ssurgeon-pattern>",
+                             "</ssurgeon-pattern-list>");
+    List<SsurgeonPattern> patterns = readFromString(doc);
+    assertEquals(patterns.size(), 1);
+    SsurgeonPattern pattern = patterns.get(0);
+
+    SemanticGraph sg = SemanticGraph.valueOf("[comieron-1 nsubj> Juan-2 obj> [manzana-4 det> yla-3]]");
+    SemanticGraph newSG = pattern.iterate(sg).first;
+    SemanticGraph expected = SemanticGraph.valueOf("[comieron-1 nsubj> Juan-2 obj> [manzana-5 cc> [y-3 dep> la-4]]]");
+    assertEquals(expected, newSG);
+  }
+
+  /**
    * With a relation for each piece, "yla" splits into "y" and "la" with
    * their own relations, and no relabelling afterwards.  Pieces count from 0.
    */

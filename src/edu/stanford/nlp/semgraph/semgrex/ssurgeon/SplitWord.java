@@ -61,9 +61,17 @@ import edu.stanford.nlp.trees.GrammaticalRelation;
  * ssurgeon:
  *   splitWord -node split -exact y -exact la -reln 0=cc,1=det -headIndex 0 -siblings true
  * </pre>
- * -edge names the edges of the new pieces, so that later edits can
- * change them.  The head piece keeps the edges it had, which the
- * semgrex pattern can name.
+ * -edge names the edges of the pieces, so that later edits can change
+ * them.  A new piece's named edge is the one from its first governor in
+ * the basic graph.  The head piece keeps the edges it had, and its named
+ * edge is the one from its first governor; with -siblings, that is the
+ * governor the new pieces hang from, so all of their edges can be named
+ * alike:
+ * <pre>
+ *   splitWord -node split -exact y -exact la -reln dep -headIndex 0 -siblings true -edge 0=first,1=second
+ *   relabelNamedEdge -edge first -reln cc
+ *   relabelNamedEdge -edge second -reln det
+ * </pre>
  * <br>
  * The new pieces go into every graph of the sentence, so the graphs keep
  * sharing their words.  In each graph, a new piece is attached to the
@@ -187,10 +195,6 @@ public class SplitWord extends SsurgeonEdit {
 
     this.nodeNames = splitNames(nodeNames, "name", nodePieces.size());
     this.edgeNames = splitNames(edgeNames, "edge", nodePieces.size());
-
-    if (!this.siblings && this.edgeNames.containsKey(this.headIndex)) {
-      throw new SsurgeonParseException("SplitWord received an edge name for " + this.headIndex + ", which is the head of the new phrase");
-    }
   }
 
   /**
@@ -348,6 +352,15 @@ public class SplitWord extends SsurgeonEdit {
       if (i == headIndex) {
         if (nodeNames.containsKey(i)) {
           sm.putNode(nodeNames.get(i), matchedNode);
+        }
+        // the head piece's edge from its first governor, which with
+        // -siblings is the one each new piece's named edge is from too
+        SemanticGraph basicGraph = graphs.get(SemgrexGraphName.BASIC);
+        if (edgeNames.containsKey(i) && basicGraph.containsVertex(matchedNode)) {
+          List<SemanticGraphEdge> incoming = basicGraph.incomingEdgeList(matchedNode);
+          if (!incoming.isEmpty()) {
+            sm.putNamedEdge(edgeNames.get(i), incoming.get(0), SemgrexGraphName.BASIC);
+          }
         }
         continue;
       }
