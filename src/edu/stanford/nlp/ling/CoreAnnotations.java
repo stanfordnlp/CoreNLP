@@ -2282,4 +2282,18 @@ public class CoreAnnotations {
       return String.class;
     }
   }
+
+  /**
+   * CoNLL-U features on the MWT line of a token rather than on its words,
+   * such as Typo=Yes.
+   * <br>
+   * As with {@link MWTTokenMiscAnnotation}, this is attached to the
+   * first word of the MWT.
+   */
+  public static class MWTTokenFeatsAnnotation implements CoreAnnotation<CoNLLUFeatures> {
+    @Override
+    public Class<CoNLLUFeatures> getType() {
+      return CoNLLUFeatures.class;
+    }
+  }
 }

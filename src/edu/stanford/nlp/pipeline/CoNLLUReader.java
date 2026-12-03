@@ -376,6 +376,8 @@ public class CoNLLUReader {
     final List<String> mwtTokens = new ArrayList<>();
     // mwt misc info
     final List<String> mwtMiscs = new ArrayList<>();
+    // mwt feats, such as Typo=Yes
+    final List<String> mwtFeats = new ArrayList<>();
     // indexes of last CoreLabel for each MWT
     final List<Integer> mwtLastCoreLabels = new ArrayList<>();
 
@@ -478,6 +480,7 @@ public class CoNLLUReader {
       }
       mwtTokens.add(mwtText);
       mwtMiscs.add(mwtFields[CoNLLU_MiscField]);
+      mwtFeats.add(mwtFields[CoNLLU_FeaturesField]);
       mwtLastCoreLabels.add(mwtEnd - 1);
     }
   }
@@ -1025,6 +1028,13 @@ public class CoNLLUReader {
         String mwtMisc = rebuildMisc(mwtKeyValues);
         if (mwtMisc != null) {
           cl.set(CoreAnnotations.MWTTokenMiscAnnotation.class, mwtMisc);
+        }
+
+        // UD only allows Typo=Yes here, but any features are kept
+        // so that the token round trips if that ever changes
+        String mwtFeats = sentence.mwtFeats.get(sentence.mwtData.get(sentenceTokenIndex - 1));
+        if (!mwtFeats.equals("_")) {
+          cl.set(CoreAnnotations.MWTTokenFeatsAnnotation.class, new CoNLLUFeatures(mwtFeats));
         }
       }
     } else {

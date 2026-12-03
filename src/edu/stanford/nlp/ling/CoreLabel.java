@@ -186,7 +186,7 @@ public class CoreLabel extends ArrayCoreMap implements AbstractCoreLabel, HasCat
             this.set(coreKeyClass, Long.parseLong(values[i]));
           } else if (valueClass == Boolean.class) {
             this.set(coreKeyClass, Boolean.parseBoolean(values[i]));
-          } else if (coreKeyClass == CoreAnnotations.CoNLLUFeats.class) {
+          } else if (valueClass == CoNLLUFeatures.class) {
             this.set(coreKeyClass, new CoNLLUFeatures(values[i]));
           } else {
             throw new UnsupportedOperationException("CORE: CoreLabel.initFromStrings: " +
@@ -239,7 +239,7 @@ public class CoreLabel extends ArrayCoreMap implements AbstractCoreLabel, HasCat
           this.set(coreKeyClass, Long.parseLong(values[i]));
         } else if (valueClass == Boolean.class) {
           this.set(coreKeyClass, Boolean.parseBoolean(values[i]));
-        } else if (coreKeyClass == CoreAnnotations.CoNLLUFeats.class) {
+        } else if (valueClass == CoNLLUFeatures.class) {
           this.set(coreKeyClass, new CoNLLUFeatures(values[i]));
         } else {
           throw new UnsupportedOperationException("CORE: CoreLabel.initFromStrings: " +

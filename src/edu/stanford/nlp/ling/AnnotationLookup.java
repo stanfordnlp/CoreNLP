@@ -99,7 +99,8 @@ public class AnnotationLookup {
     MWT_TEXT_KEY(CoreAnnotations.MWTTokenTextAnnotation.class, "mwt_text"),
     IS_MWT_KEY(CoreAnnotations.IsMultiWordTokenAnnotation.class, "is_mwt"),
     IS_FIRST_MWT_KEY(CoreAnnotations.IsFirstWordOfMWTAnnotation.class, "is_first_mwt"),
-    MWT_MISC_KEY(CoreAnnotations.MWTTokenMiscAnnotation.class, "mwt_misc");
+    MWT_MISC_KEY(CoreAnnotations.MWTTokenMiscAnnotation.class, "mwt_misc"),
+    MWT_FEATS_KEY(CoreAnnotations.MWTTokenFeatsAnnotation.class, "mwt_feats");
 
     private final Class<? extends CoreAnnotation<?>> coreKey;
     private final String oldKey;

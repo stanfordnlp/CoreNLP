@@ -265,7 +265,9 @@ public class CoNLLUDocumentWriter {
       }
     }
 
-    sb.append(String.format("%s\t%s\t_\t_\t_\t_\t_\t_\t_\t%s%n", range, token.get(CoreAnnotations.MWTTokenTextAnnotation.class), sortMisc(misc)));
+    String feats = CoNLLUFeatures.toFeatureString(token.get(CoreAnnotations.MWTTokenFeatsAnnotation.class));
+
+    sb.append(String.format("%s\t%s\t_\t_\t_\t%s\t_\t_\t_\t%s%n", range, token.get(CoreAnnotations.MWTTokenTextAnnotation.class), feats, sortMisc(misc)));
   }
 
   /**
