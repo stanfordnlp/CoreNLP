@@ -188,7 +188,7 @@ public class SplitWord extends SsurgeonEdit {
     this.nodeNames = splitNames(nodeNames, "name", nodePieces.size());
     this.edgeNames = splitNames(edgeNames, "edge", nodePieces.size());
 
-    if (this.edgeNames.containsKey(this.headIndex)) {
+    if (!this.siblings && this.edgeNames.containsKey(this.headIndex)) {
       throw new SsurgeonParseException("SplitWord received an edge name for " + this.headIndex + ", which is the head of the new phrase");
     }
   }
