@@ -1,41 +1,41 @@
 package edu.stanford.nlp.tagger.io;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import edu.stanford.nlp.ling.TaggedWord;
 
 /**
  * Tests reading tab separated word/tag files.
  * <br>
- * Test files are written to a {@link TemporaryFolder}, which JUnit
+ * Test files are written to a {@link TempDir}, which JUnit
  * deletes after each test.
  */
 public class TSVTaggedFileReaderTest {
   static final String TEST_FILE =
     "A\t1\nB\t2\nC\t3\n\nD\t4\nE\t5\n\n\n\nF\t6\n\n\n";
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  Path tempDir;
 
   File createFile(String data)
     throws IOException
   {
-    File file = tempFolder.newFile("TSVTaggedFileReaderTest.txt");
-    Files.write(file.toPath(), data.getBytes(StandardCharsets.UTF_8));
-    return file;
+    Path path = tempDir.resolve("TSVTaggedFileReaderTest.txt");
+    Files.write(path, data.getBytes(StandardCharsets.UTF_8));
+    return path.toFile();
   }
 
   File createTestFile()
