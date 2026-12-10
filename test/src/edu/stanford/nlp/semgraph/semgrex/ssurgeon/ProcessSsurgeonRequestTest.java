@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -17,10 +18,13 @@ import edu.stanford.nlp.ling.CoreLabel;
 import edu.stanford.nlp.ling.IndexedWord;
 import edu.stanford.nlp.pipeline.Annotation;
 import edu.stanford.nlp.pipeline.CoNLLUReader;
+import edu.stanford.nlp.pipeline.CoreNLPProtos;
 import edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer;
 import edu.stanford.nlp.semgraph.SemanticGraph;
 import edu.stanford.nlp.semgraph.SemanticGraphCoreAnnotations;
 import edu.stanford.nlp.semgraph.SemanticGraphEdge;
+import edu.stanford.nlp.trees.ud.CoNLLUDocumentWriter;
+import edu.stanford.nlp.trees.ud.CoNLLUDocumentWriterTest;
 import edu.stanford.nlp.util.CoreMap;
 
 import static edu.stanford.nlp.pipeline.CoreNLPProtos.DependencyGraph;
@@ -233,6 +237,37 @@ public class ProcessSsurgeonRequestTest {
     assertEquals(Arrays.asList("nsubj"), relations(enhanced, "4.1", "4"));
     assertEquals(Arrays.asList("obj"), relations(enhanced, "4.1", "5"));
     assertEquals(Arrays.asList("conj:and"), relations(enhanced, "2", "4.1"));
+  }
+
+  /**
+   * The features on the line of a multiword token, such as Typo=Yes, go
+   * to CoreNLP in Token.mwtFeatures and come back the same way, so an
+   * edit elsewhere in the sentence leaves them where they were
+   */
+  @Test
+  public void testSentenceMWTFeatures() throws IOException {
+    List<SsurgeonRequest.Ssurgeon> operations = buildOperationList(buildOperation("1", "edit a word outside the MWT",
+                                                                                  "{word:civilidad;lemma:civilidad}=c",
+                                                                                  "editNode -node c -lemma CIVILIDAD"));
+    SemgrexRequest.Dependencies request = buildSentence(CoNLLUDocumentWriterTest.MWT_FEATURES, "es-test-001-s129", true);
+    assertEquals("Typo", request.getToken(11).getMwtFeatures().getKey(0));
+    SsurgeonResponse response = ProcessSsurgeonRequest.processRequest(buildSentenceRequest(operations, request));
+    assertTrue(response.getSentenceResult(0).getChanged());
+
+    SemgrexRequest.Dependencies sentence = response.getSentenceResult(0).getSentence();
+    CoreNLPProtos.MapStringString features = sentence.getToken(11).getMwtFeatures();
+    assertEquals(Arrays.asList("Typo"), features.getKeyList());
+    assertEquals(Arrays.asList("Yes"), features.getValueList());
+    assertFalse(sentence.getToken(12).hasMwtFeatures());
+
+    // and written as CoNLL-U, the sentence is as it was but for the edit
+    List<CoreLabel> tokens = tokensOf(sentence);
+    SemanticGraph basic = ProtobufAnnotationSerializer.fromProto(sentence.getGraph(), tokens, null);
+    SemanticGraph enhanced = ProtobufAnnotationSerializer.fromProto(sentence.getEnhancedGraph(), tokens, null);
+    String written = new CoNLLUDocumentWriter().printSemanticGraph(basic, enhanced, false, Collections.emptyList());
+    String expected = CoNLLUDocumentWriterTest.MWT_FEATURES.replaceAll("(?m)^#.*\n", "")
+      .replace("\tcivilidad\tcivilidad\t", "\tcivilidad\tCIVILIDAD\t");
+    assertEquals(expected, written);
   }
 
   /** The semgrex can search the enhanced graph of a request sentence */

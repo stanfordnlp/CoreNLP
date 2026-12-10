@@ -40,6 +40,34 @@ public class CoNLLUDocumentWriterTest {
     "10\t.\t.\tPUNCT\tfp\tPunctType=Peri\t5\tpunct\t5:punct\tEntity=CESSCASTP19981101134c9)",
     "", "");
 
+  /**
+   * A sentence from Spanish GSD whose MWT line has features of its own,
+   * Typo=Yes, with DEPS filled in from HEAD and DEPREL
+   */
+  public static final String MWT_FEATURES = String.join("\n",
+    "# sent_id = es-test-001-s129",
+    "# text = La principal caracteristica de herramientas como esta es la tolerancia, prácticala y demuestra tu civilidad.",
+    "1\tLa\tel\tDET\t_\tDefinite=Def|Gender=Fem|Number=Sing|PronType=Art\t3\tdet\t3:det\t_",
+    "2\tprincipal\tprincipal\tADJ\t_\tNumber=Sing\t3\tamod\t3:amod\t_",
+    "3\tcaracteristica\tcaracterística\tNOUN\t_\tGender=Fem|Number=Sing|Typo=Yes\t0\troot\t0:root\tCorrectForm=característica",
+    "4\tde\tde\tADP\t_\t_\t5\tcase\t5:case\t_",
+    "5\therramientas\therramienta\tNOUN\t_\tGender=Fem|Number=Plur\t3\tnmod\t3:nmod\t_",
+    "6\tcomo\tcomo\tSCONJ\t_\t_\t7\tcase\t7:case\t_",
+    "7\testa\teste\tPRON\t_\tGender=Fem|Number=Sing|PronType=Dem\t5\tnmod\t5:nmod\t_",
+    "8\tes\tser\tAUX\t_\tMood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin\t3\tcop\t3:cop\t_",
+    "9\tla\tel\tDET\t_\tDefinite=Def|Gender=Fem|Number=Sing|PronType=Art\t10\tdet\t10:det\t_",
+    "10\ttolerancia\ttolerancia\tNOUN\t_\tGender=Fem|Number=Sing\t3\tnsubj\t3:nsubj\tSpaceAfter=No",
+    "11\t,\t,\tPUNCT\t_\tPunctType=Comm\t12\tpunct\t12:punct\t_",
+    "12-13\tprácticala\t_\t_\t_\tTypo=Yes\t_\t_\t_\tCorrectForm=practícala",
+    "12\tpractica\tpracticar\tVERB\t_\tMood=Imp|Number=Sing|Person=2|VerbForm=Fin\t3\tparataxis\t3:parataxis\t_",
+    "13\tla\tél\tPRON\t_\tCase=Acc|Gender=Fem|Number=Sing|Person=3|PrepCase=Npr|PronType=Prs\t12\tobj\t12:obj\t_",
+    "14\ty\ty\tCCONJ\t_\t_\t15\tcc\t15:cc\t_",
+    "15\tdemuestra\tdemostrar\tVERB\t_\tMood=Imp|Number=Sing|Person=2|VerbForm=Fin\t12\tconj\t12:conj\t_",
+    "16\ttu\ttu\tDET\t_\tNumber=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs\t17\tdet\t17:det\t_",
+    "17\tcivilidad\tcivilidad\tNOUN\t_\tGender=Fem|Number=Sing\t15\tobj\t15:obj\tSpaceAfter=No",
+    "18\t.\t.\tPUNCT\t_\tPunctType=Peri\t3\tpunct\t3:punct\t_",
+    "", "");
+
   /** Reads the one sentence of some CoNLL-U */
   private static CoreMap readSentence(String conllu) throws IOException {
     File file = File.createTempFile("writer", ".conllu");
@@ -85,5 +113,21 @@ public class CoNLLUDocumentWriterTest {
     }
     emptyFirst.setRoots(enhanced.getRoots());
     assertEquals(MWT_THEN_EMPTY, write(sentence, basic, emptyFirst));
+  }
+
+  /**
+   * The features on the line of a multiword token, such as Typo=Yes, are
+   * read onto its first word and written back on its line
+   */
+  @Test
+  public void testMWTFeatures() throws IOException {
+    CoreMap sentence = readSentence(MWT_FEATURES);
+    SemanticGraph basic = sentence.get(SemanticGraphCoreAnnotations.BasicDependenciesAnnotation.class);
+    SemanticGraph enhanced = sentence.get(SemanticGraphCoreAnnotations.EnhancedDependenciesAnnotation.class);
+    assertEquals("Typo=Yes", basic.getNodeByIndex(12).get(CoreAnnotations.MWTTokenFeatsAnnotation.class).toString());
+    assertNull(basic.getNodeByIndex(13).get(CoreAnnotations.MWTTokenFeatsAnnotation.class));
+    // a word of its own has none
+    assertNull(basic.getNodeByIndex(3).get(CoreAnnotations.MWTTokenFeatsAnnotation.class));
+    assertEquals(MWT_FEATURES, write(sentence, basic, enhanced));
   }
 }
