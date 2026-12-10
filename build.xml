@@ -1,6 +1,7 @@
 <!-- JavaNLP core build file -->
 
-<project name="core" default="compile" basedir=".">
+<project name="core" default="compile" basedir="."
+         xmlns:if="ant:if" xmlns:unless="ant:unless">
 
   <property name="build.path"      value="${basedir}/classes" />
   <property name="source.path"     value="${basedir}/src" />
@@ -9,6 +10,7 @@
   <property name="tests.path"      value="${basedir}/test/src" />
   <property name="itests.path"     value="${basedir}/itest/src" />
   <property name="javadoc.path"      value="${basedir}/javadoc"/>
+  <property name="test.output.path"  value="${basedir}/test-output"/>
 
   <!-- included tasks may use project.core as a property name -->
   <property name="project.core"    value="${basedir}" />
@@ -48,6 +50,7 @@
   <target name="clean" description="Delete old classes">
     <echo message="${ant.project.name}" />
     <delete dir="${build.path}"/>
+    <delete dir="${test.output.path}"/>
   </target>
 
 <!-- ==================== Javadoc Target ================================ -->
@@ -192,206 +195,265 @@
     </copy>
   </target>
 
+  <!--
+    Runs one JVM of tests with the JUnit Platform ConsoleLauncher.
+    JUnit 5 tests run on the Jupiter engine, and JUnit 3 and 4 tests
+    run on the Vintage engine.
+
+    @{selectors} is a space separated list of ConsoleLauncher selectors,
+    such as -c edu.stanford.nlp.util.SetsTest
+    Failures, including those in @BeforeClass or @BeforeAll, are
+    printed to the console with their stack traces.
+    The tests' own stdout and stderr go to @{outputprefix}stdout.txt
+    and @{outputprefix}stderr.txt
+    If any test fails, @{failureproperty} is set, and the build stops
+    if haltonfailure is true.
+  -->
+  <macrodef name="junit-console">
+    <attribute name="selectors"/>
+    <attribute name="maxmemory"/>
+    <attribute name="outputprefix"/>
+    <attribute name="failureproperty"/>
+    <attribute name="haltonfailure"/>
+    <element name="jvm-classpath" optional="true"/>
+    <sequential>
+      <local name="junit-console.result"/>
+      <java classname="org.junit.platform.console.ConsoleLauncher"
+            fork="true" maxmemory="@{maxmemory}"
+            failonerror="false" resultproperty="junit-console.result">
+        <classpath>
+          <path refid="classpath"/>
+          <jvm-classpath/>
+          <pathelement location="${build.path}"/>
+          <pathelement location="${data.path}"/>
+          <pathelement location="${source.path}"/>
+        </classpath>
+        <arg value="execute"/>
+        <arg value="--disable-banner"/>
+        <arg value="--disable-ansi-colors"/>
+        <arg value="--details=summary"/>
+        <arg value="--redirect-stdout=@{outputprefix}stdout.txt"/>
+        <arg value="--redirect-stderr=@{outputprefix}stderr.txt"/>
+        <arg line="@{selectors}"/>
+      </java>
+      <condition property="@{failureproperty}">
+        <not><equals arg1="${junit-console.result}" arg2="0"/></not>
+      </condition>
+      <fail message="Test error or failure detected, check test results.">
+        <condition>
+          <and>
+            <istrue value="@{haltonfailure}"/>
+            <not><equals arg1="${junit-console.result}" arg2="0"/></not>
+          </and>
+        </condition>
+      </fail>
+    </sequential>
+  </macrodef>
+
+  <!--
+    Runs the tests whose source files in @{testdir} match the patterns
+    in the nested <tests> element, such as <include name="**/*Test.java"/>.
+
+    The tests run in a forked JVM with a max heap of @{maxmemory}.
+    If perclass is true, each test class gets its own JVM.
+
+    The tests' own stdout and stderr are written to files in
+    ${test.output.path}/@{name}, which is emptied at the start of each run.
+  -->
+  <macrodef name="run-tests">
+    <attribute name="name"/>
+    <attribute name="testdir"/>
+    <attribute name="maxmemory"/>
+    <attribute name="perclass" default="false"/>
+    <attribute name="haltonfailure" default="false"/>
+    <attribute name="failureproperty" default="test.failed"/>
+    <element name="tests"/>
+    <element name="extra-classpath" optional="true"/>
+    <sequential>
+      <delete dir="${test.output.path}/@{name}"/>
+      <mkdir dir="${test.output.path}/@{name}"/>
+
+      <local name="run-tests.selectors"/>
+      <pathconvert property="run-tests.selectors" pathsep=" " unless:true="@{perclass}">
+        <fileset dir="@{testdir}">
+          <tests/>
+        </fileset>
+        <packagemapper from="@{testdir}/*.java" to="-c *"/>
+      </pathconvert>
+      <junit-console selectors="${run-tests.selectors}" maxmemory="@{maxmemory}"
+                     outputprefix="${test.output.path}/@{name}/"
+                     failureproperty="@{failureproperty}" haltonfailure="@{haltonfailure}"
+                     unless:true="@{perclass}">
+        <jvm-classpath>
+          <extra-classpath/>
+        </jvm-classpath>
+      </junit-console>
+
+      <taskdef resource="net/sf/antcontrib/antlib.xml" if:true="@{perclass}">
+        <classpath>
+          <pathelement location="${project.core}/lib/ant-contrib-1.0b3.jar"/>
+        </classpath>
+      </taskdef>
+      <for param="testfile" if:true="@{perclass}">
+        <path>
+          <fileset dir="@{testdir}">
+            <tests/>
+          </fileset>
+        </path>
+        <sequential>
+          <local name="run-tests.class"/>
+          <pathconvert property="run-tests.class">
+            <path location="@{testfile}"/>
+            <packagemapper from="@{testdir}/*.java" to="*"/>
+          </pathconvert>
+          <echo message="Running ${run-tests.class}"/>
+          <junit-console selectors="-c ${run-tests.class}" maxmemory="@{maxmemory}"
+                         outputprefix="${test.output.path}/@{name}/${run-tests.class}."
+                         failureproperty="@{failureproperty}" haltonfailure="@{haltonfailure}">
+            <jvm-classpath>
+              <extra-classpath/>
+            </jvm-classpath>
+          </junit-console>
+        </sequential>
+      </for>
+    </sequential>
+  </macrodef>
+
   <target name="test" depends="classpath,compile"
           description="Run core unit tests">
     <echo message="${ant.project.name}" />
-    <junit fork="true" maxmemory="1g" printsummary="off" outputtoformatters="false" forkmode="perBatch" haltonfailure="no" 
-        haltonerror="no" failureproperty="test.failed" errorproperty="test.failed">
-      <classpath refid="classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${tests.path}">
-          <include name="**/*Test.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="test" testdir="${tests.path}" maxmemory="1g">
+      <tests>
+        <include name="**/*Test.java"/>
+      </tests>
+    </run-tests>
     <fail message="Test error or failure detected, check test results." if="test.failed" />
   </target>
 
   <target name="itest" depends="classpath,compile,models.classpath"
           description="Run core integration tests">
     <echo message="${ant.project.name}" />
-    <junit fork="yes" maxmemory="12g" printsummary="off" outputtoformatters="false" forkmode="perTest" haltonfailure="no"
-           haltonerror="no" failureproperty="test.failed" errorproperty="test.failed">
-      <classpath refid="classpath"/>
-      <classpath refid="models.classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${itests.path}">
-          <include name="**/*ITest*.java"/>
-          <exclude name="**/*SlowITest*.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="itest" testdir="${itests.path}" maxmemory="12g" perclass="true">
+      <tests>
+        <include name="**/*ITest*.java"/>
+        <exclude name="**/*SlowITest*.java"/>
+      </tests>
+      <extra-classpath>
+        <path refid="models.classpath"/>
+      </extra-classpath>
+    </run-tests>
     <fail message="Test error or failure detected, check test results." if="test.failed" />
   </target>
 
   <target name="itest-many-docs" depends="classpath,compile,models.classpath"
           description="Run StanfordCoreNLP on a large volume of documents.">
     <echo message="${ant.project.name}" />
-    <junit fork="yes" maxmemory="26g" printsummary="off" outputtoformatters="false" forkmode="perTest" haltonfailure="no" 
-        haltonerror="no" failureproperty="test.failed" errorproperty="test.failed">
-      <classpath refid="classpath"/>
-      <classpath refid="models.classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${itests.path}">
-          <include name="**/*StanfordCoreNLPSlowITest.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="itest-many-docs" testdir="${itests.path}" maxmemory="26g" perclass="true">
+      <tests>
+        <include name="**/*StanfordCoreNLPSlowITest.java"/>
+      </tests>
+      <extra-classpath>
+        <path refid="models.classpath"/>
+      </extra-classpath>
+    </run-tests>
     <fail message="Test error or failure detected, check test results." if="test.failed" />
   </target>
   
   <target name="itest-coreference" depends="classpath,compile,models.classpath"
           description="Coreference related slow itests.">
     <echo message="${ant.project.name}" />
-    <junit fork="yes" maxmemory="14g" printsummary="off" outputtoformatters="false" forkmode="perTest" haltonfailure="no" 
-        haltonerror="no" failureproperty="test.failed" errorproperty="test.failed">
-      <classpath refid="classpath"/>
-      <classpath refid="models.classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${itests.path}">
-          <include name="**/*Coref*SlowITest.java"/>
-          <include name="**/DcorefBenchmarkSlowITest.java"/>
-          <include name="**/DcorefSlowITest.java"/>
-          <include name="**/ChineseCorefBenchmarkSlowITest.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="itest-coreference" testdir="${itests.path}" maxmemory="14g" perclass="true">
+      <tests>
+        <include name="**/*Coref*SlowITest.java"/>
+        <include name="**/DcorefBenchmarkSlowITest.java"/>
+        <include name="**/DcorefSlowITest.java"/>
+        <include name="**/ChineseCorefBenchmarkSlowITest.java"/>
+      </tests>
+      <extra-classpath>
+        <path refid="models.classpath"/>
+      </extra-classpath>
+    </run-tests>
     <fail message="Test error or failure detected, check test results." if="test.failed" />
   </target>
   
   <target name="itest-protobuf" depends="classpath,compile,models.classpath"
           description="Protocol buffer related slow itests.">
     <echo message="${ant.project.name}" />
-    <junit fork="yes" maxmemory="14g" printsummary="off" outputtoformatters="false" forkmode="perTest" haltonfailure="no" 
-        haltonerror="no" failureproperty="test.failed" errorproperty="test.failed">
-      <classpath refid="classpath"/>
-      <classpath refid="models.classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${itests.path}">
-          <include name="**/*Protobuf*SlowITest.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="itest-protobuf" testdir="${itests.path}" maxmemory="14g" perclass="true">
+      <tests>
+        <include name="**/*Protobuf*SlowITest.java"/>
+      </tests>
+      <extra-classpath>
+        <path refid="models.classpath"/>
+      </extra-classpath>
+    </run-tests>
     <fail message="Test error or failure detected, check test results." if="test.failed" />
   </target>
   
   <target name="itest-kbp" depends="classpath,compile,models.classpath"
           description="KBP related slow itests.">
     <echo message="${ant.project.name}" />
-    <junit fork="yes" maxmemory="14g" printsummary="off" outputtoformatters="false" forkmode="perTest" haltonfailure="no" 
-        haltonerror="no" failureproperty="test.failed" errorproperty="test.failed">
-      <classpath refid="classpath"/>
-      <classpath refid="models.classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${itests.path}">
-          <include name="**/*KBP*SlowITest.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="itest-kbp" testdir="${itests.path}" maxmemory="14g" perclass="true">
+      <tests>
+        <include name="**/*KBP*SlowITest.java"/>
+      </tests>
+      <extra-classpath>
+        <path refid="models.classpath"/>
+      </extra-classpath>
+    </run-tests>
     <fail message="Test error or failure detected, check test results." if="test.failed" />
   </target>
   
   <target name="itest-ner" depends="classpath,compile,models.classpath"
           description="NER related slow itests">
     <echo message="${ant.project.name}" />
-    <junit fork="yes" maxmemory="14g" printsummary="off" outputtoformatters="false" forkmode="perTest" haltonfailure="no" 
-        haltonerror="no" failureproperty="test.failed" errorproperty="test.failed">
-      <classpath refid="classpath"/>
-      <classpath refid="models.classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${itests.path}">
-          <include name="**/NERBenchmark*SlowITest.java"/>
-          <include name="**/NERPipelineEndToEndSlowITest.java"/>
-          <include name="**/NERTokenizationSlowITest.java"/>
-          <include name="**/TrainCRFClassifierSlowITest.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="itest-ner" testdir="${itests.path}" maxmemory="14g" perclass="true">
+      <tests>
+        <include name="**/NERBenchmark*SlowITest.java"/>
+        <include name="**/NERPipelineEndToEndSlowITest.java"/>
+        <include name="**/NERTokenizationSlowITest.java"/>
+        <include name="**/TrainCRFClassifierSlowITest.java"/>
+      </tests>
+      <extra-classpath>
+        <path refid="models.classpath"/>
+      </extra-classpath>
+    </run-tests>
     <fail message="Test error or failure detected, check test results." if="test.failed" />
   </target>
   
   <target name="itest-misc" depends="classpath,compile,models.classpath"
           description="Other assorted slow itests">
     <echo message="${ant.project.name}" />
-    <junit fork="yes" maxmemory="14g" printsummary="off" outputtoformatters="false" forkmode="perTest" haltonfailure="no" 
-        haltonerror="no" failureproperty="test.failed" errorproperty="test.failed">
-      <classpath refid="classpath"/>
-      <classpath refid="models.classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${itests.path}">
-          <include name="**/RequirementsCorrectSlowITest.java"/>
-          <include name="**/ThreadedParserSlowITest.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="itest-misc" testdir="${itests.path}" maxmemory="14g" perclass="true">
+      <tests>
+        <include name="**/RequirementsCorrectSlowITest.java"/>
+        <include name="**/ThreadedParserSlowITest.java"/>
+      </tests>
+      <extra-classpath>
+        <path refid="models.classpath"/>
+      </extra-classpath>
+    </run-tests>
     <fail message="Test error or failure detected, check test results." if="test.failed" />
   </target>
   
   <target name="itest-debug" depends="classpath,compile,models.classpath"
            description="target for debug purposes">
     <echo message="${ant.project.name}" />
-    <junit fork="yes" maxmemory="14g" printsummary="off" outputtoformatters="false" forkmode="perTest" haltonfailure="no" 
-        haltonerror="no" failureproperty="test.failed" errorproperty="test.failed">
-      <classpath refid="classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${itests.path}">
-          <include name="**/HeidelTimeKBPAnnotatorITest.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="itest-debug" testdir="${itests.path}" maxmemory="14g" perclass="true">
+      <tests>
+        <include name="**/HeidelTimeKBPAnnotatorITest.java"/>
+      </tests>
+    </run-tests>
   </target>
 
   <target name="slowitest" depends="classpath,compile"
           description="Run really slow integration tests">
     <echo message="${ant.project.name}" />
-    <junit fork="yes" maxmemory="12g" printsummary="off" outputtoformatters="false" forkmode="perTest" haltonfailure="true">
-      <classpath refid="classpath"/>
-      <classpath path="${build.path}"/>
-      <classpath path="${data.path}"/>
-      <classpath path="${source.path}"/>
-      <formatter type="brief" usefile="false"/>
-      <batchtest fork="yes">
-        <fileset dir="${itests.path}">
-          <include name="**/*SlowITest.java"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <run-tests name="slowitest" testdir="${itests.path}" maxmemory="12g" perclass="true" haltonfailure="true">
+      <tests>
+        <include name="**/*SlowITest.java"/>
+      </tests>
+    </run-tests>
   </target>
 
   <target name="compile-all" depends="compile,jsp"

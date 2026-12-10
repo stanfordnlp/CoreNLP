@@ -125,6 +125,21 @@
       <scope>test</scope>
     </dependency>
 
+    <!-- JUnit 5, with the Vintage engine to run the JUnit 3 and 4 tests -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.14.5</version>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.junit.vintage</groupId>
+      <artifactId>junit-vintage-engine</artifactId>
+      <version>5.14.5</version>
+      <scope>test</scope>
+    </dependency>
+
     <dependency>
       <groupId>com.pholser</groupId>
       <artifactId>junit-quickcheck-core</artifactId>
@@ -205,6 +220,18 @@
         <version>3.8.1</version>
         <configuration>
             <release>17</release>
+        </configuration>
+      </plugin>
+      <plugin>
+        <!-- surefire 2.22+ is needed to run tests on the JUnit Platform -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.5</version>
+        <configuration>
+          <!-- the same tests as "ant test" -->
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
         </configuration>
       </plugin>
     </plugins>
