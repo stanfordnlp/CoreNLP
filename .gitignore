@@ -19,3 +19,6 @@ classes/**
 
 # generated javadoc
 javadoc/**
+
+# test stdout and stderr
+test-output/**
