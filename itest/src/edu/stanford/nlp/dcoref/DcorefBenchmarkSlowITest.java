@@ -3,18 +3,23 @@ package edu.stanford.nlp.dcoref;
 import static edu.stanford.nlp.util.BenchmarkingHelper.setLowHighExpected;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Properties;
+import java.util.Set;
+import java.util.logging.Handler;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import edu.stanford.nlp.io.IOUtils;
-import edu.stanford.nlp.io.RuntimeIOException;
 import edu.stanford.nlp.stats.ClassicCounter;
 import edu.stanford.nlp.stats.Counter;
 import edu.stanford.nlp.util.BenchmarkingHelper;
@@ -32,18 +37,15 @@ import edu.stanford.nlp.util.StringUtils;
  */
 public class DcorefBenchmarkSlowITest {
 
-  private static Counter<String> runCorefTest(boolean deleteOnExit) throws Exception {
-    final File WORK_DIR_FILE = File.createTempFile("DcorefBenchmarkTest", "");
-    if ( ! (WORK_DIR_FILE.delete() && WORK_DIR_FILE.mkdir())) {
-      throw new RuntimeIOException("Couldn't create temp directory " + WORK_DIR_FILE);
-    }
-    if (deleteOnExit) {
-      WORK_DIR_FILE.deleteOnExit();
-    }
+  /**
+   * Runs dcoref with the distributed properties and returns the scores
+   * from its log.  The log and the CoNLL output files are written to workDir.
+   */
+  private static Counter<String> runCorefTest(Path workDir) throws Exception {
+    String baseLogFile = workDir.resolve("log").toString();
+    String conllOutput = workDir.resolve("conlloutput").toString();
 
-    String baseLogFile = WORK_DIR_FILE + File.separator + "log";
-
-    System.err.println("Base log file name: " + WORK_DIR_FILE);
+    System.err.println("Writing dcoref log and CoNLL output to " + workDir);
     String current = new java.io.File( "." ).getCanonicalPath();
     System.err.println("Current dir:"+current);
     String currentDir = System.getProperty("user.dir");
@@ -51,12 +53,25 @@ public class DcorefBenchmarkSlowITest {
 
     String[] corefArgs = { "-props", "edu/stanford/nlp/dcoref/coref.properties",
                            '-' + Constants.LOG_PROP, baseLogFile,
-                           '-' + Constants.CONLL_OUTPUT_PROP, WORK_DIR_FILE.toString() };
+                           '-' + Constants.CONLL_OUTPUT_PROP, conllOutput };
 
     Properties props = StringUtils.argsToProperties(corefArgs);
     System.err.println("Running dcoref with properties:\n" + props);
 
-    String logFile = SieveCoreferenceSystem.initializeAndRunCoref(props);
+    Set<Handler> previousHandlers = new HashSet<>(Arrays.asList(SieveCoreferenceSystem.logger.getHandlers()));
+    String logFile;
+    try {
+      logFile = SieveCoreferenceSystem.initializeAndRunCoref(props);
+    } finally {
+      // initializeAndRunCoref adds a FileHandler for its log file in workDir.
+      // Close it, so that no file in workDir is still open when workDir is deleted
+      for (Handler handler : SieveCoreferenceSystem.logger.getHandlers()) {
+        if ( ! previousHandlers.contains(handler)) {
+          SieveCoreferenceSystem.logger.removeHandler(handler);
+          handler.close();
+        }
+      }
+    }
     System.err.println("LOG FILE: " + logFile);
 
     String actualResults = IOUtils.slurpFile(logFile);
@@ -143,9 +158,13 @@ public class DcorefBenchmarkSlowITest {
   }
 
 
+  /** The log and CoNLL output of the test run, which JUnit deletes afterwards */
+  @TempDir
+  Path workDir;
+
   @Test
   public void testDcoref() throws Exception {
-    Counter<String> results = runCorefTest(true);
+    Counter<String> results = runCorefTest(workDir);
 
     Counter<String> lowResults = new ClassicCounter<>();
     Counter<String> highResults = new ClassicCounter<>();
@@ -174,8 +193,14 @@ public class DcorefBenchmarkSlowITest {
   }
 
 
+  /**
+   * Runs dcoref and keeps its log and CoNLL output in a new temp directory,
+   * so that the output can be inspected.
+   */
   public static void main(String[] args) throws Exception {
-    runCorefTest(false);
+    Path workDir = Files.createTempDirectory("DcorefBenchmarkTest");
+    runCorefTest(workDir);
+    System.err.println("dcoref log and CoNLL output are in " + workDir);
   }
 
 }
