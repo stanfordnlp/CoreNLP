@@ -11,6 +11,11 @@
   <property name="itests.path"     value="${basedir}/itest/src" />
   <property name="javadoc.path"      value="${basedir}/javadoc"/>
   <property name="test.output.path"  value="${basedir}/test-output"/>
+  <!-- how much the test targets print, as a ConsoleLauncher details mode:
+       testfeed prints each test as it runs, summary prints only the failures
+       and the totals, and tree prints a tree of the results at the end.
+       For example, ant test -Dtest.details=summary -->
+  <property name="test.details"      value="testfeed"/>
 
   <!-- included tasks may use project.core as a property name -->
   <property name="project.core"    value="${basedir}" />
@@ -203,7 +208,8 @@
     @{selectors} is a space separated list of ConsoleLauncher selectors,
     such as -c edu.stanford.nlp.util.SetsTest
     Failures, including those in @BeforeClass or @BeforeAll, are
-    printed to the console with their stack traces.
+    printed to the console with their stack traces.  How much else is
+    printed depends on ${test.details}.
     The tests' own stdout and stderr go to @{outputprefix}stdout.txt
     and @{outputprefix}stderr.txt
     If any test fails, @{failureproperty} is set, and the build stops
@@ -231,7 +237,8 @@
         <arg value="execute"/>
         <arg value="--disable-banner"/>
         <arg value="--disable-ansi-colors"/>
-        <arg value="--details=summary"/>
+        <arg value="--details=${test.details}"/>
+        <arg value="--details-theme=ascii"/>
         <arg value="--redirect-stdout=@{outputprefix}stdout.txt"/>
         <arg value="--redirect-stderr=@{outputprefix}stderr.txt"/>
         <arg line="@{selectors}"/>
