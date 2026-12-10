@@ -20,6 +20,27 @@ LAST UPDATE: 2015/10/5
 LAST UPDATE BY: Keenon Werling
 
 -----------------------------------------------------------------------
+apiguardian-api-1.1.2.jar
+
+ORIGINAL JAR NAME: apiguardian-api-1.1.2.jar
+
+VERSION: 1.1.2
+
+RELEASE DATE: 2021-06-27
+
+SOURCE AVAILABLE: yes, libsrc/apiguardian-api-1.1.2-sources.jar
+
+DESCRIPTION: Annotations marking API status, used by the JUnit 5 jars
+
+URL: https://github.com/apiguardian-team/apiguardian
+
+USED BY: The JUnit 5 libraries (not directly used in Stanford NLP code).  Without it, javac warns about missing annotation classes when compiling JUnit 5 tests.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
+
+-----------------------------------------------------------------------
 hamcrest-2.2.jar
 
 ORIGINAL JAR NAME: hamcrest-2.2.jar
@@ -60,6 +81,174 @@ USED BY: The Quickcheck library (not directly used in Stanford NLP code)
 LAST UPDATE: 2015/10/5
 
 LAST UPDATE BY: Keenon Werling
+
+-----------------------------------------------------------------------
+junit-jupiter-api-5.14.5.jar
+
+ORIGINAL JAR NAME: junit-jupiter-api-5.14.5.jar
+
+VERSION: 5.14.5
+
+RELEASE DATE: 2026-11-27
+
+SOURCE AVAILABLE: yes, libsrc/junit-jupiter-api-5.14.5-sources.jar
+
+DESCRIPTION: JUnit 5 (Jupiter) API for writing tests: @Test, @TempDir, Assertions, etc.
+
+URL: https://junit.org/
+
+USED BY: Our JUnit 5 tests.  Not needed by CoreNLP distributions.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
+
+-----------------------------------------------------------------------
+junit-jupiter-engine-5.14.5.jar
+
+ORIGINAL JAR NAME: junit-jupiter-engine-5.14.5.jar
+
+VERSION: 5.14.5
+
+RELEASE DATE: 2026-11-27
+
+SOURCE AVAILABLE: yes, libsrc/junit-jupiter-engine-5.14.5-sources.jar
+
+DESCRIPTION: Test engine which runs JUnit 5 (Jupiter) tests on the JUnit Platform
+
+URL: https://junit.org/
+
+USED BY: The JUnit Platform, which runs both our JUnit 5 tests and (via the Vintage engine) our JUnit 3 and 4 tests.  Not needed by CoreNLP distributions.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
+
+-----------------------------------------------------------------------
+junit-jupiter-params-5.14.5.jar
+
+ORIGINAL JAR NAME: junit-jupiter-params-5.14.5.jar
+
+VERSION: 5.14.5
+
+RELEASE DATE: 2026-11-27
+
+SOURCE AVAILABLE: yes, libsrc/junit-jupiter-params-5.14.5-sources.jar
+
+DESCRIPTION: Parameterized tests for JUnit 5: @ParameterizedTest, @ValueSource, @CsvSource, etc.
+
+URL: https://junit.org/
+
+USED BY: Our JUnit 5 tests.  Not needed by CoreNLP distributions.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
+
+-----------------------------------------------------------------------
+junit-platform-commons-1.14.5.jar
+
+ORIGINAL JAR NAME: junit-platform-commons-1.14.5.jar
+
+VERSION: 1.14.5
+
+RELEASE DATE: 2026-11-27
+
+SOURCE AVAILABLE: yes, libsrc/junit-platform-commons-1.14.5-sources.jar
+
+DESCRIPTION: Common utilities for the JUnit Platform
+
+URL: https://junit.org/
+
+USED BY: The JUnit Platform, which runs both our JUnit 5 tests and (via the Vintage engine) our JUnit 3 and 4 tests.  Not needed by CoreNLP distributions.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
+
+-----------------------------------------------------------------------
+junit-platform-console-1.14.5.jar
+
+ORIGINAL JAR NAME: junit-platform-console-1.14.5.jar
+
+VERSION: 1.14.5
+
+RELEASE DATE: 2026-11-27
+
+SOURCE AVAILABLE: yes, libsrc/junit-platform-console-1.14.5-sources.jar
+
+DESCRIPTION: ConsoleLauncher, the command line runner for the JUnit Platform
+
+URL: https://junit.org/
+
+USED BY: The test targets in build.xml, which run the tests with the ConsoleLauncher.  Not needed by CoreNLP distributions.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
+
+-----------------------------------------------------------------------
+junit-platform-engine-1.14.5.jar
+
+ORIGINAL JAR NAME: junit-platform-engine-1.14.5.jar
+
+VERSION: 1.14.5
+
+RELEASE DATE: 2026-11-27
+
+SOURCE AVAILABLE: yes, libsrc/junit-platform-engine-1.14.5-sources.jar
+
+DESCRIPTION: Test engine API for the JUnit Platform
+
+URL: https://junit.org/
+
+USED BY: The JUnit Platform, which runs both our JUnit 5 tests and (via the Vintage engine) our JUnit 3 and 4 tests.  Not needed by CoreNLP distributions.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
+
+-----------------------------------------------------------------------
+junit-platform-launcher-1.14.5.jar
+
+ORIGINAL JAR NAME: junit-platform-launcher-1.14.5.jar
+
+VERSION: 1.14.5
+
+RELEASE DATE: 2026-11-27
+
+SOURCE AVAILABLE: yes, libsrc/junit-platform-launcher-1.14.5-sources.jar
+
+DESCRIPTION: Launcher API for the JUnit Platform, used by the ConsoleLauncher to run the tests
+
+URL: https://junit.org/
+
+USED BY: The JUnit Platform, which runs both our JUnit 5 tests and (via the Vintage engine) our JUnit 3 and 4 tests.  Not needed by CoreNLP distributions.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
+
+-----------------------------------------------------------------------
+junit-platform-reporting-1.14.5.jar
+
+ORIGINAL JAR NAME: junit-platform-reporting-1.14.5.jar
+
+VERSION: 1.14.5
+
+RELEASE DATE: 2026-11-27
+
+SOURCE AVAILABLE: yes, libsrc/junit-platform-reporting-1.14.5-sources.jar
+
+DESCRIPTION: Test report generation for the JUnit Platform, required by the ConsoleLauncher
+
+URL: https://junit.org/
+
+USED BY: The JUnit ConsoleLauncher (not directly used in Stanford NLP code).  Not needed by CoreNLP distributions.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
 
 -----------------------------------------------------------------------
 junit-quickcheck-core-0.4.jar
@@ -126,6 +315,27 @@ LAST UPDATE: 2015/10/5
 LAST UPDATE BY: Keenon Werling
 
 -----------------------------------------------------------------------
+junit-vintage-engine-5.14.5.jar
+
+ORIGINAL JAR NAME: junit-vintage-engine-5.14.5.jar
+
+VERSION: 5.14.5
+
+RELEASE DATE: 2026-11-27
+
+SOURCE AVAILABLE: yes, libsrc/junit-vintage-engine-5.14.5-sources.jar
+
+DESCRIPTION: Test engine which runs JUnit 3 and 4 tests on the JUnit Platform
+
+URL: https://junit.org/
+
+USED BY: Running our JUnit 3 and 4 tests from Ant.  Not needed by CoreNLP distributions.
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
+
+-----------------------------------------------------------------------
 ognl.jar
 
 ORIGINAL JAR NAME: ognl-3.05.jar
@@ -145,3 +355,24 @@ USED BY: The Quickcheck library (not directly used in Stanford NLP code)
 LAST UPDATE: 2015/10/5
 
 LAST UPDATE BY: Keenon Werling
+
+-----------------------------------------------------------------------
+opentest4j-1.3.0.jar
+
+ORIGINAL JAR NAME: opentest4j-1.3.0.jar
+
+VERSION: 1.3.0
+
+RELEASE DATE: 2023-07-06
+
+SOURCE AVAILABLE: yes, libsrc/opentest4j-1.3.0-sources.jar
+
+DESCRIPTION: Common assertion exceptions for test frameworks, used by JUnit 5
+
+URL: https://github.com/ota4j-team/opentest4j
+
+USED BY: The JUnit 5 libraries (not directly used in Stanford NLP code)
+
+LAST UPDATE: 2026-12-10
+
+LAST UPDATE BY: John Bauer
