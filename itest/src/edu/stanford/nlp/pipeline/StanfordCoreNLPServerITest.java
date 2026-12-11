@@ -10,6 +10,8 @@ import java.net.URLConnection;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
@@ -148,11 +150,15 @@ public class StanfordCoreNLPServerITest {
     props.setProperty("pos.model", "http://localhost:1/evil.ser.gz");
     String encodedProps = URLEncoder.encode(PropertiesUtils.propsAsJsonString(props), "utf-8");
 
-    String[] paths = { "/?properties=" + encodedProps,
-                       "/?annotators=tokenize,ssplit,pos&pos.model=" + URLEncoder.encode("jar:http://localhost:1/evil.jar!/x", "utf-8"),
-                       "/?annotators=tokenize,ssplit,pos&pos.model=" + URLEncoder.encode("\\\\host\\share\\evil.ser.gz", "utf-8"),
-                       "/tregex?pattern=NN&properties=" + encodedProps,
-                       "/semgrex?pattern=" + URLEncoder.encode("{}", "utf-8") + "&properties=" + encodedProps };
+    List<String> paths = new ArrayList<>(Arrays.asList(
+      "/?properties=" + encodedProps,
+      "/?annotators=tokenize,ssplit,pos&pos.model=" + URLEncoder.encode("jar:http://localhost:1/evil.jar!/x", "utf-8"),
+      "/tregex?pattern=NN&properties=" + encodedProps,
+      "/semgrex?pattern=" + URLEncoder.encode("{}", "utf-8") + "&properties=" + encodedProps));
+    if (File.separatorChar == '\\') {
+      // UNC paths only reach the network on Windows
+      paths.add("/?annotators=tokenize,ssplit,pos&pos.model=" + URLEncoder.encode("\\\\host\\share\\evil.ser.gz", "utf-8"));
+    }
     for (String path : paths) {
       Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, path), message);
       Assert.assertEquals(path, Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
@@ -213,6 +219,20 @@ public class StanfordCoreNLPServerITest {
                               "serializer", "edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer");
     Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, "/?" + query), message);
     Assert.assertEquals(Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+  }
+
+  /**
+   * Values which merely start with a backslash, such as a regex, are not network paths.
+   * {@link StringUtils#decodeMap} keeps the backslash escapes of JSON strings, so a client
+   * sending the regex {@code \.|[!?]} has it arrive as {@code \\.|[!?]}.
+   */
+  @Test
+  public void testAcceptsBackslashRegex() throws IOException {
+    String query = propsQuery("annotators", "tokenize,ssplit", "outputFormat", "conll",
+                              "ssplit.boundaryTokenRegex", "\\.|[!?]");
+    Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, "/?" + query),
+                                                 "One. Two! Three".getBytes("utf-8"));
+    Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
   }
 
   /**
