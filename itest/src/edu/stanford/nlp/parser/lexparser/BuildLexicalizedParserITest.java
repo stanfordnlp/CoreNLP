@@ -27,12 +27,15 @@
 
 package edu.stanford.nlp.parser.lexparser;
 
-import junit.framework.TestCase;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.nio.file.Path;
 import java.util.Formatter;
 
 import edu.stanford.nlp.io.TeeStream;
@@ -45,7 +48,11 @@ import edu.stanford.nlp.util.StringUtils;
  *
  * @author John Bauer
  */
-public class BuildLexicalizedParserITest extends TestCase {
+public class BuildLexicalizedParserITest {
+
+  /** The parsers which each test builds, which JUnit deletes after the test */
+  @TempDir
+  Path tempDir;
 
 
   // This is the example command line run by the
@@ -117,11 +124,12 @@ public class BuildLexicalizedParserITest extends TestCase {
     public static ParserTestCase
       buildOneTreebankTestCase(String baseCommandLine,
                                String trainPath,
-                               String testPath)
+                               String testPath,
+                               Path tempDir)
       throws IOException
     {
-      File parserFile = File.createTempFile("parser", ".ser.gz");
-      File textFile = File.createTempFile("parser", ".txt");
+      File parserFile = File.createTempFile("parser", ".ser.gz", tempDir.toFile());
+      File textFile = File.createTempFile("parser", ".txt", tempDir.toFile());
 
       Formatter commandLineFormatter = new Formatter();
       // Note that we test on the train path.  The goal is we should
@@ -141,11 +149,12 @@ public class BuildLexicalizedParserITest extends TestCase {
       buildTwoTreebankTestCase(String baseCommandLine,
                                String trainPath,
                                String secondaryPath,
-                               String testPath)
+                               String testPath,
+                               Path tempDir)
       throws IOException
     {
-      File parserFile = File.createTempFile("parser", ".ser.gz");
-      File textFile = File.createTempFile("parser", ".txt");
+      File parserFile = File.createTempFile("parser", ".ser.gz", tempDir.toFile());
+      File textFile = File.createTempFile("parser", ".txt", tempDir.toFile());
 
       Formatter commandLineFormatter = new Formatter();
       // Note that we test on the train path.  The goal is we should
@@ -227,52 +236,57 @@ public class BuildLexicalizedParserITest extends TestCase {
    * This tests that building and running a simple English parser
    * model works correctly.
    */
+  @Test
   public void testBuildEnglishParser()
     throws IOException
   {
     for (String englishCommandLine : englishCommandLines) {
-      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(englishCommandLine, englishOneTree, englishThreeTrees);
+      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(englishCommandLine, englishOneTree, englishThreeTrees, tempDir);
       buildAndTest(test);
     }
 
     for (String englishCommandLine : englishTwoTreebanks) {
-      ParserTestCase test = ParserTestCase.buildTwoTreebankTestCase(englishCommandLine, englishOneTree, englishSecondTree, englishThreeTrees);
+      ParserTestCase test = ParserTestCase.buildTwoTreebankTestCase(englishCommandLine, englishOneTree, englishSecondTree, englishThreeTrees, tempDir);
       buildAndTest(test);
     }
   }
 
+  @Test
   public void testBuildChineseParser()
     throws IOException
   {
     for (String chineseCommandLine : chineseCommandLines) {
-      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(chineseCommandLine, chineseOneTree, chineseThreeTrees);
+      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(chineseCommandLine, chineseOneTree, chineseThreeTrees, tempDir);
       buildAndTest(test);
     }
   }
 
+  @Test
   public void testBuildGermanParser()
     throws IOException
   {
     for (String germanCommandLine : germanCommandLines) {
-      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(germanCommandLine, germanOneTree, germanThreeTrees);
+      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(germanCommandLine, germanOneTree, germanThreeTrees, tempDir);
       buildAndTest(test);
     }
   }
 
+  @Test
   public void testBuildFrenchParser()
     throws IOException
   {
     for (String frenchCommandLine : frenchCommandLines) {
-      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(frenchCommandLine, frenchOneTree, frenchThreeTrees);
+      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(frenchCommandLine, frenchOneTree, frenchThreeTrees, tempDir);
       buildAndTest(test);
     }
   }
 
+  @Test
   public void testBuildArabicParser()
     throws IOException
   {
     for (String arabicCommandLine : arabicCommandLines) {
-      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(arabicCommandLine, arabicOneTree, arabicThreeTrees);
+      ParserTestCase test = ParserTestCase.buildOneTreebankTestCase(arabicCommandLine, arabicOneTree, arabicThreeTrees, tempDir);
       buildAndTest(test);
     }
   }
