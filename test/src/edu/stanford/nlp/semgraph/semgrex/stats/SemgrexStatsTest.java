@@ -1,11 +1,13 @@
 package edu.stanford.nlp.semgraph.semgrex.stats;
 
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.ArrayList;
@@ -136,7 +138,7 @@ public class SemgrexStatsTest {
       }
       rows.add(trimmed.split("\\s+")[0]);
     }
-    assertFalse("No chart for '" + command + "' in\n" + report, rows.isEmpty());
+    assertFalse(rows.isEmpty(), "No chart for '" + command + "' in\n" + report);
 
     // the header, which is labeled with the first key
     rows.remove(0);
@@ -153,8 +155,7 @@ public class SemgrexStatsTest {
    * per-row assertions below only check the rows a test thought to name.
    */
   public static void assertChartRows(String report, String command, String ... expected) {
-    assertEquals("Rows of '" + command + "' in\n" + report,
-                 Arrays.asList(expected), chartRows(report, command));
+    assertEquals(Arrays.asList(expected), chartRows(report, command), "Rows of '" + command + "' in\n" + report);
   }
 
   /**
@@ -173,9 +174,9 @@ public class SemgrexStatsTest {
    */
   public static void assertChartRow(String report, String label, String ... expected) {
     List<String> row = chartRow(report, label);
-    assertNotNull("No row labeled '" + label + "' in\n" + report, row);
+    assertNotNull(row, "No row labeled '" + label + "' in\n" + report);
     List<String> values = row.subList(1, row.size());
-    assertEquals("Row '" + label + "' in\n" + report, Arrays.asList(expected), values);
+    assertEquals(Arrays.asList(expected), values, "Row '" + label + "' in\n" + report);
   }
 
   public static String lines(String ... lines) {
@@ -764,10 +765,10 @@ public class SemgrexStatsTest {
     assertEquals(Arrays.asList("## stage 1", "## possessed words", "##", "## from nmod",
                                "## the words themselves", "# collect word as possessed"),
                  report.subList(0, 6));
-    assertFalse(report.toString(), report.contains("## a header for the whole script"));
-    assertFalse(report.toString(), report.contains("## not a label"));
+    assertFalse(report.contains("## a header for the whole script"), report.toString());
+    assertFalse(report.contains("## not a label"), report.toString());
     int stage2 = report.indexOf("## stage 2");
-    assertTrue(report.toString(), report.get(stage2 + 1).startsWith("# count"));
+    assertTrue(report.get(stage2 + 1).startsWith("# count"), report.toString());
 
     // a script of one stage has no stage header, but keeps its label
     report = Arrays.asList(runScript(lines("# relations",
@@ -807,8 +808,8 @@ public class SemgrexStatsTest {
     assertEquals(Arrays.asList("nsubj", "Bill", "3", "37.50%"), chartRow(report, "nsubj"));
 
     for (String command : new String[] { "count -sort", "count -sort -flat relation", "count -sort word relation" }) {
-      assertThrows(command, SemgrexParseException.class, () ->
-        SemgrexStats.parse(lines("pattern {}=word <=relation {}", command)));
+      assertThrows(SemgrexParseException.class, () ->
+        SemgrexStats.parse(lines("pattern {}=word <=relation {}", command)), command);
     }
   }
 
@@ -826,13 +827,13 @@ public class SemgrexStatsTest {
         if (line.isEmpty() || line.startsWith("# " + command.split(" ")[0])) {
           continue;
         }
-        assertTrue(command + ": " + line, line.startsWith("\u200E"));
+        assertTrue(line.startsWith("\u200E"), command + ": " + line);
       }
       // a cell is isolated; a block label is alone on its line after the mark
-      assertTrue(command, report.contains("\u2068\u05e1\u05e4\u05e8\u2069") || report.contains("\u200E\u05e1\u05e4\u05e8" + System.lineSeparator()));
+      assertTrue(report.contains("\u2068\u05e1\u05e4\u05e8\u2069") || report.contains("\u200E\u05e1\u05e4\u05e8" + System.lineSeparator()), command);
 
       String plain = runScript(lines("pattern {}=head >=edge {}=dep", command.replace("count", "count -noBidi")), corpus).report();
-      assertFalse(command, plain.contains("\u200E") || plain.contains("\u2068"));
+      assertFalse(plain.contains("\u200E") || plain.contains("\u2068"), command);
     }
     String ascii = runScript(lines("pattern {}=head >=edge {}", "count head"), sentences(new String[] { "[book-1 amod> good-2]" }, null)).report();
     assertFalse(ascii.contains("\u200E") || ascii.contains("\u2068"));
@@ -848,7 +849,7 @@ public class SemgrexStatsTest {
                                     "count -noTotal relation")).report();
     assertChartRows(report, "count -noTotal relation", "nsubj", "nmod", "obj");
     assertChartRow(report, "nsubj", "4", "50.00%");
-    assertFalse(report, report.contains("TOTAL"));
+    assertFalse(report.contains("TOTAL"), report);
     // the command, the header, the rule under it, and the three rows: the rule above the total goes
     assertEquals(6, report.split("\\R").length);
 
@@ -856,12 +857,12 @@ public class SemgrexStatsTest {
                              "count -noTotal word relation")).report();
     assertEquals(Arrays.asList("word", "nsubj", "nmod", "obj"), chartRow(report, "word"));
     assertChartRow(report, "Bill", "3", "0", "0");
-    assertFalse(report, report.contains("TOTAL"));
+    assertFalse(report.contains("TOTAL"), report);
 
     report = runScript(lines("pattern {}=gov >=relation {}=word",
                              "count -noTotal gov word relation")).report();
-    assertFalse(report, report.contains("TOTAL"));
-    assertFalse(report, report.contains("subtotal"));
+    assertFalse(report.contains("TOTAL"), report);
+    assertFalse(report.contains("subtotal"), report);
     assertChartRow(report, "his", "0", "1", "0");
 
     // the flat listing has no totals to leave out
@@ -885,15 +886,15 @@ public class SemgrexStatsTest {
       for (SemgrexStats.Format format : SemgrexStats.Format.values()) {
         SemgrexStats.Presentation run = new SemgrexStats.Presentation(format, false);
         String expected = runScript(noTotalScript).report(format).replace(" -noTotal", "");
-        assertEquals(command + " " + format, expected, runScript(script).report(run));
-        assertEquals(command + " " + format, runScript(noTotalScript).report(format), runScript(noTotalScript).report(run));
+        assertEquals(expected, runScript(script).report(run), command + " " + format);
+        assertEquals(runScript(noTotalScript).report(format), runScript(noTotalScript).report(run), command + " " + format);
       }
     }
 
     // with the totals, a presentation is the same as the format alone
     SemgrexStats stats = runScript(lines("pattern {}=word <=relation {}", "count word relation"));
     assertEquals(stats.report(), stats.report(SemgrexStats.Presentation.DEFAULT));
-    assertTrue(stats.report(), stats.report().contains("TOTAL"));
+    assertTrue(stats.report().contains("TOTAL"), stats.report());
   }
 
   /** The characters LaTeX treats specially come out as written */
@@ -944,20 +945,20 @@ public class SemgrexStatsTest {
     assertEquals("% rows: word, columns: relation", report.get(1));
     assertEquals("\\begin{tabular}{lrrr}", report.get(2));
     assertEquals("word & nsubj & nmod & obj \\\\", report.get(4));
-    assertTrue(report.toString(), report.contains("Bill & 3 & 0 & 0 \\\\"));
-    assertFalse(report.toString(), report.toString().contains("TOTAL"));
+    assertTrue(report.contains("Bill & 3 & 0 & 0 \\\\"), report.toString());
+    assertFalse(report.toString().contains("TOTAL"), report.toString());
 
     // blocks
     String blocks = runScript(lines("pattern {}=gov >=relation {}=word",
                                     "count gov word relation")).report(SemgrexStats.Format.LATEX);
-    assertTrue(blocks, blocks.contains("\\multicolumn{5}{l}{ate} \\\\"));
-    assertTrue(blocks, blocks.contains("\\quad Bill & 1 & 0 & 0 & 1 \\\\"));
-    assertTrue(blocks, blocks.contains("\\addlinespace"));
+    assertTrue(blocks.contains("\\multicolumn{5}{l}{ate} \\\\"), blocks);
+    assertTrue(blocks.contains("\\quad Bill & 1 & 0 & 0 & 1 \\\\"), blocks);
+    assertTrue(blocks.contains("\\addlinespace"), blocks);
 
     // the same script still writes text by default
     SemgrexStats stats = runScript(lines("pattern {}=word <=relation {}", "count relation"));
     assertEquals(stats.report(), stats.report(SemgrexStats.Format.TEXT));
-    assertTrue(stats.report(), stats.report().startsWith("# count relation"));
+    assertTrue(stats.report().startsWith("# count relation"), stats.report());
   }
 
   /**
@@ -978,12 +979,12 @@ public class SemgrexStatsTest {
     assertEquals("%% relations of the words", lines.get(1));
     assertEquals("% count relation", lines.get(2));
     assertEquals("\\begin{table}[htbp]", lines.get(3));
-    assertTrue(report, report.contains("\\caption{relations of the words}"));
-    assertTrue(report, report.contains("%% stage 2"));
+    assertTrue(report.contains("\\caption{relations of the words}"), report);
+    assertTrue(report.contains("%% stage 2"), report);
     // the second stage has no label, so its caption is its command
-    assertTrue(report, report.contains("\\caption{count word}"));
+    assertTrue(report.contains("\\caption{count word}"), report);
     for (String line : lines) {
-      assertFalse(line, line.startsWith("#"));
+      assertFalse(line.startsWith("#"), line);
     }
   }
 
@@ -1009,10 +1010,10 @@ public class SemgrexStatsTest {
     assertEquals(Arrays.asList("%% stage 1", "%% Count of relations", "% count relation",
                                "\\begin{center}", "\\begin{tabular}{lrr}"),
                  lines.subList(0, 5));
-    assertTrue(inline, inline.contains("\\end{tabular}\n\\captionof{table}{Count of relations}\n\\end{center}".replace("\n", System.lineSeparator())));
+    assertTrue(inline.contains("\\end{tabular}\n\\captionof{table}{Count of relations}\n\\end{center}".replace("\n", System.lineSeparator())), inline);
     // the command's own label, joined into one line, rather than the stage's
-    assertTrue(inline, inline.contains("%% Count of words" + System.lineSeparator() + "%% by relation" + System.lineSeparator() + "% count word relation"));
-    assertTrue(inline, inline.contains("\\captionof{table}{Count of words by relation}"));
+    assertTrue(inline.contains("%% Count of words" + System.lineSeparator() + "%% by relation" + System.lineSeparator() + "% count word relation"), inline);
+    assertTrue(inline.contains("\\captionof{table}{Count of words by relation}"), inline);
     // no label at all, so no caption
     int stage2 = lines.indexOf("%% stage 2");
     assertEquals(Arrays.asList("% count word", "\\begin{tabular}{lrr}"), lines.subList(stage2 + 1, stage2 + 3));
@@ -1020,11 +1021,11 @@ public class SemgrexStatsTest {
     assertEquals(2, lines.stream().filter(line -> line.equals("\\begin{center}")).count());
 
     String floating = runScript(script).report(SemgrexStats.Format.LATEX_FLOAT);
-    assertTrue(floating, floating.contains("\\caption{Count of relations}"));
-    assertTrue(floating, floating.contains("\\caption{Count of words by relation}"));
-    assertTrue(floating, floating.contains("\\caption{count word}"));
-    assertFalse(floating, floating.contains("captionof"));
-    assertFalse(floating, floating.contains("{center}"));
+    assertTrue(floating.contains("\\caption{Count of relations}"), floating);
+    assertTrue(floating.contains("\\caption{Count of words by relation}"), floating);
+    assertTrue(floating.contains("\\caption{count word}"), floating);
+    assertFalse(floating.contains("captionof"), floating);
+    assertFalse(floating.contains("{center}"), floating);
   }
 
   /**
@@ -1050,7 +1051,7 @@ public class SemgrexStatsTest {
       // out, a blank line inside a command's report is a bare %, and the
       // blank lines between commands and between stages stay blank
       if (line.isEmpty()) {
-        assertTrue(latexLines.get(i), latexLines.get(i).isEmpty() || latexLines.get(i).equals("%"));
+        assertTrue(latexLines.get(i).isEmpty() || latexLines.get(i).equals("%"), latexLines.get(i));
       } else if (line.startsWith("#")) {
         assertEquals(line.replaceFirst("^##?", line.startsWith("##") ? "%%" : "%"), latexLines.get(i));
       } else {
@@ -1058,8 +1059,8 @@ public class SemgrexStatsTest {
       }
     }
     // sample separates its combinations with blank lines
-    assertTrue(latexLines.toString(), latexLines.contains("%"));
-    assertTrue(latexLines.toString(), latexLines.contains("% No matches, nothing to count."));
+    assertTrue(latexLines.contains("%"), latexLines.toString());
+    assertTrue(latexLines.contains("% No matches, nothing to count."), latexLines.toString());
   }
 
   /** Sentences whose objects are the same clitic spelled three ways, and one other */
@@ -1125,8 +1126,8 @@ public class SemgrexStatsTest {
   public void testLowerErrors() {
     for (String command : new String[] { "count -lower", "count -lower relation word", "count -lower nothing word",
                                          "collect -lower relation word as objects", "collect -lower" }) {
-      assertThrows(command, SemgrexParseException.class, () ->
-        SemgrexStats.parse(lines("pattern {}=word <=relation {}", command)));
+      assertThrows(SemgrexParseException.class, () ->
+        SemgrexStats.parse(lines("pattern {}=word <=relation {}", command)), command);
     }
     // a key used only by a restriction can be lowered
     SemgrexStats.parse(lines("pattern {}=word <obj {}",
@@ -1239,7 +1240,7 @@ public class SemgrexStatsTest {
                                "# sample = word=lo: 1 match in 1 sentence",
                                "# highlight tokens = 2"),
                  lines.subList(0, 4));
-    assertTrue(lines.get(4), lines.get(4).startsWith("1\tvi\t"));
+    assertTrue(lines.get(4).startsWith("1\tvi\t"), lines.get(4));
   }
 
   /** The options of sample are checked when the script is read */
@@ -1247,8 +1248,8 @@ public class SemgrexStatsTest {
   public void testSampleErrors() {
     for (String command : new String[] { "sample", "sample -count 0 word", "sample -count many word", "sample -count",
                                          "sample -seed x word", "sample -sort word", "sample -lower relation word", "sample nothing" }) {
-      assertThrows(command, SemgrexParseException.class, () ->
-        SemgrexStats.parse(lines("pattern {}=word <=relation {}", command)));
+      assertThrows(SemgrexParseException.class, () ->
+        SemgrexStats.parse(lines("pattern {}=word <=relation {}", command)), command);
     }
     assertEquals("sample -count 3 -seed 7 -conllu -lower word word relation",
                  SemgrexStats.parse(lines("pattern {}=word <=relation {}",
@@ -1306,20 +1307,16 @@ public class SemgrexStatsTest {
    * is in a corpus of its own name
    */
   @Test
-  public void testExpandCorpora() throws IOException {
-    File parent = Files.createTempDirectory("semgrexStats").toFile();
-    parent.deleteOnExit();
+  public void testExpandCorpora(@TempDir Path tempDir) throws IOException {
+    File parent = tempDir.toFile();
     File treebank = new File(parent, "UD_English-EWT");
     assertTrue(treebank.mkdir());
-    treebank.deleteOnExit();
     for (String name : new String[] {"en_ewt-ud-train.conllu", "en_ewt-ud-dev.conllu"}) {
       File file = new File(treebank, name);
       file.createNewFile();
-      file.deleteOnExit();
     }
     File single = new File(parent, "extra.conllu");
     single.createNewFile();
-    single.deleteOnExit();
 
     List<Pair<File, String>> corpora = SemgrexStats.expandCorpora(List.of(treebank + File.separator, single.toString()), CONLLU_EXTENSIONS);
     assertEquals(3, corpora.size());
@@ -1337,14 +1334,12 @@ public class SemgrexStatsTest {
    * path, and leaves the others named by their last component
    */
   @Test
-  public void testNameCorpora() throws IOException {
-    File parent = Files.createTempDirectory("semgrexStats").toFile();
-    parent.deleteOnExit();
+  public void testNameCorpora(@TempDir Path tempDir) throws IOException {
+    File parent = tempDir.toFile();
     File gsd = new File(parent, "UD_Spanish-GSD");
     File ancora = new File(parent, "UD_Spanish-AnCora");
     for (File treebank : new File[] {gsd, ancora}) {
       assertTrue(treebank.mkdir());
-      treebank.deleteOnExit();
     }
     List<String> paths = List.of(gsd.toString(), ancora + File.separator);
 
@@ -1368,7 +1363,7 @@ public class SemgrexStatsTest {
     // a name for a corpus which is not being read is a mistake, such as a typo
     IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->
       SemgrexStats.nameCorpora(paths, List.of(new Pair<>("PUD", "UD_Spanish-PUD"))));
-    assertTrue(e.getMessage(), e.getMessage().contains("[UD_Spanish-GSD, UD_Spanish-AnCora]"));
+    assertTrue(e.getMessage().contains("[UD_Spanish-GSD, UD_Spanish-AnCora]"), e.getMessage());
     // as are two names for one corpus
     assertThrows(IllegalArgumentException.class, () ->
       SemgrexStats.nameCorpora(paths, List.of(new Pair<>("GSD", "UD_Spanish-GSD"), new Pair<>("Other", "UD_Spanish-GSD"))));
@@ -1379,18 +1374,14 @@ public class SemgrexStatsTest {
    * two UD releases, can be told apart by their paths
    */
   @Test
-  public void testNameCorporaByPath() throws IOException {
-    File parent = Files.createTempDirectory("semgrexStats").toFile();
-    parent.deleteOnExit();
+  public void testNameCorporaByPath(@TempDir Path tempDir) throws IOException {
+    File parent = tempDir.toFile();
     List<String> paths = new ArrayList<>();
     for (String release : new String[] {"ud-treebanks-v2.16", "ud-treebanks-v2.17"}) {
       File dir = new File(new File(parent, release), "UD_Spanish-GSD");
       assertTrue(dir.mkdirs());
-      dir.deleteOnExit();
-      dir.getParentFile().deleteOnExit();
       File file = new File(dir, "train.conllu");
       file.createNewFile();
-      file.deleteOnExit();
       paths.add(dir.toString());
     }
     List<Pair<String, String>> names = List.of(new Pair<>("v2.16", paths.get(0)), new Pair<>("v2.17", paths.get(1)));
@@ -1417,14 +1408,12 @@ public class SemgrexStatsTest {
    * README and LICENSE which every UD treebank also contains
    */
   @Test
-  public void testExpandDirectory() throws IOException {
-    File dir = Files.createTempDirectory("semgrexStats").toFile();
-    dir.deleteOnExit();
+  public void testExpandDirectory(@TempDir Path tempDir) throws IOException {
+    File dir = tempDir.toFile();
     for (String name : new String[] {"xx-ud-train.conllu", "xx-ud-dev.conllu",
                                      "README.md", "LICENSE.txt"}) {
       File file = new File(dir, name);
       file.createNewFile();
-      file.deleteOnExit();
     }
 
     List<File> files = SemgrexStats.expandConlluFiles(List.of(dir.toString()), CONLLU_EXTENSIONS);
@@ -1442,13 +1431,11 @@ public class SemgrexStatsTest {
    * only test which touches the default locale, so it puts it back.
    */
   @Test
-  public void testExtensionLocale() throws IOException {
-    File dir = Files.createTempDirectory("semgrexStats").toFile();
-    dir.deleteOnExit();
+  public void testExtensionLocale(@TempDir Path tempDir) throws IOException {
+    File dir = tempDir.toFile();
     for (String name : new String[] {"xx-ud-train.mini", "README.md"}) {
       File file = new File(dir, name);
       file.createNewFile();
-      file.deleteOnExit();
     }
 
     Locale previous = Locale.getDefault();
@@ -1478,16 +1465,14 @@ public class SemgrexStatsTest {
    * Filenames may be repeated, comma separated, or semicolon separated
    */
   @Test
-  public void testExpandFiles() throws IOException {
-    File dir = Files.createTempDirectory("semgrexStats").toFile();
-    dir.deleteOnExit();
+  public void testExpandFiles(@TempDir Path tempDir) throws IOException {
+    File dir = tempDir.toFile();
     File train = new File(dir, "xx-ud-train.conllu");
     File dev = new File(dir, "xx-ud-dev.conllu");
     // a file named explicitly is used whatever it is called
     File odd = new File(dir, "extra.txt");
     for (File file : new File[] {train, dev, odd}) {
       file.createNewFile();
-      file.deleteOnExit();
     }
 
     assertEquals(Arrays.asList(train, dev),
@@ -1504,9 +1489,8 @@ public class SemgrexStatsTest {
    * A path which is neither a file nor a directory is reported before any counting starts
    */
   @Test
-  public void testExpandMissing() throws IOException {
-    File dir = Files.createTempDirectory("semgrexStats").toFile();
-    dir.deleteOnExit();
+  public void testExpandMissing(@TempDir Path tempDir) throws IOException {
+    File dir = tempDir.toFile();
 
     // an empty directory has no conllu files in it
     assertThrows(IllegalArgumentException.class, () ->
