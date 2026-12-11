@@ -4,9 +4,11 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Path;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import edu.stanford.nlp.parser.lexparser.LexicalizedParser;
 
@@ -14,7 +16,7 @@ public class ParserDemoITest {
 
   private static LexicalizedParser parser; // = null;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     synchronized(ParserDemoITest.class) {
       if (parser == null) {
@@ -29,8 +31,8 @@ public class ParserDemoITest {
   }
 
   @Test
-  public void testDP() throws IOException {
-    File temp = File.createTempFile("ParserDemoITest", "txt");
+  public void testDP(@TempDir Path tempDir) throws IOException {
+    File temp = tempDir.resolve("ParserDemoITest.txt").toFile();
     BufferedWriter out = new BufferedWriter(new FileWriter(temp));
     out.write("This is a small test file.\n");
     out.close();
