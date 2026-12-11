@@ -1,10 +1,14 @@
 package edu.stanford.nlp.pipeline;
 
 import edu.stanford.nlp.util.logging.StanfordRedwoodConfiguration;
-import junit.framework.TestCase;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -19,7 +23,11 @@ import java.util.*;
  * @author John Bauer
  * @author Gabor Angeli (parallelism test)
  */
-public class StanfordCoreNLPSlowITest extends TestCase {
+public class StanfordCoreNLPSlowITest {
+
+  /** The pipeline's output for each test, which JUnit deletes after the test */
+  @TempDir
+  Path outputDir;
 
   static List<File> getFileList() {
     List<File> files = new ArrayList<File>();
@@ -46,21 +54,18 @@ public class StanfordCoreNLPSlowITest extends TestCase {
     return files;
   }
 
-  @Override
+  @BeforeEach
   public void setUp(){
     StanfordRedwoodConfiguration.minimalSetup();
   }
 
-  private static StanfordCoreNLP buildPipeline() throws IOException {
+  /** Builds a pipeline which writes its output to outputDir */
+  private static StanfordCoreNLP buildPipeline(Path outputDir) throws IOException {
     List<File> files = getFileList();
-    File dir = File.createTempFile("StanfordCoreNLPSlowITest", "");
-    dir.delete();
-    dir.mkdir();
-    dir.deleteOnExit();
-    System.out.println("Temp path: " + dir.getPath());
+    System.out.println("Temp path: " + outputDir);
 
     Properties props = new Properties();
-    props.setProperty("outputDirectory", dir.getPath());
+    props.setProperty("outputDirectory", outputDir.toString());
     props.setProperty("annotators", "tokenize,cleanxml,ssplit,pos,lemma,ner,parse,depparse," +
         "coref,natlog,openie,kbp,entitylink,sentiment,quote");
     props.setProperty("coref.algorithm", "neural");
@@ -69,8 +74,9 @@ public class StanfordCoreNLPSlowITest extends TestCase {
     return new StanfordCoreNLP(props);
   }
 
+  @Test
   public void testNoCrashes() throws IOException {
-    StanfordCoreNLP pipeline = buildPipeline();
+    StanfordCoreNLP pipeline = buildPipeline(outputDir);
     for (File file : getFileList()) {
       try {
         pipeline.processFiles(Collections.singletonList(file), false, Optional.empty());
@@ -82,8 +88,9 @@ public class StanfordCoreNLPSlowITest extends TestCase {
     }
   }
 
+  @Test
   public void testParallelism() throws IOException {
-    StanfordCoreNLP pipeline = buildPipeline();
+    StanfordCoreNLP pipeline = buildPipeline(outputDir);
     pipeline.processFiles(getFileList(), Runtime.getRuntime().availableProcessors(), false, Optional.empty());
   }
 
