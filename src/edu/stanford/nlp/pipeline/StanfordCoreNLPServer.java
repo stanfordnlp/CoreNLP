@@ -475,13 +475,38 @@ public class StanfordCoreNLPServer implements Runnable {
     }
   }
 
+  /** Matches values with a URL scheme separator, such as {@code http://} or {@code jar:http://} */
+  private static final Pattern URL_RESOURCE = Pattern.compile("://");
+
   /**
-   * Matches values which name a remote resource: anything with a URL scheme separator
-   * such as {@code http://} or {@code jar:http://}, or a UNC network path such as
-   * {@code \\host\share} or {@code //host/share}, possibly as one entry of a comma
-   * separated list.
+   * Matches a UNC network path such as {@code \\host\share} or {@code //host/share},
+   * possibly as one entry of a comma separated list.
+   *<br>
+   * The host has to look like a host name followed by a separator and a share, so that
+   * regexes such as {@code \.|[!?]} or {@code \d+\.\d+} are not mistaken for UNC paths.
+   * Those matter because {@link StringUtils#decodeMap} keeps the backslash escapes of JSON
+   * strings, so a client sending {@code \.|[!?]} has it arrive as {@code \\.|[!?]}.
+   * Repeated separators are allowed since Windows collapses them.
    */
-  private static final Pattern REMOTE_RESOURCE = Pattern.compile("://|(^|[\\s,;])(\\\\\\\\|//)");
+  private static final Pattern UNC_PATH = Pattern.compile("(^|[\\s,;])[\\\\/]{2,}[A-Za-z0-9._?-]+[\\\\/]+[^\\\\/\\s,;]");
+
+  /**
+   * Returns true if {@code value} names a remote resource: a URL, or, if {@code checkUncPaths}
+   * is set, a UNC network path.
+   *<br>
+   * UNC paths only reach the network on Windows.  Elsewhere, {@code \\host\share} is an
+   * ordinary relative file name and {@code //host/share} is a local path.
+   *
+   * @param value A property value sent by a client
+   * @param checkUncPaths Whether to treat UNC paths as remote, which the server does on Windows
+   * @return true if the value should be refused as a remote resource
+   */
+  static boolean namesRemoteResource(String value, boolean checkUncPaths) {
+    return URL_RESOURCE.matcher(value).find() || (checkUncPaths && UNC_PATH.matcher(value).find());
+  }
+
+  /** Whether UNC paths are checked by {@link #namesRemoteResource} on this platform */
+  private static final boolean CHECK_UNC_PATHS = File.separatorChar == '\\';
 
   /**
    * URL parameters which are free text rather than paths, and therefore exempt from
@@ -568,7 +593,7 @@ public class StanfordCoreNLPServer implements Runnable {
       if (value == null || FREE_TEXT_PARAMS.contains(key) || value.equals(defaultProps.getProperty(key))) {
         continue;
       }
-      if (REMOTE_RESOURCE.matcher(value).find()) {
+      if (namesRemoteResource(value, CHECK_UNC_PATHS)) {
         throw new RejectedPropertyException("The server does not accept URLs or network paths in request properties: " +
                                             key + "=" + value);
       }
