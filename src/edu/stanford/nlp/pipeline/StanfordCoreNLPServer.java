@@ -39,6 +39,7 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static edu.stanford.nlp.pipeline.StanfordCoreNLP.CUSTOM_ANNOTATOR_PREFIX;
@@ -475,6 +476,57 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
   /**
+   * Matches values which name a remote resource: anything with a URL scheme separator
+   * such as {@code http://} or {@code jar:http://}, or a UNC network path such as
+   * {@code \\host\share} or {@code //host/share}, possibly as one entry of a comma
+   * separated list.
+   */
+  private static final Pattern REMOTE_RESOURCE = Pattern.compile("://|(^|[\\s,;])(\\\\\\\\|//)");
+
+  /**
+   * URL parameters which are free text rather than paths, and therefore exempt from
+   * {@link #checkClientProperties}.  For example, a tokensregex pattern may legitimately
+   * describe a URL.
+   */
+  private static final Set<String> FREE_TEXT_PARAMS = Collections.singleton("pattern");
+
+  /**
+   * Thrown by {@link #checkClientProperties} so the handlers can report the problem to the
+   * client as bad input.
+   */
+  private static class RejectedPropertyException extends IOException {
+    private static final long serialVersionUID = 1L;
+
+    RejectedPropertyException(String message) {
+      super(message);
+    }
+  }
+
+  /**
+   * Rejects client-supplied properties whose values point at a remote resource.
+   *<br>
+   * Many annotators take a model or dictionary path from their properties, and the loaders
+   * for those will download URLs and Java-deserialize whatever comes back.  If a client
+   * could set {@code pos.model=http://...}, it could make the server deserialize an
+   * arbitrary object graph.  Paths on the server's own file system and classpath are
+   * still accepted.
+   *
+   * @param clientProps Properties as sent by the client, before they are merged with the server defaults
+   * @throws RejectedPropertyException if any value names a remote resource
+   */
+  private static void checkClientProperties(Map<String, String> clientProps) throws RejectedPropertyException {
+    for (Map.Entry<String, String> entry : clientProps.entrySet()) {
+      if (entry.getValue() == null || FREE_TEXT_PARAMS.contains(entry.getKey())) {
+        continue;
+      }
+      if (REMOTE_RESOURCE.matcher(entry.getValue()).find()) {
+        throw new RejectedPropertyException("The server does not accept URLs or network paths in request properties: " +
+                                            entry.getKey() + "=" + entry.getValue());
+      }
+    }
+  }
+
+  /**
    * Parse the parameters of a connection into a CoreNLP properties file that can be passed into
    * {@link StanfordCoreNLP}, and used in the I/O stages.
    *
@@ -482,8 +534,9 @@ public class StanfordCoreNLPServer implements Runnable {
    * @return A {@link Properties} object corresponding to a combination of default and passed properties.
    *
    * @throws UnsupportedEncodingException Thrown if we could not decode the key/value pairs with UTF-8.
+   * @throws RejectedPropertyException Thrown if a property value names a URL or network path
    */
-  private Properties getProperties(HttpExchange httpExchange) throws UnsupportedEncodingException {
+  private Properties getProperties(HttpExchange httpExchange) throws IOException {
     Map<String, String> urlParams = getURLParams(httpExchange.getRequestURI());
 
     // Load the default properties if resetDefault is false
@@ -513,6 +566,10 @@ public class StanfordCoreNLPServer implements Runnable {
     } else if (urlParams.containsKey("props")) {
       urlProperties = StringUtils.decodeMap(URLDecoder.decode(urlParams.get("props"), "UTF-8"));
     }
+
+    // both plain URL parameters and the properties= map become pipeline properties
+    checkClientProperties(urlProperties);
+    checkClientProperties(urlParams);
 
     // check to see if a specific language was set, use language specific properties
     String language = urlParams.getOrDefault("pipelineLanguage", urlProperties.getOrDefault("pipelineLanguage", "default"));
@@ -1044,6 +1101,10 @@ public class StanfordCoreNLPServer implements Runnable {
             return;
           }
         }
+      } catch (RejectedPropertyException e) {
+        warn(e.getMessage());
+        respondBadInput(e.getMessage(), httpExchange);
+        return;
       } catch (Exception e) {
         warn(e);
         respondError("Could not handle incoming annotation", httpExchange);
@@ -1140,7 +1201,14 @@ public class StanfordCoreNLPServer implements Runnable {
       }
       setHttpExchangeResponseHeaders(httpExchange);
 
-      Properties props = getProperties(httpExchange);
+      Properties props;
+      try {
+        props = getProperties(httpExchange);
+      } catch (RejectedPropertyException e) {
+        warn(e.getMessage());
+        respondBadInput(e.getMessage(), httpExchange);
+        return;
+      }
 
       if (authenticator != null && !authenticator.test(props)) {
         respondUnauthorized(httpExchange);
@@ -1268,7 +1336,14 @@ public class StanfordCoreNLPServer implements Runnable {
       }
       setHttpExchangeResponseHeaders(httpExchange);
 
-      Properties props = getProperties(httpExchange);
+      Properties props;
+      try {
+        props = getProperties(httpExchange);
+      } catch (RejectedPropertyException e) {
+        warn(e.getMessage());
+        respondBadInput(e.getMessage(), httpExchange);
+        return;
+      }
 
       if (authenticator != null && !authenticator.test(props)) {
         respondUnauthorized(httpExchange);
@@ -1442,7 +1517,14 @@ public class StanfordCoreNLPServer implements Runnable {
       }
       setHttpExchangeResponseHeaders(httpExchange);
 
-      Properties props = getProperties(httpExchange);
+      Properties props;
+      try {
+        props = getProperties(httpExchange);
+      } catch (RejectedPropertyException e) {
+        warn(e.getMessage());
+        respondBadInput(e.getMessage(), httpExchange);
+        return;
+      }
 
       if (authenticator != null && ! authenticator.test(props)) {
         respondUnauthorized(httpExchange);
@@ -1558,7 +1640,14 @@ public class StanfordCoreNLPServer implements Runnable {
       }
       setHttpExchangeResponseHeaders(httpExchange);
 
-      Properties props = getProperties(httpExchange);
+      Properties props;
+      try {
+        props = getProperties(httpExchange);
+      } catch (RejectedPropertyException e) {
+        warn(e.getMessage());
+        respondBadInput(e.getMessage(), httpExchange);
+        return;
+      }
 
       if (authenticator != null && ! authenticator.test(props)) {
         respondUnauthorized(httpExchange);
