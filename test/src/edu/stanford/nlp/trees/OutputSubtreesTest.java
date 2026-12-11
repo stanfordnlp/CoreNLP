@@ -1,26 +1,20 @@
 package edu.stanford.nlp.trees;
 
-import static org.junit.Assert.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import edu.stanford.nlp.io.IOUtils;
 
 public class OutputSubtreesTest {
+  /** The input and output files of each test, which JUnit deletes after the test */
+  @TempDir
   public Path tmpDir;
-
-  @Before
-  public void makeTmpDir() throws IOException {
-    tmpDir = Files.createTempDirectory("output");
-    tmpDir.toFile().deleteOnExit();
-  }
 
   String[] EXPECTED = {"1   In this case zero .",
                        "2   In this",

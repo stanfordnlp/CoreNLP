@@ -1,11 +1,13 @@
 package edu.stanford.nlp.ie.regexp;
 
 import java.io.*;
+import java.nio.file.Path;
 import java.util.*;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import edu.stanford.nlp.ling.CoreAnnotations;
 import edu.stanford.nlp.ling.CoreLabel;
@@ -22,7 +24,11 @@ import edu.stanford.nlp.util.StringUtils;
  */
 public class RegexNERSequenceClassifierTest {
 
-  private static File tempFile; // = null;
+  /** Where each test writes its pattern file, which JUnit deletes after the test */
+  @TempDir
+  Path tempDir;
+
+  private File tempFile;
 
   private static final String[] words =
   { "My dog likes to eat sausage : turkey , pork , beef , etc .",
@@ -82,33 +88,29 @@ public class RegexNERSequenceClassifierTest {
   public List<List<CoreLabel>> sentences;
   private List<List<CoreLabel>> NERsentences;
 
-  @Before
+  @BeforeEach
   public void setUp()
     throws IOException
   {
-    synchronized(RegexNERSequenceClassifierTest.class) {
-      if (tempFile == null) {
-        tempFile = File.createTempFile("regexnertest.patterns", "txt");
-        FileWriter fout = new FileWriter(tempFile);
-        BufferedWriter bout = new BufferedWriter(fout);
-        bout.write("sausage\tfood\n");
-        bout.write("(avocet|curlew)(s?)\tshorebird\n");
-        bout.write("shoreline park\tpark\n");
-        bout.flush();
-        fout.close();
-      }
-    }
+    tempFile = tempDir.resolve("regexnertest.patterns.txt").toFile();
+    FileWriter fout = new FileWriter(tempFile);
+    BufferedWriter bout = new BufferedWriter(fout);
+    bout.write("sausage\tfood\n");
+    bout.write("(avocet|curlew)(s?)\tshorebird\n");
+    bout.write("shoreline park\tpark\n");
+    bout.flush();
+    fout.close();
 
     sentences = new ArrayList<>();
     NERsentences = new ArrayList<>();
-    Assert.assertEquals(words.length, tags.length);
-    Assert.assertEquals(words.length, ner.length);
+    Assertions.assertEquals(words.length, tags.length);
+    Assertions.assertEquals(words.length, ner.length);
     for (int snum = 0; snum < words.length; ++snum) {
       String[] wordPieces = words[snum].split(" ");
       String[] tagPieces = tags[snum].split(" ");
       String[] nerPieces = ner[snum].split(" ");
-      Assert.assertEquals(wordPieces.length, tagPieces.length);
-      Assert.assertEquals("Input " + snum + " " + words[snum] + " of different length than " + ner[snum], wordPieces.length, nerPieces.length);
+      Assertions.assertEquals(wordPieces.length, tagPieces.length);
+      Assertions.assertEquals(wordPieces.length, nerPieces.length, "Input " + snum + " " + words[snum] + " of different length than " + ner[snum]);
       List<CoreLabel> sentence = new ArrayList<>();
       List<CoreLabel> NERsentence = new ArrayList<>();
       for (int wnum = 0; wnum < wordPieces.length; ++wnum) {
@@ -153,14 +155,14 @@ public class RegexNERSequenceClassifierTest {
   }
 
   private static void compareAnswers(String[] expected, List<CoreLabel> sentence) {
-    Assert.assertEquals("Lengths different for " + StringUtils.join(expected) + " and " + SentenceUtils.listToString(sentence), expected.length, sentence.size());
+    Assertions.assertEquals(expected.length, sentence.size(), "Lengths different for " + StringUtils.join(expected) + " and " + SentenceUtils.listToString(sentence));
     String str = "Comparing " + Arrays.toString(expected) + " and " + listToString(sentence);
     for (int i = 0; i < expected.length; ++i) {
       if (expected[i].equals("-")) {
-        Assert.assertEquals(str, null, sentence.get(i).get(CoreAnnotations.AnswerAnnotation.class));
+        Assertions.assertNull(sentence.get(i).get(CoreAnnotations.AnswerAnnotation.class), str);
       } else {
-        Assert.assertEquals(str, expected[i],
-                sentence.get(i).get(CoreAnnotations.AnswerAnnotation.class));
+        Assertions.assertEquals(expected[i],
+                sentence.get(i).get(CoreAnnotations.AnswerAnnotation.class), str);
       }
     }
   }
@@ -177,7 +179,7 @@ public class RegexNERSequenceClassifierTest {
   private static void checkSentences(List<List<CoreLabel>> sentences,
                                      RegexNERSequenceClassifier uncased,
                                      String[] expectedOutput) {
-    Assert.assertEquals(expectedOutput.length, sentences.size());
+    Assertions.assertEquals(expectedOutput.length, sentences.size());
     for (int i = 0; i < sentences.size(); ++i) {
       List<CoreLabel> sentence = deepCopy(sentences.get(i));
       uncased.classify(sentence);
@@ -197,12 +199,12 @@ public class RegexNERSequenceClassifierTest {
 
   @Test
   public void testNEROverlaps() {
-    Assert.assertEquals(nerPatterns.length, expectedNER.length);
+    Assertions.assertEquals(nerPatterns.length, expectedNER.length);
     for (int k = 0; k < nerPatterns.length; k++) {
       BufferedReader r1 = new BufferedReader(new StringReader(nerPatterns[k]));
       RegexNERSequenceClassifier cased =
         new RegexNERSequenceClassifier(r1, false, false, null);
-      Assert.assertEquals(NERsentences.size(), expectedNER[k].length);
+      Assertions.assertEquals(NERsentences.size(), expectedNER[k].length);
       for (int i = 0; i < NERsentences.size(); ++i) {
         List<CoreLabel> sentence = deepCopy(NERsentences.get(i));
         cased.classify(sentence);
