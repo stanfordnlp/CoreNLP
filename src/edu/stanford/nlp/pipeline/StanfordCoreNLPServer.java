@@ -503,25 +503,84 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
   /**
-   * Rejects client-supplied properties whose values point at a remote resource.
+   * Matches a fully qualified Java class name such as {@code java.io.FileOutputStream}
+   * or {@code edu.stanford.nlp.ling.CoreAnnotations$TextAnnotation}.
+   */
+  private static final Pattern CLASS_NAME = Pattern.compile("[A-Za-z_$][\\w$]*(\\.[A-Za-z_$][\\w$]*)+");
+
+  /** Separators used in properties which hold lists of values */
+  private static final Pattern LIST_SEPARATOR = Pattern.compile("[,;\\s]+");
+
+  /**
+   * Properties which may name {@link ProtobufAnnotationSerializer} in a request.
+   * The server only exchanges protobuf with clients, and clients such as Stanza send it explicitly.
+   */
+  private static final Set<String> SERIALIZER_PROPS = new HashSet<>(Arrays.asList("serializer", "inputSerializer", "outputSerializer"));
+
+  /**
+   * Returns true if {@code name} is a class on the server's classpath.
+   * The class is looked up without being initialized.
+   * Nested classes are also tried in dotted form, eg {@code a.b.Outer.Inner} for {@code a.b.Outer$Inner},
+   * since some loaders accept either.
+   */
+  private static boolean isLoadableClass(String name) {
+    ClassLoader loader = StanfordCoreNLPServer.class.getClassLoader();
+    String candidate = name;
+    while (true) {
+      try {
+        Class.forName(candidate, false, loader);
+        return true;
+      } catch (ClassNotFoundException | LinkageError e) {
+        int lastDot = candidate.lastIndexOf('.');
+        if (lastDot < 0) {
+          return false;
+        }
+        candidate = candidate.substring(0, lastDot) + '$' + candidate.substring(lastDot + 1);
+      }
+    }
+  }
+
+  /**
+   * Rejects client-supplied properties which point at a remote resource or name a Java class.
    *<br>
    * Many annotators take a model or dictionary path from their properties, and the loaders
    * for those will download URLs and Java-deserialize whatever comes back.  If a client
    * could set {@code pos.model=http://...}, it could make the server deserialize an
    * arbitrary object graph.  Paths on the server's own file system and classpath are
    * still accepted.
+   *<br>
+   * Other properties, such as {@code customAnnotatorClass.*}, {@code outputSerializer}, and
+   * {@code customOutputter}, name classes which are constructed by reflection, so a client
+   * could otherwise construct arbitrary classes on the server.  Custom annotators and other
+   * classes are configured by whoever runs the server, for example with {@code -serverProperties}.
+   * Clients can then use a custom annotator by listing its name in {@code annotators}.
+   *<br>
+   * A value identical to the one the server was started with is always accepted,
+   * so clients which resend the server's own settings still work.
    *
    * @param clientProps Properties as sent by the client, before they are merged with the server defaults
-   * @throws RejectedPropertyException if any value names a remote resource
+   * @throws RejectedPropertyException if any value names a remote resource or a class
    */
-  private static void checkClientProperties(Map<String, String> clientProps) throws RejectedPropertyException {
+  private void checkClientProperties(Map<String, String> clientProps) throws RejectedPropertyException {
     for (Map.Entry<String, String> entry : clientProps.entrySet()) {
-      if (entry.getValue() == null || FREE_TEXT_PARAMS.contains(entry.getKey())) {
+      String key = entry.getKey();
+      String value = entry.getValue();
+      if (value == null || FREE_TEXT_PARAMS.contains(key) || value.equals(defaultProps.getProperty(key))) {
         continue;
       }
-      if (REMOTE_RESOURCE.matcher(entry.getValue()).find()) {
+      if (REMOTE_RESOURCE.matcher(value).find()) {
         throw new RejectedPropertyException("The server does not accept URLs or network paths in request properties: " +
-                                            entry.getKey() + "=" + entry.getValue());
+                                            key + "=" + value);
+      }
+      if (SERIALIZER_PROPS.contains(key) && value.trim().equals(ProtobufAnnotationSerializer.class.getName())) {
+        continue;
+      }
+      for (String piece : LIST_SEPARATOR.split(value.trim())) {
+        if (CLASS_NAME.matcher(piece).matches() && isLoadableClass(piece)) {
+          throw new RejectedPropertyException("The server does not accept class names in request properties: " +
+                                              key + "=" + value +
+                                              "  Custom annotators and other classes must be set in the server's own properties, such as with -serverProperties");
+        }
       }
     }
   }
@@ -534,7 +593,7 @@ public class StanfordCoreNLPServer implements Runnable {
    * @return A {@link Properties} object corresponding to a combination of default and passed properties.
    *
    * @throws UnsupportedEncodingException Thrown if we could not decode the key/value pairs with UTF-8.
-   * @throws RejectedPropertyException Thrown if a property value names a URL or network path
+   * @throws RejectedPropertyException Thrown if a property value names a URL, network path, or class
    */
   private Properties getProperties(HttpExchange httpExchange) throws IOException {
     Map<String, String> urlParams = getURLParams(httpExchange.getRequestURI());
