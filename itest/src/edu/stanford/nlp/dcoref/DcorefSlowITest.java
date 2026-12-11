@@ -1,21 +1,32 @@
 package edu.stanford.nlp.dcoref;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.file.Path;
 import java.util.Properties;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import edu.stanford.nlp.util.StringUtils;
 import edu.stanford.nlp.util.TestPaths;
 
-public class DcorefSlowITest extends TestCase {
+public class DcorefSlowITest {
+
+  /**
+   * The properties file, log and CoNLL output of each test,
+   * which JUnit deletes after the test
+   */
+  @TempDir
+  Path workDir;
 
   protected void makePropsFile(String path, String workDir, String scorer) throws IOException {
     PrintWriter pw = new PrintWriter(new BufferedWriter(new FileWriter(path)));
@@ -34,12 +45,14 @@ public class DcorefSlowITest extends TestCase {
     pw.close();
   }
 
+  @Test
   public void testDcorefCoNLLResultV4() throws Exception {
     double finalScore = runDcoref(String.format("%s/conll-2012/scorer/v4/scorer.pl", TestPaths.testHome()));
     System.out.printf("Final Score (CoNLL 2012, scorer v4): (MUC+B^3+ceafe)/3 = %.2f%n", finalScore);
     assertEquals(59.3, finalScore, 0.3); // 2016-07: 59.45
   }
 
+  @Test
   public void testDcorefCoNLLResultV801() throws Exception {
     double finalScore = runDcoref(String.format("%s/conll-2012/scorer/v8.01/scorer.pl", TestPaths.testHome()));
     System.out.printf("Final Score (CoNLL 2012, scorer v8): (MUC+B^3+ceafe)/3 = %.2f%n", finalScore);
@@ -47,21 +60,10 @@ public class DcorefSlowITest extends TestCase {
   }
 
   protected double runDcoref(String scorer) throws Exception {
-    final File WORK_DIR_FILE = File.createTempFile("DcorefITest", "");
-    final String WORK_DIR = WORK_DIR_FILE.getPath();
+    final String WORK_DIR = workDir.toString();
     final String PROPS_PATH = WORK_DIR + File.separator + "coref.properties";
 
     System.err.println("Working in directory " + WORK_DIR);
-
-    if (WORK_DIR_FILE.exists()) {
-      if ( ! WORK_DIR_FILE.delete()) {
-        throw new IOException("Couldn't delete existing work dir " + WORK_DIR_FILE);
-      }
-    }
-    if ( ! WORK_DIR_FILE.mkdir()) {
-      throw new IOException("Couldn't create new work dir " + WORK_DIR_FILE);
-    }
-    WORK_DIR_FILE.deleteOnExit();
 
     makePropsFile(PROPS_PATH, WORK_DIR, scorer);
     System.out.println("Made props file " + PROPS_PATH);
