@@ -1,18 +1,23 @@
 package edu.stanford.nlp.pipeline;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.InputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.BeforeClass;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 import org.junit.Assert;
 
@@ -31,6 +36,9 @@ public class StanfordCoreNLPServerITest {
 
   static StanfordCoreNLPServer server;
   static int port;
+
+  @Rule
+  public TemporaryFolder tempFolder = new TemporaryFolder();
 
   @BeforeClass
   public static void launchServer() throws IOException {
@@ -160,6 +168,90 @@ public class StanfordCoreNLPServerITest {
                                                  "see http://x.org now".getBytes("utf-8"));
     Assert.assertEquals(Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
     Assert.assertTrue(result.second(), result.second().contains("http://x.org"));
+  }
+
+  /** Build a properties= query string from alternating keys and values */
+  private static String propsQuery(String ... keysAndValues) throws IOException {
+    Properties props = new Properties();
+    for (int i = 0; i < keysAndValues.length; i += 2) {
+      props.setProperty(keysAndValues[i], keysAndValues[i + 1]);
+    }
+    return "properties=" + URLEncoder.encode(PropertiesUtils.propsAsJsonString(props), "utf-8");
+  }
+
+  /**
+   * Properties such as customAnnotatorClass.*, outputSerializer, and customOutputter name classes
+   * which get constructed by reflection, so the server must refuse class names from clients.
+   * Without that, customAnnotatorClass.PATH=java.io.FileOutputStream truncates PATH.
+   */
+  @Test
+  public void testRejectsClientClassNames() throws IOException {
+    File victim = tempFolder.newFile("victim.txt");
+    Files.write(victim.toPath(), "important data".getBytes(StandardCharsets.UTF_8));
+    String victimPath = victim.getAbsolutePath();
+    byte[] message = "The dog ate a fish".getBytes("utf-8");
+
+    String[] queries = {
+      propsQuery("annotators", "tokenize,ssplit," + victimPath,
+                 "customAnnotatorClass." + victimPath, "java.io.FileOutputStream"),
+      // nested class given with a dot instead of a $
+      propsQuery("annotators", "tokenize,ssplit,x", "customAnnotatorClass.x", "java.util.AbstractMap.SimpleEntry"),
+      // a real Annotator, but not one the server was configured with
+      propsQuery("annotators", "tokenize,ssplit,x", "customAnnotatorClass.x", "edu.stanford.nlp.pipeline.CleanXmlAnnotator"),
+      propsQuery("annotators", "tokenize,ssplit", "outputFormat", "custom", "customOutputter", "java.lang.Thread"),
+      propsQuery("annotators", "tokenize,ssplit", "outputFormat", "serialized", "outputSerializer", "java.util.ArrayList"),
+    };
+    for (String query : queries) {
+      Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, "/?" + query), message);
+      Assert.assertEquals(query, Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+      Assert.assertTrue(query + " -> " + result.second(), result.second().contains("does not accept class names"));
+    }
+    Assert.assertEquals("important data", new String(Files.readAllBytes(victim.toPath()), StandardCharsets.UTF_8));
+
+    // Stanza and other clients ask for the protobuf serializer by name
+    String query = propsQuery("annotators", "tokenize,ssplit", "outputFormat", "serialized",
+                              "serializer", "edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer");
+    Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, "/?" + query), message);
+    Assert.assertEquals(Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+  }
+
+  /**
+   * A custom annotator registered in the server's own properties can be used by name,
+   * and a client which resends the same customAnnotatorClass setting is also accepted.
+   */
+  @Test
+  public void testServerConfiguredCustomAnnotator() throws IOException {
+    File propsFile = tempFolder.newFile("server.props");
+    Files.write(propsFile.toPath(),
+                "customAnnotatorClass.myclean = edu.stanford.nlp.pipeline.CleanXmlAnnotator\n".getBytes(StandardCharsets.UTF_8));
+
+    // launchServer fills these static options, so put them back afterwards for the shared server
+    String oldPropertiesPath = StanfordCoreNLPServer.serverPropertiesPath;
+    String oldPreload = StanfordCoreNLPServer.preloadedAnnotators;
+    StanfordCoreNLPServer customServer = null;
+    try {
+      String[] args = { "-port", "0", "-preload", "tokenize,ssplit", "-serverProperties", propsFile.getAbsolutePath() };
+      customServer = StanfordCoreNLPServer.launchServer(args);
+      int customPort = customServer.getServer().get().getAddress().getPort();
+      byte[] message = "<p>The dog ate a fish</p>".getBytes("utf-8");
+
+      String[] queries = {
+        propsQuery("annotators", "tokenize,myclean,ssplit", "outputFormat", "conll"),
+        propsQuery("annotators", "tokenize,myclean,ssplit", "outputFormat", "conll",
+                   "customAnnotatorClass.myclean", "edu.stanford.nlp.pipeline.CleanXmlAnnotator"),
+      };
+      for (String query : queries) {
+        Pair<Integer, String> result = postForStatus(new URL("http", "localhost", customPort, "/?" + query), message);
+        Assert.assertEquals(query + " -> " + result.second(), Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+        Assert.assertTrue(result.second(), result.second().contains("fish"));
+      }
+    } finally {
+      if (customServer != null) {
+        customServer.getServer().ifPresent(s -> s.stop(0));
+      }
+      StanfordCoreNLPServer.serverPropertiesPath = oldPropertiesPath;
+      StanfordCoreNLPServer.preloadedAnnotators = oldPreload;
+    }
   }
 
   @Test
