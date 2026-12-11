@@ -1076,6 +1076,7 @@ public class StanfordCoreNLP extends AnnotationPipeline  {
 
   private static AnnotationSerializer loadSerializer(String serializerClass, String name, Properties properties) {
     AnnotationSerializer serializer; // initialized below
+    ReflectionLoading.checkClassType(serializerClass, AnnotationSerializer.class);
     try {
       // Try loading with properties
       serializer = ReflectionLoading.loadByReflection(serializerClass, name, properties);
@@ -1146,7 +1147,9 @@ public class StanfordCoreNLP extends AnnotationPipeline  {
         new InlineXMLOutputter().print(annotation, fos, outputOptions);
         break;
       case CUSTOM:
-        AnnotationOutputter customOutputter = ReflectionLoading.loadByReflection(properties.getProperty("customOutputter"));
+        String customOutputterClass = properties.getProperty("customOutputter");
+        ReflectionLoading.checkClassType(customOutputterClass, AnnotationOutputter.class);
+        AnnotationOutputter customOutputter = ReflectionLoading.loadByReflection(customOutputterClass);
         customOutputter.print(annotation, fos, outputOptions);
         break;
       default:

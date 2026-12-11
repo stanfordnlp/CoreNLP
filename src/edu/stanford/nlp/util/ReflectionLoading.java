@@ -46,6 +46,34 @@ public class ReflectionLoading {
   }
 
   /**
+   * Checks that {@code className} names a subtype of {@code expected}, without initializing
+   * or constructing the class.
+   * <br>
+   * Call this before {@link #loadByReflection} when the class name comes from properties
+   * or other user input, so that a constructor of some unrelated class never runs.
+   * For example, {@code java.io.FileOutputStream} has a one-String constructor which
+   * creates or truncates a file.
+   *
+   * @param className The fully qualified name of the class to check
+   * @param expected The type the class must be assignable to
+   * @throws ReflectionLoadingException if the class cannot be found or is not a subtype of {@code expected}
+   */
+  public static void checkClassType(String className, Class<?> expected) {
+    if (className == null) {
+      throw new ReflectionLoadingException("No class name given where a " + expected.getName() + " was expected", null);
+    }
+    Class<?> clazz;
+    try {
+      clazz = Class.forName(className, false, ReflectionLoading.class.getClassLoader());
+    } catch (ClassNotFoundException | LinkageError e) {
+      throw new ReflectionLoadingException("Error loading " + className, e);
+    }
+    if (!expected.isAssignableFrom(clazz)) {
+      throw new ReflectionLoadingException(className + " is not a subtype of " + expected.getName(), null);
+    }
+  }
+
+  /**
    * This class encapsulates all of the exceptions that can be thrown
    * when loading something by reflection.
    */

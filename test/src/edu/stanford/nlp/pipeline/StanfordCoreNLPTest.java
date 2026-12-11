@@ -1,12 +1,19 @@
 package edu.stanford.nlp.pipeline;
 
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Properties;
 
 import static org.junit.Assert.*;
 
 import edu.stanford.nlp.util.PropertiesUtils;
+import edu.stanford.nlp.util.ReflectionLoading;
 
 /**
  * Test some of the utility functions in {@link StanfordCoreNLP}.
@@ -14,6 +21,9 @@ import edu.stanford.nlp.util.PropertiesUtils;
  * @author Gabor Angeli
  */
 public class StanfordCoreNLPTest {
+
+  @Rule
+  public TemporaryFolder tempFolder = new TemporaryFolder();
 
   @Test
   public void testPrereqAnnotatorsBasic() {
@@ -109,5 +119,28 @@ public class StanfordCoreNLPTest {
       assertEquals(expected[i], props.getProperty("annotators"));
       assertEquals(option[i], PropertiesUtils.getBool(props, "tokenize.cleanxml", false));
     }
+  }
+
+  /**
+   * customAnnotatorClass must name an Annotator.  Otherwise the class is refused before any
+   * constructor runs: java.io.FileOutputStream would be called with the annotator name
+   * and truncate that file.
+   */
+  @Test
+  public void testCustomAnnotatorMustBeAnnotator() throws IOException {
+    File victim = tempFolder.newFile("victim.txt");
+    Files.write(victim.toPath(), "important data".getBytes(StandardCharsets.UTF_8));
+    String victimPath = victim.getAbsolutePath();
+
+    Properties props = new Properties();
+    props.setProperty("annotators", "tokenize," + victimPath);
+    props.setProperty("customAnnotatorClass." + victimPath, "java.io.FileOutputStream");
+    try {
+      new StanfordCoreNLP(props);
+      fail("Expected a ReflectionLoadingException");
+    } catch (ReflectionLoading.ReflectionLoadingException e) {
+      assertTrue(e.getMessage(), e.getMessage().contains("not a subtype"));
+    }
+    assertEquals("important data", new String(Files.readAllBytes(victim.toPath()), StandardCharsets.UTF_8));
   }
 }
