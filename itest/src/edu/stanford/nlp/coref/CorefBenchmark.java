@@ -1,74 +1,72 @@
 package edu.stanford.nlp.coref;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.File;
-import java.io.IOException;
+import java.nio.file.Path;
 import java.text.DecimalFormat;
 import java.util.Properties;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
-import edu.stanford.nlp.io.RuntimeIOException;
 import edu.stanford.nlp.util.StringUtils;
 import edu.stanford.nlp.util.logging.Redwood;
 
-public class CorefBenchmark {
+/**
+ * Runs a coref system on CoNLL data and checks that its final CoNLL
+ * score is at least the expected score.  Each subclass benchmarks one
+ * coref properties file.
+ */
+public abstract class CorefBenchmark {
 
-  // coref system
-  public static CorefSystem corefSystem;
-  // properties for test
-  public static Properties props;
-  // temp working directory path
-  public static File WORK_DIR_FILE;
+  private final Redwood.RedwoodChannels logger = Redwood.channels(getClass());
 
-  // test specific values
-  protected static Redwood.RedwoodChannels logger;
-  public double EXPECTED_F1_SCORE;
-  public String PROPERTIES_PATH;
-  public String WORK_DIR_NAME;
-  public String testName;
+  /** Name of the benchmark, for the log */
+  private final String testName;
+  /** Properties file for the coref system */
+  private final String propertiesPath;
+  /** The test fails if the final CoNLL score is lower than this */
+  private final double expectedF1Score;
 
-  @Before
-  public void setUp() throws Exception, IOException {
+  /** The coref system's CoNLL output, which JUnit deletes after the test */
+  @TempDir
+  Path workDir;
 
-    // set up working dir
-    WORK_DIR_FILE = File.createTempFile(WORK_DIR_NAME, "");
-    if ( ! (WORK_DIR_FILE.delete() && WORK_DIR_FILE.mkdir())) {
-      throw new RuntimeIOException("Couldn't create temp directory " + WORK_DIR_FILE);
-    }
+  private Properties props;
+  private CorefSystem corefSystem;
 
-    WORK_DIR_FILE.delete();
-    WORK_DIR_FILE.mkdir();
+  protected CorefBenchmark(String testName, String propertiesPath, double expectedF1Score) {
+    this.testName = testName;
+    this.propertiesPath = propertiesPath;
+    this.expectedF1Score = expectedF1Score;
+  }
 
-    WORK_DIR_FILE.deleteOnExit();
-
-    // settings for coref
-    String[] corefArgs = { "-props", PROPERTIES_PATH};
+  @BeforeEach
+  public void setUp() throws Exception {
+    String[] corefArgs = { "-props", propertiesPath };
     props = StringUtils.argsToProperties(corefArgs);
-    props.setProperty("coref.conllOutputPath", WORK_DIR_FILE.getAbsolutePath()+"/");
+    props.setProperty("coref.conllOutputPath", conllOutputPath());
 
-    // build CorefSystem
     corefSystem = new CorefSystem(props);
+  }
+
+  /** The CoNLL output path given to the coref system and the scorer: workDir, with a trailing slash */
+  private String conllOutputPath() {
+    return workDir.toAbsolutePath() + "/";
   }
 
   @Test
   public void testCoref() throws Exception {
-    // run CorefSystem
     corefSystem.runOnConll(props);
-    // get final score
     double finalConllScore =
-            CorefScorer.getFinalConllScoreFromOutputDir(
-                    WORK_DIR_FILE.getAbsolutePath()+"/",CorefProperties.getScorerPath(props));
+            CorefScorer.getFinalConllScoreFromOutputDir(conllOutputPath(), CorefProperties.getScorerPath(props));
     logger.log("---");
     logger.log(testName);
     logger.log(
             "Final conll score ((muc+bcub+ceafe)/3) = " + (
                     new DecimalFormat("#.##")).format(finalConllScore));
-    // test score is sufficient
-    assertTrue("CoNLL score below threshold: "+finalConllScore+" < " + EXPECTED_F1_SCORE,
-            finalConllScore >= EXPECTED_F1_SCORE);
-
+    assertTrue(finalConllScore >= expectedF1Score,
+               "CoNLL score below threshold: " + finalConllScore + " < " + expectedF1Score);
   }
 }
