@@ -5,6 +5,7 @@ import edu.stanford.nlp.naturalli.NaturalLogicAnnotator;
 import edu.stanford.nlp.naturalli.OpenIE;
 import edu.stanford.nlp.util.MetaClass;
 import edu.stanford.nlp.util.PropertiesUtils;
+import edu.stanford.nlp.util.ReflectionLoading;
 import edu.stanford.nlp.util.logging.Redwood;
 
 import java.io.IOException;
@@ -157,6 +158,7 @@ public class AnnotatorImplementations  {
       customName = property.substring(StanfordCoreNLP.CUSTOM_ANNOTATOR_PREFIX.length());
       customClassName = properties.getProperty(property);
     }
+    ReflectionLoading.checkClassType(customClassName, Annotator.class);
 
     try {
       // name + properties
