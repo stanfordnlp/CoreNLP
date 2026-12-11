@@ -1,12 +1,13 @@
 package edu.stanford.nlp.ie;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -15,8 +16,9 @@ import java.util.Properties;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import edu.stanford.nlp.io.IOUtils;
 import edu.stanford.nlp.ling.CoreAnnotations.AnswerAnnotation;
@@ -74,6 +76,10 @@ public class NERBenchmarkSlowITest {
     private static NERCombinerAnnotator ontoNERAnnotator = null;
     private static AnnotationPipeline ontoNERAnnotationPipeline = null;
 
+    /** The results files given to the eval script, which JUnit deletes after each test */
+    @TempDir
+    Path tempDir;
+
     // Scores to match -- 7/27/17
     // TODO: Change this to accurately reflect scores
     private static final Double CONLL03_DEV_TOTAL_F1 = 93.20;
@@ -100,7 +106,7 @@ public class NERBenchmarkSlowITest {
 
     //TODO: Consider using NERFromConllAnnotator format
 
-    @Before
+    @BeforeEach
     public void setUp() throws IOException {
         if(conllNERAnnotator == null || ontoNERAnnotator == null){
             // Default properties are fine but need to provide a properties object in factory method
@@ -256,21 +262,20 @@ public class NERBenchmarkSlowITest {
         File resultsFile;
         switch(dataset){
             case "train":
-                resultsFile = File.createTempFile("conlldev", null);
+                resultsFile = tempDir.resolve("conlldev.txt").toFile();
                 inputFile = CONLL_DEV;
                 break;
             case "dev":
-                resultsFile = File.createTempFile("conlldev", null);
+                resultsFile = tempDir.resolve("conlldev.txt").toFile();
                 inputFile = CONLL_DEV;
                 break;
             case "test":
-                resultsFile = File.createTempFile("conlltest", null);
+                resultsFile = tempDir.resolve("conlltest.txt").toFile();
                 inputFile = CONLL_TEST;
                 break;
             default:
                 throw new RuntimeException("Not a valid dataset name provided!");
         }
-        resultsFile.deleteOnExit();
 
         PrintWriter writer = new PrintWriter(resultsFile);
         for(Iterator<List<CoreLabel>> itr = rw.getIterator(IOUtils.readerFromString(inputFile)); itr.hasNext();){
@@ -287,7 +292,7 @@ public class NERBenchmarkSlowITest {
                 predictLabels.add(l);
             }
 
-            assertEquals("# gold outputs not same as # predicted!\n", goldLabels.size(), predictLabels.size());
+            assertEquals(goldLabels.size(), predictLabels.size(), "# gold outputs not same as # predicted!\n");
             int numLabels = goldLabels.size();
 
             // Write to output file
@@ -301,8 +306,8 @@ public class NERBenchmarkSlowITest {
                 String predictStr = predict.get(NamedEntityTagAnnotation.class);
                 String predictPrefix = convert(predictStr);
 
-                assertEquals("Gold and Predict words don't match!\n", gold.get(TextAnnotation.class),
-                        predict.get(TextAnnotation.class));
+                assertEquals(gold.get(TextAnnotation.class),
+                        predict.get(TextAnnotation.class), "Gold and Predict words don't match!\n");
                 writer.println(gold.get(TextAnnotation.class) + "\t" + "_" + "\t"
                         + goldToken + "\t"
                         + predictPrefix);
@@ -352,17 +357,16 @@ public class NERBenchmarkSlowITest {
         File resultsFile;
         switch(dataset){
             case "dev":
-                resultsFile = File.createTempFile("ontodev", null);
+                resultsFile = tempDir.resolve("ontodev.txt").toFile();
                 inputFile = ONTO_DEV;
                 break;
             case "test":
-                resultsFile = File.createTempFile("ontotest", null);
+                resultsFile = tempDir.resolve("ontotest.txt").toFile();
                 inputFile = ONTO_TEST;
                 break;
             default:
                 throw new RuntimeException("Not a valid dataset name provided!");
         }
-        resultsFile.deleteOnExit();
         List<List<CoreLabel>> ontoSentences = readTokensFromOntoFile(inputFile);
         PrintWriter writer = new PrintWriter(resultsFile);
         // Run ner annotation pipeline on every sentence in dataset
@@ -394,8 +398,8 @@ public class NERBenchmarkSlowITest {
                 String predictStr = predict.get(NamedEntityTagAnnotation.class);
                 String predictPrefix = convert(predictStr);
 
-                assertEquals("Gold and Predict words don't match!\n", gold.get(TextAnnotation.class),
-                        predict.get(TextAnnotation.class));
+                assertEquals(gold.get(TextAnnotation.class),
+                        predict.get(TextAnnotation.class), "Gold and Predict words don't match!\n");
                 writer.println(gold.get(TextAnnotation.class) + "\t" + "_" + "\t"
                         + goldPrefix + "\t"
                         + predictPrefix);
@@ -420,16 +424,16 @@ public class NERBenchmarkSlowITest {
 //            Double miscF1 = parsedF1.get("MISC");
 //            Double orgF1 = parsedF1.get("ORG");
 //            Double perF1 = parsedF1.get("PER");
-//            assertEquals(String.format("CoNLL03 Total Dev F1 should be %.2f but was %.2f",
-//                    CONLL03_DEV_TOTAL_F1, totalF1), CONLL03_DEV_TOTAL_F1, totalF1, 1e-2);
-//            assertEquals(String.format("CoNLL03 LOC Dev F1 should be %.2f but was %.2f",
-//                    CONLL03_DEV_LOC_F1, locF1), CONLL03_DEV_LOC_F1, locF1, 1e-2);
-//            assertEquals(String.format("CoNLL03 MISC Dev F1 should be %.2f but was %.2f",
-//                    CONLL03_DEV_MISC_F1, miscF1), CONLL03_DEV_MISC_F1, miscF1, 1e-2);
-//            assertEquals(String.format("CoNLL03 ORG Dev F1 should be %.2f but was %.2f",
-//                    CONLL03_DEV_ORG_F1, orgF1), CONLL03_DEV_ORG_F1, orgF1, 1e-2);
-//            assertEquals(String.format("CoNLL03 PER Dev F1 should be %.2f but was %.2f",
-//                    CONLL03_DEV_PER_F1, perF1), CONLL03_DEV_PER_F1, perF1, 1e-2);
+//            assertEquals(CONLL03_DEV_TOTAL_F1, totalF1, 1e-2, String.format("CoNLL03 Total Dev F1 should be %.2f but was %.2f",
+//                    CONLL03_DEV_TOTAL_F1, totalF1));
+//            assertEquals(CONLL03_DEV_LOC_F1, locF1, 1e-2, String.format("CoNLL03 LOC Dev F1 should be %.2f but was %.2f",
+//                    CONLL03_DEV_LOC_F1, locF1));
+//            assertEquals(CONLL03_DEV_MISC_F1, miscF1, 1e-2, String.format("CoNLL03 MISC Dev F1 should be %.2f but was %.2f",
+//                    CONLL03_DEV_MISC_F1, miscF1));
+//            assertEquals(CONLL03_DEV_ORG_F1, orgF1, 1e-2, String.format("CoNLL03 ORG Dev F1 should be %.2f but was %.2f",
+//                    CONLL03_DEV_ORG_F1, orgF1));
+//            assertEquals(CONLL03_DEV_PER_F1, perF1, 1e-2, String.format("CoNLL03 PER Dev F1 should be %.2f but was %.2f",
+//                    CONLL03_DEV_PER_F1, perF1));
         }catch(Exception e){
             log.log(e);
         }
@@ -445,16 +449,16 @@ public class NERBenchmarkSlowITest {
 //            Double miscF1 = parsedF1.get("MISC");
 //            Double orgF1 = parsedF1.get("ORG");
 //            Double perF1 = parsedF1.get("PER");
-//            assertEquals(String.format("CoNLL03 Total Test F1 should be %.2f but was %.2f",
-//                    CONLL03_TEST_TOTAL_F1, totalF1), CONLL03_TEST_TOTAL_F1, totalF1, 1e-2);
-//            assertEquals(String.format("CoNLL03 LOC Test F1 should be %.2f but was %.2f",
-//                    CONLL03_TEST_LOC_F1, locF1), CONLL03_TEST_LOC_F1, locF1, 1e-2);
-//            assertEquals(String.format("CoNLL03 MISC Test F1 should be %.2f but was %.2f",
-//                    CONLL03_TEST_MISC_F1, miscF1), CONLL03_TEST_MISC_F1, miscF1, 1e-2);
-//            assertEquals(String.format("CoNLL03 ORG Test F1 should be %.2f but was %.2f",
-//                    CONLL03_TEST_ORG_F1, orgF1), CONLL03_TEST_ORG_F1, orgF1, 1e-2);
-//            assertEquals(String.format("CoNLL03 PER Test F1 should be %.2f but was %.2f",
-//                    CONLL03_TEST_PER_F1, perF1), CONLL03_TEST_PER_F1, perF1, 1e-2);
+//            assertEquals(CONLL03_TEST_TOTAL_F1, totalF1, 1e-2, String.format("CoNLL03 Total Test F1 should be %.2f but was %.2f",
+//                    CONLL03_TEST_TOTAL_F1, totalF1));
+//            assertEquals(CONLL03_TEST_LOC_F1, locF1, 1e-2, String.format("CoNLL03 LOC Test F1 should be %.2f but was %.2f",
+//                    CONLL03_TEST_LOC_F1, locF1));
+//            assertEquals(CONLL03_TEST_MISC_F1, miscF1, 1e-2, String.format("CoNLL03 MISC Test F1 should be %.2f but was %.2f",
+//                    CONLL03_TEST_MISC_F1, miscF1));
+//            assertEquals(CONLL03_TEST_ORG_F1, orgF1, 1e-2, String.format("CoNLL03 ORG Test F1 should be %.2f but was %.2f",
+//                    CONLL03_TEST_ORG_F1, orgF1));
+//            assertEquals(CONLL03_TEST_PER_F1, perF1, 1e-2, String.format("CoNLL03 PER Test F1 should be %.2f but was %.2f",
+//                    CONLL03_TEST_PER_F1, perF1));
         }catch(Exception e){
             log.log(e);
         }
@@ -467,18 +471,14 @@ public class NERBenchmarkSlowITest {
       Double locF1 = parsedF1.get("LOC");
       Double orgF1 = parsedF1.get("ORG");
       Double perF1 = parsedF1.get("PER");
-      assertEquals(String.format("Onto Total Test F1 should be %.2f but was %.2f",
-                                 ONTO_DEV_TOTAL_F1, totalF1),
-                   ONTO_DEV_TOTAL_F1, totalF1, 1.0);
-      assertEquals(String.format("Onto LOC Test F1 should be %.2f but was %.2f",
-                                 ONTO_DEV_LOC_F1, locF1),
-                   ONTO_DEV_LOC_F1, locF1, 1.0);
-      assertEquals(String.format("Onto ORG Test F1 should be %.2f but was %.2f",
-                                 ONTO_DEV_ORG_F1, orgF1),
-                   ONTO_DEV_ORG_F1, orgF1, 1.0);
-      assertEquals(String.format("Onto PER Test F1 should be %.2f but was %.2f",
-                                 ONTO_DEV_PER_F1, perF1),
-                   ONTO_DEV_PER_F1, perF1, 1.0);
+      assertEquals(ONTO_DEV_TOTAL_F1, totalF1, 1.0, String.format("Onto Total Test F1 should be %.2f but was %.2f",
+                                 ONTO_DEV_TOTAL_F1, totalF1));
+      assertEquals(ONTO_DEV_LOC_F1, locF1, 1.0, String.format("Onto LOC Test F1 should be %.2f but was %.2f",
+                                 ONTO_DEV_LOC_F1, locF1));
+      assertEquals(ONTO_DEV_ORG_F1, orgF1, 1.0, String.format("Onto ORG Test F1 should be %.2f but was %.2f",
+                                 ONTO_DEV_ORG_F1, orgF1));
+      assertEquals(ONTO_DEV_PER_F1, perF1, 1.0, String.format("Onto PER Test F1 should be %.2f but was %.2f",
+                                 ONTO_DEV_PER_F1, perF1));
     }
 
     @Test
@@ -488,18 +488,14 @@ public class NERBenchmarkSlowITest {
       Double locF1 = parsedF1.get("LOC");
       Double orgF1 = parsedF1.get("ORG");
       Double perF1 = parsedF1.get("PER");
-      assertEquals(String.format("Onto Total Test F1 should be %.2f but was %.2f",
-                                 ONTO_TEST_TOTAL_F1, totalF1),
-                   ONTO_TEST_TOTAL_F1, totalF1, 1.0);
-      assertEquals(String.format("Onto LOC Test F1 should be %.2f but was %.2f",
-                                 ONTO_TEST_LOC_F1, locF1),
-                   ONTO_TEST_LOC_F1, locF1, 1.0);
-      assertEquals(String.format("Onto ORG Test F1 should be %.2f but was %.2f",
-                                 ONTO_TEST_ORG_F1, orgF1),
-                   ONTO_TEST_ORG_F1, orgF1, 1.0);
-      assertEquals(String.format("Onto PER Test F1 should be %.2f but was %.2f",
-                                 ONTO_TEST_PER_F1, perF1),
-                   ONTO_TEST_PER_F1, perF1, 1.0);
+      assertEquals(ONTO_TEST_TOTAL_F1, totalF1, 1.0, String.format("Onto Total Test F1 should be %.2f but was %.2f",
+                                 ONTO_TEST_TOTAL_F1, totalF1));
+      assertEquals(ONTO_TEST_LOC_F1, locF1, 1.0, String.format("Onto LOC Test F1 should be %.2f but was %.2f",
+                                 ONTO_TEST_LOC_F1, locF1));
+      assertEquals(ONTO_TEST_ORG_F1, orgF1, 1.0, String.format("Onto ORG Test F1 should be %.2f but was %.2f",
+                                 ONTO_TEST_ORG_F1, orgF1));
+      assertEquals(ONTO_TEST_PER_F1, perF1, 1.0, String.format("Onto PER Test F1 should be %.2f but was %.2f",
+                                 ONTO_TEST_PER_F1, perF1));
     }
 
 }
