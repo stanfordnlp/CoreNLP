@@ -5,10 +5,12 @@ import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 
-import static org.junit.Assert.*;
-import org.junit.*;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 public class MetaClassTest {
 
@@ -167,7 +169,7 @@ public class MetaClassTest {
     try{
       MetaClass.create(CLASS+"$SomethingWrapper").createInstance("hello");
     } catch(MetaClass.ClassCreationException e){
-      assertTrue("Should not instantiate Super with String", true);
+      assertTrue(true, "Should not instantiate Super with String");
     }
 
     //--Argument Length
@@ -208,38 +210,38 @@ public class MetaClassTest {
     //--Implementing Class
     try{
       Object o = MetaClass.create(CLASS+"$SomethingWrapper").createInstance(new Something());
-      assertTrue("Returned class should be a SomethingWrapper", o instanceof SomethingWrapper );
+      assertTrue(o instanceof SomethingWrapper, "Returned class should be a SomethingWrapper");
       assertEquals(((SomethingWrapper) o).display(), "something");
     } catch(MetaClass.ClassCreationException e){
       e.printStackTrace();
-      assertFalse("Should not exception on this call", true);
+      assertFalse(true, "Should not exception on this call");
     }
     //--Implementing super class
     try{
       Object o = MetaClass.create(CLASS+"$SomethingWrapper").createInstance(new SInstSomething());
-      assertTrue("Returned class should be a SomethingWrapper", o instanceof SomethingWrapper );
+      assertTrue(o instanceof SomethingWrapper, "Returned class should be a SomethingWrapper");
       assertEquals(((SomethingWrapper) o).displayS(), "Ssomething");
     } catch(MetaClass.ClassCreationException e){
       e.printStackTrace();
-      assertFalse("Should not exception on this call", true);
+      assertFalse(true, "Should not exception on this call");
     }
     //--Implementing abstract classes
     try{
       Object o = MetaClass.create(CLASS+"$SomethingWrapper").createInstance(new AInstSomething());
-      assertTrue("Returned class should be a SomethingWrapper", o instanceof SomethingWrapper );
+      assertTrue(o instanceof SomethingWrapper, "Returned class should be a SomethingWrapper");
       assertEquals(((SomethingWrapper) o).displayA(), "Asomething");
     } catch(MetaClass.ClassCreationException e){
       e.printStackTrace();
-      assertFalse("Should not exception on this call", true);
+      assertFalse(true, "Should not exception on this call");
     }
     //--Implementing interfaces
     try{
       Object o = MetaClass.create(CLASS+"$SomethingWrapper").createInstance(new IInstSomething());
-      assertTrue("Returned class should be a SomethingWrapper", o instanceof SomethingWrapper );
+      assertTrue(o instanceof SomethingWrapper, "Returned class should be a SomethingWrapper");
       assertEquals(((SomethingWrapper) o).displayI(), "Isomething");
     } catch(MetaClass.ClassCreationException e){
       e.printStackTrace();
-      assertFalse("Should not exception on this call", true);
+      assertFalse(true, "Should not exception on this call");
     }
   }
 
@@ -361,7 +363,7 @@ public class MetaClassTest {
     try{
       MetaClass.create(CLASS+"$Primitive").createInstance(7L);
     } catch(MetaClass.ClassCreationException e){
-      assertTrue("Should not be able to case Long int Primitive()", true);
+      assertTrue(true, "Should not be able to case Long int Primitive()");
     }
   }
 
@@ -400,12 +402,12 @@ public class MetaClassTest {
   }
 
   @Test
-  public void testCastStringArray() throws IOException {
+  public void testCastStringArray(@TempDir Path tempDir) throws IOException {
     String[] strings1 = MetaClass.cast("[a,b,c]", String[].class);
     assertArrayEquals(new String[]{"a", "b", "c"}, strings1);
 
-    String string1 = Files.createTempFile("TestCastString", "tmp").toString();
-    String string2 = Files.createTempFile("TestCastString", "tmp").toString();
+    String string1 = Files.createTempFile(tempDir, "TestCastString", "tmp").toString();
+    String string2 = Files.createTempFile(tempDir, "TestCastString", "tmp").toString();
     String[] strings2 = MetaClass.cast("['" + string1 + "','" + string2 + "']", String[].class);
     assertArrayEquals(new String[]{string1, string2}, strings2);
 

@@ -2,14 +2,16 @@ package edu.stanford.nlp.classify;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Iterator;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
-import static org.junit.Assert.fail;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import edu.stanford.nlp.ling.RVFDatum;
 import edu.stanford.nlp.stats.Counters;
@@ -41,22 +43,20 @@ public class RVFDatasetTest {
   }
 
   @Test
-  public void testSVMLightIntegerFormat() throws IOException {
+  public void testSVMLightIntegerFormat(@TempDir Path tempDir) throws IOException {
     RVFDataset<Boolean, Integer> dataset = new RVFDataset<>();
     dataset.add(newRVFDatum(true, 1, 2, 1, 0));
     dataset.add(newRVFDatum(false, 2, 2, 0, 0));
     dataset.add(newRVFDatum(true, 0, 1, 2, 2));
 
-    File tempFile = File.createTempFile("testSVMLightIntegerFormat", ".svm");
+    File tempFile = tempDir.resolve("testSVMLightIntegerFormat.svm").toFile();
     dataset.writeSVMLightFormat(tempFile);
 
-    RVFDataset<Boolean, Integer> newDataset = new RVFDataset<>();
-    try {
-      newDataset.readSVMLightFormat(tempFile);
-      fail("expected failure with empty indexes");
-    } catch (RuntimeException ignored) {}
+    // reading fails with empty indexes
+    RVFDataset<Boolean, Integer> emptyIndexDataset = new RVFDataset<>();
+    assertThrows(RuntimeException.class, () -> emptyIndexDataset.readSVMLightFormat(tempFile));
 
-    newDataset = new RVFDataset<>(
+    RVFDataset<Boolean, Integer> newDataset = new RVFDataset<>(
             dataset.size(), dataset.featureIndex(), dataset.labelIndex());
     newDataset.readSVMLightFormat(tempFile);
     assertEquals(CollectionUtils.toList(dataset), CollectionUtils.toList(newDataset));
