@@ -81,67 +81,71 @@ public class HeidelTimeAnnotator implements Annotator {
     //--Create Input File
     //(create file)
     File inputFile = File.createTempFile("heideltime", ".input");
-    //(write to file)
-    PrintWriter inputWriter = new PrintWriter(inputFile);
-    inputWriter.println(document.get(CoreAnnotations.TextAnnotation.class));
-    inputWriter.close();
-
-    //--Get Date
-    //(error checks)
-    if(!document.containsKey(CoreAnnotations.CalendarAnnotation.class) && !document.containsKey(CoreAnnotations.DocDateAnnotation.class)){
-      throw new IllegalArgumentException("CoreMap must have either a Calendar or DocDate annotation"); //not strictly necessary, technically...
-    }
-    //(variables)
-    Calendar dateCalendar = document.get(CoreAnnotations.CalendarAnnotation.class);
-    String pubDate = null;
-    if (dateCalendar != null) {
-      //(case: calendar annotation)
-      pubDate = String.format("%TF", dateCalendar);
-    } else {
-      //(case: docdateannotation)
-      String s = document.get(CoreAnnotations.DocDateAnnotation.class);
-      if (s != null) {
-        pubDate = s;
-      }
-    }
-
-    //--Build Command
-    ArrayList<String> args = new ArrayList<>();
-    args.add("java");
-    args.add("-jar"); args.add(this.heideltimePath.getPath() + "/heideltime.jar");
-    args.add("-c"); args.add(this.heideltimePath.getPath()+"/config.props");
-    args.add("-l"); args.add(this.language);
-    args.add("-t"); args.add("NEWS");
-    if(pubDate != null){
-      args.add("-dct"); args.add(pubDate);
-    }
-    args.add(inputFile.getPath());
-    // run HeidelTime on the input file
-    ProcessBuilder process = new ProcessBuilder(args);
-
-    StringWriter outputWriter = new StringWriter();
-    SystemUtils.run(process, outputWriter, null);
-    String output = outputWriter.getBuffer().toString();
-    Pattern docClose = Pattern.compile("</DOC>.*", Pattern.DOTALL);
-    output = docClose.matcher(output).replaceAll("</DOC>").replaceAll("<!DOCTYPE TimeML SYSTEM \"TimeML.dtd\">",""); //TODO TimeML.dtd? FileNotFoundException if we leave it in
-    Pattern badNestedTimex = Pattern.compile(Pattern.quote("<T</TIMEX3>IMEX3"));
-    output = badNestedTimex.matcher(output).replaceAll("</TIMEX3><TIMEX3");
-    Pattern badNestedTimex2 = Pattern.compile(Pattern.quote("<TI</TIMEX3>MEX3"));
-    output = badNestedTimex2.matcher(output).replaceAll("</TIMEX3><TIMEX3");
-    //output = output.replaceAll("\\n\\n<TimeML>\\n\\n","<TimeML>");
-    // These tags are needed for the xml to operate
-    //output = output.replaceAll("<TimeML>", "");
-    //output = output.replaceAll("</TimeML>", "");
-
-    // parse the HeidelTime output
     Element outputXML;
     try {
-      outputXML = XMLUtils.parseElement(output);
-    } catch (Exception ex) {
-      throw new RuntimeException(String.format("error:\n%s\ninput:\n%s\noutput:\n%s",
-              ex, IOUtils.slurpFile(inputFile), output), ex);
+      //(write to file)
+      PrintWriter inputWriter = new PrintWriter(inputFile);
+      inputWriter.println(document.get(CoreAnnotations.TextAnnotation.class));
+      inputWriter.close();
+
+      //--Get Date
+      //(error checks)
+      if(!document.containsKey(CoreAnnotations.CalendarAnnotation.class) && !document.containsKey(CoreAnnotations.DocDateAnnotation.class)){
+        throw new IllegalArgumentException("CoreMap must have either a Calendar or DocDate annotation"); //not strictly necessary, technically...
+      }
+      //(variables)
+      Calendar dateCalendar = document.get(CoreAnnotations.CalendarAnnotation.class);
+      String pubDate = null;
+      if (dateCalendar != null) {
+        //(case: calendar annotation)
+        pubDate = String.format("%TF", dateCalendar);
+      } else {
+        //(case: docdateannotation)
+        String s = document.get(CoreAnnotations.DocDateAnnotation.class);
+        if (s != null) {
+          pubDate = s;
+        }
+      }
+
+      //--Build Command
+      ArrayList<String> args = new ArrayList<>();
+      args.add("java");
+      args.add("-jar"); args.add(this.heideltimePath.getPath() + "/heideltime.jar");
+      args.add("-c"); args.add(this.heideltimePath.getPath()+"/config.props");
+      args.add("-l"); args.add(this.language);
+      args.add("-t"); args.add("NEWS");
+      if(pubDate != null){
+        args.add("-dct"); args.add(pubDate);
+      }
+      args.add(inputFile.getPath());
+      // run HeidelTime on the input file
+      ProcessBuilder process = new ProcessBuilder(args);
+
+      StringWriter outputWriter = new StringWriter();
+      SystemUtils.run(process, outputWriter, null);
+      String output = outputWriter.getBuffer().toString();
+      Pattern docClose = Pattern.compile("</DOC>.*", Pattern.DOTALL);
+      output = docClose.matcher(output).replaceAll("</DOC>").replaceAll("<!DOCTYPE TimeML SYSTEM \"TimeML.dtd\">",""); //TODO TimeML.dtd? FileNotFoundException if we leave it in
+      Pattern badNestedTimex = Pattern.compile(Pattern.quote("<T</TIMEX3>IMEX3"));
+      output = badNestedTimex.matcher(output).replaceAll("</TIMEX3><TIMEX3");
+      Pattern badNestedTimex2 = Pattern.compile(Pattern.quote("<TI</TIMEX3>MEX3"));
+      output = badNestedTimex2.matcher(output).replaceAll("</TIMEX3><TIMEX3");
+      //output = output.replaceAll("\\n\\n<TimeML>\\n\\n","<TimeML>");
+      // These tags are needed for the xml to operate
+      //output = output.replaceAll("<TimeML>", "");
+      //output = output.replaceAll("</TimeML>", "");
+
+      // parse the HeidelTime output
+      try {
+        outputXML = XMLUtils.parseElement(output);
+      } catch (Exception ex) {
+        throw new RuntimeException(String.format("error:\n%s\ninput:\n%s\noutput:\n%s",
+                ex, IOUtils.slurpFile(inputFile), output), ex);
+      }
+    } finally {
+      // the input file is only needed while HeidelTime runs and its output is checked
+      inputFile.delete();
     }
-    inputFile.delete();
 
     // get Timex annotations
     List<CoreMap> timexAnns = toTimexCoreMaps(outputXML, document);

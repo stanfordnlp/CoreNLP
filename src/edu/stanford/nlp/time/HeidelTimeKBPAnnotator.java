@@ -81,11 +81,12 @@ public class HeidelTimeKBPAnnotator implements Annotator {
     this.put("*NL*", "\n");
   }};
   public void annotate(CoreMap document) throws IOException {
+    File inputFile = null;
     try {
 
       //--Create Input File
       //(create file)
-      File inputFile = File.createTempFile("heideltime", ".input");
+      inputFile = File.createTempFile("heideltime", ".input");
       //(write to file)
       PrintWriter inputWriter = new PrintWriter(inputFile);
       prepareHeidelTimeInput(inputWriter, document);
@@ -119,6 +120,10 @@ public class HeidelTimeKBPAnnotator implements Annotator {
       e.printStackTrace(System.err);
       System.err.println("error running HeidelTime on this doc: "+document.get(CoreAnnotations.DocIDAnnotation.class));
 //      throw e;
+    } finally {
+      if (inputFile != null) {
+        inputFile.delete();
+      }
     }
   }
 
