@@ -1,13 +1,13 @@
 package edu.stanford.nlp.ie.crf;
 
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.File;
 import java.util.List;
 import java.util.Scanner;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import edu.stanford.nlp.io.IOUtils;
 import edu.stanford.nlp.util.PropertiesUtils;
@@ -21,9 +21,7 @@ public class TrainCRFClassifierSlowITest {
 
 
   @Test
-  public void testGermanCRFClassifierTraining() throws Exception {
-    Path tempdir = Files.createTempDirectory("ner");
-    tempdir.toFile().deleteOnExit();
+  public void testGermanCRFClassifierTraining(@TempDir Path tempdir) throws Exception {
     log.info("Temp directory: " + tempdir);
 
     StanfordRedwoodConfiguration.apply(PropertiesUtils.asProperties(
@@ -41,11 +39,11 @@ public class TrainCRFClassifierSlowITest {
     // ignore word "Totals"
     scanner.next();
     double p = scanner.nextDouble();
-    Assert.assertEquals("Precision outside target range", 0.8628, p, 0.002);
+    Assertions.assertEquals(0.8628, p, 0.002, "Precision outside target range");
     double r = scanner.nextDouble();
-    Assert.assertEquals("Recall outside target range", 0.7406, r, 0.005);
+    Assertions.assertEquals(0.7406, r, 0.005, "Recall outside target range");
     double f1 = scanner.nextDouble();
-    Assert.assertEquals("F1 outside target range", 0.7969, f1, 0.002);
+    Assertions.assertEquals(0.7969, f1, 0.002, "F1 outside target range");
   }
 
   // Previous results (Totals on CoNLL 2003 testa)
