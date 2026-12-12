@@ -211,7 +211,8 @@
     printed to the console with their stack traces.  How much else is
     printed depends on ${test.details}.
     The tests' own stdout and stderr go to @{outputprefix}stdout.txt
-    and @{outputprefix}stderr.txt
+    and @{outputprefix}stderr.txt, and a copy of the ConsoleLauncher's
+    report goes to @{outputprefix}console.txt
     If any test fails, @{failureproperty} is set, and the build stops
     if haltonfailure is true.
   -->
@@ -242,6 +243,9 @@
         <arg value="--redirect-stdout=@{outputprefix}stdout.txt"/>
         <arg value="--redirect-stderr=@{outputprefix}stderr.txt"/>
         <arg line="@{selectors}"/>
+        <!-- The ConsoleLauncher's own report goes to the log as usual,
+             and also to @{outputprefix}console.txt -->
+        <redirector output="@{outputprefix}console.txt" alwayslog="true"/>
       </java>
       <condition property="@{failureproperty}">
         <not><equals arg1="${junit-console.result}" arg2="0"/></not>
