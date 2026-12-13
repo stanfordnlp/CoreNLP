@@ -139,6 +139,11 @@ public class CorefSystem {
       }
     }).run(docMaker);
 
+    // the scorer reads the output files, so everything must be written to them first
+    writerGold.close();
+    writerBeforeCoref.close();
+    writerAfterCoref.close();
+
     String summary = CorefScorer.getEvalSummary(CorefProperties.getScorerPath(props),
         goldOutput, beforeCorefOutput);
 
@@ -153,10 +158,6 @@ public class CorefSystem {
     CorefScorer.printScoreSummary(summary, logger, false);
     CorefScorer.printScoreSummary(summary, logger, true);
     CorefScorer.printFinalConllScore(summary, logger);
-
-    writerGold.close();
-    writerBeforeCoref.close();
-    writerAfterCoref.close();
   }
 
   public static void main(String[] args) throws Exception {
