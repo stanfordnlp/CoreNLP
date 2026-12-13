@@ -36,7 +36,16 @@ public class CorefScorer {
     StringOutputStream outSos = new StringOutputStream();
     PrintWriter out = new PrintWriter(outSos);
     PrintWriter err = new PrintWriter(errSos);
-    SystemUtils.run(process, out, err);
+    try {
+      SystemUtils.run(process, out, err);
+    } catch (SystemUtils.ProcessException e) {
+      // the scorer explains its errors, such as a file it cannot open, on stderr
+      err.close();
+      SystemUtils.ProcessException withStderr =
+        new SystemUtils.ProcessException(e.getMessage() + ", stderr:\n" + errSos.toString().trim());
+      withStderr.initCause(e);
+      throw withStderr;
+    }
     out.close();
     err.close();
     String summary = outSos.toString();
