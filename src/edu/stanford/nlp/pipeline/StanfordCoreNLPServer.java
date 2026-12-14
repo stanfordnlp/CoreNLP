@@ -85,6 +85,8 @@ public class StanfordCoreNLPServer implements Runnable {
   protected static String preloadedAnnotators = null;
   @ArgumentParser.Option(name="serverProperties", gloss="Default properties file for server's StanfordCoreNLP instance")
   protected static String serverPropertiesPath = null;
+  @ArgumentParser.Option(name="corsOrigins", gloss="Comma separated web origins, such as https://myapp.example, whose pages may read this server's responses from a browser.  * allows any origin.  By default no other origin may")
+  protected static String corsOrigins = null;
   @ArgumentParser.Option(name="maxCharLength", gloss="Max length string that will be processed (non-positive means no limit)")
   protected static int maxCharLength = 100000;
   @ArgumentParser.Option(name="blockList", gloss="A file containing subnets that should be forbidden from accessing the server. Each line is a subnet. They are specified as an IPv4 address followed by a slash followed by how many leading bits to maintain as the subnet mask. E.g., '54.240.225.0/24'.")
@@ -826,13 +828,55 @@ public class StanfordCoreNLPServer implements Runnable {
     httpExchange.close();
   }
 
+  /**
+   * Returns the value for the {@code Access-Control-Allow-Origin} header of a response to a
+   * request from {@code origin}, or null if that origin may not read the response.
+   *
+   * @param origin The request's {@code Origin} header, or null if it had none
+   * @param allowedOrigins The {@code -corsOrigins} setting: comma separated origins, where {@code *} means any origin
+   * @return {@code *} if any origin is allowed, {@code origin} if it is listed, and null otherwise
+   */
+  static String allowedCorsOrigin(String origin, String allowedOrigins) {
+    if (allowedOrigins == null) {
+      return null;
+    }
+    for (String allowed : allowedOrigins.split("[,\\s]+")) {
+      // origins never end in a slash, but a URL copied from a browser might
+      while (allowed.endsWith("/")) {
+        allowed = allowed.substring(0, allowed.length() - 1);
+      }
+      if (allowed.equals("*")) {
+        return "*";
+      }
+      if (origin != null && !allowed.isEmpty() && allowed.equalsIgnoreCase(origin)) {
+        return origin;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Adds CORS headers to the response if the request's origin is allowed by {@code -corsOrigins}.
+   *<br>
+   * A browser only lets a web page read a response from a server on another origin if these
+   * headers allow it.  By default no other origin is allowed, so that an arbitrary web page
+   * cannot read the responses of a server it reaches through a visitor's browser, such as a
+   * server on the visitor's own machine.  Clients which are not browsers, such as Stanza,
+   * {@code curl}, or the Java client, do not look at these headers at all.
+   */
   private static void setHttpExchangeResponseHeaders(HttpExchange httpExchange) {
-    // Set common response headers
-    httpExchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
-    httpExchange.getResponseHeaders().add("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
-    httpExchange.getResponseHeaders().add("Access-Control-Allow-Headers", "*");
-    httpExchange.getResponseHeaders().add("Access-Control-Allow-Credentials", "true");
-    httpExchange.getResponseHeaders().add("Access-Control-Allow-Credentials-Header", "*");
+    String allowed = allowedCorsOrigin(httpExchange.getRequestHeaders().getFirst("Origin"), corsOrigins);
+    if (allowed == null) {
+      return;
+    }
+    Headers headers = httpExchange.getResponseHeaders();
+    headers.add("Access-Control-Allow-Origin", allowed);
+    if (!allowed.equals("*")) {
+      // the header depends on the request's origin, so caches must not share it between origins
+      headers.add("Vary", "Origin");
+    }
+    headers.add("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
+    headers.add("Access-Control-Allow-Headers", "*");
   }
 
 

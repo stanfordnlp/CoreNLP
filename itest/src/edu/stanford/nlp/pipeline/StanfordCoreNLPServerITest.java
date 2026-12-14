@@ -5,6 +5,10 @@ import java.io.File;
 import java.io.InputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.net.URL;
 import java.net.URLConnection;
 import java.net.URLEncoder;
@@ -327,6 +331,46 @@ public class StanfordCoreNLPServerITest {
         customServer.getServer().ifPresent(s -> s.stop(0));
       }
       StanfordCoreNLPServer.serverPropertiesPath = oldPropertiesPath;
+      StanfordCoreNLPServer.preloadedAnnotators = oldPreload;
+    }
+  }
+
+  /** POST as a browser page on {@code origin} would, and return the response's Access-Control-Allow-Origin header */
+  private static String corsHeaderFor(int serverPort, String origin) throws IOException, InterruptedException {
+    URI uri = URI.create("http://localhost:" + serverPort + "/?" + propsQuery("annotators", "tokenize,ssplit"));
+    HttpRequest request = HttpRequest.newBuilder(uri)
+      .header("Content-Type", "text/plain; charset=utf-8")
+      .header("Origin", origin)
+      .POST(HttpRequest.BodyPublishers.ofString("The dog ate a fish"))
+      .build();
+    HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+    Assert.assertEquals(HttpURLConnection.HTTP_OK, response.statusCode());
+    return response.headers().firstValue("Access-Control-Allow-Origin").orElse(null);
+  }
+
+  /**
+   * By default, no web page from another origin may read the server's responses.
+   * With -corsOrigins, only the listed origins may.
+   */
+  @Test
+  public void testCorsOrigins() throws IOException, InterruptedException {
+    String oldCorsOrigins = StanfordCoreNLPServer.corsOrigins;
+    String oldPreload = StanfordCoreNLPServer.preloadedAnnotators;
+    StanfordCoreNLPServer corsServer = null;
+    try {
+      Assert.assertNull(corsHeaderFor(port, "https://evil.example"));
+
+      String[] args = { "-port", "0", "-preload", "tokenize,ssplit", "-corsOrigins", "https://myapp.example" };
+      corsServer = StanfordCoreNLPServer.launchServer(args);
+      int corsPort = corsServer.getServer().get().getAddress().getPort();
+      Assert.assertEquals("https://myapp.example", corsHeaderFor(corsPort, "https://myapp.example"));
+      Assert.assertNull(corsHeaderFor(corsPort, "https://evil.example"));
+    } finally {
+      if (corsServer != null) {
+        corsServer.getServer().ifPresent(s -> s.stop(0));
+      }
+      // launchServer fills these static options, so put them back afterwards for the shared server
+      StanfordCoreNLPServer.corsOrigins = oldCorsOrigins;
       StanfordCoreNLPServer.preloadedAnnotators = oldPreload;
     }
   }
