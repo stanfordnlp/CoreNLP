@@ -566,6 +566,57 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
   /**
+   * Returns true if a client may not set {@code key} to {@code value} because it
+   * configures the Charniak parser.
+   *<br>
+   * With {@code parse.type=charniak}, the parse annotator runs {@code parse.model} as a program,
+   * with {@code parse.executable} as its working directory, and gives it a file of the request
+   * text.  A client which could choose those settings could run any program on the server,
+   * such as {@code /bin/sh} with a command in the text.  So only the server may configure
+   * Charniak: a client may not select it with {@code parse.type}, may not set
+   * {@code parse.executable}, and may not change {@code parse.model} for a request which runs Charniak.
+   *<br>
+   * {@code parse.type=stanford} is always accepted.  On a server configured for Charniak,
+   * a client can send it, along with a {@code parse.model} of its choosing, to use the
+   * Stanford parser for that request instead.
+   *
+   * @param key A property name sent by the client
+   * @param value Its value
+   * @param requestUsesCharniak Whether this request runs the Charniak parser; see {@link #requestUsesCharniak}
+   */
+  private static boolean isServerOnlyParserSetting(String key, String value, boolean requestUsesCharniak) {
+    switch (key) {
+      case "parse.type":
+        return !value.trim().equalsIgnoreCase("stanford");
+      case "parse.executable":
+        return true;
+      case "parse.model":
+        return requestUsesCharniak;
+      default:
+        return false;
+    }
+  }
+
+  /**
+   * Returns true if this request will run the Charniak parser: the request asks for
+   * {@code parse.type=charniak}, or it does not set {@code parse.type} and the server is
+   * configured for Charniak.  With {@code resetDefault=true} the server's own settings are
+   * dropped, so only the request counts.  As when the properties are merged,
+   * {@code properties=} takes precedence over plain URL parameters.
+   */
+  private boolean requestUsesCharniak(Map<String, String> urlParams, Map<String, String> urlProperties) {
+    boolean resetDefault = urlParams.getOrDefault("resetDefault", "false").equalsIgnoreCase("true");
+    String parseType = urlProperties.get("parse.type");
+    if (parseType == null) {
+      parseType = urlParams.get("parse.type");
+    }
+    if (parseType == null && !resetDefault) {
+      parseType = defaultProps.getProperty("parse.type");
+    }
+    return parseType != null && parseType.trim().equalsIgnoreCase("charniak");
+  }
+
+  /**
    * Rejects client-supplied properties which point at a remote resource or name a Java class.
    *<br>
    * Many annotators take a model or dictionary path from their properties, and the loaders
@@ -580,18 +631,27 @@ public class StanfordCoreNLPServer implements Runnable {
    * classes are configured by whoever runs the server, for example with {@code -serverProperties}.
    * Clients can then use a custom annotator by listing its name in {@code annotators}.
    *<br>
+   * The Charniak parser settings run a program on the server, so they are also left to whoever
+   * runs the server.  See {@link #isServerOnlyParserSetting}.
+   *<br>
    * A value identical to the one the server was started with is always accepted,
    * so clients which resend the server's own settings still work.
    *
    * @param clientProps Properties as sent by the client, before they are merged with the server defaults
-   * @throws RejectedPropertyException if any value names a remote resource or a class
+   * @param requestUsesCharniak Whether this request runs the Charniak parser
+   * @throws RejectedPropertyException if any value names a remote resource or a class, or configures the Charniak parser
    */
-  private void checkClientProperties(Map<String, String> clientProps) throws RejectedPropertyException {
+  private void checkClientProperties(Map<String, String> clientProps, boolean requestUsesCharniak) throws RejectedPropertyException {
     for (Map.Entry<String, String> entry : clientProps.entrySet()) {
       String key = entry.getKey();
       String value = entry.getValue();
       if (value == null || FREE_TEXT_PARAMS.contains(key) || value.equals(defaultProps.getProperty(key))) {
         continue;
+      }
+      if (isServerOnlyParserSetting(key, value, requestUsesCharniak)) {
+        throw new RejectedPropertyException("The server does not accept Charniak parser settings in request properties: " +
+                                            key + "=" + value +
+                                            "  The Charniak parser runs a program, so it must be configured in the server's own properties, such as with -serverProperties");
       }
       if (namesRemoteResource(value, CHECK_UNC_PATHS)) {
         throw new RejectedPropertyException("The server does not accept URLs or network paths in request properties: " +
@@ -618,7 +678,7 @@ public class StanfordCoreNLPServer implements Runnable {
    * @return A {@link Properties} object corresponding to a combination of default and passed properties.
    *
    * @throws UnsupportedEncodingException Thrown if we could not decode the key/value pairs with UTF-8.
-   * @throws RejectedPropertyException Thrown if a property value names a URL, network path, or class
+   * @throws RejectedPropertyException Thrown if a property value names a URL, network path, or class, or configures the Charniak parser
    */
   private Properties getProperties(HttpExchange httpExchange) throws IOException {
     Map<String, String> urlParams = getURLParams(httpExchange.getRequestURI());
@@ -652,8 +712,9 @@ public class StanfordCoreNLPServer implements Runnable {
     }
 
     // both plain URL parameters and the properties= map become pipeline properties
-    checkClientProperties(urlProperties);
-    checkClientProperties(urlParams);
+    boolean usesCharniak = requestUsesCharniak(urlParams, urlProperties);
+    checkClientProperties(urlProperties, usesCharniak);
+    checkClientProperties(urlParams, usesCharniak);
 
     // check to see if a specific language was set, use language specific properties
     String language = urlParams.getOrDefault("pipelineLanguage", urlProperties.getOrDefault("pipelineLanguage", "default"));
