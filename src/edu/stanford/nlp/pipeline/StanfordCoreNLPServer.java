@@ -31,7 +31,15 @@ import java.math.BigInteger;
 import java.net.*;
 import javax.net.ssl.*;
 import java.nio.ByteBuffer;
+import java.nio.channels.SeekableByteChannel;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.FileAttribute;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.security.*;
 import java.security.cert.CertificateException;
 import java.util.*;
@@ -216,20 +224,13 @@ public class StanfordCoreNLPServer implements Runnable {
     // this way if multiple servers running can shut them all down with different ids
     String shutdownKeyFileName;
     if (props != null && props.getProperty("server_id") != null) {
-      shutdownKeyFileName = "corenlp.shutdown." + props.getProperty("server_id");
+      shutdownKeyFileName = SHUTDOWN_KEY_FILE + "." + props.getProperty("server_id");
     } else {
-      shutdownKeyFileName = "corenlp.shutdown";
+      shutdownKeyFileName = SHUTDOWN_KEY_FILE;
     }
-    String tmpDir = System.getProperty("java.io.tmpdir");
-    File tmpFile = new File(tmpDir + File.separator + shutdownKeyFileName);
-    tmpFile.deleteOnExit();
-    if (tmpFile.exists()) {
-      if (!tmpFile.delete()) {
-        throw new IllegalStateException("Could not delete shutdown key file");
-      }
-    }
-    this.shutdownKey = new BigInteger(130, new Random()).toString(32);
-    IOUtils.writeStringToFile(shutdownKey, tmpFile.getPath(), "utf-8");
+    this.shutdownKey = new BigInteger(130, new SecureRandom()).toString(32);
+    Path keyFile = writeShutdownKey(Paths.get(System.getProperty("java.io.tmpdir")), shutdownKeyFileName, shutdownKey);
+    keyFile.toFile().deleteOnExit();
     // set status port
     if (props != null && props.containsKey("status_port")) {
       this.statusPort = Integer.parseInt(props.getProperty("status_port"));
@@ -248,6 +249,61 @@ public class StanfordCoreNLPServer implements Runnable {
           warn("Could not parse subnet: " + subnet);
         }
       }
+    }
+  }
+
+  /**
+   * The name of the shutdown key file in {@code java.io.tmpdir}.
+   * With {@code -server_id NAME}, the server uses this name followed by {@code .NAME} instead.
+   */
+  static final String SHUTDOWN_KEY_FILE = "corenlp.shutdown";
+
+  /**
+   * Writes the shutdown key to a new file {@code fileName} in {@code dir}, and returns the file's path.
+   *<br>
+   * The file is readable only by the user running the server, where the file system supports
+   * POSIX permissions.  It is created and opened in one step, and never through an existing
+   * file or symlink, so that another user sharing {@code dir} cannot redirect the write to a
+   * file of their choosing.  A file already at {@code fileName} is removed first.
+   *<br>
+   * If that is not possible, for example because another user created it in a shared
+   * {@code /tmp}, this throws rather than writing the key anywhere else, so the key is always
+   * where the documentation says it is.  The message suggests {@code -server_id}, which gives
+   * the server a different file name.
+   *
+   * @param dir The directory for the key file, normally {@code java.io.tmpdir}
+   * @param fileName The name to use, such as {@code corenlp.shutdown}
+   * @param key The shutdown key
+   * @return The path of the file holding the key, which is always {@code dir/fileName}
+   * @throws IOException if the key file could not be created
+   */
+  static Path writeShutdownKey(Path dir, String fileName, String key) throws IOException {
+    FileAttribute<?>[] ownerOnly;
+    if (Files.getFileStore(dir).supportsFileAttributeView("posix")) {
+      ownerOnly = new FileAttribute<?>[] { PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")) };
+    } else {
+      ownerOnly = new FileAttribute<?>[0];
+    }
+    byte[] contents = key.getBytes(StandardCharsets.UTF_8);
+
+    Path path = dir.resolve(fileName);
+    try {
+      // removes a symlink itself rather than its target
+      Files.deleteIfExists(path);
+      try (SeekableByteChannel channel = Files.newByteChannel(path, EnumSet.of(StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE), ownerOnly)) {
+        channel.write(ByteBuffer.wrap(contents));
+      }
+      return path;
+    } catch (IOException e) {
+      String owner = "";
+      try {
+        owner = " (owned by " + Files.getOwner(path, LinkOption.NOFOLLOW_LINKS).getName() + ")";
+      } catch (IOException | UnsupportedOperationException ownerException) {
+        // the owner is only a hint, so leave it out if it is not available
+      }
+      throw new IOException("Could not create the shutdown key file " + path + owner + ": " + e +
+                            "  Remove it, or start the server with a different -server_id NAME to use " +
+                            dir.resolve(SHUTDOWN_KEY_FILE + ".NAME") + " instead", e);
     }
   }
 
@@ -1051,8 +1107,10 @@ public class StanfordCoreNLPServer implements Runnable {
 
   /**
    * Sending the appropriate shutdown key will gracefully shut down the server.
-   * This key is, by default, saved into the local file /tmp/corenlp.shutdown on the
-   * machine the server was run from.
+   * This key is, by default, saved into the local file corenlp.shutdown in
+   * {@code java.io.tmpdir}, such as /tmp/corenlp.shutdown, on the machine the server was run
+   * from.  The file is readable only by the user running the server.
+   * See {@link #writeShutdownKey}.
    */
   protected class ShutdownHandler implements HttpHandler {
     @Override
@@ -1061,7 +1119,9 @@ public class StanfordCoreNLPServer implements Runnable {
       httpExchange.getResponseHeaders().set("Content-type", "text/plain");
       boolean doExit = false;
       String response = "Invalid shutdown key\n";
-      if (urlParams.containsKey("key") && urlParams.get("key").equals(shutdownKey)) {
+      // compare in constant time, so response times do not reveal how much of a guess was right
+      if (urlParams.containsKey("key") &&
+          MessageDigest.isEqual(urlParams.get("key").getBytes(StandardCharsets.UTF_8), shutdownKey.getBytes(StandardCharsets.UTF_8))) {
         response = "Shutdown successful!\n";
         doExit = true;
       }

@@ -3,9 +3,20 @@ package edu.stanford.nlp.pipeline;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.nio.file.attribute.PosixFilePermissions;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Tests of the request property checks in {@link StanfordCoreNLPServer}
@@ -79,5 +90,86 @@ public class StanfordCoreNLPServerTest {
   public void testAnyCorsOrigin() {
     assertEquals("*", StanfordCoreNLPServer.allowedCorsOrigin("https://evil.example", "*"));
     assertEquals("*", StanfordCoreNLPServer.allowedCorsOrigin(null, "https://myapp.example,*"));
+  }
+
+  /** Owner-only permissions are only checked where the file system has POSIX permissions */
+  private static void assertOwnerOnly(Path path) throws IOException {
+    if (Files.getFileStore(path).supportsFileAttributeView("posix")) {
+      assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(path, LinkOption.NOFOLLOW_LINKS)));
+    }
+  }
+
+  @Test
+  public void testShutdownKeyFile(@TempDir Path dir) throws IOException {
+    Path path = StanfordCoreNLPServer.writeShutdownKey(dir, "corenlp.shutdown", "secretkey");
+    assertEquals(dir.resolve("corenlp.shutdown"), path);
+    assertEquals("secretkey", new String(Files.readAllBytes(path), StandardCharsets.UTF_8));
+    assertOwnerOnly(path);
+  }
+
+  /** An old key file, perhaps readable by everyone, is replaced by an owner-only one */
+  @Test
+  public void testShutdownKeyReplacesOldFile(@TempDir Path dir) throws IOException {
+    Path old = dir.resolve("corenlp.shutdown");
+    Files.write(old, "oldkey".getBytes(StandardCharsets.UTF_8));
+    if (Files.getFileStore(dir).supportsFileAttributeView("posix")) {
+      Files.setPosixFilePermissions(old, PosixFilePermissions.fromString("rw-r--r--"));
+    }
+    Path path = StanfordCoreNLPServer.writeShutdownKey(dir, "corenlp.shutdown", "newkey");
+    assertEquals(old, path);
+    assertEquals("newkey", new String(Files.readAllBytes(path), StandardCharsets.UTF_8));
+    assertOwnerOnly(path);
+  }
+
+  /** A symlink at the key file's name must not redirect the write to its target */
+  @Test
+  public void testShutdownKeyIgnoresSymlink(@TempDir Path dir) throws IOException {
+    Path victim = dir.resolve("victim.txt");
+    Files.write(victim, "important data".getBytes(StandardCharsets.UTF_8));
+    Path link = dir.resolve("corenlp.shutdown");
+    try {
+      Files.createSymbolicLink(link, victim);
+    } catch (UnsupportedOperationException | IOException e) {
+      Assumptions.abort("symlinks are not available here: " + e);
+    }
+    Path path = StanfordCoreNLPServer.writeShutdownKey(dir, "corenlp.shutdown", "secretkey");
+    assertEquals("important data", new String(Files.readAllBytes(victim), StandardCharsets.UTF_8));
+    assertFalse(Files.isSymbolicLink(path));
+    assertEquals("secretkey", new String(Files.readAllBytes(path), StandardCharsets.UTF_8));
+  }
+
+  /**
+   * If the name cannot be freed, such as a file another user created in a shared /tmp,
+   * the server refuses to start rather than putting the key somewhere unexpected.
+   * A non-empty directory stands in for that here, since it cannot be deleted either.
+   */
+  @Test
+  public void testShutdownKeyRefusesBlockedName(@TempDir Path dir) throws IOException {
+    Path blocked = dir.resolve("corenlp.shutdown");
+    Files.createDirectory(blocked);
+    Files.write(blocked.resolve("something"), "x".getBytes(StandardCharsets.UTF_8));
+
+    IOException e = assertThrows(IOException.class,
+                                 () -> StanfordCoreNLPServer.writeShutdownKey(dir, "corenlp.shutdown", "secretkey"));
+    assertTrue(e.getMessage().contains(blocked.toString()), e.getMessage());
+    assertTrue(e.getMessage().contains("-server_id"), e.getMessage());
+    assertTrue(Files.isDirectory(blocked));
+    // the key was not written anywhere else
+    try (Stream<Path> files = Files.list(dir)) {
+      assertEquals(1, files.count());
+    }
+  }
+
+  /** With -server_id already in use, the suggested name is still built from the base name */
+  @Test
+  public void testShutdownKeyErrorWithServerId(@TempDir Path dir) throws IOException {
+    Path blocked = dir.resolve("corenlp.shutdown.foo");
+    Files.createDirectory(blocked);
+    Files.write(blocked.resolve("something"), "x".getBytes(StandardCharsets.UTF_8));
+
+    IOException e = assertThrows(IOException.class,
+                                 () -> StanfordCoreNLPServer.writeShutdownKey(dir, "corenlp.shutdown.foo", "secretkey"));
+    assertTrue(e.getMessage().contains(dir.resolve("corenlp.shutdown.NAME").toString()), e.getMessage());
+    assertFalse(e.getMessage().contains("corenlp.shutdown.foo.NAME"), e.getMessage());
   }
 }
