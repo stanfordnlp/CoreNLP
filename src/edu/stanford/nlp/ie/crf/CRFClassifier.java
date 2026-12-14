@@ -2235,6 +2235,8 @@ public class CRFClassifier<IN extends CoreMap> extends AbstractSequenceClassifie
     }
     featureFactories = Generics.newArrayList();
     for (int ff = 1; ff < featureFactoryName.length - 1; ++ff) {
+      // the class name comes from the model file, so check it is a FeatureFactory before constructing it
+      ReflectionLoading.checkClassType(featureFactoryName[1], FeatureFactory.class);
       FeatureFactory<IN> featureFactory = (FeatureFactory<IN>) Class.forName(featureFactoryName[1]).getDeclaredConstructor().newInstance();
       featureFactory.init(flags);
       featureFactories.add(featureFactory);
