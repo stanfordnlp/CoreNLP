@@ -22,6 +22,7 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import org.junit.Assert;
+import org.junit.Assume;
 
 import edu.stanford.nlp.io.IOUtils;
 import edu.stanford.nlp.io.RuntimeIOException;
@@ -233,6 +234,101 @@ public class StanfordCoreNLPServerITest {
     Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, "/?" + query),
                                                  "One. Two! Three".getBytes("utf-8"));
     Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+  }
+
+  /**
+   * With parse.type=charniak, the parser runs parse.model as a program in parse.executable,
+   * so a client which could set those could run /bin/sh with a command in the request text.
+   */
+  @Test
+  public void testRejectsCharniakSettings() throws IOException {
+    File marker = new File(tempFolder.getRoot(), "charniak-marker");
+    byte[] message = ("x ; touch " + marker.getAbsolutePath() + " ; #").getBytes("utf-8");
+    String dir = tempFolder.getRoot().getAbsolutePath();
+
+    String[] queries = {
+      propsQuery("annotators", "tokenize,ssplit,parse", "parse.type", "charniak",
+                 "parse.model", "/bin/sh", "parse.executable", dir),
+      propsQuery("annotators", "tokenize,ssplit", "parse.type", "charniak"),
+      propsQuery("annotators", "tokenize,ssplit", "parse.executable", dir),
+    };
+    for (String query : queries) {
+      Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, "/?" + query), message);
+      Assert.assertEquals(query, Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+      Assert.assertTrue(query + " -> " + result.second(), result.second().contains("does not accept Charniak parser settings"));
+    }
+    Assert.assertFalse(marker.exists());
+
+    // the default parser can always be named
+    String query = propsQuery("annotators", "tokenize,ssplit", "parse.type", "stanford");
+    Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, "/?" + query), message);
+    Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+  }
+
+  /**
+   * A server configured to use Charniak still runs it, and clients may switch a request to the
+   * Stanford parser, but may not change parse.model for a request which runs Charniak.
+   * The "parser" here is a script which only creates a marker file, so the parse itself fails.
+   */
+  @Test
+  public void testServerConfiguredCharniak() throws IOException {
+    Assume.assumeTrue("needs a POSIX shell", new File("/bin/sh").canExecute());
+    File marker = new File(tempFolder.getRoot(), "configured-marker");
+    File script = tempFolder.newFile("fake-charniak.sh");
+    Files.write(script.toPath(), ("#!/bin/sh\ntouch " + marker.getAbsolutePath() + "\n").getBytes(StandardCharsets.UTF_8));
+    Assert.assertTrue(script.setExecutable(true));
+    File propsFile = tempFolder.newFile("charniak.props");
+    Files.write(propsFile.toPath(),
+                ("parse.type = charniak\n" +
+                 "parse.model = " + script.getAbsolutePath() + "\n" +
+                 "parse.executable = " + tempFolder.getRoot().getAbsolutePath() + "\n").getBytes(StandardCharsets.UTF_8));
+
+    // launchServer fills these static options, so put them back afterwards for the shared server
+    String oldPropertiesPath = StanfordCoreNLPServer.serverPropertiesPath;
+    String oldPreload = StanfordCoreNLPServer.preloadedAnnotators;
+    StanfordCoreNLPServer customServer = null;
+    try {
+      String[] args = { "-port", "0", "-preload", "tokenize,ssplit", "-serverProperties", propsFile.getAbsolutePath() };
+      customServer = StanfordCoreNLPServer.launchServer(args);
+      int customPort = customServer.getServer().get().getAddress().getPort();
+      byte[] message = "The dog ate a fish".getBytes("utf-8");
+
+      String[] refused = {
+        propsQuery("annotators", "tokenize,ssplit,parse", "parse.model", "/bin/sh"),
+        propsQuery("annotators", "tokenize,ssplit,parse", "parse.type", "charniak", "parse.model", "/bin/sh"),
+      };
+      for (String query : refused) {
+        Pair<Integer, String> result = postForStatus(new URL("http", "localhost", customPort, "/?" + query), message);
+        Assert.assertEquals(query + " -> " + result.second(), Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+        Assert.assertTrue(result.second(), result.second().contains("does not accept Charniak parser settings"));
+      }
+      Assert.assertFalse(marker.exists());
+
+      // a request may switch to the Stanford parser with a model of its choosing
+      String stanfordModel = "edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz";
+      String[] stanford = {
+        propsQuery("annotators", "tokenize,ssplit,parse", "parse.type", "stanford", "parse.model", stanfordModel),
+        "parse.type=stanford&" + propsQuery("annotators", "tokenize,ssplit,parse", "parse.model", stanfordModel),
+        "resetDefault=true&" + propsQuery("annotators", "tokenize,ssplit,parse", "parse.model", stanfordModel),
+      };
+      for (String query : stanford) {
+        Pair<Integer, String> result = postForStatus(new URL("http", "localhost", customPort, "/?" + query), message);
+        Assert.assertNotEquals(query + " -> " + result.second(), Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+        Assert.assertFalse(query + " -> " + result.second(), result.second().contains("does not accept"));
+      }
+      Assert.assertFalse("switching to the Stanford parser should not run Charniak", marker.exists());
+
+      String query = propsQuery("annotators", "tokenize,ssplit,parse");
+      Pair<Integer, String> result = postForStatus(new URL("http", "localhost", customPort, "/?" + query), message);
+      Assert.assertNotEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+      Assert.assertTrue("the configured program should have run", marker.exists());
+    } finally {
+      if (customServer != null) {
+        customServer.getServer().ifPresent(s -> s.stop(0));
+      }
+      StanfordCoreNLPServer.serverPropertiesPath = oldPropertiesPath;
+      StanfordCoreNLPServer.preloadedAnnotators = oldPreload;
+    }
   }
 
   /**
