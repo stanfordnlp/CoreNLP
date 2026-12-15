@@ -172,4 +172,46 @@ public class StanfordCoreNLPServerTest {
     assertTrue(e.getMessage().contains(dir.resolve("corenlp.shutdown.NAME").toString()), e.getMessage());
     assertFalse(e.getMessage().contains("corenlp.shutdown.foo.NAME"), e.getMessage());
   }
+
+  @Test
+  public void testFileProperties() {
+    String[] fileKeys = {
+      "pos.model", "ner.model", "parse.model", "depparse.model", "sentiment.model", "kbp.model",
+      "regexner.mapping", "myregexner.mapping", "ner.fine.regexner.mapping", "tokensregex.rules", "sutime.rules",
+      "openie.affinity_models", "segment.serDictionary", "segment.sighanCorporaDict", "depparse.embeddingFile",
+      "quote.attribution.familyWordsFile", "quote.attribution.charactersPath", "mwt.mappingFile",
+      "kbp.semgrex", "kbp.tokensregex", "dcoref.big.gender.number", "coref.states", "dcoref.signatures",
+      "entitylink.wikidict", "truecase.mixedcasefile", "classify.loadClassifier", "sutime.binder.1.xml",
+      "parse.executable", "coref.path.word2vec",
+    };
+    for (String key : fileKeys) {
+      assertTrue(StanfordCoreNLPServer.isFileProperty(key), key);
+    }
+    String[] otherKeys = {
+      "annotators", "outputFormat", "pipelineLanguage", "tokenize.language", "tokenize.options",
+      "ssplit.boundaryTokenRegex", "ssplit.eolonly", "ner.applyFineGrained", "parse.maxlen", "parse.type",
+      "coref.algorithm", "sutime.binders", "quote.attribution", "regexner.ignorecase", "kbp.language",
+    };
+    for (String key : otherKeys) {
+      assertFalse(StanfordCoreNLPServer.isFileProperty(key), key);
+    }
+  }
+
+  @Test
+  public void testNamesServerFile(@TempDir Path dir) throws IOException {
+    Path existing = dir.resolve("secret.txt");
+    Files.write(existing, "secret".getBytes(StandardCharsets.UTF_8));
+    assertTrue(StanfordCoreNLPServer.namesServerFile(existing.toString()));
+    // absolute paths count even if they do not exist, so a client cannot probe for files
+    assertTrue(StanfordCoreNLPServer.namesServerFile(dir.resolve("does-not-exist.txt").toString()));
+    assertTrue(StanfordCoreNLPServer.namesServerFile("edu/stanford/../../secret.txt"));
+    // the current directory exists
+    assertTrue(StanfordCoreNLPServer.namesServerFile("."));
+
+    // a resource packaged in a jar on the classpath
+    assertFalse(StanfordCoreNLPServer.namesServerFile("org/junit/jupiter/api/Test.class"));
+    // a relative name which does not exist cannot be read
+    assertFalse(StanfordCoreNLPServer.namesServerFile("no-such-model-anywhere.ser.gz"));
+    assertFalse(StanfordCoreNLPServer.namesServerFile(""));
+  }
 }

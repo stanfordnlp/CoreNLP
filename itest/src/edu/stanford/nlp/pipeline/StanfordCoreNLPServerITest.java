@@ -376,6 +376,55 @@ public class StanfordCoreNLPServerITest {
   }
 
   /**
+   * Model and dictionary loaders read local files, so the server must refuse file system paths
+   * in the properties which name such files.  Otherwise a client could read the first line of
+   * any file through the regexner error message, exhaust memory with /dev/zero, or deserialize
+   * a local file.  Resources packaged in jars on the classpath, such as the default models, are
+   * still allowed, and properties which do not name files are not checked at all.
+   */
+  @Test
+  public void testRejectsServerFilePaths() throws IOException {
+    File secret = tempFolder.newFile("secret.txt");
+    Files.write(secret.toPath(), "SECRET-LINE-without-tabs\n".getBytes(StandardCharsets.UTF_8));
+    byte[] message = "The dog ate a fish".getBytes("utf-8");
+
+    List<String> mappings = new ArrayList<>(Arrays.asList(
+      secret.getAbsolutePath(),
+      // absolute paths are refused whether or not they exist, so the response does not say which files exist
+      new File(tempFolder.getRoot(), "does-not-exist.txt").getAbsolutePath(),
+      "edu/stanford/../../" + secret.getName(),
+      // a UNC path on Windows, an absolute path elsewhere
+      "//host/share/mapping.txt",
+      "ignorecase=true," + secret.getAbsolutePath()));
+    if (new File("/dev/zero").exists()) {
+      mappings.add("/dev/zero");
+    }
+    for (String mapping : mappings) {
+      String query = propsQuery("annotators", "tokenize,ssplit,regexner", "regexner.mapping", mapping);
+      Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, "/?" + query), message);
+      Assert.assertEquals(mapping, Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+      Assert.assertTrue(mapping + " -> " + result.second(), result.second().contains("does not accept"));
+      Assert.assertFalse(result.second(), result.second().contains("SECRET-LINE"));
+    }
+
+    String query = propsQuery("annotators", "tokenize,ssplit,pos", "pos.model", secret.getAbsolutePath());
+    Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, "/?" + query), message);
+    Assert.assertEquals(Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+    Assert.assertTrue(result.second(), result.second().contains("does not accept file system paths"));
+
+    // a model packaged in a jar on the classpath is not a file system path
+    query = propsQuery("annotators", "tokenize,ssplit,pos",
+                       "pos.model", "edu/stanford/nlp/models/pos-tagger/english-left3words-distsim.tagger");
+    result = postForStatus(new URL("http", "localhost", port, "/?" + query), message);
+    Assert.assertFalse(result.second(), result.second().contains("does not accept"));
+
+    // properties which do not name files are not checked, even if the value exists as a directory
+    query = propsQuery("annotators", "tokenize,ssplit", "ssplit.boundaryTokenRegex", ".");
+    result = postForStatus(new URL("http", "localhost", port, "/?" + query), message);
+    Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+  }
+
+  /**
    * A custom annotator registered in the server's own properties can be used by name,
    * and a client which resends the same customAnnotatorClass setting is also accepted.
    */
