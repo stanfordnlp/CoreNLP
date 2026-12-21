@@ -2,12 +2,14 @@ package edu.stanford.nlp.util;
 
 import java.io.ByteArrayInputStream;
 import java.io.EOFException;
+import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.ObjectInputFilter;
 import java.io.ObjectInputStream;
 import java.io.ObjectStreamConstants;
 import java.io.OptionalDataException;
+import java.io.PrintStream;
 import java.io.StreamCorruptedException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -177,7 +179,9 @@ public final class SerializationAudit implements ObjectInputFilter {
    * The JVM-wide filter applies to every {@link ObjectInputStream} which does not set a
    * filter of its own, so this records the classes a program deserializes through any of
    * its loaders.  The list is printed from a shutdown hook, since the program may call
-   * {@link System#exit}.
+   * {@link System#exit}.  The program gets a {@link System#out} whose {@code close()} only
+   * flushes, since some programs close it when they finish, as {@code MaxentTagger} does,
+   * which would otherwise close standard output before the list is printed.
    */
   static void runWithAudit(String className, String[] args) throws Exception {
     SerializationAudit audit = new SerializationAudit();
@@ -186,9 +190,24 @@ public final class SerializationAudit implements ObjectInputFilter {
     } catch (IllegalStateException e) {
       throw new IllegalStateException("A JVM-wide serialization filter is already set, perhaps with -Djdk.serialFilter, so the audit cannot be installed", e);
     }
+    // Give the program a System.out which it cannot close, since closing it would close
+    // standard output itself, and the classes are printed there at exit.
+    PrintStream stdout = System.out;
+    System.setOut(new PrintStream(new FilterOutputStream(stdout) {
+      @Override
+      public void write(byte[] b, int off, int len) throws IOException {
+        out.write(b, off, len);
+      }
+
+      @Override
+      public void close() throws IOException {
+        flush();
+      }
+    }, true));
     Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-      System.out.println("# Classes deserialized by " + className);
-      audit.printSeenClasses();
+      stdout.println("# Classes deserialized by " + className);
+      audit.seenClasses().forEach(stdout::println);
+      stdout.flush();
     }));
 
     Method main = Class.forName(className).getMethod("main", String[].class);
