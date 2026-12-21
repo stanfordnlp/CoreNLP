@@ -1,12 +1,15 @@
 package edu.stanford.nlp.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.io.OutputStream;
+import java.io.StreamCorruptedException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -38,7 +41,9 @@ public class SerializationAuditTest {
     }
 
     SerializationAudit audit = new SerializationAudit();
-    assertEquals(2, SerializationAudit.auditFile(file.toString(), audit));
+    SerializationAudit.FileContents contents = SerializationAudit.auditFile(file.toString(), audit);
+    assertEquals(Arrays.asList("java.util.HashMap", "java.lang.Double[]"), contents.objectClasses);
+    assertEquals(1, contents.streams);
     assertTrue(audit.seenClasses().contains("java.util.HashMap"), audit.seenClasses().toString());
     assertTrue(audit.seenClasses().contains("java.util.ArrayList"), audit.seenClasses().toString());
     assertTrue(audit.seenClasses().contains("java.lang.Integer"), audit.seenClasses().toString());
@@ -56,26 +61,63 @@ public class SerializationAuditTest {
     }
 
     SerializationAudit audit = new SerializationAudit();
-    assertEquals(1, SerializationAudit.auditFile(file.toString(), audit));
+    SerializationAudit.FileContents contents = SerializationAudit.auditFile(file.toString(), audit);
+    assertEquals(Arrays.asList("java.util.HashMap"), contents.objectClasses);
     assertTrue(audit.seenClasses().contains("java.util.HashMap"), audit.seenClasses().toString());
   }
 
-  /**
-   * Some models, such as the POS tagger, write primitive data between their objects.
-   * Reading stops there, with the classes seen so far.
-   */
+  /** Primitive values written through the object stream between objects are skipped */
   @Test
-  public void testAuditStopsAtPrimitiveData(@TempDir Path dir) throws IOException, ClassNotFoundException {
+  public void testAuditSkipsPrimitiveData(@TempDir Path dir) throws IOException, ClassNotFoundException {
     Path file = dir.resolve("mixed.ser");
     try (ObjectOutputStream oos = new ObjectOutputStream(Files.newOutputStream(file))) {
       oos.writeObject(sampleMap());
       oos.writeInt(17);
+      oos.writeUTF("some text");
       oos.writeObject(new Double[] { 1.0 });
     }
 
     SerializationAudit audit = new SerializationAudit();
-    assertEquals(1, SerializationAudit.auditFile(file.toString(), audit));
-    assertTrue(audit.seenClasses().contains("java.util.HashMap"), audit.seenClasses().toString());
-    assertFalse(audit.seenClasses().contains("java.lang.Double"), audit.seenClasses().toString());
+    SerializationAudit.FileContents contents = SerializationAudit.auditFile(file.toString(), audit);
+    assertEquals(Arrays.asList("java.util.HashMap", "java.lang.Double[]"), contents.objectClasses);
+    assertTrue(audit.seenClasses().contains("java.lang.Double"), audit.seenClasses().toString());
+  }
+
+  /**
+   * A POS tagger model is an object stream, then data written directly to the file, then a
+   * second object stream.  Both object streams are read.
+   */
+  @Test
+  public void testAuditTaggerLayout(@TempDir Path dir) throws IOException, ClassNotFoundException {
+    Path file = dir.resolve("tagger.model");
+    try (DataOutputStream out = new DataOutputStream(Files.newOutputStream(file))) {
+      ObjectOutputStream first = new ObjectOutputStream(out);
+      first.writeObject(sampleMap());
+      first.flush();
+      out.writeInt(0);
+      out.writeInt(3);
+      out.writeUTF("raw data");
+      out.write(new byte[100]);
+      ObjectOutputStream second = new ObjectOutputStream(out);
+      second.writeObject(new Double[] { 1.0 });
+      second.writeObject(new ArrayList<>(Arrays.asList(1L, 2L)));
+      second.flush();
+      out.writeDouble(3.5);
+    }
+
+    SerializationAudit audit = new SerializationAudit();
+    SerializationAudit.FileContents contents = SerializationAudit.auditFile(file.toString(), audit);
+    assertEquals(Arrays.asList("java.util.HashMap", "java.lang.Double[]", "java.util.ArrayList"), contents.objectClasses);
+    assertEquals(2, contents.streams);
+    assertTrue(audit.seenClasses().contains("java.lang.Double"), audit.seenClasses().toString());
+    assertTrue(audit.seenClasses().contains("java.lang.Long"), audit.seenClasses().toString());
+  }
+
+  @Test
+  public void testAuditRejectsOtherFiles(@TempDir Path dir) throws IOException {
+    Path file = dir.resolve("mapping.tab");
+    Files.write(file, "Zorblax\tPLANET\n".getBytes(StandardCharsets.UTF_8));
+    assertThrows(StreamCorruptedException.class,
+                 () -> SerializationAudit.auditFile(file.toString(), new SerializationAudit()));
   }
 }
