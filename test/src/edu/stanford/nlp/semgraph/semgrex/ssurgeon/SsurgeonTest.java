@@ -3359,6 +3359,26 @@ public class SsurgeonTest {
     assertEquals(2, pattern.execute(sg).size());
   }
 
+  /**
+   * expandFromPatterns leaves out a pattern's graphs which repeat another of
+   * its graphs, or which are no different from the graph it started with
+   */
+  @Test
+  public void expandFromPatternsRemovesDuplicates() throws Exception {
+    SemanticGraph sg = SemanticGraph.valueOf("[A-1 dep> B-2 dep> C-3]", Language.UniversalEnglish);
+    // each match for b adds the same new word to A, so both graphs are the same
+    SsurgeonPattern addPunct = Ssurgeon.readFromEditText("{word:A}=a >dep {}=b\naddDep -gov a -reln punct -word !", "UniversalEnglish").get(0);
+    // A is the root already, so this graph is the same as sg
+    SsurgeonPattern setRoot = Ssurgeon.readFromEditText("{word:A}=a\nsetRoots a", "UniversalEnglish").get(0);
+    assertEquals(2, addPunct.execute(sg).size());
+    assertEquals(1, setRoot.execute(sg).size());
+
+    List<SemanticGraph> expanded = Ssurgeon.inst().expandFromPatterns(Arrays.asList(addPunct, setRoot), sg);
+    assertEquals(1, expanded.size());
+    assertEquals(4, expanded.get(0).size());
+    assertEquals(3, sg.size());
+  }
+
   /** Records the nodes, edges, and variables of each match it sees, as the pattern bound them */
   private static class RecordMatch extends SsurgeonEdit {
     final List<String> seen = new ArrayList<>();
