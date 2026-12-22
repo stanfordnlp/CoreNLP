@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import java.util.Set;
@@ -73,8 +74,7 @@ public class NodePattern extends SemgrexPattern  {
    * @param attrs the attributes of the node description
    * @param isLink whether the node is named
    * @param name the node's name, or null
-   * @throws SemgrexParseException if a key/value is used on an annotation which is not a Map,
-   *   or a variable group is used with a regex map key
+   * @throws SemgrexParseException if a variable group is used with a regex map key
    */
   public NodePattern(GraphRelation r, SemgrexGraphName graphName, boolean negDesc,
                      NodeAttributes attrs, boolean isLink, String name) {
@@ -126,12 +126,6 @@ public class NodePattern extends SemgrexPattern  {
       String value = entry.third();
       AttributeMode mode = entry.fourth();
       List<Pair<Integer, String>> varGroups = entry.fifth();
-
-      Class<?> clazz = AnnotationLookup.getValueType(AnnotationLookup.toCoreKey(annotation));
-      boolean isMap = clazz != null && Map.class.isAssignableFrom(clazz);
-      if (!isMap) {
-        throw new SemgrexParseException("Cannot process a single key/value from annotation " + annotation + " as it is not a Map"); 
-      }
 
       final Attribute attr;
       if (key.equals("__") || key.matches("/.*/")) {
@@ -434,6 +428,58 @@ public class NodePattern extends SemgrexPattern  {
    */
   public boolean isNull() {
     return isEmpty;
+  }
+
+  /**
+   * What semgrex calls the CoNLL-U columns which people often write by
+   * their CoNLL-U names, keyed by the lowercase CoNLL-U name, for the
+   * message of an attribute semgrex doesn't know
+   */
+  private static final Map<String, String> CONLLU_TO_SEMGREX = Map.of(
+    "upos", "cpos", "xpos", "tag", "feats", "morphofeatures", "form", "word", "id", "idx");
+
+  /**
+   * The message for a node attribute which names no annotation: which
+   * attribute it is, and what to write instead when it is a CoNLL-U
+   * column name such as upos.
+   *
+   * @param key the attribute
+   * @param semgrex the whole pattern
+   * @return the message
+   */
+  static String unknownAttributeMessage(String key, String semgrex) {
+    StringBuilder message = new StringBuilder("Unknown node attribute ").append(key);
+    message.append(" in semgrex pattern ").append(semgrex).append(".  ");
+    String lower = key.toLowerCase(Locale.ROOT);
+    String semgrexName = CONLLU_TO_SEMGREX.get(lower);
+    if (semgrexName != null) {
+      message.append("Semgrex calls the ").append(lower.toUpperCase(Locale.ROOT)).append(' ').append(semgrexName);
+    } else {
+      message.append("Attributes are names bound in the pattern's Env and the names in ").append(AnnotationLookup.class.getName())
+        .append(", such as word, lemma, cpos (the UPOS), tag (the XPOS), morphofeatures (the FEATS), idx, and ner");
+    }
+    return message.toString();
+  }
+
+  /** The annotations this node looks up a key of, such as morphofeatures in {@code {morphofeatures:{Number:Sing}}} */
+  List<String> mapAnnotations() {
+    List<String> annotations = new ArrayList<>();
+    for (Pair<String, Attribute> partialAttribute : partialAttributes) {
+      annotations.add(partialAttribute.first());
+    }
+    for (RegexPartialAttribute partialAttribute : regexPartialAttributes) {
+      annotations.add(partialAttribute.annotation);
+    }
+    return annotations;
+  }
+
+  /** The names of this node's attributes, such as word or lemma, not counting those of map annotations */
+  List<String> attributeKeys() {
+    List<String> keys = new ArrayList<>();
+    for (Attribute attr : attributes) {
+      keys.add(attr.key);
+    }
+    return keys;
   }
 
   @Override

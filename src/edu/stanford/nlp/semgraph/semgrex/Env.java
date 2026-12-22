@@ -71,10 +71,12 @@ public class Env implements Serializable {
   }
 
   /**
-   * Finds the annotation class for an attribute name.  In order, this
-   * tries a {@code Class} bound to {@code name} in {@code env}, then
-   * {@link AnnotationLookup#toCoreKey}, then {@code name} as a fully
-   * qualified class name.
+   * Finds the annotation class for an attribute name: a {@code Class}
+   * bound to {@code name} in {@code env}, or else
+   * {@link AnnotationLookup#toCoreKey}.  An attribute name can't be a class
+   * name, as semgrex attribute names can't contain {@code .} or {@code $};
+   * to match an annotation AnnotationLookup doesn't know, bind a name to
+   * its class in the Env.
    *
    * @param env The Env to look in first; may be null
    * @param name The attribute name
@@ -95,17 +97,7 @@ public class Env implements Serializable {
 //        }
       }
     }
-    Class coreKeyClass = AnnotationLookup.toCoreKey(name);
-    if (coreKeyClass != null) {
-      return coreKeyClass;
-    } else {
-      try {
-        Class clazz = Class.forName(name);
-        return clazz;
-      } catch (ClassNotFoundException ex) {
-        return null;
-      }
-    }
+    return AnnotationLookup.toCoreKey(name);
   }
 
 }
