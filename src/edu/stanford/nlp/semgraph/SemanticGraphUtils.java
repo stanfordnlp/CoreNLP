@@ -1346,13 +1346,13 @@ public class SemanticGraphUtils  {
    * as the key (obviating issues with object equality).
    *
    * @param graphs the graphs to filter
-   * @return one graph for each distinct string form, in no particular order
+   * @return the first graph with each distinct string form, in the order of {@code graphs}
    */
   public static Collection<SemanticGraph> removeDuplicates(Collection<SemanticGraph> graphs) {
-    Map<String, SemanticGraph> map = Generics.newHashMap();
+    Map<String, SemanticGraph> map = new LinkedHashMap<>();
     for (SemanticGraph sg : graphs) {
       String keyVal = sg.toString().intern();
-      map.put(keyVal, sg);
+      map.putIfAbsent(keyVal, sg);
     }
     return map.values();
   }
@@ -1363,7 +1363,7 @@ public class SemanticGraphUtils  {
    *
    * @param graphs the graphs to filter
    * @param tabuGraphs graphs whose string forms are excluded from the result
-   * @return one graph for each distinct string form not in tabuGraphs, in no particular order
+   * @return the first graph with each distinct string form not in tabuGraphs, in the order of {@code graphs}
    */
   public static Collection<SemanticGraph> removeDuplicates(Collection<SemanticGraph> graphs,
       Collection<SemanticGraph> tabuGraphs) {
@@ -1372,12 +1372,12 @@ public class SemanticGraphUtils  {
       String keyVal = tabuSg.toString().intern();
       tabuMap.put(keyVal, tabuSg);
     }
-    Map<String, SemanticGraph> map = Generics.newHashMap();
+    Map<String, SemanticGraph> map = new LinkedHashMap<>();
     for (SemanticGraph sg : graphs) {
       String keyVal = sg.toString().intern();
       if (tabuMap.containsKey(keyVal))
         continue;
-      map.put(keyVal, sg);
+      map.putIfAbsent(keyVal, sg);
     }
     return map.values();
   }
@@ -1387,7 +1387,7 @@ public class SemanticGraphUtils  {
    *
    * @param graphs the graphs to filter
    * @param tabuGraph a graph whose string form is excluded from the result
-   * @return one graph for each distinct string form other than that of tabuGraph, in no particular order
+   * @return the first graph with each distinct string form other than that of tabuGraph, in the order of {@code graphs}
    */
   public static Collection<SemanticGraph> removeDuplicates(Collection<SemanticGraph> graphs,
       SemanticGraph tabuGraph) {
