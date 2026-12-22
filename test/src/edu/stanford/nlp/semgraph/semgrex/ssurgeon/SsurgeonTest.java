@@ -310,6 +310,25 @@ public class SsurgeonTest {
   }
 
 
+  /** Every way of making an AddEdge in code keeps the weight it is given */
+  @Test
+  public void addEdgeKeepsWeight() {
+    AddEdge fourArgs = new AddEdge("a1", "a2", EnglishGrammaticalRelations.NOMINAL_SUBJECT, 0.5);
+    AddEdge english = AddEdge.createEngAddEdge("a1", "a2", "nsubj", 0.5);
+    for (AddEdge edit : Arrays.asList(fourArgs, english)) {
+      assertTrue(edit.toEditString(), edit.toEditString().contains("-weight 0.5"));
+      SsurgeonPattern pattern = new SsurgeonPattern(SemgrexPattern.compile("{word:A}=a1 >obj {word:B}=a2"));
+      pattern.addEdit(edit);
+      SemanticGraph sg = SemanticGraph.valueOf("[A obj> B]");
+      SemanticGraph newSg = pattern.iterate(sg).first;
+      IndexedWord a = newSg.getNodeByWordPattern("A");
+      IndexedWord b = newSg.getNodeByWordPattern("B");
+      SemanticGraphEdge nsubj = newSg.getEdge(a, b, EnglishGrammaticalRelations.NOMINAL_SUBJECT);
+      assertNotNull(nsubj);
+      assertEquals(0.5, nsubj.getWeight(), 0.0);
+    }
+  }
+
   /**
    * Test that AddEdge, when iterated, adds exactly one more edge
    * between each parent/child pair if they matched the target relation

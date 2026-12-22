@@ -55,15 +55,14 @@ public class AddEdge extends SsurgeonEdit {
   
   /**
    * Creates an AddEdge with no edge name.
-   * Note that the weight argument is not used: the edge weight is 0.
    *
    * @param govName name of the governor node in the match
    * @param depName name of the dependent node in the match
    * @param relation the relation of the new edge
-   * @param weight ignored
+   * @param weight the weight of the new edge
    */
   public AddEdge(String govName, String depName, GrammaticalRelation relation, double weight) {
-    this(govName, depName, relation, 0.0, null);
+    this(govName, depName, relation, weight, null);
   }
 
   /**
@@ -162,13 +161,11 @@ public class AddEdge extends SsurgeonEdit {
 
   /**
    * Creates an AddEdge using an English relation looked up by name.
-   * This uses {@link #AddEdge(String, String, GrammaticalRelation, double)},
-   * so the weight is not used.
    *
    * @param govName name of the governor node in the match
    * @param depName name of the dependent node in the match
    * @param engRelnName the name of the relation, as for {@link EnglishGrammaticalRelations#valueOf(String)}
-   * @param weight ignored
+   * @param weight the weight of the new edge
    * @return the new AddEdge
    */
   public static AddEdge createEngAddEdge(String govName, String depName, String engRelnName, double weight) {
