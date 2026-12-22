@@ -9,13 +9,13 @@
 {word:/naciera/} >/nsubj/ {ner:/PERSON/}=entity >/obl/ {ner:/DATE/}=slot 
 {word:/naciera/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/obl/ {ner:/DATE/}=slot
 {} >/nsubj/ {ner:/PERSON/}=entity >/conj/ ( {word:/naciera/} >/obl/ {ner:/DATE/}=slot )
-{word:/nacido/} >/nsubj/ {ner:/PERSON/}=entity >/obl/ {ner:/DATE/}=slot 
-{word:/nacido/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/obl/ {ner:/DATE/}=slot
-{} >/nsubj/ {ner:/PERSON/}=entity >/conj/ ( {word:/nacido/} >/obl/ {ner:/DATE/}=slot )
+{word:/nacid[oa]/} >/nsubj/ {ner:/PERSON/}=entity >/obl/ {ner:/DATE/}=slot 
+{word:/nacid[oa]/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/obl/ {ner:/DATE/}=slot
+{} >/nsubj/ {ner:/PERSON/}=entity >/conj/ ( {word:/nacid[oa]/} >/obl/ {ner:/DATE/}=slot )
 
 
-{} >/obl/ {ner:/DATE/}=slot  >/ccomp/ ( {word:/nacido/} >/nsubj/ {ner:/PERSON/}=entity )
-{} >/obl/ {ner:/DATE/}=slot  >/ccomp/ ( {word:/nacido/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) )
+{} >/obl/ {ner:/DATE/}=slot  >/ccomp/ ( {word:/nacid[oa]/} >/nsubj/ {ner:/PERSON/}=entity )
+{} >/obl/ {ner:/DATE/}=slot  >/ccomp/ ( {word:/nacid[oa]/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) )
 
-{word:/nacido|nació|naciera/} >/nsubj/ {ner:/PERSON/}=entity >/appos|dep/ {ner:/DATE/}=slot 
+{word:/nacid[oa]|nació|naciera/} >/nsubj/ {ner:/PERSON/}=entity >/appos|dep/ {ner:/DATE/}=slot 
 

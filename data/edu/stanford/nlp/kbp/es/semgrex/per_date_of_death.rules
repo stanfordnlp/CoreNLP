@@ -1,7 +1,7 @@
-{word:/murió|falleció|asesinado/} >/nsubj/ {ner:/PERSON/}=entity >/obl/ {ner:/DATE/}=slot 
+{word:/murió|falleció|asesinad[oa]/} >/nsubj/ {ner:/PERSON/}=entity >/obl/ {ner:/DATE/}=slot 
 {ner:/PERSON/}=entity >/amod/ {word:/muert[oa]|asesinad[oa]/} >/obl/ {ner:/DATE/}=slot
-{word:/murió|falleció|asesinado/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/obl/ {ner:/DATE/}=slot
-{} >/nsubj/ {ner:/PERSON/}=entity >/conj/ ( {word:/murió|falleció|asesinado/} >/obl/ {ner:/DATE/}=slot )
+{word:/murió|falleció|asesinad[oa]/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/obl/ {ner:/DATE/}=slot
+{} >/nsubj/ {ner:/PERSON/}=entity >/conj/ ( {word:/murió|falleció|asesinad[oa]/} >/obl/ {ner:/DATE/}=slot )
 
 
 {word:/moría/} >/nsubj/ {ner:/PERSON/}=entity >/obl/ {ner:/DATE/}=slot 
@@ -10,16 +10,16 @@
 {word:/muriera/} >/nsubj/ {ner:/PERSON/}=entity >/obl/ {ner:/DATE/}=slot 
 {word:/muriera/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/obl/ {ner:/DATE/}=slot
 {} >/nsubj/ {ner:/PERSON/}=entity >/conj/ ( {word:/muriera/} >/obl/ {ner:/DATE/}=slot )
-{word:/muerto/} >/nsubj/ {ner:/PERSON/}=entity >/obl/ {ner:/DATE/}=slot 
-{word:/muerto/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/obl/ {ner:/DATE/}=slot
-{} >/nsubj/ {ner:/PERSON/}=entity >/conj/ ( {word:/muerto/} >/obl/ {ner:/DATE/}=slot )
+{word:/muert[oa]/} >/nsubj/ {ner:/PERSON/}=entity >/obl/ {ner:/DATE/}=slot 
+{word:/muert[oa]/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/obl/ {ner:/DATE/}=slot
+{} >/nsubj/ {ner:/PERSON/}=entity >/conj/ ( {word:/muert[oa]/} >/obl/ {ner:/DATE/}=slot )
 
 
-{} >/obl/ {ner:/DATE/}=slot  >/ccomp/ ( {word:/muerto/} >/nsubj/ {ner:/PERSON/}=entity )
-{} >/obl/ {ner:/DATE/}=slot  >/ccomp/ ( {word:/muerto/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) )
+{} >/obl/ {ner:/DATE/}=slot  >/ccomp/ ( {word:/muert[oa]/} >/nsubj/ {ner:/PERSON/}=entity )
+{} >/obl/ {ner:/DATE/}=slot  >/ccomp/ ( {word:/muert[oa]/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) )
 
-{word:/muerto|fallecimiento/} >/nmod/ {ner:/PERSON/}=entity >/appos/ {ner:/DATE/}=slot
-{word:/muerto|fallecimiento/} >/nmod/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/appos/ {ner:/DATE/}=slot
+{word:/muert[oa]|fallecimiento/} >/nmod/ {ner:/PERSON/}=entity >/appos/ {ner:/DATE/}=slot
+{word:/muert[oa]|fallecimiento/} >/nmod/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/appos/ {ner:/DATE/}=slot
 
 
 {word:/murió|falleció/} >/nsubj/ {ner:/PERSON/}=entity >/nummod|appos/ {ner:/DATE/}=slot
