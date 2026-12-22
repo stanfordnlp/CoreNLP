@@ -32,6 +32,7 @@ import edu.stanford.nlp.semgraph.semgrex.SemgrexMatcher;
 import edu.stanford.nlp.semgraph.semgrex.SemgrexPattern;
 import edu.stanford.nlp.trees.EnglishGrammaticalRelations;
 import edu.stanford.nlp.trees.GrammaticalRelation;
+import edu.stanford.nlp.trees.ud.CoNLLUFeatures;
 import edu.stanford.nlp.util.Pair;
 import edu.stanford.nlp.util.XMLUtils;
 
@@ -3294,6 +3295,29 @@ public class SsurgeonTest {
     assertEquals("ó", edited.getNodeByIndex(2).get(CoreAnnotations.CoNLLUFeats.class).get("Ending"));
     String edit = pattern.getEditScript().get(0).toEditString();
     assertTrue(edit, edit.contains("Ending=${ending}"));
+  }
+
+  /**
+   * Repeated -updateMorphoFeatures apply in order, so every feature is
+   * updated and a later value for a feature wins, with or without variables
+   */
+  @Test
+  public void editNodeRepeatedUpdateMorphoFeatures() {
+    SsurgeonPattern pattern = Ssurgeon.readFromEditText("{word:/estudi(.)/#1%ending}=verb\neditNode -node verb -updateMorphoFeatures Number=Sing -updateMorphoFeatures Gender=Fem -updateMorphoFeatures Number=Plur", "UniversalEnglish").get(0);
+    checkEditStringRoundTrip(pattern);
+    String edit = pattern.getEditScript().get(0).toEditString();
+    assertTrue(edit, edit.contains("-updateMorphoFeatures Gender=Fem|Number=Plur"));
+    CoNLLUFeatures features = pattern.iterate(estudirGraph()).first.getNodeByIndex(2).get(CoreAnnotations.CoNLLUFeats.class);
+    assertEquals("Fem", features.get("Gender"));
+    assertEquals("Plur", features.get("Number"));
+
+    pattern = Ssurgeon.readFromEditText("{word:/estudi(.)/#1%ending}=verb\neditNode -node verb -updateMorphoFeatures Ending=x|Number=Sing -updateMorphoFeatures Ending=${ending}", "UniversalEnglish").get(0);
+    checkEditStringRoundTrip(pattern);
+    edit = pattern.getEditScript().get(0).toEditString();
+    assertTrue(edit, edit.contains("-updateMorphoFeatures Ending=x|Number=Sing|Ending=${ending}"));
+    features = pattern.iterate(estudirGraph()).first.getNodeByIndex(2).get(CoreAnnotations.CoNLLUFeats.class);
+    assertEquals("ó", features.get("Ending"));
+    assertEquals("Sing", features.get("Number"));
   }
 
   /**

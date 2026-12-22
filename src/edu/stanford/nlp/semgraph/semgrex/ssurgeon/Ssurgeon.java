@@ -164,8 +164,11 @@ import edu.stanford.nlp.util.logging.Redwood;
  * {@code -node} is the node to edit. <br>
  * {@code ...attributes...} are the attributes to change, same as with {@code addDep} <br>
  *   {@code -morphofeatures ...} will set the features to be exactly as written. <br>
- *   {@code -updateMorphoFeatures ...} will edit or add the features without overwriting existing features. <br>
+ *   {@code -updateMorphoFeatures ...} will edit or add the features without overwriting existing features.
+ *     It may be repeated, and the values apply in order, so a later value for a feature wins. <br>
  *   {@code -removeMorphoFeatures ...} will remove this one morpho feature. <br>
+ *   Whatever order they are written in, {@code -morphofeatures} is applied first, then
+ *     {@code -updateMorphoFeatures}, then {@code -removeMorphoFeatures}. <br>
  *   {@code -remove ...} will remove the attribute entirely, such as doing {@code -remove lemma} to remove the lemma.
  *</p><p>
  * The attribute values of {@code addDep} and {@code editNode}, the features of {@code -updateMorphoFeatures},
@@ -631,7 +634,7 @@ public class Ssurgeon  {
     /** The {@code -position} value */
     public String position = null;
 
-    /** The {@code -updateMorphoFeatures} value; if repeated, the last one */
+    /** The {@code -updateMorphoFeatures} values, joined with {@code |} in the order given, or null if none */
     public String updateMorphoFeatures = null;
 
     /** The {@code -headIndex}, or null if not given */
@@ -774,7 +777,14 @@ public class Ssurgeon  {
           break;
         case UPDATE_MORPHO_FEATURES:
         case UPDATE_MORPHO_FEATURES_LOWER:
-          argsBox.updateMorphoFeatures = argsValue;
+          // repeated flags apply in order, so a later value for a
+          // feature wins, just as it does within one flag.  _ is no
+          // features at all, so it adds nothing to the others
+          if (argsBox.updateMorphoFeatures == null || argsBox.updateMorphoFeatures.equals("_")) {
+            argsBox.updateMorphoFeatures = argsValue;
+          } else if (!argsValue.equals("_")) {
+            argsBox.updateMorphoFeatures = argsBox.updateMorphoFeatures + "|" + argsValue;
+          }
           break;
         case REMOVE:
           argsBox.remove.add(argsValue);
