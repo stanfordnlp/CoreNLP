@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Arrays;
 import java.util.function.Function;
 
+import edu.stanford.nlp.international.Language;
 import edu.stanford.nlp.ling.IndexedWord;
 import edu.stanford.nlp.semgraph.semgrex.SemgrexMatcher;
 import edu.stanford.nlp.semgraph.semgrex.SemgrexPattern;
@@ -174,5 +175,30 @@ public class SemanticGraphUtilsTest {
     assertFalse(SemanticGraphUtils.isTree(SemanticGraph.valueOf("[r-1 dep> [a-2 dep> c-4] dep> c-4]")));
     // two edges from r to c
     assertFalse(SemanticGraphUtils.isTree(SemanticGraph.valueOf("[r-1 dep> c-4 obj> c-4]")));
+  }
+
+  /**
+   * enRepairEdges replaces every edge whose relation was made from a
+   * String and which EnglishGrammaticalRelations knows, not just the first,
+   * and leaves the others
+   */
+  @Test
+  public void testEnRepairEdges() {
+    // with no language to look them up in, dobj, vmod, tmod, and partmod are
+    // made from Strings, and EnglishGrammaticalRelations knows all but partmod
+    SemanticGraph sg = SemanticGraph.valueOf("[ate-2 nsubj> Bill-1 dobj> [cake-4 vmod> [baked-5 partmod> fresh-7]] tmod> today-6]", Language.Unknown);
+    int fromString = 0;
+    for (SemanticGraphEdge edge : sg.edgeIterable()) {
+      if (edge.getRelation().isFromString()) {
+        ++fromString;
+      }
+    }
+    assertEquals(4, fromString);
+    SemanticGraphUtils.enRepairEdges(sg);
+    assertEquals(5, sg.edgeCount());
+    for (SemanticGraphEdge edge : sg.edgeIterable()) {
+      assertEquals(edge.toString(), edge.getRelation().toString().equals("partmod"), edge.getRelation().isFromString());
+    }
+    assertEquals(EnglishGrammaticalRelations.DIRECT_OBJECT, sg.getEdge(sg.getNodeByIndex(2), sg.getNodeByIndex(4)).getRelation());
   }
 }

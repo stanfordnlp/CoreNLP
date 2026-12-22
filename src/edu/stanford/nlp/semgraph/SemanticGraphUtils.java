@@ -621,7 +621,8 @@ public class SemanticGraphUtils  {
    * generated edges indeed do have collapsed preps as strings.
    */
   private static void enRepairEdges(SemanticGraph sg, boolean verbose) {
-    for (SemanticGraphEdge edge : sg.edgeIterable()) {
+    // a list of the edges, as the loop replaces edges of the graph
+    for (SemanticGraphEdge edge : sg.edgeListSorted()) {
       if (edge.getRelation().isFromString()) {
         GrammaticalRelation newReln = EnglishGrammaticalRelations.valueOf(edge.getRelation().toString());
         if (newReln != null) {
