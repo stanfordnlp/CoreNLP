@@ -60,7 +60,9 @@ public class KillAllIncomingEdges extends SsurgeonEdit {
     // use incomingEdgeList so that deleting an edge
     // doesn't affect the iteration
     for (SemanticGraphEdge edge : sg.incomingEdgeList(tgtNode)) {
-      success = success || sg.removeEdge(edge);
+      if (sg.removeEdge(edge)) {
+        success = true;
+      }
     }
     return success;
   }
