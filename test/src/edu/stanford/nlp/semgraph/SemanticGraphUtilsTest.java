@@ -163,4 +163,16 @@ public class SemanticGraphUtilsTest {
     assertEquals(1, diff.getRemaining1().size());
     assertEquals(0, diff.getRemaining2().size());
   }
+
+  /** isTree is false for a node with two governors, wherever they are */
+  @Test
+  public void testIsTree() {
+    assertTrue(SemanticGraphUtils.isTree(SemanticGraph.valueOf("[r-1 dep> [a-2 dep> c-4] dep> b-3]")));
+    // c has two governors, a and b, at the same depth
+    assertFalse(SemanticGraphUtils.isTree(SemanticGraph.valueOf("[r-1 dep> [a-2 dep> c-4] dep> [b-3 dep> c-4]]")));
+    // c has two governors, r and a
+    assertFalse(SemanticGraphUtils.isTree(SemanticGraph.valueOf("[r-1 dep> [a-2 dep> c-4] dep> c-4]")));
+    // two edges from r to c
+    assertFalse(SemanticGraphUtils.isTree(SemanticGraph.valueOf("[r-1 dep> c-4 obj> c-4]")));
+  }
 }
