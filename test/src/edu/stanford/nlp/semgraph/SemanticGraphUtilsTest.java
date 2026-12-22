@@ -125,4 +125,21 @@ public class SemanticGraphUtilsTest {
     SemanticGraph other = SemanticGraph.valueOf("[x-1 obj> c-3 obl> [b-2 dep> c-4]]");
     assertFalse(pattern, matchesItself(pattern, other));
   }
+
+  /** A relation with a subtype is written as a regex, so the pattern parses */
+  @Test
+  public void testSemgrexFromGraphRelationSubtype() {
+    SemanticGraph sg = SemanticGraph.valueOf("[ate-2 nsubj:pass> Bill-1 obj> [cake-4 nmod:poss> his-3]]");
+    String pattern = SemanticGraphUtils.semgrexFromGraph(sg, false, true, null);
+    assertTrue(pattern, pattern.contains(" >/nsubj:pass/=E"));
+    assertTrue(pattern, pattern.contains(" >obj=E"));
+    assertTrue(pattern, matchesItself(pattern, sg));
+    // only that relation: a graph with nsubj in place of nsubj:pass does not match
+    SemanticGraph active = SemanticGraph.valueOf("[ate-2 nsubj> Bill-1 obj> [cake-4 nmod:poss> his-3]]");
+    assertFalse(pattern, matchesItself(pattern, active));
+
+    assertEquals("obj", SemanticGraphUtils.semgrexRelation("obj"));
+    assertEquals("/nmod:poss/", SemanticGraphUtils.semgrexRelation("nmod:poss"));
+    assertEquals("/\\Qprep_out-of\\E/", SemanticGraphUtils.semgrexRelation("prep_out-of"));
+  }
 }
