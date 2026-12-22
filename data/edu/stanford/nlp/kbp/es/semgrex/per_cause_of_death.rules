@@ -2,7 +2,7 @@
 {word:/murió|falleció|muert[oa]|asesinato|matad[oa]/} >/nsubj/ ( {} >/appos/ {}=entity ) >/obl/ {ner:/CAUSE_OF_DEATH/}=slot
 {word:/murió|falleció|muert[oa]|asesinato|matad[oa]/} >/nsubj/ {}=entity >/advmod.*/ ( {} >/nmod/ {ner:/CAUSE_OF_DEATH/}=slot )
 {word:/murió|falleció|muert[oa]|asesinato/} >/nsubj/ ( {} >/appos/ {ner:/PERSON/}=entity ) >/advmod.*/ ( {} >/nmod/ {ner:/CAUSE_OF_DEATH/}=slot )
-{word:/suicidio|asesinato|homicido/}=slot >/nmod/ {ner:/PERSON/}=entity
+{word:/suicidio|asesinato|homicidio/}=slot >/nmod/ {ner:/PERSON/}=entity
 {ner:/PERSON/}=entity >/amod/ {ner:/CAUSE_OF_DEATH/}
 {ner:/PERSON/}=entity >/amod/ ( {} >/nmod/ ( {ner:/CAUSE_OF_DEATH/} >/case/ {word:/por|de|con/ } ) )
 {word:/murió|falleció|muert[oa]/} >/nsubj/ {ner:/PERSON/}=entity >/advcl/ ( {} >/nmod|obl|obj/ {ner:/CAUSE_OF_DEATH/} )

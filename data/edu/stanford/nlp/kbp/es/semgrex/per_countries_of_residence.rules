@@ -1,8 +1,8 @@
-{ word:/[Cc]ancillera?|[Pp]residente|[Pp]residenta|[Vv]icepresident[ea]|[Vv]icecandcillera?|[Mm]inistr[oa]|[Em]bajadora?|[Rr]ey|[Rr]eina/ } >/amod/ {ner:/NATIONALITY|COUNTRY/}=slot >/appos/ {ner:/PERSON/}=entity
-{ word:/[Cc]ancillera?|[Pp]residente|[Pp]residenta|[Vv]icepresident[ea]|[Vv]icecandcillera?|[Mm]inistr[oa]|[Em]bajadora?|[Rr]ey|[Rr]eina/ } >/nmod/ ( {ner:/COUNTRY/}=slot >/case/ {word:/de/} ) >/appos/ {ner:/PERSON/}=entity
-{ word:/[Em]bajadora?/} >/appos/{ner:/PERSON/}=entity >/nmod/ ( {ner:/COUNTRY/}=slot >/case/ {word:/en/} ) 
-{ner:/PERSON/}=entity >/appos/ ({ word:/[Em]bajadora?/ } >/nmod/ ( {ner:/COUNTRY/}=slot >/case/ {word:/en/} ) )
-{ner:/PERSON/}=entity >/appos/ ({ word:/[Cc]ancillera?|[Pp]residente|[Pp]residenta|[Vv]icepresident[ea]|[Vv]icecandcillera?|[Mm]inistr[oa]|[Em]bajadora?|[Rr]ey|[Rr]eina/ } >/nmod/ {ner:/COUNTRY/}=slot ) 
+{ word:/[Cc]ancillera?|[Pp]residente|[Pp]residenta|[Vv]icepresident[ea]|[Vv]icecancillera?|[Mm]inistr[oa]|[Ee]mbajadora?|[Rr]ey|[Rr]eina/ } >/amod/ {ner:/NATIONALITY|COUNTRY/}=slot >/appos/ {ner:/PERSON/}=entity
+{ word:/[Cc]ancillera?|[Pp]residente|[Pp]residenta|[Vv]icepresident[ea]|[Vv]icecancillera?|[Mm]inistr[oa]|[Ee]mbajadora?|[Rr]ey|[Rr]eina/ } >/nmod/ ( {ner:/COUNTRY/}=slot >/case/ {word:/de/} ) >/appos/ {ner:/PERSON/}=entity
+{ word:/[Ee]mbajadora?/} >/appos/{ner:/PERSON/}=entity >/nmod/ ( {ner:/COUNTRY/}=slot >/case/ {word:/en/} ) 
+{ner:/PERSON/}=entity >/appos/ ({ word:/[Ee]mbajadora?/ } >/nmod/ ( {ner:/COUNTRY/}=slot >/case/ {word:/en/} ) )
+{ner:/PERSON/}=entity >/appos/ ({ word:/[Cc]ancillera?|[Pp]residente|[Pp]residenta|[Vv]icepresident[ea]|[Vv]icecancillera?|[Mm]inistr[oa]|[Ee]mbajadora?|[Rr]ey|[Rr]eina/ } >/nmod/ {ner:/COUNTRY/}=slot ) 
 {pos:/NOUN|NN.*/} >/amod/ {ner:/NATIONALITY/}=slot >/appos/ {ner:/PERSON/}=entity
 
 
