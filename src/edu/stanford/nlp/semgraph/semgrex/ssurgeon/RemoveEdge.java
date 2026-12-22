@@ -37,8 +37,9 @@ public class RemoveEdge extends SsurgeonEdit {
    * Creates an edit which removes the edges between two named nodes.
    *
    * @param relation The relation to remove, or null to remove edges of any relation
-   * @param govName Name of the governor, or {@link #WILDCARD_NODE}
-   * @param depName Name of the dependent, or {@link #WILDCARD_NODE}
+   * @param govName Name of the governor, or null or {@link #WILDCARD_NODE} for any governor
+   * @param depName Name of the dependent, or null or {@link #WILDCARD_NODE} for any dependent
+   * @throws SsurgeonParseException if neither a governor nor a dependent is named
    */
   public RemoveEdge(GrammaticalRelation relation, String govName, String depName) {
     this(relation, govName, depName, SemgrexGraphName.BASIC);
@@ -48,14 +49,18 @@ public class RemoveEdge extends SsurgeonEdit {
    * Creates an edit which removes the edges between two named nodes in the given graph.
    *
    * @param relation The relation to remove, or null to remove edges of any relation
-   * @param govName Name of the governor, or {@link #WILDCARD_NODE}
-   * @param depName Name of the dependent, or {@link #WILDCARD_NODE}
+   * @param govName Name of the governor, or null or {@link #WILDCARD_NODE} for any governor
+   * @param depName Name of the dependent, or null or {@link #WILDCARD_NODE} for any dependent
    * @param graph The graph to remove the edges from
+   * @throws SsurgeonParseException if neither a governor nor a dependent is named
    */
   public RemoveEdge(GrammaticalRelation relation, String govName, String depName, SemgrexGraphName graph) {
     this.relation = relation;
-    this.govName = govName;
-    this.depName = depName;
+    this.govName = govName == null ? WILDCARD_NODE : govName;
+    this.depName = depName == null ? WILDCARD_NODE : depName;
+    if (this.govName.equals(WILDCARD_NODE) && this.depName.equals(WILDCARD_NODE)) {
+      throw new SsurgeonParseException("removeEdge needs a -gov or a -dep, or both");
+    }
     this.graph = graph;
   }
 
@@ -67,10 +72,16 @@ public class RemoveEdge extends SsurgeonEdit {
       buf.write(Ssurgeon.RELN_ARG);buf.write(" ");
       buf.write(relation.toString()); buf.write("\t");
     }
-    buf.write(Ssurgeon.GOV_NODENAME_ARG);buf.write(" ");
-    buf.write(govName); buf.write("\t");
-    buf.write(Ssurgeon.DEP_NODENAME_ARG);buf.write(" ");
-    buf.write(depName);
+    // a governor or dependent which may be any node is left out, as it is
+    // written in an edit
+    List<String> nodes = new ArrayList<>();
+    if (!govName.equals(WILDCARD_NODE)) {
+      nodes.add(Ssurgeon.GOV_NODENAME_ARG + " " + govName);
+    }
+    if (!depName.equals(WILDCARD_NODE)) {
+      nodes.add(Ssurgeon.DEP_NODENAME_ARG + " " + depName);
+    }
+    buf.write(String.join("\t", nodes));
     if (graph != SemgrexGraphName.BASIC) {
       buf.write("\t");
       buf.write(Ssurgeon.GRAPH_ARG); buf.write(" ");
@@ -85,10 +96,10 @@ public class RemoveEdge extends SsurgeonEdit {
   /**
    * Remove all edges from gov to dep that match the relation name.
    *<br>
-   * Either gov or dep can be **WILDNODE**, representing that all
-   * edges to or from the other node of that type should be removed.
+   * Either gov or dep can be left out, or be **WILDNODE**, representing
+   * that all edges to or from the other node of that type should be removed.
    *<br>
-   * You cannot set both gov and dep to **WILDNODE**, though.
+   * You cannot leave out both gov and dep, though.
    *<br>
    * This will not update anything the second time executed on the
    * same graph.
@@ -178,7 +189,7 @@ public class RemoveEdge extends SsurgeonEdit {
     /**
      * Returns the name of the dependent node.
      *
-     * @return The dependent name
+     * @return The dependent name, or {@link #WILDCARD_NODE} for any dependent
      */
     public String getDepName() {
       return depName;
@@ -188,7 +199,7 @@ public class RemoveEdge extends SsurgeonEdit {
     /**
      * Returns the name of the governor node.
      *
-     * @return The governor name
+     * @return The governor name, or {@link #WILDCARD_NODE} for any governor
      */
     public String getGovName() {
       return govName;
@@ -197,9 +208,9 @@ public class RemoveEdge extends SsurgeonEdit {
     /**
      * Returns the name of the relation to remove.
      *
-     * @return The relation name.  Throws NullPointerException if no relation was given
+     * @return The relation name, or null if edges of any relation are removed
      */
     public String getRelationName() {
-      return relation.toString();
+      return relation == null ? null : relation.toString();
     }
   }

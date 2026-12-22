@@ -226,6 +226,35 @@ public class SsurgeonTest {
   }
 
   /**
+   * removeEdge with no -dep removes the governor's edges, and with no -gov
+   * the dependent's, of the given relation or of any.  It needs one of them.
+   */
+  @Test
+  public void removeEdgeLeavesOutNode() {
+    SsurgeonPattern noDep = Ssurgeon.readFromEditText("{word:A}=a\nremoveEdge -gov a -reln obj", "UniversalEnglish").get(0);
+    checkEditStringRoundTrip(noDep);
+    assertEquals("removeEdge\t-reln obj\t-gov a", noDep.getEditScript().get(0).toEditString());
+    SemanticGraph sg = SemanticGraph.valueOf("[A-1 nsubj> B-2 obj> C-3 obj> D-4]", Language.UniversalEnglish);
+    SemanticGraph expected = SemanticGraph.valueOf("[A-1 nsubj> B-2]", Language.UniversalEnglish);
+    SemanticGraph result = noDep.iterate(sg).first;
+    assertEquals(expected.toCompactString(), result.toCompactString());
+    assertEquals(4, result.size());
+
+    SsurgeonPattern noGov = Ssurgeon.readFromEditText("{word:C}=c\nremoveEdge -dep c", "UniversalEnglish").get(0);
+    checkEditStringRoundTrip(noGov);
+    RemoveEdge edit = (RemoveEdge) noGov.getEditScript().get(0);
+    assertEquals("removeEdge\t-dep c", edit.toEditString());
+    assertNull(edit.getRelationName());
+    assertEquals(RemoveEdge.WILDCARD_NODE, edit.getGovName());
+    sg = SemanticGraph.valueOf("[A-1 nsubj> B-2 obj> C-3 obj> D-4]", Language.UniversalEnglish);
+    result = noGov.iterate(sg).first;
+    assertEquals(0, result.incomingEdgeList(result.getNodeByIndex(3)).size());
+    assertEquals(1, result.incomingEdgeList(result.getNodeByIndex(4)).size());
+
+    assertThrows(SsurgeonParseException.class, () -> Ssurgeon.readFromEditText("{word:A}=a\nremoveEdge -reln obj", "UniversalEnglish"));
+  }
+
+  /**
    * -headIndex has to be one of the pieces.  It is checked when the edit
    * is read, rather than when the edit runs and has already renumbered
    * the words after the split
