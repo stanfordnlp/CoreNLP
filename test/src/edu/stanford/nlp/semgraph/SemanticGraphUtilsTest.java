@@ -11,6 +11,8 @@ import java.util.Arrays;
 import java.util.function.Function;
 
 import edu.stanford.nlp.ling.IndexedWord;
+import edu.stanford.nlp.semgraph.semgrex.SemgrexMatcher;
+import edu.stanford.nlp.semgraph.semgrex.SemgrexPattern;
 import edu.stanford.nlp.trees.EnglishGrammaticalRelations;
 import edu.stanford.nlp.trees.LabeledScoredTreeFactory;
 import edu.stanford.nlp.trees.PennTreeReader;
@@ -64,5 +66,38 @@ public class SemanticGraphUtilsTest {
 
     sg = SemanticGraph.valueOf("[foo-1]");
     assertEquals(1, SemanticGraphUtils.minIndex(sg));
+  }
+
+  /** Whether the pattern made from sg matches sg, at its root */
+  private static boolean matchesItself(String pattern, SemanticGraph sg) {
+    SemgrexMatcher matcher = SemgrexPattern.compile(pattern).matcher(sg);
+    return matcher.find() && matcher.getMatch().equals(sg.getFirstRoot());
+  }
+
+  /**
+   * semgrexFromGraph describes each node by its word, its tag, both, or
+   * neither, and the pattern matches the graph it came from
+   */
+  @Test
+  public void testSemgrexFromGraphUseTag() {
+    SemanticGraph sg = SemanticGraph.valueOf("[ate/VBD-2 nsubj> Bill/NNP-1 obj> [cake/NN-4 det> his/PRP$-3]]");
+    String both = SemanticGraphUtils.semgrexFromGraph(sg, true, true, null);
+    assertTrue(both, both.startsWith("{word: /\\Qate\\E/; tag: /\\QVBD\\E/}=ate "));
+    for (boolean useTag : new boolean[] {true, false}) {
+      for (boolean useWord : new boolean[] {true, false}) {
+        String pattern = SemanticGraphUtils.semgrexFromGraph(sg, useTag, useWord, null);
+        assertTrue(pattern, matchesItself(pattern, sg));
+      }
+    }
+    String tagOnly = SemanticGraphUtils.semgrexFromGraph(sg, true, false, null);
+    assertTrue(tagOnly, tagOnly.startsWith("{tag: /\\QVBD\\E/}=ate "));
+    String neither = SemanticGraphUtils.semgrexFromGraph(sg, false, false, null);
+    assertTrue(neither, neither.startsWith("{}=ate "));
+
+    // a word with no tag is described without one
+    SemanticGraph untagged = SemanticGraph.valueOf("[ate-2 nsubj> Bill-1 obj> cake-3]");
+    String pattern = SemanticGraphUtils.semgrexFromGraph(untagged, true, true, null);
+    assertFalse(pattern, pattern.contains("tag"));
+    assertTrue(pattern, matchesItself(pattern, untagged));
   }
 }
