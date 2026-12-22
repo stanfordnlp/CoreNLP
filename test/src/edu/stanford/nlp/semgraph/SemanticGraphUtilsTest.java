@@ -142,4 +142,25 @@ public class SemanticGraphUtilsTest {
     assertEquals("/nmod:poss/", SemanticGraphUtils.semgrexRelation("nmod:poss"));
     assertEquals("/\\Qprep_out-of\\E/", SemanticGraphUtils.semgrexRelation("prep_out-of"));
   }
+
+  /**
+   * diffEdges matches edges one to one: with one obj in the first graph
+   * and two in the second, one obj of the second is left over
+   */
+  @Test
+  public void testDiffEdgesOneToOne() {
+    SemanticGraph sg1 = SemanticGraph.valueOf("[ate-2 nsubj> Bill-1 obj> cake-3]");
+    SemanticGraph sg2 = SemanticGraph.valueOf("[ate-2 nsubj> Ann-1 obj> cake-3 obj> pie-5]");
+    // edges are the same when their relations are
+    ISemanticGraphEdgeEql sameRelation = (edge1, edge2, g1, g2) -> edge1.getRelation().equals(edge2.getRelation());
+    SemanticGraphUtils.EdgeDiffResult diff = SemanticGraphUtils.diffEdges(sg1.edgeListSorted(), sg2.edgeListSorted(), sg1, sg2, sameRelation);
+    assertEquals(0, diff.getRemaining1().size());
+    assertEquals(1, diff.getRemaining2().size());
+    assertEquals("obj", diff.getRemaining2().iterator().next().getRelation().toString());
+
+    // and the other way around
+    diff = SemanticGraphUtils.diffEdges(sg2.edgeListSorted(), sg1.edgeListSorted(), sg2, sg1, sameRelation);
+    assertEquals(1, diff.getRemaining1().size());
+    assertEquals(0, diff.getRemaining2().size());
+  }
 }
