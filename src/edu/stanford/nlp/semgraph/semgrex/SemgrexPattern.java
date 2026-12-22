@@ -20,9 +20,9 @@ import edu.stanford.nlp.util.VariableStrings;
 import edu.stanford.nlp.util.logging.Redwood;
 
 /**
- * A SemgrexPattern is a pattern for matching node and edge configurations a dependency graph.
+ * A SemgrexPattern is a pattern for matching node and edge configurations in a dependency graph.
  * Patterns are written in a similar style to {@code tgrep} or {@code Tregex} and operate over
- * {@code SemanticGraph} objects, which contain {@code IndexedWord nodes}.  Unlike
+ * {@code SemanticGraph} objects, which contain {@code IndexedWord} nodes.  Unlike
  * {@code tgrep} but like Unix {@code grep}, there is no pre-indexing
  * of the data to be searched.  Rather there is a linear scan through the graph
  * where matches are sought.
@@ -33,14 +33,15 @@ import edu.stanford.nlp.util.logging.Redwood;
  * curly braces: {attr1:value1;attr2:value2;...}.  Therefore, {} represents any
  * node in the graph.  Attributes must be plain strings; values can be strings
  * or regular expressions blocked off by "/".  Regular expressions must
- * match the whole attribute value, so that /NN/ matches "NN" only, while /NN.*&#47;
- * matches "NN", "NNS", "NNP", etc.
+ * match the whole attribute value, so that {@code /NN/} matches "NN" only,
+ * while {@code /NN.+/} matches "NNS", "NNP", and "NNPS", but not "NN".
  * <p>
- * For example, {@code {lemma:slice;tag:/VB.*&#47;}} represents any verb nodes
- * with "slice" as their lemma.  Attributes are extracted using
+ * For example, {@code {lemma:slice;tag:/VB.?/}} represents any verb node
+ * with "slice" as its lemma.  Attributes are extracted using
  * {@link edu.stanford.nlp.ling.AnnotationLookup}, so the CoNLL-U columns
  * are {@code word}, {@code lemma}, {@code cpos} (the UPOS), {@code tag}
- * (the XPOS), {@code morphofeatures} (the FEATS), and {@code idx} (the ID).
+ * (the XPOS, also called {@code pos}), {@code morphofeatures} (the FEATS),
+ * and {@code idx} (the ID).
  * An attribute which is neither one of AnnotationLookup's names nor a
  * name bound in the pattern's {@link Env} is an error when the pattern is
  * compiled, as it could never match anything.
@@ -69,7 +70,7 @@ import edu.stanford.nlp.util.logging.Redwood;
  * <br>
  * It is now also possible to negate individual attributes in Semgrex with {@code !:}
  * For example, this expression will search for a NOUN which is not "boy":
- * {@code {lemma!:boy;pos:NOUN}}
+ * {@code {lemma!:boy;cpos:NOUN}}
  * <br>
  * Attributes which are maps, in particular the morphological
  * features, can be searched by writing a map, such as
@@ -95,6 +96,9 @@ import edu.stanford.nlp.util.logging.Redwood;
  * Relations are defined by a symbol representing the type of relationship and a
  * string or regular expression representing the value of the relationship.
  * The value can be left out to match any relationship, as in {@code {} > {}}.
+ * A relation with a subtype, such as {@code obl:agent}, has to be written as
+ * a regular expression, {@code >/obl:agent/}, as {@code :} divides a pattern
+ * into parts (see below).
  * <p>
  * Currently supported node relations and their symbols:
  *
@@ -104,8 +108,8 @@ import edu.stanford.nlp.util.logging.Redwood;
  * <tr><td>{@code A >reln B} <td>A is the governor of a relation reln with B
  * <tr><td>{@code A <<reln B} <td>A is the dependent of a relation reln in a chain to B following {@code dep->gov} paths
  * <tr><td>{@code A >>reln B} <td>A is the governor of a relation reln in a chain to B following {@code gov->dep} paths
- * <tr><td>{@code A x,y<<reln B} <td>A is the dependent of a relation reln in a chain to B following {@code dep->gov} paths between distances of x and y
- * <tr><td>{@code A x,y>>reln B} <td>A is the governor of a relation reln in a chain to B following {@code gov->dep} paths between distances of x and y
+ * <tr><td>{@code A x,y<<reln B} <td>A is the dependent of a relation reln in a chain to B following {@code dep->gov} paths, of x to y edges inclusive
+ * <tr><td>{@code A x,y>>reln B} <td>A is the governor of a relation reln in a chain to B following {@code gov->dep} paths, of x to y edges inclusive
  * <tr><td>{@code A x<<reln B}, {@code A x>>reln B} <td>the same, at a distance of exactly x
  * <tr><td>{@code A <>reln B} <td>A is connected (either dependent or governor) via relation reln with B
  * <tr><td>{@code A == B} <td>A and B are the same nodes in the same graph
@@ -128,11 +132,11 @@ import edu.stanford.nlp.util.logging.Redwood;
  * <p>
  *
  * In a chain of relations, all relations are relative to the first
- * node in the chain. For example, "{@code {} >nsubj {} >dobj {}}"
+ * node in the chain. For example, "{@code {} >nsubj {} >obj {}}"
  *  means "any node that is the governor of both a nsubj and
- * a dobj relation".  If instead what you want is a node that is the
+ * an obj relation".  If instead what you want is a node that is the
  * governor of a nsubj relation with a node that is itself the
- * governor of dobj relation, you should use parentheses and write: "{@code {} >nsubj ({} >dobj {})}".
+ * governor of an obj relation, you should use parentheses and write: "{@code {} >nsubj ({} >obj {})}".
  * <p>
  * If a relation type is specified for {@code A <<reln B} or
  * {@code A >>reln B}, it is only checked on the edge of the chain which
@@ -198,11 +202,11 @@ import edu.stanford.nlp.util.logging.Redwood;
  * expression
  *
  * <blockquote>
- *{@code {} [<subj {} | <agent {}] @ {} }
+ *{@code {} [</.subj/ {} | </obl:agent/ {}] @ {} }
  * </blockquote>
  *
- * matches a node that is either the dep of a subj or agent relationship and
- * has an alignment to some other node.
+ * matches a node that is the dependent of an nsubj, csubj, or obl:agent
+ * relation and has an alignment to some other node.
  * <p>
  * Relations can be negated with the '!' operator, in which case the
  * expression will match only if there is no node satisfying the relation.
@@ -240,8 +244,8 @@ import edu.stanford.nlp.util.logging.Redwood;
  * be stored in a map that maps names to nodes so that if a match is found, the
  * node corresponding to the named node can be extracted from the map.  For
  * example {@code ({tag:NN}=noun) } will match a singular noun node and
- * after a match is found, the map can be queried with the name to retrieved the
- * matched node using {@link SemgrexMatcher#getNode(String o)} with (String)
+ * after a match is found, the map can be queried with the name to retrieve the
+ * matched node using {@link SemgrexMatcher#getNode(String)} with (String)
  * argument "noun" (<i>not</i> "=noun").  Note that you are not allowed to
  * name a node that is under the scope of a negation operator (the semantics
  * would be unclear, since you can't store a node that never gets matched to).
@@ -251,31 +255,46 @@ import edu.stanford.nlp.util.logging.Redwood;
  * Named nodes that refer back to previously named nodes need not have a node
  * description -- this is known as "backreferencing".  In this case, the
  * expression will match only when all instances of the same name get matched to
- * the same node.</p>
+ * the same node.
  * <p>
  * For example:
  * <blockquote>
- * {@code {} >dobj ({} > {}=foo) >mod ({} > {}=foo) }
+ * {@code {} >obj ({} > {}=foo) >obl ({} > {}=foo) }
  * </blockquote>
  * will match a graph in which there are two nodes, {@code X} and
  * {@code Y}, for which {@code X} is the grandparent of
  * {@code Y} and there are two paths to {@code Y}, one of
- * which goes through a {@code dobj} and one of which goes
- * through a {@code mod}.
+ * which goes through an {@code obj} and one of which goes
+ * through an {@code obl}.
+ *
+ * <h2>Postprocessing: uniq and sort</h2>
+ *
+ * A pattern can end with an operation on all of its matches over many
+ * sentences, after {@code ::}.  These apply where the matches of many
+ * sentences are collected, as in {@link #matchSentences} and the
+ * command line program, and not to a single {@link SemgrexMatcher}.
  * <p>
- * There is also a new operation, {@code uniq}, which allows for a query to reduce to only one match:
+ * {@code uniq} keeps only the first match.  Over all the sentences searched,
+ * this matches just once:
  *<br>
- * {@code {} >dobj ({} > {}=foo) >mod ({} > {}=foo) :: uniq}
+ * {@code {} >obj ({} > {}=foo) >obl ({} > {}=foo) :: uniq}
  *<br>
- * This operation also takes a list of nodes, which if supplied, will use the values of those nodes
- * as keys for the uniq.  In the above example, this variation will match once per observed value of {@code foo}:
+ * Given names, {@code uniq} keeps the first match for each combination of
+ * their values: the word of a node, the string of a variable group, or the
+ * relation of an edge.  This variation matches once per observed value of {@code foo}:
  *<br>
- * {@code {} >dobj ({} > {}=foo) >mod ({} > {}=foo) :: uniq foo}
+ * {@code {} >obj ({} > {}=foo) >obl ({} > {}=foo) :: uniq foo}
+ * <p>
+ * {@code sort} and {@code rsort} put the sentences in order, ascending
+ * or descending, by the values of the names they are given, taking for each
+ * sentence the lowest value among its matches:
+ *<br>
+ * {@code {} >nsubj {}=subject :: sort subject}
  *
  * <h2>Naming relations</h2>
  *
  * It is also possible to name relations with {@code ~}.  For example, you can write the pattern
- * {@code {idx:1} >~reln {idx:2}}  The name of the relation will then
+ * {@code {idx:1} >~reln {idx:2}}.  The name of the relation will then
  * be stored in the matcher and can be extracted with {@code getRelnString("reln")}.
  * If the relation is later referenced a second time, the type of
  * relation must be the same, or the potential match will not be
@@ -319,7 +338,7 @@ import edu.stanford.nlp.util.logging.Redwood;
  * relation of the edge it matched.  The groups come right after the type,
  * before any {@code @graph} or {@code =edge}:
  *<br>
- * {@code {}=head >/aux:pass/ {} >/([cn]subj)/#1%etype=edge {}=subject}
+ * {@code {}=head >/aux:pass/ {} >/([cn]subj):pass/#1%etype=edge {}=subject}
  *<br>
  * sets {@code etype} to {@code nsubj} or {@code csubj}.  Group 0 is the
  * whole relation, so {@code >#0%rel} sets {@code rel} to the relation of
@@ -335,8 +354,8 @@ import edu.stanford.nlp.util.logging.Redwood;
  * three dependents, {@code {word:ate} > {}=x} matches at "ate" three
  * times, once with each dependent as {@code x}.  To move on to the next
  * node instead, use {@link SemgrexMatcher#findNextMatchingNode}, which
- * returns the first match at each node.  {@code :: uniq} keeps one match
- * for each value of the keys it is given.
+ * returns the first match at each node.  Over many sentences,
+ * {@code :: uniq} keeps one match for each value of the names it is given.
  *
  * @author Chloe Kiddon
  */
