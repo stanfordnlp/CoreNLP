@@ -120,6 +120,19 @@ public class SemgrexAlignmentTest {
   // the basics
   // ------------------------------------------------------------------
 
+  /** toString recognizes its formats by their text, not only as string literals */
+  @Test
+  public void testToStringFormat() {
+    Alignment alignment = fullAlignment();
+    for (String format : new String[] {"readable", "readable-tag-index", "readable-old"}) {
+      String built = new StringBuilder(format).toString();
+      assertNotSame(format, built);
+      assertEquals(alignment.toString(format), alignment.toString(built));
+      assertTrue(alignment.toString(built), alignment.toString(built).contains("Alignment score:"));
+    }
+    assertFalse(alignment.toString("unknown").contains("Alignment score:"));
+  }
+
   /**
    * {@code @} walks from a hypothesis node to the text node it aligns to
    */
