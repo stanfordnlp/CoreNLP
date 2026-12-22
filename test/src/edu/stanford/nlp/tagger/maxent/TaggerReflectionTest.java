@@ -6,7 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.StringReader;
+import java.util.List;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
 
@@ -102,5 +105,26 @@ public class TaggerReflectionTest {
     TokenizerFactory<? extends HasWord> factory =
       MaxentTagger.chooseTokenizerFactory(true, "edu.stanford.nlp.process.WhitespaceTokenizer$WhitespaceTokenizerFactory", "", false);
     assertNotNull(factory);
+  }
+
+  private static List<String> tokenize(TokenizerFactory<? extends HasWord> factory, String text) {
+    return factory.getTokenizer(new StringReader(text)).tokenize().stream().map(HasWord::word).collect(Collectors.toList());
+  }
+
+  /**
+   * tokenizerOptions are passed to a tokenizerFactory loaded by name.
+   * WhitespaceTokenizer only returns newlines as tokens when tokenizeNLs is set.
+   */
+  @Test
+  public void testTokenizerFactoryOptions() {
+    String factoryName = "edu.stanford.nlp.process.WhitespaceTokenizer$WhitespaceTokenizerFactory";
+    String text = "a b\nc";
+
+    TokenizerFactory<? extends HasWord> factory = MaxentTagger.chooseTokenizerFactory(true, factoryName, "", false);
+    assertEquals(List.of("a", "b", "c"), tokenize(factory, text));
+
+    factory = MaxentTagger.chooseTokenizerFactory(true, factoryName, "tokenizeNLs=true", false);
+    List<String> words = tokenize(factory, text);
+    assertEquals(4, words.size(), "Expected a newline token in " + words);
   }
 }

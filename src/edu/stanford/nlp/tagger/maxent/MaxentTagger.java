@@ -602,6 +602,9 @@ public class MaxentTagger extends Tagger implements ListProcessor<List<? extends
    * {@code tokenizerFactory} may come from a model file's configuration, so the class is
    * checked to be a {@link TokenizerFactory} before it is initialized, and anything else is
    * refused without running its static initializer or {@code newTokenizerFactory} method.
+   * The factory comes from that class's static {@code newTokenizerFactory()} method, and a
+   * non-empty {@code tokenizerOptions} is then passed to its
+   * {@link TokenizerFactory#setOptions(String)}.
    */
   protected static TokenizerFactory<? extends HasWord>
     chooseTokenizerFactory(boolean tokenize, String tokenizerFactory,
@@ -614,7 +617,10 @@ public class MaxentTagger extends Tagger implements ListProcessor<List<? extends
         Class<TokenizerFactory<? extends HasWord>> clazz = (Class<TokenizerFactory<? extends HasWord>>) Class.forName(tokenizerFactory.trim());
         Method factoryMethod = clazz.getMethod("newTokenizerFactory");
         @SuppressWarnings({"unchecked"})
-        TokenizerFactory<? extends HasWord> factory = (TokenizerFactory<? extends HasWord>) factoryMethod.invoke(tokenizerOptions);
+        TokenizerFactory<? extends HasWord> factory = (TokenizerFactory<? extends HasWord>) factoryMethod.invoke(null);
+        if (tokenizerOptions != null && ! tokenizerOptions.isEmpty()) {
+          factory.setOptions(tokenizerOptions);
+        }
         return factory;
       } catch (Exception e) {
         throw new RuntimeException("Could not load tokenizer factory", e);
