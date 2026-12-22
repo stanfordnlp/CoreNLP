@@ -120,6 +120,34 @@ public class SemgrexAlignmentTest {
   // the basics
   // ------------------------------------------------------------------
 
+  /**
+   * makeFromIndexArray counts words by position from 0, so the same array
+   * works for graphs numbered from 0, as the old RTE tests wrote them, and
+   * from 1, as CoNLL-U numbers them
+   */
+  @Test
+  public void testMakeFromIndexArray() {
+    String[][] graphs = {
+      {"[is-3 nsubj>[friend-2 poss>My-0 nn>college-1] advmod>here-4]", "[is-2 nsubj>[friend-1 poss>My-0] advmod>here-3 obj>there-4]"},
+      {"[is-4 nsubj>[friend-3 poss>My-1 nn>college-2] advmod>here-5]", "[is-3 nsubj>[friend-2 poss>My-1] advmod>here-4 obj>there-5]"},
+    };
+    for (String[] pair : graphs) {
+      SemanticGraph txt = SemanticGraph.valueOf(pair[0]);
+      SemanticGraph hyp = SemanticGraph.valueOf(pair[1]);
+      Alignment alignment = Alignment.makeFromIndexArray(txt, hyp, new int[] {0, 2, 3, 4, -1}, 0.5);
+      List<String> pairs = new ArrayList<>();
+      for (Map.Entry<IndexedWord, IndexedWord> entry : alignment.getMap().entrySet()) {
+        pairs.add(entry.getKey().word() + "=" + (entry.getValue().equals(IndexedWord.NO_WORD) ? "NO_WORD" : entry.getValue().word()));
+      }
+      Collections.sort(pairs);
+      assertEquals(Arrays.asList("My=My", "friend=friend", "here=here", "is=is", "there=NO_WORD"), pairs);
+      assertEquals(0.5, alignment.getScore(), 0.0);
+
+      assertThrows(IllegalArgumentException.class, () -> Alignment.makeFromIndexArray(txt, hyp, new int[] {0, 2, 3, 5, -1}));
+      assertThrows(IllegalArgumentException.class, () -> Alignment.makeFromIndexArray(txt, hyp, new int[] {0, 2, 3, 4}));
+    }
+  }
+
   /** toString recognizes its formats by their text, not only as string literals */
   @Test
   public void testToStringFormat() {

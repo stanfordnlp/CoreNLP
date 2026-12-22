@@ -178,22 +178,23 @@ public class Alignment {
   /**
    * Constructs and returns a new Alignment from the given hypothesis
    * {@code SemanticGraph} to the given text (passage) SemanticGraph, using
-   * the given array of indexes.  The i'th node of the array should contain the
-   * index of the node in the text (passage) SemanticGraph to which the i'th
-   * node in the hypothesis SemanticGraph is aligned, or -1 if it is aligned to
-   * NO_WORD.
-   * Nodes are looked up with {@link SemanticGraph#getNodeByIndex}, so i is
-   * used as a word index in hypGraph.
+   * the given array of indexes.  Words are counted by their position in
+   * each graph, in index order and starting from 0: the i'th entry of the
+   * array is the position of the text (passage) word to which the i'th
+   * hypothesis word is aligned, or -1 if it is aligned to NO_WORD.
+   *<br>
+   * For a graph numbered from 0 with no gaps, such as one written for
+   * {@link SemanticGraph#valueOf(String)}, a word's position is its index.
    *
    * @param txtGraph the text graph
    * @param hypGraph the hypothesis graph
-   * @param indexes for each hypothesis node, the index of the aligned text node, or -1
+   * @param indexes for each hypothesis word, the position of the aligned text word, or -1
    * @param score the score of the alignment
    * @param justification a justification string, possibly null
    * @return the new alignment
    * @throws IllegalArgumentException if either graph is null or empty,
-   *   indexes is null or not the same length as hypGraph, or an index is
-   *   not found in its graph
+   *   indexes is null or not the same length as hypGraph, or a position
+   *   is past the end of txtGraph
    */
   public static Alignment makeFromIndexArray(SemanticGraph txtGraph,
                                              SemanticGraph hypGraph,
@@ -209,13 +210,18 @@ public class Alignment {
     if (indexes.length != hypGraph.size())
       throw new IllegalArgumentException("Index array length " + indexes.length +
                                          " does not match hypGraph size " + hypGraph.size());
+    List<IndexedWord> hypWords = hypGraph.vertexListSorted();
+    List<IndexedWord> txtWords = txtGraph.vertexListSorted();
     Map<IndexedWord, IndexedWord> map =
       Generics.newHashMap();
     for (int i = 0; i < indexes.length; i++) {
-      IndexedWord hypNode = hypGraph.getNodeByIndex(i);
+      IndexedWord hypNode = hypWords.get(i);
       IndexedWord txtNode = IndexedWord.NO_WORD;
+      if (indexes[i] >= txtWords.size())
+        throw new IllegalArgumentException("Index " + indexes[i] + " for hypothesis word " + hypNode +
+                                           " is past the end of txtGraph, which has " + txtWords.size() + " words");
       if (indexes[i] >= 0)
-        txtNode = txtGraph.getNodeByIndex(indexes[i]);
+        txtNode = txtWords.get(indexes[i]);
       map.put(hypNode, txtNode);
     }
     return new Alignment(map, score, justification);
