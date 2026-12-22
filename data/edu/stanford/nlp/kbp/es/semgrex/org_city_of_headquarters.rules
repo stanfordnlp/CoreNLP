@@ -1,7 +1,7 @@
 {pos:/NOUN|NN/} >/amod/ {ner:/NATIONALITY/}=slot >/appos/ {ner:/ORGANIZATION/}=entity
 {ner:/ORGANIZATION/}=entity >/amod/ {ner:/NATIONALITY/}=slot
 {ner:/ORGANIZATION/}=entity >/nmod/ ( {word:/sede|jefatura/} >/nmod/ {ner:/CITY/}=slot )
-{ner:/localizado|ubicado|basado/} >/nsubj/ {ner:/ORGANIZATION/}=entity >/obl/ {ner:/CITY/}=slot 
+{word:/localizado|ubicado|basado/} >/nsubj/ {ner:/ORGANIZATION/}=entity >/obl/ {ner:/CITY/}=slot 
 {word:/sede|jefatura/} >/nmod/ ( {ner:/ORGANIZATION/}=entity >/case/ {word:/de|del|d/} ) >/nmod/ ( {ner:/CITY/}=slot >/case/ {word:/en/} )
 {word:/sede|jefatura/} >/nsubj/ ( {ner:/CITY/}=slot >/nmod/ ( {ner:/CITY/} >/case/ {word:/de|del|d/}) )
 {ner:/ORGANIZATION/}=entity >/nmod/ ( {word:/oficina|cuartel/} >/nmod/ {ner:/CITY/}=slot >/amod/ {word:/central/} )

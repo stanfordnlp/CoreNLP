@@ -16,7 +16,7 @@
 {word:/adquir.*|vend.*/} >/nsubj/ ( {} >/appos|amod/ {ner:/ORGANIZATION/}=entity ) >/dobj|obj/ ( {} >/appos|amod/ {ner:/ORGANIZATION/}=slot )
 {word:/adquir.*|vend.*/} >/nsubj/ ( {ner:/ORGANIZATION/}=entity ) >/dobj|obj/ ( {} >/appos|amod/ {ner:/ORGANIZATION/}=slot )
 {word:/órgano/} >/nsubj/ {ner:/ORGANIZATION/}=slot >>/nmod/ {ner:/ORGANIZATION/}=entity
-{ner:/particip.*/} >/nsubj/ {ner:/COUNTRY|ORGANIZATION/} >/dobj|obj/ {ner:/ORGANIZATION/}=entity
+{word:/particip.*/} >/nsubj/ {ner:/COUNTRY|ORGANIZATION/} >/dobj|obj/ {ner:/ORGANIZATION/}=entity
 
 {} >/appos|amod/ {ner:/ORGANIZATION/}=slot >/acl/ ( {word:/adquirid[oa]/ } >/dobj|obj/ ( {} >/appos/ {ner:/ORGANIZATION/ }=entity) )
 {ner:/ORGANIZATION/}=slot >/acl/ ( {word:/adquirid[oa]/ } >/dobj|obj/ ( {} >/appos/ {ner:/ORGANIZATION/}=entity ) )
