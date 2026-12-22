@@ -35,6 +35,53 @@ import edu.stanford.nlp.semgraph.SemanticGraphFactory;
  */
 public class SemgrexTest {
 
+  /**
+   * A node attribute which names no annotation could never match, so it is
+   * an error, and one written with its CoNLL-U name says what semgrex calls it
+   */
+  @Test
+  public void testUnknownAttribute() {
+    SemgrexParseException e = assertThrows(SemgrexParseException.class, () -> SemgrexPattern.compile("{upos:NOUN}"));
+    assertTrue(e.getMessage(), e.getMessage().contains("Unknown node attribute upos in semgrex pattern {upos:NOUN}.  Semgrex calls the UPOS cpos"));
+    e = assertThrows(SemgrexParseException.class, () -> SemgrexPattern.compile("{xpos:NN}"));
+    assertTrue(e.getMessage(), e.getMessage().contains("Semgrex calls the XPOS tag"));
+    e = assertThrows(SemgrexParseException.class, () -> SemgrexPattern.compile("{bogus:x}"));
+    assertTrue(e.getMessage(), e.getMessage().contains("Unknown node attribute bogus in semgrex pattern {bogus:x}.  Attributes are names bound in the pattern's Env and the names in edu.stanford.nlp.ling.AnnotationLookup, such as word, lemma"));
+    // negated, deeper in the pattern, and as a negated attribute, all the same
+    assertThrows(SemgrexParseException.class, () -> SemgrexPattern.compile("!{upos:NOUN}"));
+    assertThrows(SemgrexParseException.class, () -> SemgrexPattern.compile("{} >obj ({} >det {upos:DET})"));
+    assertThrows(SemgrexParseException.class, () -> SemgrexPattern.compile("{word:cake;upos!:NOUN}"));
+    // a map attribute names its annotation too
+    e = assertThrows(SemgrexParseException.class, () -> SemgrexPattern.compile("{feats:{Number:Sing}}"));
+    assertTrue(e.getMessage(), e.getMessage().contains("Semgrex calls the FEATS morphofeatures"));
+    e = assertThrows(SemgrexParseException.class, () -> SemgrexPattern.compile("{bogus:{a:b}}"));
+    assertTrue(e.getMessage(), e.getMessage().contains("Unknown node attribute bogus in semgrex pattern {bogus:{a:b}}.  Attributes are names bound"));
+
+    // the names semgrex knows are fine, including any name in AnnotationLookup
+    SemgrexPattern.compile("{cpos:NOUN;tag:NN;word:cake;lemma:cake;idx:3}");
+    SemgrexPattern.compile("{shape:xxxx;mwt_text:cake;deprel:obj}");
+    SemgrexPattern.compile("{morphofeatures:{Number:Sing}}");
+  }
+
+  /** A name the pattern's Env binds is an attribute as well */
+  @Test
+  public void testEnvAttribute() {
+    Env env = new Env();
+    env.bind("form", CoreAnnotations.TextAnnotation.class);
+    SemanticGraph graph = SemanticGraph.valueOf("[ate-2 nsubj> Bill-1 obj> cake-3]");
+    assertTrue(SemgrexPattern.compile("{form:cake}", env).matcher(graph).find());
+    assertFalse(SemgrexPattern.compile("{form:pie}", env).matcher(graph).find());
+
+    // the annotation of a key can be an Env name too
+    env.bind("feats", CoreAnnotations.CoNLLUFeats.class);
+    IndexedWord cake = graph.getNodeByIndex(3);
+    CoNLLUFeatures feats = new CoNLLUFeatures();
+    feats.put("Number", "Sing");
+    cake.set(CoreAnnotations.CoNLLUFeats.class, feats);
+    assertTrue(SemgrexPattern.compile("{feats:{Number:Sing}}", env).matcher(graph).find());
+    assertFalse(SemgrexPattern.compile("{feats:{Number:Plur}}", env).matcher(graph).find());
+  }
+
   @Test
   public void testMatchAll() {
     SemanticGraph graph =

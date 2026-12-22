@@ -38,7 +38,12 @@ import edu.stanford.nlp.util.logging.Redwood;
  * <p>
  * For example, {@code {lemma:slice;tag:/VB.*&#47;}} represents any verb nodes
  * with "slice" as their lemma.  Attributes are extracted using
- * {@link edu.stanford.nlp.ling.AnnotationLookup}.
+ * {@link edu.stanford.nlp.ling.AnnotationLookup}, so the CoNLL-U columns
+ * are {@code word}, {@code lemma}, {@code cpos} (the UPOS), {@code tag}
+ * (the XPOS), {@code morphofeatures} (the FEATS), and {@code idx} (the ID).
+ * An attribute which is neither one of AnnotationLookup's names nor a
+ * name bound in the pattern's {@link Env} is an error when the pattern is
+ * compiled, as it could never match anything.
  * <p>
  * The root of the graph can be marked by the $ sign, that is {@code {$}}
  * represents the root node.
@@ -755,17 +760,62 @@ public abstract class SemgrexPattern implements Serializable  {
    * @param semgrex The pattern string
    * @param env The Env used to look up node attribute names
    * @return A SemgrexPattern for the string.
-   * @throws SemgrexParseException if the pattern cannot be parsed
+   * @throws SemgrexParseException if the pattern cannot be parsed, a node
+   *   has an attribute which neither AnnotationLookup nor the Env knows, or
+   *   a node looks up a key of an annotation which is not a Map
    */
   public static SemgrexPattern compile(String semgrex, Env env) {
+    SemgrexPattern newPattern;
     try {
       SemgrexParser parser = new SemgrexParser(new StringReader(semgrex + '\n'));
-      SemgrexPattern newPattern = parser.Root();
-      newPattern.setEnv(env);
-      newPattern.patternString = semgrex;
-      return newPattern;
+      newPattern = parser.Root();
     } catch (ParseException | TokenMgrError ex) {
       throw new SemgrexParseException("Error parsing semgrex pattern " + semgrex, ex);
+    }
+    newPattern.setEnv(env);
+    newPattern.patternString = semgrex;
+    newPattern.checkAttributeNames(env, semgrex);
+    return newPattern;
+  }
+
+  /**
+   * Checks that every node attribute of this pattern and its children
+   * names an annotation, as an attribute which names nothing would never
+   * match, and say nothing about it, and that every annotation a node
+   * looks up a key of, as in {@code {morphofeatures:{Number:Sing}}}, is a
+   * Map.  Both look in the Env as well as AnnotationLookup, as matching
+   * does, so this runs once the Env is attached.
+   *
+   * @throws SemgrexParseException naming the first attribute which names
+   *   nothing, or the first annotation with a key which is not a Map
+   */
+  private void checkAttributeNames(Env env, String semgrex) {
+    if (this instanceof NodePattern) {
+      NodePattern node = (NodePattern) this;
+      for (String key : node.attributeKeys()) {
+        if (Env.lookupAnnotationKey(env, key) == null) {
+          throw new SemgrexParseException(NodePattern.unknownAttributeMessage(key, semgrex));
+        }
+      }
+      for (String annotation : node.mapAnnotations()) {
+        Class<?> annotationClass = Env.lookupAnnotationKey(env, annotation);
+        if (annotationClass == null) {
+          throw new SemgrexParseException(NodePattern.unknownAttributeMessage(annotation, semgrex));
+        }
+        boolean isMap = false;
+        if (CoreAnnotation.class.isAssignableFrom(annotationClass)) {
+          @SuppressWarnings("unchecked")
+          Class<?> valueType = AnnotationLookup.getValueType((Class<? extends CoreAnnotation<?>>) annotationClass);
+          isMap = valueType != null && Map.class.isAssignableFrom(valueType);
+        }
+        if (!isMap) {
+          throw new SemgrexParseException("Cannot process a single key/value from annotation " + annotation +
+                                          " as it is not a Map, in semgrex pattern " + semgrex);
+        }
+      }
+    }
+    for (SemgrexPattern child : getChildren()) {
+      child.checkAttributeNames(env, semgrex);
     }
   }
 
