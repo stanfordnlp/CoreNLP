@@ -31,6 +31,7 @@ package edu.stanford.nlp.tagger.maxent;
 import edu.stanford.nlp.process.WordShapeClassifier;
 import edu.stanford.nlp.util.StringUtils;
 import edu.stanford.nlp.util.logging.Redwood;
+import edu.stanford.nlp.util.ReflectionLoading;
 
 import java.util.*;
 
@@ -274,6 +275,8 @@ public class ExtractorFrames  {
       } else if (arg.startsWith("extractor(")) {
         String className = Extractor.getParenthesizedArg(arg, 1);
         try {
+          // refuse anything but an Extractor before its constructor runs
+          ReflectionLoading.checkClassType(className, Extractor.class);
           Extractor e = (Extractor) Class.forName(className).getDeclaredConstructor().newInstance();
           extrs.add(e);
         } catch (Exception e) {

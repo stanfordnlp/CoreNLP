@@ -491,8 +491,7 @@ public class MaxentTagger extends Tagger implements ListProcessor<List<? extends
       openClassTags = config.getOpenClassTags();
       closedClassTags = config.getClosedClassTags();
       if (!config.getWordFunction().equals("")) {
-        wordFunction =
-          ReflectionLoading.loadByReflection(config.getWordFunction());
+        wordFunction = loadWordFunction(config.getWordFunction());
       }
 
       if (((openClassTags.length > 0) && !lang.equals("")) || ((closedClassTags.length > 0) && !lang.equals("")) || ((closedClassTags.length > 0) && (openClassTags.length > 0))) {
@@ -582,12 +581,35 @@ public class MaxentTagger extends Tagger implements ListProcessor<List<? extends
                                   config.getTokenizerInvertible());
   }
 
+  /**
+   * Loads the {@code wordFunction} named in a tagger's configuration.
+   * <br>
+   * The name may come from a model file, so the class is checked to be a {@link Function}
+   * before it is constructed, and anything else is refused without running its constructor.
+   *
+   * @param className A class implementing {@code Function<String, String>}, with a no-argument constructor
+   * @return A new instance of that class
+   * @throws ReflectionLoading.ReflectionLoadingException if the class is missing or is not a {@code Function}
+   */
+  static Function<String, String> loadWordFunction(String className) {
+    ReflectionLoading.checkClassType(className, Function.class);
+    return ReflectionLoading.loadByReflection(className);
+  }
+
+  /**
+   * Chooses the tokenizer for tagging raw text.
+   * <br>
+   * {@code tokenizerFactory} may come from a model file's configuration, so the class is
+   * checked to be a {@link TokenizerFactory} before it is initialized, and anything else is
+   * refused without running its static initializer or {@code newTokenizerFactory} method.
+   */
   protected static TokenizerFactory<? extends HasWord>
     chooseTokenizerFactory(boolean tokenize, String tokenizerFactory,
                            String tokenizerOptions, boolean invertible) {
     if (tokenize && tokenizerFactory.trim().length() != 0) {
       //return (TokenizerFactory<? extends HasWord>) Class.forName(getTokenizerFactory()).newInstance();
       try {
+        ReflectionLoading.checkClassType(tokenizerFactory.trim(), TokenizerFactory.class);
         @SuppressWarnings({"unchecked"})
         Class<TokenizerFactory<? extends HasWord>> clazz = (Class<TokenizerFactory<? extends HasWord>>) Class.forName(tokenizerFactory.trim());
         Method factoryMethod = clazz.getMethod("newTokenizerFactory");
