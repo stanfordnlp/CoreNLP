@@ -3341,6 +3341,24 @@ public class SsurgeonTest {
     }
   }
 
+  /**
+   * execute skips a match which binds two names to the same node, and goes
+   * on to the matches after it.  b and c can both be B, both be C, or one
+   * of each, so two of the four matches are kept, whichever order they come in.
+   */
+  @Test
+  public void executeSkipsMatchWithSharedNode() {
+    SsurgeonPattern pattern = Ssurgeon.readFromEditText("{word:A}=a >dep {}=b >dep {}=c\neditNode -node b -lemma x", "UniversalEnglish").get(0);
+    SemanticGraph sg = SemanticGraph.valueOf("[A dep> B dep> C]", Language.UniversalEnglish);
+    SemgrexMatcher matcher = SemgrexPattern.compile("{word:A}=a >dep {}=b >dep {}=c").matcher(sg);
+    int matches = 0;
+    while (matcher.find()) {
+      ++matches;
+    }
+    assertEquals(4, matches);
+    assertEquals(2, pattern.execute(sg).size());
+  }
+
   /** Records the nodes, edges, and variables of each match it sees, as the pattern bound them */
   private static class RecordMatch extends SsurgeonEdit {
     final List<String> seen = new ArrayList<>();

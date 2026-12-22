@@ -168,8 +168,8 @@ public class SsurgeonPattern {
    *  Each match which passes the predicate test is applied to its own copy of the graph,
    *  so the edits for one match do not see those for another.  The copies share
    *  the original's nodes, so edits which change a node (such as its word) also
-   *  change {@code sg}.  Matching stops entirely at the first match which binds
-   *  two names to the same node.
+   *  change {@code sg}.  A match which binds two names to the same node is
+   *  skipped.
    *  
    *  TODO: create variant that returns set of expansions while matcher.find() returns true
    * @param sg SemanticGraph to operate over; its edges are not modified
@@ -187,9 +187,8 @@ public class SsurgeonPattern {
       for (String name : nodeNames) {
         IndexedWord curr = matcher.getNode(name);
         if (seen.contains(curr))
-          break nextMatch;
+          continue nextMatch;
         seen.add(curr);
-//        System.out.println("REDUNDANT NODES FOUDN IN SEMGREX MATCH");
       }
       
       // if we do have to test, assemble the tests and arguments based off of the current
