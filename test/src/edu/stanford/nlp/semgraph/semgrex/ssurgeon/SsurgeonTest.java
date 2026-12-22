@@ -226,6 +226,23 @@ public class SsurgeonTest {
   }
 
   /**
+   * -headIndex has to be one of the pieces.  It is checked when the edit
+   * is read, rather than when the edit runs and has already renumbered
+   * the words after the split
+   */
+  @Test
+  public void splitWordHeadIndexRange() {
+    Set<String> knownEdges = new HashSet<>();
+    for (String headIndex : new String[] {"2", "-1"}) {
+      SsurgeonParseException e = assertThrows(SsurgeonParseException.class, () ->
+          Ssurgeon.parseEditLine("splitWord -node a -exact y -exact la -reln dep -headIndex " + headIndex, new HashMap<>(), Language.UniversalEnglish, knownEdges));
+      String message = e.getCause().getMessage();
+      assertTrue(message, message.contains("-headIndex which was not one of the split pieces, " + headIndex));
+    }
+    Ssurgeon.parseEditLine("splitWord -node a -exact y -exact la -reln dep -headIndex 1", new HashMap<>(), Language.UniversalEnglish, knownEdges);
+  }
+
+  /**
    * Without -siblings, the other pieces hang off the piece named by -headIndex
    */
   @Test

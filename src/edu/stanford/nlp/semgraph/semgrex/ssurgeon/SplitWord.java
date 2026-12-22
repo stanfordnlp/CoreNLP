@@ -168,6 +168,9 @@ public class SplitWord extends SsurgeonEdit {
     if (headIndex == null) {
       throw new SsurgeonParseException("SplitWord expected a -headIndex, 0-indexed for the word piece to use when chopping up the word");
     }
+    if (headIndex < 0 || headIndex >= nodePieces.size()) {
+      throw new SsurgeonParseException("SplitWord got a -headIndex which was not one of the split pieces, " + headIndex + " (this is 0-indexed)");
+    }
     this.headIndex = headIndex;
 
     if (relation == null && (pieceRelations == null || pieceRelations.isEmpty())) {
