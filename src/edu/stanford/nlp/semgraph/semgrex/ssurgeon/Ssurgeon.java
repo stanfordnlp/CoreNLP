@@ -1129,10 +1129,14 @@ public class Ssurgeon  {
         languageElem.appendChild(domDoc.createTextNode(pattern.getLanguage().toString()));
         patElt.appendChild(languageElem);
 
+        // the graph the semgrex pattern was derived from, if any, in the
+        // compact form SemanticGraph.valueOf reads.  Tags are kept, but
+        // word indices are not
         SemanticGraph semgrexGraph = pattern.getSemgrexGraph();
         if (semgrexGraph != null) {
           Element patNode = domDoc.createElement(SsurgeonPattern.SEMGREX_GRAPH_ELEM_TAG);
-          patNode.appendChild(domDoc.createTextNode(semgrexGraph.toCompactString()));
+          patNode.appendChild(domDoc.createTextNode(semgrexGraph.toCompactString(true)));
+          patElt.appendChild(patNode);
         }
         // one edit-list element per edit, as the reader expects
         for (SsurgeonEdit edit : pattern.getEditScript()) {
@@ -1473,6 +1477,12 @@ public class Ssurgeon  {
     String language = getTagText(elt, SsurgeonPattern.LANGUAGE_TAG);
     if (!language.equals("")) {
       retPattern.setLanguage(language);
+    }
+
+    // the graph the semgrex pattern was derived from, as the writer gives it
+    String semgrexGraph = getTagText(elt, SsurgeonPattern.SEMGREX_GRAPH_ELEM_TAG);
+    if (!semgrexGraph.equals("")) {
+      retPattern.semgrexGraph = SemanticGraph.valueOf(semgrexGraph, retPattern.getLanguage());
     }
 
     Set<String> knownEdges = new HashSet<>(semgrexPattern.getKnownEdges());

@@ -3247,6 +3247,23 @@ public class SsurgeonTest {
     SemanticGraph edited = copy.iterate(SemanticGraph.valueOf("[chased-2 nsubj> dog-1]", Language.UniversalEnglish)).first;
     assertEquals(expected, edited);
     assertEquals("dog", edited.getNodeByIndex(2).lemma());
+    assertNull(copy.getSemgrexGraph());
+  }
+
+  /**
+   * The graph a pattern was derived from is written out and read back, with
+   * its tags, though its words are numbered afresh
+   */
+  @Test
+  public void writeAndReadSemgrexGraph() {
+    SemanticGraph source = SemanticGraph.valueOf("[chased/VBD-2 nsubj> dog/NN-1 obj> [cat/NN-4 det> the/DT-3]]", Language.UniversalEnglish);
+    SsurgeonPattern pattern = new SsurgeonPattern("source", SemgrexPattern.compile("{word:dog}=noun"), source);
+    String xml = Ssurgeon.writeToString(pattern);
+    assertTrue(xml, xml.contains("<" + SsurgeonPattern.SEMGREX_GRAPH_ELEM_TAG + ">"));
+    SsurgeonPattern copy = Ssurgeon.inst().readFromString(xml).get(0);
+    assertNotNull(copy.getSemgrexGraph());
+    assertEquals(source.toCompactString(true), copy.getSemgrexGraph().toCompactString(true));
+    assertEquals("[chased/VBD nsubj>dog/NN obj>[cat/NN det>the/DT]]", copy.getSemgrexGraph().toCompactString(true));
   }
 
   /**
