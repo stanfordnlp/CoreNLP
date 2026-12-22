@@ -190,6 +190,7 @@ public class Extractors implements Serializable  {
   public static void main(String[] args) {
     try {
       ObjectInputStream in = new ObjectInputStream(new FileInputStream(args[0]));
+      in.setObjectInputFilter(TaggerModelFilter.INSTANCE);
       Extractors extrs = (Extractors) in.readObject();
       Extractors extrsRare = (Extractors) in.readObject();
       in.close();

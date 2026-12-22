@@ -10,6 +10,7 @@ import java.text.NumberFormat;
 import java.io.IOException;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.ObjectInputFilter;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
@@ -709,7 +710,21 @@ public class LambdaSolve  {
 
 
   /**
+   * Allows only the {@code double[]} which {@link #read_lambdas(DataInputStream)} reads,
+   * so that a crafted model file cannot have other classes deserialized there.
+   */
+  private static final ObjectInputFilter LAMBDA_FILTER = info -> {
+    if (info.serialClass() == null) {
+      // a check of the stream's size or depth rather than of a class; no limits are set
+      return ObjectInputFilter.Status.UNDECIDED;
+    }
+    return info.serialClass() == double[].class ? ObjectInputFilter.Status.ALLOWED : ObjectInputFilter.Status.REJECTED;
+  };
+
+  /**
    * Read the lambdas from the stream.
+   * Only a {@code double[]} is accepted; any other class in the stream is refused before
+   * it is deserialized.
    *
    * @param rf Stream to read from.
    * @return An array of lambda values read from the stream.
@@ -720,6 +735,7 @@ public class LambdaSolve  {
     }
     try {
       ObjectInputStream ois = new ObjectInputStream(rf);
+      ois.setObjectInputFilter(LAMBDA_FILTER);
       Object o = ois.readObject();
       if (o instanceof double[]) {
         return (double[]) o;
