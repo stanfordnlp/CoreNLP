@@ -882,10 +882,11 @@ public class SemanticGraphUtils  {
         remainingEdges1.add(edge1);
       }
 
+    // each edge of edges1 matches at most one edge of edges2, as above
     ArrayList<SemanticGraphEdge> edges1Cache = new ArrayList<>(edges1);
     edge2Loop:
       for (SemanticGraphEdge edge2 : edges2) {
-        for (SemanticGraphEdge edge1 : edges1) {
+        for (SemanticGraphEdge edge1 : edges1Cache) {
           if (compareObj.equals(edge1, edge2, sg1, sg2)) {
             edges1Cache.remove(edge1);
             continue edge2Loop;
