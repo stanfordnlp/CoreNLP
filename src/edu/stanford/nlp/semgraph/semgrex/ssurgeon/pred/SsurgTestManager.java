@@ -52,12 +52,17 @@ public class SsurgTestManager {
    *
    * @param id The ID the test was registered under
    * @param matchName The match name passed to the test's constructor
-   * @return A new instance of the test.  An unregistered id results in a NullPointerException
-   * @throws SsurgeonRuntimeException if the test could not be constructed
+   * @return A new instance of the test
+   * @throws SsurgeonRuntimeException if no test is registered under {@code id},
+   *   or the test could not be constructed
    */
   public NodeTest getNodeTest(String id, String matchName) {
+    Class<?> testClass = nodeTests.get(id);
+    if (testClass == null) {
+      throw new SsurgeonRuntimeException("No node test is registered with id " + id);
+    }
     try {
-      NodeTest test = (NodeTest) nodeTests.get(id).getConstructor(String.class).newInstance(matchName);
+      NodeTest test = (NodeTest) testClass.getConstructor(String.class).newInstance(matchName);
       return test;
     } catch (ReflectiveOperationException e) {
       throw new SsurgeonRuntimeException("Could not create a new instance of test " + id, e);
