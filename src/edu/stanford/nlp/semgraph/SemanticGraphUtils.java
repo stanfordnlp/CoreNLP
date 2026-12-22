@@ -1218,7 +1218,7 @@ public class SemanticGraphUtils  {
       boolean applyParens =
         sg.outDegree(tgtVert) > 0 && !tabu.contains(tgtVert);
       buf.append(" >");
-      buf.append(edge.getRelation().toString());
+      buf.append(semgrexRelation(edge.getRelation().toString()));
       if (nameEdges) {
         buf.append("=E");
         buf.write(String.valueOf(seenEdges.size()));
@@ -1246,6 +1246,24 @@ public class SemanticGraphUtils  {
       }
     }
     return buf.toString();
+  }
+
+  /**
+   * A relation as semgrex reads it: as it is if it is a plain name, and
+   * otherwise as a regex, since a relation with a subtype such as
+   * nmod:poss does not parse as a plain name.
+   *
+   * @param relation the relation
+   * @return the relation, written so that semgrex matches exactly it
+   */
+  static String semgrexRelation(String relation) {
+    if (relation.matches("[A-Za-z0-9_]+")) {
+      return relation;
+    } else if (relation.matches("[A-Za-z0-9_:]+")) {
+      return "/" + relation + "/";
+    } else {
+      return "/" + Pattern.quote(relation) + "/";
+    }
   }
 
   /**
