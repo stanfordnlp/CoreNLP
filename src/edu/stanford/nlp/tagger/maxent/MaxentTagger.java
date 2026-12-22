@@ -624,6 +624,7 @@ public class MaxentTagger extends Tagger implements ListProcessor<List<? extends
   /** Read the extractors from a stream. */
   private void readExtractors(InputStream file) throws IOException, ClassNotFoundException {
     ObjectInputStream in = new ObjectInputStream(file);
+    in.setObjectInputFilter(TaggerModelFilter.INSTANCE);
     extractors = (Extractors) in.readObject();
     extractorsRare = (Extractors) in.readObject();
     extractors.initTypes();

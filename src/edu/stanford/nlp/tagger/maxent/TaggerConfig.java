@@ -762,6 +762,7 @@ public class TaggerConfig extends Properties /* Inherits implementation of Seria
     throws IOException, ClassNotFoundException
   {
     ObjectInputStream in = new ObjectInputStream(stream);
+    in.setObjectInputFilter(TaggerModelFilter.INSTANCE);
     return (TaggerConfig) in.readObject();
   }
 
