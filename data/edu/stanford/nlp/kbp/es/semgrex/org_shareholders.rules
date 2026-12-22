@@ -8,7 +8,7 @@
 {word:/accionista|participante|fundador|cofundador/} >/nmod/ ( {ner:/ORGANIZATION/}=entity >/case/ {word:/de|d|del/ } ) >/appos/ {ner:/PERSON|ORGANIZATION|COUNTRY/}=slot
 {word:/accionista|participante|fundador|cofundador/} >/conj/ ( {} >/nmod/ ( {ner:/ORGANIZATION/}=entity >/case/ {word:/de|d|del/ } ) ) >/appos/ {ner:/PERSON|ORGANIZATION|COUNTRY/}=slot
 {word:/accionista|participante|fundador|cofundador/} >/conj/ ( {} >/nmod/ ( {} >/case/ {word:/de|d|del/} >/obj/ {ner:/ORGANIZATION/}=entity ) ) >/appos/ {ner:/PERSON|ORGANIZATION|COUNTRY/}=slot
-{ner:/PERSON|ORGANIZATION|COUNRTY/}=slot >/appos/ ( {word:/accionista|participante|fundador|cofundador/} >/nmod/ {ner:/PERSON|ORGANIZATION|COUNTRY/}=entity )
+{ner:/PERSON|ORGANIZATION|COUNTRY/}=slot >/appos/ ( {word:/accionista|participante|fundador|cofundador/} >/nmod/ {ner:/PERSON|ORGANIZATION|COUNTRY/}=entity )
 {word:/accionista|participante|fundador|cofundador/} >/nmod/ {ner:/ORGANIZATION/}=entity >/appos/ {ner:/PERSON|ORGANIZATION|COUNTRY/}=slot
 {word:/accionista|participante|fundador|cofundador/} >/conj.*/ ( {} >/appos|nmod/ {ner:/ORGANIZATION|COUNTRY/}=entity >/appos/ {ner:/PERSON|ORGANIZATION|COUNTRY/}=slot )
 {word:/accionista|participante|fundador|cofundador/} >/nsubj/ {ner:/PERSON|ORGANIZATION|COUNTRY/}=slot >/cop/ {} >/nmod/ {ner:/ORGANIZATION/}=entity 

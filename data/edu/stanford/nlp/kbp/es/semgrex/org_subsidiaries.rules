@@ -7,7 +7,7 @@
 
 {ner:/ORGANIZATION|COUNTRY/}=slot >/appos/ ( {lemma:/parte|sucursal|subsidiario|filial|miembro/ } >/nmod/ {ner:/ORGANIZATION/}=entity ) 
 {ner:/ORGANIZATION|COUNTRY/}=slot >/acl/ ( {lemma:/parte|sucursal|subsidiario|filial|miembro/ } >/nmod/ {ner:/ORGANIZATION/ } ) 
-{lemma:/parte|sucursal|subsidiario|filial|miembro/ } >/nsubj/ {ner:/ORGANIZATION|COUNTRY/}=slot >/nmod/ {ner:/ORGAIZATION/}=entity
+{lemma:/parte|sucursal|subsidiario|filial|miembro/ } >/nsubj/ {ner:/ORGANIZATION|COUNTRY/}=slot >/nmod/ {ner:/ORGANIZATION/}=entity
 
 {ner:/ORGANIZATION/}=entity >/conj.*/ ( {word:/filial/} >/det/ {word:/su/} >/appos/ {ner:/ORGANIZATION/}=slot )
 {ner:/ORGANIZATION/}=entity >/conj.*/ ( {word:/filial/} >/det/ {word:/su/} >/appos|amod/ {ner:/ORGANIZATION/}=slot )

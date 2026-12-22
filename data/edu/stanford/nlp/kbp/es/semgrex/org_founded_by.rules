@@ -15,7 +15,7 @@
 {} >/conj.*/ {ner:/PERSON|ORGANIZATION|COUNTRY/}=slot >/appos/ ( {word:/fundadores|fundadoras/} >/nmod/ {ner:/ORGANIZATION|COUNTRY|CITY|STATE_OR_PROVINCE/}=entity )
 {} >/conj.*/ {ner:/PERSON/}=slot >/appos/ ( {word:/fundadores|fundadoras/} >/nmod/ ( {} >/appos/ {ner:/ORGANIZATION|COUNTRY|CITY|STATE_OR_PROVINCE/}=entity ) )
 {} >/conj.*/ {ner:/PERSON/} >/acl/ ( {word:/fundadores|fundadoras/} >/nmod/ {ner:/ORGANIZATION|COUNTRY|CITY|STATE_OR_PROVINCE/}=entity )
-{} >/conj.*/ {ner:/PERSON/}=slot >/acl/ ( {word:/fundadores|fundadoras/} >/nmod/ ( {} >/appos/ {ner:/ORGANIZATION|COUNTRY|CITY|STATE_OR_PROVINCE/}=enity ) )
+{} >/conj.*/ {ner:/PERSON/}=slot >/acl/ ( {word:/fundadores|fundadoras/} >/nmod/ ( {} >/appos/ {ner:/ORGANIZATION|COUNTRY|CITY|STATE_OR_PROVINCE/}=entity ) )
 {word:/fundadores|fundadoras/} >/nmod/ ( {} >/appos/ {ner:/ORGANIZATION|COUNTRY|CITY|STATE_OR_PROVINCE/}=entity ) >/nsubj/ ( {} >/conj.*/ {ner:/PERSON/}=slot )
 {word:/fundó|fundaron/} >/nsubj/ {}=slot >/obj|dobj/ {ner:/ORGANIZATION|COUNTRY|CITY|STATE_OR_PROVINCE/}=entity
 {word:/fundó|fundaron/} >/nsubj/ {}=slot >/obj|dobj/ ( {} >/appos/ {ner:/ORGANIZATION|COUNTRY|CITY|STATE_OR_PROVINCE/}=entity )
