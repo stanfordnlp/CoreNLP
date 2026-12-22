@@ -86,15 +86,13 @@ public class Alignment {
    * "readable" and "readable-tag-index" list the alignments sorted by
    * hypothesis word followed by the score, "readable-old" lists them
    * unsorted, and any other format returns the map's toString.
-   * The format is compared with {@code ==}, so it must be one of those
-   * String literals (or an interned String) to be recognized.
    *
    * @param format the name of the output format
    * @return the alignment in the requested format
    */
   public String toString(String format) {
     StringBuilder sb = new StringBuilder();
-    if (format == "readable") {
+    if ("readable".equals(format)) {
       // sb.append("Alignment map:\n");
       List<IndexedWord> keys = new ArrayList<>(map.keySet());
       Collections.sort(keys);
@@ -104,7 +102,7 @@ public class Alignment {
                                 iwToString(map.get(key))));
       }
       sb.append(String.format("%s %6.3f%n", "Alignment score:", score));
-    }  else if (format == "readable-tag-index") {
+    }  else if ("readable-tag-index".equals(format)) {
       List<IndexedWord> keys = new ArrayList<>(map.keySet());
       Collections.sort(keys);
       for (IndexedWord key : keys) {
@@ -113,7 +111,7 @@ public class Alignment {
                                 iwToString(map.get(key))));
       }
       sb.append(String.format("%s %6.3f%n", "Alignment score:", score));
-    } else if (format == "readable-old") {
+    } else if ("readable-old".equals(format)) {
       // sb.append("Alignment map:\n");
       for (Map.Entry<IndexedWord, IndexedWord> entry : map.entrySet()) {
         sb.append(String.format("%-20s ==> %s%n",
