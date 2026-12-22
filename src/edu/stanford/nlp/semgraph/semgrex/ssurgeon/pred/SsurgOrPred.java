@@ -30,7 +30,7 @@ public class SsurgOrPred extends ArrayList<SsurgPred> implements SsurgPred {
   @Override
   public String toString() {
     StringWriter buf = new StringWriter();
-    buf.write("(ssurg-and");
+    buf.write("(ssurg-or");
     for (SsurgPred term: this) {
       buf.write(" ");
       buf.write(term.toString());
