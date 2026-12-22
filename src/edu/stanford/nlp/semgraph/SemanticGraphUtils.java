@@ -1059,9 +1059,9 @@ public class SemanticGraphUtils  {
   /**
    * Given a SemanticGraph, creates a SemgrexPattern string based off of this graph,
    * starting from its first root.
-   * If useWord is set, each node is described as {@code {word: /WORD/}}, with the word quoted as a regex.
-   * Note that useTag currently replaces that description with {@code tag: TAG}
-   * rather than adding to it, which does not produce a valid node description.
+   * Each node is described by its word if useWord is set, and by its tag if
+   * useTag is set and it has one, as in {@code {word: /WORD/; tag: /TAG/}},
+   * with each value quoted as a regex.  A node with nothing to describe is {@code {}}.
    *
    * @param sg SemanticGraph to base this pattern on
    * @param wildcardNodes nodes to describe as {@code {}}, matching any node; may be null
@@ -1072,18 +1072,17 @@ public class SemanticGraphUtils  {
    */
   public static String semgrexFromGraph(SemanticGraph sg, Collection<IndexedWord> wildcardNodes,
                                         boolean useTag, boolean useWord, Map<IndexedWord, String> nodeNameMap) {
-    Function<IndexedWord, String> transformNode = o ->{
-      String str = "";
-      if(useWord)
-        str = "{word: /" + Pattern.quote(o.word()) + "/";
-      if(useTag){
-        if(!str.isEmpty())
-          str += "; ";
-        str = "tag: " + o.tag();
+    Function<IndexedWord, String> transformNode = o -> {
+      List<String> attributes = new ArrayList<>();
+      if (useWord) {
+        attributes.add("word: /" + Pattern.quote(o.word()) + "/");
       }
-      if(!str.isEmpty())
-        str += "}";
-      return str;
+      // a word with no tag is not described by it, as tag:null would
+      // only match the tag "null"
+      if (useTag && o.tag() != null) {
+        attributes.add("tag: /" + Pattern.quote(o.tag()) + "/");
+      }
+      return "{" + String.join("; ", attributes) + "}";
     };
 
       return semgrexFromGraph(sg, wildcardNodes, nodeNameMap, transformNode);
