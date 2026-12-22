@@ -367,9 +367,9 @@ public class ExtractorFramesRare {
         extrs.add(new ExtractorDistsimConjunction(path, lWindow, rWindow));
       } else if (arg.equalsIgnoreCase("lctagfeatures")) {
         extrs.addAll(Arrays.asList(lcTagFeatures(ttags)));
-      } else if (arg.equalsIgnoreCase("nonalphanumeric)")) {
+      } else if (arg.equalsIgnoreCase("nonalphanumeric")) {
         extrs.add(new ExtractorNonAlphanumeric());
-      } else if (arg.equalsIgnoreCase("numeric)")) {
+      } else if (arg.equalsIgnoreCase("numeric")) {
         extrs.add(new ExtractorNumeric());
       } else if (arg.startsWith("rareExtractor(")) {
         String className = Extractor.getParenthesizedArg(arg, 1);

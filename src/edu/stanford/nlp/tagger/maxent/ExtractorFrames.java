@@ -298,6 +298,8 @@ public class ExtractorFrames  {
                  arg.startsWith("distsim(") ||
                  arg.startsWith("distsimconjunction(") ||
                  arg.equalsIgnoreCase("lctagfeatures") ||
+                 arg.equalsIgnoreCase("nonalphanumeric") ||
+                 arg.equalsIgnoreCase("numeric") ||
                  arg.startsWith("rareExtractor(") ||
                  arg.startsWith("unicodeshapes(") ||
                  arg.startsWith("chinesedictionaryfeatures(") ||
