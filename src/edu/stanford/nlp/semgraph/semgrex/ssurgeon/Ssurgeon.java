@@ -1762,7 +1762,7 @@ public class Ssurgeon  {
       buf.write("type ="+type+"\n");
       buf.write("pattern dir = "+patternDir.getAbsolutePath());
       if (type == RUNTYPE.testinfo) {
-        buf.write("info file = "+info);
+        buf.write("\ninfo file = "+info);
         if (info != null)
           buf.write(", path = "+infoPath.getAbsolutePath());
       }
@@ -1782,16 +1782,18 @@ public class Ssurgeon  {
    * @param args Command line arguments, as above
    */
   public static void main(String[] args) {
+    // each flag takes the argument after it as its value, which the
+    // loop's own increment then steps past
     for (int argIndex = 0; argIndex < args.length; ++argIndex) {
       if (args[argIndex].equalsIgnoreCase("-info")) {
         argsBox.info = args[argIndex + 1];
-        argIndex += 2;
+        ++argIndex;
       } else if (args[argIndex].equalsIgnoreCase("-patterns")) {
         argsBox.patternDirStr = args[argIndex + 1];
-        argIndex += 2;
+        ++argIndex;
       } else if (args[argIndex].equalsIgnoreCase("-type")) {
         argsBox.type = RUNTYPE.valueOf(args[argIndex + 1]);
-        argIndex += 2;
+        ++argIndex;
       }
     }
     if (argsBox.patternDirStr == null) {
