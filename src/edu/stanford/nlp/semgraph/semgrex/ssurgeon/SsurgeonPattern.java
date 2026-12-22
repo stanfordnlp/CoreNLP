@@ -452,39 +452,6 @@ public class SsurgeonPattern {
   }
 
   /**
-   * Executes the Ssurgeon edit, but with the given Semgrex Pattern, instead of the one attached to this
-   * pattern.
-   * Each match which passes the predicate test is applied to its own copy of {@code sg}.
-   * 
-   * NOTE: Predicate tests are still active here, and any named nodes required for evaluation must be
-   * present.
-   *
-   * @param sg the graph to match against
-   * @param overridePattern the pattern to use in place of this pattern's semgrex pattern
-   * @return one edited graph for each match
-   * @throws Exception declared, but no checked exception is thrown by this method
-   */
-  public Collection<SemanticGraph> execute(SemanticGraph sg, SemgrexPattern overridePattern) throws Exception {
-    SemgrexMatcher matcher = overridePattern.matcher(sg);
-    Collection<SemanticGraph> generated = new ArrayList<>();
-    while (matcher.find()) {
-      if (predicateTest != null) {        
-        if (!predicateTest.test(matcher))
-          continue;
-      }
-      SemanticGraph tgt = new SemanticGraph(sg);
-      SemgrexGraphs tgtGraphs = new SemgrexGraphs(tgt);
-      SemgrexMatch match = new SemgrexMatch(matcher);
-      for (SsurgeonEdit edit : editScript) {      
-        edit.evaluate(tgtGraphs, match);
-      }
-      generated.add(tgt);
-    }
-    return generated;
-  }
-
-
-  /**
    * Returns the pattern which finds the places to edit.
    *
    * @return the semgrex pattern
