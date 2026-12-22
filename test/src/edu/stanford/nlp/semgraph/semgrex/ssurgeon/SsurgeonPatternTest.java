@@ -569,6 +569,26 @@ public class SsurgeonPatternTest {
     assertEquals(Collections.singletonList("nsubj"), relations(graphs.getDefault(), 2, 1));
   }
 
+  /**
+   * One evaluation removes every incoming edge, here both of "I"'s in the
+   * enhanced graph.  Through iterate, a second pass would hide an edit
+   * which removed only one of them.
+   */
+  @Test
+  public void killAllIncomingEdgesRemovesEveryEdge() throws IOException {
+    SemgrexGraphs graphs = readGraphs(ENHANCED_SENTENCE);
+    SemanticGraph enhanced = graphs.get(SemgrexGraphName.ENHANCED);
+    IndexedWord i = enhanced.getNodeByIndex(1);
+    assertEquals(2, enhanced.incomingEdgeList(i).size());
+    SemgrexMatcher matcher = SemgrexPattern.compile(WANT_I_GO).matcher(graphs);
+    assertTrue(matcher.find());
+    SemgrexMatch match = new SemgrexMatch(matcher);
+    assertTrue(new KillAllIncomingEdges("i", SemgrexGraphName.ENHANCED).evaluate(graphs, match));
+    assertEquals(0, enhanced.incomingEdgeList(i).size());
+    assertEquals(1, graphs.getDefault().incomingEdgeList(i).size());
+    assertFalse(new KillAllIncomingEdges("i", SemgrexGraphName.ENHANCED).evaluate(graphs, match));
+  }
+
   /** An edit which names a graph the sentence has not got is an error, as a pattern which searches it is */
   @Test
   public void editMissingGraph() throws IOException {
