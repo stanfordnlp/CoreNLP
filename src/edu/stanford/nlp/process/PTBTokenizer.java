@@ -120,12 +120,12 @@ import edu.stanford.nlp.util.logging.Redwood;
  *     "original" leaves all quotes as they were. "not_cp1252" only remaps invalid cp1252 quotes to Unicode.
  *     The default is "not_cp1252". </li>
  * <li>ellipses: [From CoreNLP 4.0] Select a style for mapping ellipses (3 dots).  An enum with possible values
- *     (case insensitive): unicode, ptb3, not_cp1252, original. "ptb3" maps ellipses to three dots (...), the
+ *     (case insensitive): unicode, ascii, not_cp1252, original. "ascii" maps ellipses to three dots (...), the
  *     old PTB3 WSJ coding of an ellipsis. "unicode" maps three dot and space three dot sequences to
  *     U+2026, the Unicode ellipsis character. "not_cp1252" only remaps invalid cp1252 ellipses to unicode.
  *     "original" leaves all ellipses as they were. The default is "not_cp1252". </li>
  * <li>dashes: [From CoreNLP 4.0] Select a style for mapping dashes. An enum with possible values
- *     (case insensitive): unicode, ptb3, not_cp1252, original. "ptb3" maps dashes to "--", the
+ *     (case insensitive): unicode, ascii, not_cp1252, original. "ascii" maps dashes to "--", the
  *     most prevalent old PTB3 WSJ coding of a dash (though some are just "-" HYPHEN-MINUS).
  *     "unicode" maps "-", "--", and "---" HYPHEN-MINUS sequences and CP1252 dashes to Unicode en and em dashes.
  *     "not_cp1252" only remaps invalid cp1252 dashes to unicode.
