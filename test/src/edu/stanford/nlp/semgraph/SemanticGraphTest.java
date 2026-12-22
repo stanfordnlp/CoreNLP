@@ -602,4 +602,16 @@ public class SemanticGraphTest {
     Assert.assertNull(onlyEmpty.getNodeByIndexSafe(0));
     Assert.assertThrows(IllegalArgumentException.class, () -> onlyEmpty.getNodeByIndex(0));
   }
+
+  /** A bad pattern for either matchPatternToVertex is an error which quotes it */
+  @Test
+  public void testMatchPatternToVertexBadPattern() {
+    SemanticGraph sg = SemanticGraph.valueOf("[ate-2 nsubj> Bill-1]");
+    RuntimeException e = Assert.assertThrows(RuntimeException.class,
+                                             () -> sg.matchPatternToVertex("foo>bill", sg.getNodeByIndex(2)));
+    Assert.assertEquals("Bad pattern \"foo>bill\": each constraint must start with < or >", e.getMessage());
+    e = Assert.assertThrows(RuntimeException.class,
+                            () -> sg.matchPatternToVertex("foo>bill", sg.getNodeByIndex(2), true));
+    Assert.assertEquals("Bad pattern \"foo>bill\": each constraint must start with < or >", e.getMessage());
+  }
 }
