@@ -1642,7 +1642,8 @@ public class SemanticGraphUtils  {
    * @param sg the graph to check
    * @return true if the graph has exactly one root, every node is reachable
    *   from the root, and a breadth first search from the root never finds an
-   *   edge to a node it has already dequeued or to a copy node
+   *   edge to a node it has already reached or to a copy node, so that every
+   *   node but the root has exactly one governor
    */
   public static boolean isTree(SemanticGraph sg) {
 
@@ -1654,10 +1655,12 @@ public class SemanticGraphUtils  {
     Set<IndexedWord> visitedNodes = Generics.newHashSet();
     Queue<IndexedWord> queue = Generics.newLinkedList();
 
+    // a node is marked when it is reached, not when it is taken off the
+    // queue, so a second edge to a node still in the queue is found too
     queue.add(root);
+    visitedNodes.add(root);
     while (!queue.isEmpty()) {
       IndexedWord current = queue.remove();
-      visitedNodes.add(current);
       for (SemanticGraphEdge edge : sg.outgoingEdgeIterable(current)) {
         IndexedWord dep = edge.getDependent();
         if (visitedNodes.contains(dep)) {
@@ -1666,6 +1669,7 @@ public class SemanticGraphUtils  {
         if (dep.copyCount() > 0) {
           return false;
         }
+        visitedNodes.add(dep);
         queue.add(dep);
       }
     }
