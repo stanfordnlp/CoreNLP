@@ -252,10 +252,11 @@ import edu.stanford.nlp.util.logging.Redwood;
  * Trying to do so will cause a {@link SemgrexParseException} to be thrown. Named nodes
  * <i>can be put within the scope of an optionality operator</i>.
  * <p>
- * Named nodes that refer back to previously named nodes need not have a node
- * description -- this is known as "backreferencing".  In this case, the
- * expression will match only when all instances of the same name get matched to
- * the same node.
+ * A named node can refer back to a node named earlier in the pattern -- this
+ * is known as "backreferencing".  It needs no attributes, so it is usually
+ * written {@code {}=foo}, but it does need the braces: a bare {@code =foo} is
+ * a parse error.  The expression will match only when all instances of the
+ * same name get matched to the same node.
  * <p>
  * For example:
  * <blockquote>
