@@ -1136,8 +1136,10 @@ public class SemanticGraphUtils  {
    * nodeValuesTranformation is a function that converts a vertex (IndexedWord) to the value. For an example, see {@code semgrexFromGraph}
    * function implementations.
    * <br>
-   * A node which is already in tabu is written as {@code {tag:TAG}}, followed by
-   * its unsanitized word as the name if useWordAsLabel is set, and is not expanded.
+   * A node which is already in tabu is not expanded again.  It is written as
+   * {@code {}} with the name it was given the first time, which semgrex
+   * takes as a reference back to that node.  If it has no name, it is
+   * described again as it was the first time.
    *
    * @param vertice the node to describe
    * @param sg the graph containing the node
@@ -1188,13 +1190,10 @@ public class SemanticGraphUtils  {
 //      }
 //      buf.append("}");
     }
-    if (nodeNameMap != null) {
+    String name = semgrexNodeName(vertice, useWordAsLabel, nodeNameMap);
+    if (name != null) {
       buf.append("=");
-      buf.append(nodeNameMap.get(vertice));
-      buf.append(" ");
-    } else if (useWordAsLabel) {
-      buf.append("=");
-      buf.append(sanitizeForSemgrexName(vertice.word()));
+      buf.append(name);
       buf.append(" ");
     }
 
@@ -1228,11 +1227,16 @@ public class SemanticGraphUtils  {
       if (applyParens)
         buf.append("(");
       if (tabu.contains(tgtVert)) {
-        buf.append("{tag:"); buf.append(tgtVert.tag()); buf.append("}");
-        if (useWordAsLabel) {
-          buf.append("=");
-          buf.append(tgtVert.word());
+        // refer back to the node by the name it was given the first time
+        String tgtName = semgrexNodeName(tgtVert, useWordAsLabel, nodeNameMap);
+        if (tgtName != null) {
+          buf.append("{}=");
+          buf.append(tgtName);
           buf.append(" ");
+        } else if (wildcardNodes != null && wildcardNodes.contains(tgtVert)) {
+          buf.append("{}");
+        } else {
+          buf.append(nodeValuesTransformation.apply(tgtVert));
         }
       } else {
         buf.append(semgrexFromGraphHelper(tgtVert, sg, tabu, seenEdges, useWordAsLabel, nameEdges,
@@ -1242,6 +1246,24 @@ public class SemanticGraphUtils  {
       }
     }
     return buf.toString();
+  }
+
+  /**
+   * The name semgrexFromGraphHelper gives a node: its name in nodeNameMap if
+   * there is one, or else its sanitized word if useWordAsLabel is set.
+   *
+   * @param vertex the node
+   * @param useWordAsLabel whether to name nodes by their word when nodeNameMap is null
+   * @param nodeNameMap the names to give the nodes in the pattern; may be null
+   * @return the name, or null if the node has none
+   */
+  private static String semgrexNodeName(IndexedWord vertex, boolean useWordAsLabel, Map<IndexedWord, String> nodeNameMap) {
+    if (nodeNameMap != null) {
+      return nodeNameMap.get(vertex);
+    } else if (useWordAsLabel) {
+      return sanitizeForSemgrexName(vertex.word());
+    }
+    return null;
   }
 
   /** Same as semgrexFromGraph except the node traversal is ordered by sorting

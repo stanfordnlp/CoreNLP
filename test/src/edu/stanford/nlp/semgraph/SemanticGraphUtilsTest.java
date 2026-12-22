@@ -100,4 +100,29 @@ public class SemanticGraphUtilsTest {
     assertFalse(pattern, pattern.contains("tag"));
     assertTrue(pattern, matchesItself(pattern, untagged));
   }
+
+  /**
+   * A node reached a second time is referred back to by the name it was
+   * given the first time, so the pattern still matches its own graph
+   */
+  @Test
+  public void testSemgrexFromGraphRevisitedNode() {
+    // c is reached from x directly, and again through b
+    SemanticGraph sg = SemanticGraph.valueOf("[x-1 obj> c-3 obl> [b-2 dep> c-3]]");
+    String pattern = SemanticGraphUtils.semgrexFromGraphOrderedNodes(sg, null, null, node -> "{word: " + node.word() + "}");
+    assertEquals("{word: x}=x  >obj=E1 {word: c}=c  >obl=E2 ({word: b}=b  >dep=E3 {}=c )", pattern.trim());
+    assertTrue(pattern, matchesItself(pattern, sg));
+
+    Map<IndexedWord, String> names = Generics.newHashMap();
+    for (IndexedWord word : sg.vertexSet()) {
+      names.put(word, "n" + word.index());
+    }
+    pattern = SemanticGraphUtils.semgrexFromGraphOrderedNodes(sg, null, names, node -> "{word: " + node.word() + "}");
+    assertEquals("{word: x}=n1  >obj=E1 {word: c}=n3  >obl=E2 ({word: b}=n2  >dep=E3 {}=n3 )", pattern.trim());
+    assertTrue(pattern, matchesItself(pattern, sg));
+
+    // the reference really is to the same node: c reached through b must be the obj
+    SemanticGraph other = SemanticGraph.valueOf("[x-1 obj> c-3 obl> [b-2 dep> c-4]]");
+    assertFalse(pattern, matchesItself(pattern, other));
+  }
 }
