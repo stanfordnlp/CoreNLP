@@ -564,7 +564,7 @@ public class SemanticGraph implements Serializable  {
           }
         }
       } else {
-        throw new RuntimeException("Warning: bad pattern \"%s\"\n" + pattern);
+        throw new RuntimeException("Bad pattern \"" + pattern + "\": each constraint must start with < or >");
       }
     }
     return true;
@@ -627,7 +627,7 @@ public class SemanticGraph implements Serializable  {
           return false;
         }
       } else {
-        throw new RuntimeException("Warning: bad pattern \"%s\"\n" + pattern);
+        throw new RuntimeException("Bad pattern \"" + pattern + "\": each constraint must start with < or >");
       }
     }
     return true;
