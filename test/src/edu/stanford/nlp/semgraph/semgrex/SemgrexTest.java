@@ -857,6 +857,43 @@ public class SemgrexTest {
     assertFalse(matcher.find());
   }
 
+  /** The roots and the node named name of each match of pattern on graph */
+  private static List<String> namedMatches(String pattern, SemanticGraph graph, String name) {
+    List<String> matches = new ArrayList<>();
+    SemgrexMatcher matcher = SemgrexPattern.compile(pattern).matcher(graph);
+    while (matcher.find()) {
+      matches.add(matcher.getMatch().word() + "/" + matcher.getNode(name).word());
+    }
+    return matches;
+  }
+
+  /**
+   * A name used a second time on a node with attributes is the same node
+   * as the first use, which has to satisfy those attributes as well, rather
+   * than a new node which takes the name over
+   */
+  @Test
+  public void testNamedNodeReusedWithAttributes() {
+    SemanticGraph graph = SemanticGraph.valueOf("[ate/VBD-2 nsubj> Bill/NNP-1 obj> [cake/NN-4 det> the/DT-3]]");
+    graph.getNodeByIndex(4).set(CoreAnnotations.CoarseTagAnnotation.class, "NOUN");
+    graph.getNodeByIndex(1).set(CoreAnnotations.CoarseTagAnnotation.class, "PROPN");
+
+    // two different nodes can't share a name
+    assertEquals(Collections.emptyList(), namedMatches("{word:ate}=n >obj {word:cake}=n", graph, "n"));
+    assertEquals(Collections.emptyList(), namedMatches("{}=x >obj {word:cake}=n >nsubj {word:Bill}=n", graph, "n"));
+    assertEquals(Collections.emptyList(), namedMatches("{}=x >obj {}=n >nsubj {word:Bill}=n", graph, "n"));
+
+    // the same node, satisfying both descriptions
+    assertEquals(Collections.singletonList("ate/cake"), namedMatches("{}=x >obj {word:cake}=n >obj {cpos:NOUN}=n", graph, "n"));
+    assertEquals(Collections.singletonList("ate/cake"), namedMatches("{}=x >obj {word:cake}=n : {}=x >> {cpos:NOUN}=n", graph, "n"));
+    assertEquals(Collections.singletonList("ate/cake"), namedMatches("{}=x >obj {}=n >obj {cpos:NOUN}=n", graph, "n"));
+    // the same node, but it fails the second description
+    assertEquals(Collections.emptyList(), namedMatches("{}=x >obj {word:cake}=n >obj {cpos:VERB}=n", graph, "n"));
+
+    // a name in each branch of a disjunction is still fine
+    assertEquals(Arrays.asList("ate/Bill", "ate/cake"), namedMatches("{}=x [>nsubj {cpos:PROPN}=n | >obj {cpos:NOUN}=n]", graph, "n"));
+  }
+
   @Test
   public void testNamedNode() {
     SemanticGraph graph = makeComplicatedGraph();

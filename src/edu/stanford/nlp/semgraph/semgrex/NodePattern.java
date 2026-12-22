@@ -790,6 +790,14 @@ public class NodePattern extends SemgrexPattern  {
           boolean found = myNode.nodeAttrMatch(nextMatch,
                                                sg,
                                                ignoreCase, variableStrings, tempVariableStrings);
+          // a name used earlier in the pattern has to be the same node,
+          // which also has to satisfy this description
+          if (found && myNode.name != null) {
+            IndexedWord otherNode = namesToNodes.get(myNode.name);
+            if (otherNode != null && !otherNode.equals(nextMatch)) {
+              found = false;
+            }
+          }
           if (found) {
             // nodeAttrMatch already checks negDesc, so no need to
             // check for that here

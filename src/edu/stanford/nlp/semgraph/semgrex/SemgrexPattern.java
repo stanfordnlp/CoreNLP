@@ -256,7 +256,9 @@ import edu.stanford.nlp.util.logging.Redwood;
  * is known as "backreferencing".  It needs no attributes, so it is usually
  * written {@code {}=foo}, but it does need the braces: a bare {@code =foo} is
  * a parse error.  The expression will match only when all instances of the
- * same name get matched to the same node.
+ * same name get matched to the same node.  A reference can have attributes
+ * of its own, as in {@code {word:cake}=foo} and later {@code {cpos:NOUN}=foo},
+ * and then the one node has to satisfy all of them.
  * <p>
  * For example:
  * <blockquote>
