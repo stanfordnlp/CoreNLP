@@ -30,7 +30,7 @@ public class BiasedLogConditionalObjectiveFunction extends AbstractCachingDiffFu
   
   @Override
   public int domainDimension() {
-    return numFeatures * numClasses;
+    return LogisticUtils.numWeights(numFeatures, numClasses);
   }
 
   int classOf(int index) {

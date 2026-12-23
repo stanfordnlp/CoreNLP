@@ -34,7 +34,8 @@ public class ShiftParamsLogisticObjectiveFunction extends AbstractCachingDiffFun
 
   @Override
   public int domainDimension() {
-    return (numClasses - 1) * numFeatures;
+    // class 0 is the reference class and has no weights
+    return LogisticUtils.numWeights(numFeatures, numClasses - 1);
   }
 
   @Override

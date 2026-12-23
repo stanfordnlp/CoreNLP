@@ -11,7 +11,23 @@ import edu.stanford.nlp.util.Index;
  * @author jtibs
  */
 public class LogisticUtils {
-  
+
+  /**
+   * Returns the number of weights in a model with one weight per (feature, class) pair.
+   * The optimizers keep the weights in a single array, so the count has to fit in an {@code int}.
+   *
+   * @throws IllegalArgumentException if there are too many weights to index with an {@code int}
+   */
+  static int numWeights(int numFeatures, int numClasses) {
+    long numWeights = (long) numFeatures * numClasses;
+    if (numWeights > Integer.MAX_VALUE) {
+      throw new IllegalArgumentException("Model is too large: " + numFeatures + " features * " + numClasses +
+          " classes = " + numWeights + " weights, but at most " + Integer.MAX_VALUE + " are supported.  " +
+          "Consider removing rare features, such as with GeneralDataset.applyFeatureCountThreshold");
+    }
+    return (int) numWeights;
+  }
+
   public static int[][] identityMatrix(int n) {
     int[][] result = new int[n][1];
     for (int i = 0; i < n; i++)

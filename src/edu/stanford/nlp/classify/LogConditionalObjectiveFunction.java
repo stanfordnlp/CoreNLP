@@ -86,11 +86,7 @@ public class LogConditionalObjectiveFunction<L, F> extends AbstractStochasticCac
 
   @Override
   public int domainDimension() {
-    long dimension = (long) numFeatures * numClasses;
-    if (dimension > Integer.MAX_VALUE) {
-      throw new IllegalArgumentException("numFeatures * numClasses (" + dimension + ") exceeds Integer.MAX_VALUE");
-    }
-    return (int) dimension;
+    return LogisticUtils.numWeights(numFeatures, numClasses);
   }
 
   @Override

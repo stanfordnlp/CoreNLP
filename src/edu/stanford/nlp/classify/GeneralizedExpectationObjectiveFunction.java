@@ -43,7 +43,7 @@ public class GeneralizedExpectationObjectiveFunction<L,F> extends AbstractCachin
 
   @Override
   public int domainDimension() {
-    return numFeatures * numClasses;
+    return LogisticUtils.numWeights(numFeatures, numClasses);
   }
 
   int classOf(int index) {
