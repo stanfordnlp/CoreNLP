@@ -61,4 +61,23 @@ public class ShiftParamsLogisticClassifierFactoryTest {
   public void testRVFDatasetUnchanged() {
     checkDatasetUnchanged(buildRVFDataset(), buildRVFDataset());
   }
+
+  /** The features separate the three classes, so each training datum should get its own label back. */
+  private static void checkTrainingLabels(GeneralDataset<String, String> dataset) {
+    MultinomialLogisticClassifier<String, String> classifier =
+        new ShiftParamsLogisticClassifierFactory<String, String>().trainClassifier(dataset);
+    for (int i = 0; i < dataset.size(); i++) {
+      Assert.assertEquals(LABELS[i], classifier.classOf(dataset.getDatum(i)));
+    }
+  }
+
+  @Test
+  public void testThreeClasses() {
+    checkTrainingLabels(buildDataset());
+  }
+
+  @Test
+  public void testThreeClassesRVF() {
+    checkTrainingLabels(buildRVFDataset());
+  }
 }

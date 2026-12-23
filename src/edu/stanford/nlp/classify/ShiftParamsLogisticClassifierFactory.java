@@ -72,8 +72,13 @@ public class ShiftParamsLogisticClassifierFactory<L, F> implements ClassifierFac
     }
     Redwood.log("NUM NONZERO PARAMETERS: " + count);
 
-    double[][] thetas = new double[numClasses - 1][numFeatures];
-    LogisticUtils.unflatten(augmentedThetas, thetas);
+    // each class has numFeatures weights followed by data.length shift parameters, which are only used in training
+    int numAugmentedFeatures = numFeatures + data.length;
+    double[][] thetas = new double[numClasses - 1][];
+    for (int c = 0; c < thetas.length; c++) {
+      int offset = c * numAugmentedFeatures;
+      thetas[c] = Arrays.copyOfRange(augmentedThetas, offset, offset + numFeatures);
+    }
 
     return thetas;
   }
