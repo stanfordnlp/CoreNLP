@@ -41,9 +41,10 @@ public class ShiftParamsLogisticClassifierFactory<L, F> implements ClassifierFac
     numClasses = dataset.numClasses();
     numFeatures = dataset.numFeatures();
     
-    data = dataset.getDataArray();
+    // augmentFeatureMatrix replaces the rows of these arrays, and the originals belong to the dataset
+    data = dataset.getDataArray().clone();
     if (dataset instanceof RVFDataset<?, ?>) {
-      dataValues = dataset.getValuesArray();
+      dataValues = dataset.getValuesArray().clone();
     } else {
       dataValues = LogisticUtils.initializeDataValues(data);
     }
@@ -78,6 +79,7 @@ public class ShiftParamsLogisticClassifierFactory<L, F> implements ClassifierFac
   }
   
   // augments the feature matrix to account for shift parameters, setting X := [X|I]
+  // each row is replaced with a longer copy, leaving the original row untouched
   private void augmentFeatureMatrix(int[][] data, double[][] dataValues) {
     for (int i = 0; i < data.length; i++) {
       int newLength = data[i].length + 1;
