@@ -1,5 +1,7 @@
 package edu.stanford.nlp.classify;
 
+import java.util.Collections;
+
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -47,5 +49,17 @@ public class LogConditionalObjectiveFunctionTest {
     ShiftParamsLogisticObjectiveFunction tooLarge =
         new ShiftParamsLogisticObjectiveFunction(new int[0][], new double[0][], new int[0][], 30001, 100000, 100000, prior);
     Assert.assertThrows(IllegalArgumentException.class, tooLarge::domainDimension);
+  }
+
+  @Test
+  public void testAdaptedGaussianPriorOverflow() {
+    // The constructor flattens the prior weights, so the size is checked at construction.
+    Dataset<Integer, Integer> dataset = new Dataset<>();
+    for (int i = 0; i < 50000; i++) {
+      dataset.add(Collections.singletonList(i), i);
+    }
+    LogPrior prior = new LogPrior(LogPrior.LogPriorType.QUADRATIC);
+    Assert.assertThrows(IllegalArgumentException.class,
+        () -> new AdaptedGaussianPriorObjectiveFunction<>(dataset, prior, new double[0][]));
   }
 }

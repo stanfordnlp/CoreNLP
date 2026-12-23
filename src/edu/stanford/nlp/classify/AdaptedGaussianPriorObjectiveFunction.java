@@ -107,7 +107,7 @@ public class AdaptedGaussianPriorObjectiveFunction<L, F> extends LogConditionalO
   }
 
   public double[] to1D(double[][] x2) {
-    double[] x = new double[numFeatures*numClasses];
+    double[] x = new double[domainDimension()];
     for (int i = 0; i < numFeatures; i++) {
       for (int j = 0; j < numClasses; j++) {
         x[indexOf(i, j)] = x2[i][j];

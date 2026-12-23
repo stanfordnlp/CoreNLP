@@ -61,7 +61,7 @@ public class ShiftParamsLogisticClassifierFactory<L, F> implements ClassifierFac
     DiffFunction objective = new ShiftParamsLogisticObjectiveFunction(data, dataValues,
         convertLabels(labels), numClasses, numFeatures + data.length, numFeatures, prior);
     
-    double[] augmentedThetas = new double[(numClasses - 1) * (numFeatures + data.length)];
+    double[] augmentedThetas = new double[objective.domainDimension()];
     augmentedThetas = minimizer.minimize(objective, 1e-4, augmentedThetas);
 
     // calculate number of non-zero parameters, for debugging
