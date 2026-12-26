@@ -1157,7 +1157,7 @@ $(document).ready(function() {
       error: function(data) {
         DATA = data;
         var alertDiv = $('<div/>').addClass('alert').addClass('alert-danger').addClass('alert-dismissible').addClass('corenlp_error').attr('role', 'alert')
-        var button = $('<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>');
+        var button = $('<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>');
         var message = $('<span/>').text(data.responseText);
         button.appendTo(alertDiv);
         message.appendTo(alertDiv);
@@ -1237,7 +1237,7 @@ $(document).ready(function() {
       },
       error: function(data) {
         var alertDiv = $('<div/>').addClass('alert').addClass('alert-danger').addClass('alert-dismissible').addClass('tokensregex_error').attr('role', 'alert')
-        var button = $('<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>');
+        var button = $('<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>');
         var message = $('<span/>').text(data.responseText);
         button.appendTo(alertDiv);
         message.appendTo(alertDiv);
@@ -1277,7 +1277,7 @@ $(document).ready(function() {
       },
       error: function(data) {
         var alertDiv = $('<div/>').addClass('alert').addClass('alert-danger').addClass('alert-dismissible').addClass('semgrex_error').attr('role', 'alert')
-        var button = $('<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>');
+        var button = $('<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>');
         var message = $('<span/>').text(data.responseText);
         button.appendTo(alertDiv);
         message.appendTo(alertDiv);
@@ -1316,7 +1316,7 @@ $(document).ready(function() {
       },
       error: function(data) {
         var alertDiv = $('<div/>').addClass('alert').addClass('alert-danger').addClass('alert-dismissible').addClass('tregex_error').attr('role', 'alert')
-        var button = $('<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>');
+        var button = $('<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>');
         var message = $('<span/>').text(data.responseText);
         button.appendTo(alertDiv);
         message.appendTo(alertDiv);

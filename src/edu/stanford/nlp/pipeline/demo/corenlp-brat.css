@@ -1,6 +1,72 @@
 
+html, body {
+  height: 100%;
+}
+
+/* Bootstrap uses these to set the sizes and colors */
+body {
+  --bs-body-font-size: 14px;
+  --bs-link-color-rgb: 51,122,183;
+  --bs-link-hover-color-rgb: 35,82,124;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
 .red {
   color:#990000
+}
+
+#annotations h4, #patterns_row h4 {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+#header {
+  background-image: linear-gradient(to bottom, #fff 0%, #f8f8f8 100%);
+  border-bottom: 1px solid #e7e7e7;
+  margin-bottom: 20px;
+}
+
+.form-control {
+  font-size: 14px;
+}
+
+.btn {
+  --bs-btn-font-size: 14px;
+}
+
+.nav-tabs {
+  --bs-nav-link-color: #337ab7;
+  --bs-nav-link-hover-color: #23527c;
+}
+
+/* a gray which goes with the Chosen menus */
+.btn-secondary {
+  --bs-btn-color: #333;
+  --bs-btn-bg: #ebebeb;
+  --bs-btn-border-color: #ccc;
+  --bs-btn-hover-color: #333;
+  --bs-btn-hover-bg: #ddd;
+  --bs-btn-hover-border-color: #adadad;
+  --bs-btn-active-color: #333;
+  --bs-btn-active-bg: #d4d4d4;
+  --bs-btn-active-border-color: #8c8c8c;
+  --bs-btn-disabled-color: #333;
+  --bs-btn-disabled-bg: #ebebeb;
+  --bs-btn-disabled-border-color: #ccc;
+}
+
+pre {
+  padding: 10px;
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
 #wrap {
@@ -18,7 +84,7 @@
 }
 
 #logo-image {
-    height:20%
+    height: 20vh;
 }
 
 #version-num {
@@ -29,13 +95,19 @@
   margin: 1ex;
 }
 
-.pattern_brat {
+.pattern_brat, .pattern_tab .alert {
   margin-top: 1ex;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 5px;
 }
 
 .label {
   color: #777777;
   font-size: small;
+  margin-bottom: 0;
 }
 
 .footer {
