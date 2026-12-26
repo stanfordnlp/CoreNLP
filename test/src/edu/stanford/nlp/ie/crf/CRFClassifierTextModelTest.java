@@ -4,10 +4,15 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Properties;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import edu.stanford.nlp.ling.CoreLabel;
 import edu.stanford.nlp.util.ReflectionLoading;
@@ -45,5 +50,26 @@ public class CRFClassifierTextModelTest {
     CRFClassifier<CoreLabel> crf = new CRFClassifier<>(new Properties());
     BufferedReader br = new BufferedReader(new StringReader(textModel("edu.stanford.nlp.ie.NoSuchFeatureFactory")));
     assertThrows(ReflectionLoading.ReflectionLoadingException.class, () -> crf.loadTextClassifier(br));
+  }
+
+  /**
+   * Loading a text model by name reports errors to the caller,
+   * so that a partly loaded classifier is never returned as if it worked.
+   */
+  @Test
+  public void testLoadByNameThrows(@TempDir Path dir) throws IOException {
+    Path refused = dir.resolve("refused.txt");
+    Files.write(refused, textModel("java.util.ArrayList").getBytes(StandardCharsets.UTF_8));
+    CRFClassifier<CoreLabel> crf = new CRFClassifier<>(new Properties());
+    assertThrows(ReflectionLoading.ReflectionLoadingException.class, () -> crf.loadTextClassifier(refused.toString(), new Properties()));
+
+    Path truncated = dir.resolve("truncated.txt");
+    Files.write(truncated, "labelIndices.length=\t0\n".getBytes(StandardCharsets.UTF_8));
+    CRFClassifier<CoreLabel> crf2 = new CRFClassifier<>(new Properties());
+    assertThrows(Exception.class, () -> crf2.loadTextClassifier(truncated.toString(), new Properties()));
+
+    Path missing = dir.resolve("missing.txt");
+    CRFClassifier<CoreLabel> crf3 = new CRFClassifier<>(new Properties());
+    assertThrows(IOException.class, () -> crf3.loadTextClassifier(missing.toString(), new Properties()));
   }
 }
