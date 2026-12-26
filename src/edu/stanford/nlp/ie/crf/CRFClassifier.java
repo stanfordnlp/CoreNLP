@@ -2288,14 +2288,24 @@ public class CRFClassifier<IN extends CoreMap> extends AbstractSequenceClassifie
     }
   }
 
+  /**
+   * Loads a text format classifier from a file, classpath resource, or URL.
+   * An error anywhere in the model is thrown to the caller, and the classifier
+   * should not be used after one.
+   *
+   * @param text The location of the text format model
+   * @param props Unused
+   */
   public void loadTextClassifier(String text, Properties props) throws ClassCastException, IOException,
       ClassNotFoundException, InstantiationException, IllegalAccessException {
     // log.info("DEBUG: in loadTextClassifier");
     log.info("Loading Text Classifier from " + text);
     try (BufferedReader br = IOUtils.readerFromString(text)) {
       loadTextClassifier(br);
-    } catch (Exception ex) {
-      log.info("Exception in loading text classifier from " + text, ex);
+    } catch (IOException | ClassNotFoundException | InstantiationException | IllegalAccessException | RuntimeException e) {
+      throw e;
+    } catch (Exception e) {
+      throw new RuntimeException("Error loading text classifier from " + text, e);
     }
   }
 
