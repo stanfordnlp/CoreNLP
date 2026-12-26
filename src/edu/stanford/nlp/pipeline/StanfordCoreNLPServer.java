@@ -46,6 +46,7 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -103,10 +104,12 @@ public class StanfordCoreNLPServer implements Runnable {
   /** A self-signed key for trying out -ssl.  Anyone can get its private key from the jar or from github */
   static final String DEFAULT_KEY = "edu/stanford/nlp/pipeline/corenlp.jks";
   static final String DEFAULT_KEY_PASSWORD = "corenlp";
+  /** An environment variable with the keystore password.  Unlike -keyPassword, other users cannot see it with ps */
+  static final String KEY_PASSWORD_VARIABLE = "CORENLP_KEY_PASSWORD";
   @ArgumentParser.Option(name="key", gloss="The JKS or PKCS12 keystore to load, if -ssl is enabled. It must have a private key along with its certificate. By default, it'll load the dummy key from the jar (but this is, of course, insecure!)")
   protected static String key = DEFAULT_KEY;
-  @ArgumentParser.Option(name="keyPassword", gloss="The password of the keystore given with -key, which must also be the password of the private key in it")
-  protected static String keyPassword = DEFAULT_KEY_PASSWORD;
+  @ArgumentParser.Option(name="keyPassword", gloss="The password of the keystore given with -key, which must also be the password of the private key in it. If not set, uses the environment variable CORENLP_KEY_PASSWORD, or asks for the password if there is a terminal")
+  protected static String keyPassword = null;
   @ArgumentParser.Option(name="username", gloss="The username component of a username/password basic auth credential")
   protected String username = null;
   @ArgumentParser.Option(name="password", gloss="The password component of a username/password basic auth credential")
@@ -2164,6 +2167,86 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
 
+  /** The context for -ssl, shared by the main server and the liveness server so that a password is only asked for once */
+  private SSLContext sslContext = null;
+
+  /** The password given for a keystore does not open it */
+  private static class KeystorePasswordException extends IOException {
+    private static final long serialVersionUID = 1L;
+
+    KeystorePasswordException(String key, Throwable cause) {
+      super("Wrong password for the SSL keystore " + key + ".  Use -keyPassword or the environment variable " +
+            KEY_PASSWORD_VARIABLE + " to give its password", cause);
+    }
+  }
+
+  private static KeyStore loadKeystore(String key, String password) throws IOException, GeneralSecurityException {
+    // JKS keystores can be loaded as PKCS12, and vice versa, unless the JDK is configured otherwise
+    KeyStore ks = KeyStore.getInstance("JKS");
+    try (InputStream is = IOUtils.getInputStreamFromURLOrClasspathOrFileSystem(key)) {
+      ks.load(is, password.toCharArray());
+    } catch (IOException e) {
+      if (e.getCause() instanceof UnrecoverableKeyException) {
+        throw new KeystorePasswordException(key, e);
+      }
+      throw e;
+    }
+    return ks;
+  }
+
+  private static boolean opensKeystore(String key, String password) throws IOException, GeneralSecurityException {
+    try {
+      loadKeystore(key, password);
+      return true;
+    } catch (KeystorePasswordException e) {
+      return false;
+    }
+  }
+
+  /**
+   * Find the password for a keystore.
+   *<br>
+   * In order, this uses the command line option, the environment variable, the default password
+   * if that opens the keystore, and up to three attempts at asking the user.
+   * The default keystore always uses the default password, unless the option is set.
+   *
+   * @param option The value of -keyPassword, or null if it was not set
+   * @param variable The value of the environment variable, or null if it was not set
+   * @param prompt Asks the user for the password.  Returns null if there is no way to ask
+   */
+  static String findKeyPassword(String key, String option, String variable, Supplier<char[]> prompt) throws IOException, GeneralSecurityException {
+    if (option != null) {
+      return option;
+    }
+    if (DEFAULT_KEY.equals(key)) {
+      return DEFAULT_KEY_PASSWORD;
+    }
+    if (variable != null && ! variable.isEmpty()) {
+      return variable;
+    }
+    if ( ! opensKeystore(key, DEFAULT_KEY_PASSWORD)) {
+      for (int attempt = 0; attempt < 3; ++attempt) {
+        char[] answer = prompt.get();
+        if (answer == null) {
+          break;
+        }
+        String password = new String(answer);
+        if (opensKeystore(key, password)) {
+          return password;
+        }
+        warn("Wrong password for the SSL keystore " + key);
+      }
+    }
+    // if this is not the password, loading the keystore will report the error
+    return DEFAULT_KEY_PASSWORD;
+  }
+
+  /** Ask for the password on the terminal, without showing what is typed.  Returns null if there is no terminal */
+  private static char[] askKeyPassword(String key) {
+    Console console = System.console();
+    return console == null ? null : console.readPassword("Password for the SSL keystore %s: ", key);
+  }
+
   /**
    * Make an SSLContext which identifies the server using the private key in a keystore.
    *
@@ -2173,16 +2256,7 @@ public class StanfordCoreNLPServer implements Runnable {
    * @throws GeneralSecurityException if the keystore does not have a private key which can be used
    */
   static SSLContext loadSSLContext(String key, String password) throws IOException, GeneralSecurityException {
-    // JKS keystores can be loaded as PKCS12, and vice versa, unless the JDK is configured otherwise
-    KeyStore ks = KeyStore.getInstance("JKS");
-    try (InputStream is = IOUtils.getInputStreamFromURLOrClasspathOrFileSystem(key)) {
-      ks.load(is, password.toCharArray());
-    } catch (IOException e) {
-      if (e.getCause() instanceof UnrecoverableKeyException) {
-        throw new IOException("Wrong password for the SSL keystore " + key + ".  Use -keyPassword to give its password", e);
-      }
-      throw e;
-    }
+    KeyStore ks = loadKeystore(key, password);
 
     boolean hasPrivateKey = false;
     for (String alias : Collections.list(ks.aliases())) {
@@ -2207,13 +2281,18 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
 
-  private static HttpsServer addSSLContext(HttpsServer server) {
+  private HttpsServer addSSLContext(HttpsServer server) {
     log("Adding SSL context to server; key=" + StanfordCoreNLPServer.key);
-    if (DEFAULT_KEY.equals(StanfordCoreNLPServer.key)) {
-      warn("The default SSL key is public, so connections are not secure.  Use -key and -keyPassword to provide a different one");
-    }
     try {
-      SSLContext sslContext = loadSSLContext(StanfordCoreNLPServer.key, StanfordCoreNLPServer.keyPassword);
+      if (sslContext == null) {
+        if (DEFAULT_KEY.equals(StanfordCoreNLPServer.key)) {
+          warn("The default SSL key is public, so connections are not secure.  Use -key to provide a different one");
+        }
+        String password = findKeyPassword(StanfordCoreNLPServer.key, StanfordCoreNLPServer.keyPassword,
+                                          System.getenv(KEY_PASSWORD_VARIABLE),
+                                          () -> askKeyPassword(StanfordCoreNLPServer.key));
+        sslContext = loadSSLContext(StanfordCoreNLPServer.key, password);
+      }
 
       // Add SSL support to the server
       server.setHttpsConfigurator(new HttpsConfigurator(sslContext) {
