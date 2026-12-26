@@ -7,11 +7,16 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.attribute.PosixFilePermissions;
+import java.security.GeneralSecurityException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Assumptions;
@@ -213,5 +218,64 @@ public class StanfordCoreNLPServerTest {
     // a relative name which does not exist cannot be read
     assertFalse(StanfordCoreNLPServer.namesServerFile("no-such-model-anywhere.ser.gz"));
     assertFalse(StanfordCoreNLPServer.namesServerFile(""));
+  }
+
+  /**
+   * Write a keystore with the certificate from the server's default keystore.
+   *
+   * @param keyPassword If not null, include the private key with this password
+   */
+  private static String writeKeystore(Path path, String type, String password, String keyPassword) throws IOException, GeneralSecurityException {
+    char[] defaultPassword = StanfordCoreNLPServer.DEFAULT_KEY_PASSWORD.toCharArray();
+    KeyStore original = KeyStore.getInstance("JKS");
+    try (InputStream is = StanfordCoreNLPServer.class.getClassLoader().getResourceAsStream(StanfordCoreNLPServer.DEFAULT_KEY)) {
+      original.load(is, defaultPassword);
+    }
+    KeyStore ks = KeyStore.getInstance(type);
+    ks.load(null, null);
+    if (keyPassword == null) {
+      ks.setCertificateEntry("mykey", original.getCertificate("corenlp"));
+    } else {
+      ks.setKeyEntry("mykey", original.getKey("corenlp", defaultPassword),
+                     keyPassword.toCharArray(), original.getCertificateChain("corenlp"));
+    }
+    try (OutputStream os = Files.newOutputStream(path)) {
+      ks.store(os, password.toCharArray());
+    }
+    return path.toString();
+  }
+
+  @Test
+  public void testDefaultSSLKey() throws IOException, GeneralSecurityException {
+    StanfordCoreNLPServer.loadSSLContext(StanfordCoreNLPServer.DEFAULT_KEY, StanfordCoreNLPServer.DEFAULT_KEY_PASSWORD);
+  }
+
+  /** Keystores with their own passwords should work, and a wrong password should mention the option to set it */
+  @Test
+  public void testSSLKeyPassword(@TempDir Path dir) throws IOException, GeneralSecurityException {
+    for (String type : new String[] { "JKS", "PKCS12" }) {
+      String key = writeKeystore(dir.resolve(type), type, "sesame", "sesame");
+      StanfordCoreNLPServer.loadSSLContext(key, "sesame");
+
+      IOException e = assertThrows(IOException.class,
+                                   () -> StanfordCoreNLPServer.loadSSLContext(key, StanfordCoreNLPServer.DEFAULT_KEY_PASSWORD));
+      assertTrue(e.getMessage().contains("-keyPassword"), e.getMessage());
+      assertTrue(e.getMessage().contains(key), e.getMessage());
+    }
+  }
+
+  @Test
+  public void testSSLKeyDifferentPasswords(@TempDir Path dir) throws IOException, GeneralSecurityException {
+    String key = writeKeystore(dir.resolve("different.jks"), "JKS", "sesame", "something-else");
+    KeyStoreException e = assertThrows(KeyStoreException.class, () -> StanfordCoreNLPServer.loadSSLContext(key, "sesame"));
+    assertTrue(e.getMessage().contains("different password"), e.getMessage());
+  }
+
+  /** With only a certificate, the server could start but not accept any connections */
+  @Test
+  public void testSSLKeyWithoutPrivateKey(@TempDir Path dir) throws IOException, GeneralSecurityException {
+    String key = writeKeystore(dir.resolve("certificate.jks"), "JKS", "sesame", null);
+    KeyStoreException e = assertThrows(KeyStoreException.class, () -> StanfordCoreNLPServer.loadSSLContext(key, "sesame"));
+    assertTrue(e.getMessage().contains("does not have a private key"), e.getMessage());
   }
 }

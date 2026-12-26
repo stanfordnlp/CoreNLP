@@ -41,7 +41,6 @@ import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.FileAttribute;
 import java.nio.file.attribute.PosixFilePermissions;
 import java.security.*;
-import java.security.cert.CertificateException;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -101,8 +100,13 @@ public class StanfordCoreNLPServer implements Runnable {
   protected boolean quiet = false;
   @ArgumentParser.Option(name="ssl", gloss="If true, start the server with an [insecure!] SSL connection")
   protected boolean ssl = false;
-  @ArgumentParser.Option(name="key", gloss="The *.jks key file to load, if -ssl is enabled. By default, it'll load the dummy key from the jar (but this is, of course, insecure!)")
-  protected static String key = "edu/stanford/nlp/pipeline/corenlp.jks";
+  /** A self-signed key for trying out -ssl.  Anyone can get its private key from the jar or from github */
+  static final String DEFAULT_KEY = "edu/stanford/nlp/pipeline/corenlp.jks";
+  static final String DEFAULT_KEY_PASSWORD = "corenlp";
+  @ArgumentParser.Option(name="key", gloss="The JKS or PKCS12 keystore to load, if -ssl is enabled. It must have a private key along with its certificate. By default, it'll load the dummy key from the jar (but this is, of course, insecure!)")
+  protected static String key = DEFAULT_KEY;
+  @ArgumentParser.Option(name="keyPassword", gloss="The password of the keystore given with -key, which must also be the password of the private key in it")
+  protected static String keyPassword = DEFAULT_KEY_PASSWORD;
   @ArgumentParser.Option(name="username", gloss="The username component of a username/password basic auth credential")
   protected String username = null;
   @ArgumentParser.Option(name="password", gloss="The password component of a username/password basic auth credential")
@@ -2160,19 +2164,56 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
 
+  /**
+   * Make an SSLContext which identifies the server using the private key in a keystore.
+   *
+   * @param key The path of a JKS or PKCS12 keystore, on the classpath or the file system
+   * @param password The password of both the keystore and the private key in it
+   * @throws IOException if the keystore could not be read, such as if the password is wrong
+   * @throws GeneralSecurityException if the keystore does not have a private key which can be used
+   */
+  static SSLContext loadSSLContext(String key, String password) throws IOException, GeneralSecurityException {
+    // JKS keystores can be loaded as PKCS12, and vice versa, unless the JDK is configured otherwise
+    KeyStore ks = KeyStore.getInstance("JKS");
+    try (InputStream is = IOUtils.getInputStreamFromURLOrClasspathOrFileSystem(key)) {
+      ks.load(is, password.toCharArray());
+    } catch (IOException e) {
+      if (e.getCause() instanceof UnrecoverableKeyException) {
+        throw new IOException("Wrong password for the SSL keystore " + key + ".  Use -keyPassword to give its password", e);
+      }
+      throw e;
+    }
+
+    boolean hasPrivateKey = false;
+    for (String alias : Collections.list(ks.aliases())) {
+      hasPrivateKey = hasPrivateKey || ks.isKeyEntry(alias);
+    }
+    if ( ! hasPrivateKey) {
+      // the server would start, but every connection to it would fail
+      throw new KeyStoreException("The SSL keystore " + key + " does not have a private key.  " +
+                                  "A keystore made by importing only a certificate cannot be used for a server");
+    }
+
+    KeyManagerFactory kmf = KeyManagerFactory.getInstance("SunX509");
+    try {
+      kmf.init(ks, password.toCharArray());
+    } catch (UnrecoverableKeyException e) {
+      throw new KeyStoreException("The private key in the SSL keystore " + key + " has a different password from the keystore.  " +
+                                  "They need to be the same", e);
+    }
+    SSLContext sslContext = SSLContext.getInstance("TLS");
+    sslContext.init(kmf.getKeyManagers(), null, null);
+    return sslContext;
+  }
+
+
   private static HttpsServer addSSLContext(HttpsServer server) {
     log("Adding SSL context to server; key=" + StanfordCoreNLPServer.key);
-    try (InputStream is = IOUtils.getInputStreamFromURLOrClasspathOrFileSystem(key)) {
-      KeyStore ks = KeyStore.getInstance("JKS");
-      if (StanfordCoreNLPServer.key != null && IOUtils.existsInClasspathOrFileSystem(StanfordCoreNLPServer.key)) {
-        ks.load(is, "corenlp".toCharArray());
-      } else {
-        throw new IllegalArgumentException("Could not find SSL keystore at " + StanfordCoreNLPServer.key);
-      }
-      KeyManagerFactory kmf = KeyManagerFactory.getInstance("SunX509");
-      kmf.init(ks, "corenlp".toCharArray());
-      SSLContext sslContext = SSLContext.getInstance("TLS");
-      sslContext.init(kmf.getKeyManagers(), null, null);
+    if (DEFAULT_KEY.equals(StanfordCoreNLPServer.key)) {
+      warn("The default SSL key is public, so connections are not secure.  Use -key and -keyPassword to provide a different one");
+    }
+    try {
+      SSLContext sslContext = loadSSLContext(StanfordCoreNLPServer.key, StanfordCoreNLPServer.keyPassword);
 
       // Add SSL support to the server
       server.setHttpsConfigurator(new HttpsConfigurator(sslContext) {
@@ -2189,7 +2230,7 @@ public class StanfordCoreNLPServer implements Runnable {
 
       // Return
       return server;
-    } catch (CertificateException | IOException | KeyStoreException | NoSuchAlgorithmException | KeyManagementException | UnrecoverableKeyException e) {
+    } catch (IOException | GeneralSecurityException e) {
       throw new RuntimeException(e);
     }
   }
