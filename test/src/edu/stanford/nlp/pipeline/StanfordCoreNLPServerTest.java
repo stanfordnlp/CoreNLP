@@ -17,6 +17,10 @@ import java.nio.file.attribute.PosixFilePermissions;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.security.KeyStoreException;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Assumptions;
@@ -260,8 +264,46 @@ public class StanfordCoreNLPServerTest {
       IOException e = assertThrows(IOException.class,
                                    () -> StanfordCoreNLPServer.loadSSLContext(key, StanfordCoreNLPServer.DEFAULT_KEY_PASSWORD));
       assertTrue(e.getMessage().contains("-keyPassword"), e.getMessage());
+      assertTrue(e.getMessage().contains(StanfordCoreNLPServer.KEY_PASSWORD_VARIABLE), e.getMessage());
       assertTrue(e.getMessage().contains(key), e.getMessage());
     }
+  }
+
+  /** The option comes first, then the environment variable, then the default password, and then asking the user */
+  @Test
+  public void testFindKeyPassword(@TempDir Path dir) throws IOException, GeneralSecurityException {
+    String key = writeKeystore(dir.resolve("sesame.jks"), "JKS", "sesame", "sesame");
+    Supplier<char[]> unexpected = () -> { throw new AssertionError("Should not ask for a password"); };
+    assertEquals("option", StanfordCoreNLPServer.findKeyPassword(key, "option", "variable", unexpected));
+    assertEquals("variable", StanfordCoreNLPServer.findKeyPassword(key, null, "variable", unexpected));
+    // an empty variable is the same as not setting it
+    assertEquals("sesame", StanfordCoreNLPServer.findKeyPassword(key, null, "", "sesame"::toCharArray));
+
+    String defaultPassword = StanfordCoreNLPServer.DEFAULT_KEY_PASSWORD;
+    String sameAsDefault = writeKeystore(dir.resolve("default.jks"), "JKS", defaultPassword, defaultPassword);
+    assertEquals(defaultPassword, StanfordCoreNLPServer.findKeyPassword(sameAsDefault, null, null, unexpected));
+    // the variable is for the user's own keystore
+    assertEquals(defaultPassword,
+                 StanfordCoreNLPServer.findKeyPassword(StanfordCoreNLPServer.DEFAULT_KEY, null, "variable", unexpected));
+  }
+
+  @Test
+  public void testAskForKeyPassword(@TempDir Path dir) throws IOException, GeneralSecurityException {
+    String key = writeKeystore(dir.resolve("sesame.jks"), "JKS", "sesame", "sesame");
+    Iterator<String> answers = Arrays.asList("wrong", "", "sesame").iterator();
+    assertEquals("sesame", StanfordCoreNLPServer.findKeyPassword(key, null, null, () -> answers.next().toCharArray()));
+
+    // gives up after three wrong answers
+    AtomicInteger asked = new AtomicInteger();
+    StanfordCoreNLPServer.findKeyPassword(key, null, null, () -> {
+        asked.incrementAndGet();
+        return "wrong".toCharArray();
+      });
+    assertEquals(3, asked.get());
+
+    // with no terminal, there is no password to use
+    String password = StanfordCoreNLPServer.findKeyPassword(key, null, null, () -> null);
+    assertThrows(IOException.class, () -> StanfordCoreNLPServer.loadSSLContext(key, password));
   }
 
   @Test
