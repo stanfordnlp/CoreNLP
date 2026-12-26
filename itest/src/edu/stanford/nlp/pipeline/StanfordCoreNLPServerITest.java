@@ -114,7 +114,8 @@ public class StanfordCoreNLPServerITest {
            "js", "application/javascript",
            "css", "text/css",
            "png", "image/png",
-           "gif", "image/gif");
+           "gif", "image/gif",
+           "ico", "image/x-icon");
 
   /** The paths on this server which are used by one web file.  Links to other hosts are left out */
   private static Set<String> localReferences(String extension, byte[] contents, URI base) {
