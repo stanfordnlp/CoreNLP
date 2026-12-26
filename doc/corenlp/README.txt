@@ -41,6 +41,10 @@ LICENSE
 CHANGES
 ---------------------------------
 
+2026-12-25    4.6.1     Security fixes, Ssurgeon on enhanced
+                        dependencies, Semgrex and SemgrexStats
+                        features, and UD converter upgrades
+
 2026-09-24    4.6.0     Security fixes, enhanced-graph Semgrex
                         queries, SemgrexStats, SUTime bugfixes, and
                         dependency upgrades
