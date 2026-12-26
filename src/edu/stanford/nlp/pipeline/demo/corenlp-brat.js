@@ -26,9 +26,9 @@ head.js(
   './corenlp-parseviewer.js'
 );
 
-// Uses Dagre (https://github.com/cpettitt/dagre) for constinuency parse
-// visualization. It works better than the brat visualization.
-var useDagre = true;
+// Uses corenlp-parseviewer.js for constituency parse visualization.
+// It works better than the brat visualization.
+var useParseViewer = true;
 var currentQuery = 'The quick brown fox jumped over the lazy dog.';
 var currentSentences = '';
 var currentText = '';
@@ -520,7 +520,7 @@ function render(data, reverse) {
 
     // Constituency parse
     // Carries the same assumption as NER
-    if (parseTree && !useDagre) {
+    if (parseTree && !useParseViewer) {
       var parseEntities = [];
       var parseRels = [];
       function processParseTree(tree, index) {
@@ -820,7 +820,7 @@ function render(data, reverse) {
     embed('lemma', lemmaEntities);
     embed('ner', nerEntities);
     embed('entities', linkEntities);
-    if (!useDagre) {
+    if (!useParseViewer) {
       embed('parse', cparseEntities, cparseRelations);
     }
     embed('deps', posEntities, depsRelations);
@@ -834,8 +834,8 @@ function render(data, reverse) {
     embed('sentiment', sentimentEntities);
 
     // Constituency parse
-    // Uses d3 and dagre-d3 (not brat)
-    if ($('#parse').length > 0 && useDagre) {
+    // Uses d3 (not brat)
+    if ($('#parse').length > 0 && useParseViewer) {
       var parseViewer = new ParseViewer({ selector: '#parse' });
       parseViewer.showAnnotation(data);
       $('#parse').addClass('svg').css('display', 'block');
