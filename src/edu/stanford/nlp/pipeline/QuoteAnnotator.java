@@ -251,8 +251,7 @@ public class QuoteAnnotator implements Annotator  {
       int numAsciiSingle = countQuotes(cmQuotesAscii);
 
       // don't allow single quotes
-      USE_SINGLE = false;
-      overall = getQuotes(quotesFrom);
+      overall = recursiveQuotes(quotesFrom, 0, null, false);
       docID = annotation.get(CoreAnnotations.DocIDAnnotation.class);
       List<CoreMap> cmQuotesAsciiNoSingle =
           getCoreMapQuotes(overall.first(), tokens, sentences, text, docID, false);
@@ -481,6 +480,10 @@ public class QuoteAnnotator implements Annotator  {
   }
 
   public Pair<List<Pair<Integer, Integer>>, List<Pair<Integer, Integer>>>  recursiveQuotes(String text, int offset, String prevQuote) {
+    return recursiveQuotes(text, offset, prevQuote, USE_SINGLE);
+  }
+
+  private Pair<List<Pair<Integer, Integer>>, List<Pair<Integer, Integer>>> recursiveQuotes(String text, int offset, String prevQuote, boolean useSingle) {
     Map<String, List<Pair<Integer, Integer>>> quotesMap = new HashMap<>();
     int start = -1;
     int end = -1;
@@ -526,7 +529,7 @@ public class QuoteAnnotator implements Annotator  {
 
       // opening
       if ((start < 0) && !matchesPrevQuote(c, prevQuote) &&
-          (((isSingleQuoteWithUse(c) || c.equals("`")) && isSingleQuoteStart(text, i)) ||
+          ((((c.equals("'") && useSingle) || c.equals("`")) && isSingleQuoteStart(text, i)) ||
             (c.equals("\"") || DIRECTED_QUOTES.containsKey(c)))) {
         start = i;
         quote = c;
@@ -596,7 +599,7 @@ public class QuoteAnnotator implements Annotator  {
         unclosedQuotes.add(new Pair<>(start, text.length()));
       }
       String toPass = text.substring(start + quote.length());
-      Pair<List<Pair<Integer, Integer>>, List<Pair<Integer, Integer>>> embedded = recursiveQuotes(toPass, offset, null);
+      Pair<List<Pair<Integer, Integer>>, List<Pair<Integer, Integer>>> embedded = recursiveQuotes(toPass, offset, null, useSingle);
       // these are the good quotes
       for (Pair<Integer, Integer> e : embedded.first()) {
         // offset by the amount of text we trimmed: start+quote.length()
@@ -624,7 +627,7 @@ public class QuoteAnnotator implements Annotator  {
             qKindToPass = qKind;
           }
           Pair<List<Pair<Integer, Integer>>, List<Pair<Integer, Integer>>> embedded =
-              recursiveQuotes(toPass, q.first() + qKind.length() + offset, qKindToPass);
+              recursiveQuotes(toPass, q.first() + qKind.length() + offset, qKindToPass, useSingle);
           // good quotes
           for (Pair<Integer, Integer> e : embedded.first()) {
             // don't add offset here because the
@@ -657,10 +660,6 @@ public class QuoteAnnotator implements Annotator  {
       }
     }
     return false;
-  }
-
-  private boolean isSingleQuoteWithUse(String c) {
-    return c.equals("'") && USE_SINGLE;
   }
 
   private static boolean matchesPrevQuote(String c, String prev) {
