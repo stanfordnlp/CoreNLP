@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.InputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -14,11 +15,19 @@ import java.net.URLConnection;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.time.Duration;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Deque;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.junit.BeforeClass;
 import org.junit.Rule;
@@ -53,7 +62,23 @@ public class StanfordCoreNLPServerITest {
 
     server = StanfordCoreNLPServer.launchServer(args);
     port = server.getServer().get().getAddress().getPort();
+    checkServerStarted();
     System.out.println("Server running on port " + port);
+  }
+
+  /**
+   * If the server had an error when starting, such as a missing web file, the port accepts
+   * connections but never answers.  Checking once here keeps each test from waiting forever.
+   */
+  private static void checkServerStarted() throws IOException {
+    URLConnection connection = new URL("http", "localhost", port, "/live").openConnection();
+    connection.setConnectTimeout(30 * 1000);
+    connection.setReadTimeout(30 * 1000);
+    try (InputStream is = connection.getInputStream()) {
+      is.readAllBytes();
+    } catch (SocketTimeoutException e) {
+      throw new IOException("The server did not start.  The log should have the reason", e);
+    }
   }
 
   @Test
@@ -68,6 +93,101 @@ public class StanfordCoreNLPServerITest {
     String result = IOUtils.slurpURLNoExceptions("http://localhost:" + port + "/ready");
     Assert.assertNotNull(result);
     Assert.assertEquals("ready", result.trim());
+  }
+
+  private static final String DEMO_DIR = "edu/stanford/nlp/pipeline/demo/";
+
+  /** Files the server offers under a different name from the one in the demo directory */
+  private static final Map<String, String> RENAMED_WEB_FILES =
+    Map.of("Liberation_Sans-Regular.ttf", "LiberationSans-Regular.ttf",
+           "PT_Sans-Caption-Web-Regular.ttf", "PTSansCaption-Regular.ttf");
+
+  /** How each type of web file refers to other files */
+  private static final Map<String, Pattern> WEB_REFERENCES =
+    Map.of("html", Pattern.compile("<(?:script|img)\\b[^>]*?\\bsrc=[\"']([^\"']+)|<link\\b[^>]*?\\bhref=[\"']([^\"']+)"),
+           "js", Pattern.compile("[\"']((?:\\./|static/)[\\w./@-]+\\.(?:js|css|ttf|png|gif))[\"']"),
+           "css", Pattern.compile("url\\([\"']?([^\"')]+)"));
+
+  /** The start of the expected Content-type for each type of web file.  Fonts work with any type */
+  private static final Map<String, String> WEB_CONTENT_TYPES =
+    Map.of("html", "text/html",
+           "js", "application/javascript",
+           "css", "text/css",
+           "png", "image/png",
+           "gif", "image/gif");
+
+  /** The paths on this server which are used by one web file.  Links to other hosts are left out */
+  private static Set<String> localReferences(String extension, byte[] contents, URI base) {
+    Set<String> paths = new LinkedHashSet<>();
+    Pattern pattern = WEB_REFERENCES.get(extension);
+    if (pattern == null) {
+      return paths;
+    }
+    Matcher matcher = pattern.matcher(new String(contents, StandardCharsets.UTF_8));
+    while (matcher.find()) {
+      String reference = matcher.group(1) != null ? matcher.group(1) : matcher.group(2);
+      URI uri = base.resolve(reference);
+      if (base.getAuthority().equals(uri.getAuthority())) {
+        paths.add(uri.getPath());
+      }
+    }
+    return paths;
+  }
+
+  /**
+   * The server should have each local file used by its web page, with the same contents as the original.
+   *<br>
+   * The files are found by following the references from the page itself, so a new file used by
+   * the page is tested without changing this test.
+   */
+  @Test
+  public void testWebFiles() throws IOException, InterruptedException {
+    HttpClient client = HttpClient.newHttpClient();
+    URI base = URI.create("http://localhost:" + port + "/");
+    Set<String> seen = new LinkedHashSet<>();
+    Deque<String> todo = new ArrayDeque<>();
+    seen.add("/");
+    todo.add("/");
+    List<String> errors = new ArrayList<>();
+    while ( ! todo.isEmpty()) {
+      String path = todo.remove();
+      String name = path.equals("/") ? "corenlp-brat.html" : path.substring(path.lastIndexOf('/') + 1);
+      name = RENAMED_WEB_FILES.getOrDefault(name, name);
+      String extension = name.substring(name.lastIndexOf('.') + 1);
+
+      byte[] expected;
+      try (InputStream is = StanfordCoreNLPServer.class.getClassLoader().getResourceAsStream(DEMO_DIR + name)) {
+        if (is == null) {
+          errors.add(path + " is used by the web page, but there is no " + DEMO_DIR + name);
+          continue;
+        }
+        expected = is.readAllBytes();
+      }
+
+      HttpResponse<byte[]> response = client.send(HttpRequest.newBuilder(base.resolve(path)).timeout(Duration.ofSeconds(30)).build(),
+                                                  HttpResponse.BodyHandlers.ofByteArray());
+      if (response.statusCode() != HttpURLConnection.HTTP_OK) {
+        errors.add(path + " returned status " + response.statusCode());
+      } else {
+        if ( ! Arrays.equals(expected, response.body())) {
+          errors.add(path + " does not have the contents of " + name);
+        }
+        String contentType = response.headers().firstValue("Content-type").orElse("");
+        if ( ! contentType.startsWith(WEB_CONTENT_TYPES.getOrDefault(extension, ""))) {
+          errors.add(path + " has the content type \"" + contentType + "\"");
+        }
+      }
+
+      for (String reference : localReferences(extension, expected, base)) {
+        if (seen.add(reference)) {
+          todo.add(reference);
+        }
+      }
+    }
+    Assert.assertTrue(String.join("\n", errors), errors.isEmpty());
+    // make sure the references were found, including those in the javascript
+    Assert.assertTrue(seen.toString(), seen.contains("/corenlp-brat.js"));
+    Assert.assertTrue(seen.toString(), seen.contains("/visualizer.js"));
   }
 
 
