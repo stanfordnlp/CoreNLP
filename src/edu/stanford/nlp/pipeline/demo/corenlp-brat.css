@@ -71,14 +71,12 @@
   stroke: #ffff00;
 }
 
-.edgePath path {
-  stroke: #333;
-  fill: #333;
+.parse-LINE {
+  stroke: DarkGray;
+  fill: none;
   stroke-width: 1.5px;
 }
 
-.parse-EDGE path {
-  stroke: DarkGray;
+.parse-ARROW {
   fill: DarkGray;
-  stroke-width: 1.5px;
 }
