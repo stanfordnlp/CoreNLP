@@ -113,12 +113,12 @@
       <!-- <compilerarg value="-Xlint"/> -->
     </javac>
 
-    <!-- Copy application resources -->
-<!--
-    <copy  todir="${build.home}/WEB-INF/classes">
-      <fileset dir="${src.home}" excludes="**/*.java"/>
+    <!-- Copy resources, such as the files for the server's web page -->
+    <copy todir="${build.home}">
+      <fileset dir="${src.home}"
+               includes="edu/**"
+               excludes="**/*.java,**/*.flex,**/*.jj,**/*.proto"/>
     </copy>
--->
 
   </target>
 
