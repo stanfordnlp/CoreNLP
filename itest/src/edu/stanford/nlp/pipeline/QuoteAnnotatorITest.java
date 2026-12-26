@@ -20,6 +20,7 @@ public class QuoteAnnotatorITest extends TestCase {
   private static StanfordCoreNLP pipelineAsciiQuotes;
   private static StanfordCoreNLP pipelineAllowEmbeddedSame;
   private static StanfordCoreNLP pipelineUnclosedQuotes;
+  private static StanfordCoreNLP pipelineSmartQuotes;
 
   /**
    * Initialize the annotators at the start of the unit test.
@@ -77,6 +78,15 @@ public class QuoteAnnotatorITest extends TestCase {
         props.setProperty("quote6.extractUnclosedQuotes", "true");
         props.setProperty("quote6.attributeQuotes", "false");
         pipelineUnclosedQuotes = new StanfordCoreNLP(props);
+      }
+      if (pipelineSmartQuotes == null) {
+        Properties props = new Properties();
+        props.setProperty("annotators", "tokenize, ssplit, quote7");
+        props.setProperty("customAnnotatorClass.quote7", "edu.stanford.nlp.pipeline.QuoteAnnotator");
+        props.setProperty("quote7.smartQuotes", "true");
+        props.setProperty("quote7.singleQuotes", "true");
+        props.setProperty("quote7.attributeQuotes", "false");
+        pipelineSmartQuotes = new StanfordCoreNLP(props);
       }
     }
   }
@@ -361,6 +371,17 @@ public class QuoteAnnotatorITest extends TestCase {
     List<CoreMap> quotes = runQuotes(text, 2);
     assertEquals("'Hello,'", quotes.get(0).get(CoreAnnotations.TextAnnotation.class));
     assertEquals("'how are you doing?'", quotes.get(1).get(CoreAnnotations.TextAnnotation.class));
+  }
+
+  /** smartQuotes tries the text without single quotes, which should not affect the next document */
+  public void testSmartQuotesRepeatedSingleQuotes() {
+    String text = "'I like it,' said Bob. 'So do I,' said Ann. 'Good,' said Bob.";
+    for (int i = 0; i < 2; i++) {
+      List<CoreMap> quotes = runQuotes(text, 3, pipelineSmartQuotes);
+      assertEquals("'I like it,'", quotes.get(0).get(CoreAnnotations.TextAnnotation.class));
+      assertEquals("'So do I,'", quotes.get(1).get(CoreAnnotations.TextAnnotation.class));
+      assertEquals("'Good,'", quotes.get(2).get(CoreAnnotations.TextAnnotation.class));
+    }
   }
 
   public void testUnclosedLastSingleQuotes() {
