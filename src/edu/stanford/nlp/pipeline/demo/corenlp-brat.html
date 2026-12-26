@@ -1,10 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <!-- JQuery -->
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.8.0/dist/jquery.min.js"></script>
   <!-- Bootstrap -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css"/>
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css"/>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
   <!-- Chosen Dropdown Library -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chosen-js@1.8.7/chosen.min.css"/>
   <script src="https://cdn.jsdelivr.net/npm/chosen-js@1.8.7/chosen.jquery.min.js"></script>
@@ -25,7 +26,7 @@
 <body>
 <div id="wrap">
 <!-- A header bar -->
-<nav class="navbar navbar-default navbar-static-top">
+<nav id="header">
   <div class="container">
     <div id="logo">
       <a href="https://stanfordnlp.github.io/CoreNLP/">
@@ -38,17 +39,17 @@
 
 <!-- The main content of the page -->
 <div class="container">
-  <div class="row">
+  <div>
 
     <!-- Text area input -->
-    <form id="form_annotate" accept-charset="UTF-8" onsubmit="return false;">
-    <div class="col-sm-12" style="margin-bottom: 5px;">
+    <form id="form_annotate" class="row" accept-charset="UTF-8" onsubmit="return false;">
+    <div class="col-md-12" style="margin-bottom: 5px;">
       <label for="text" class="label">&mdash; Text to annotate &mdash;</label>
       <textarea class="form-control" rows="2" id="text" placeholder="e.g., The quick brown fox jumped over the lazy dog." autofocus></textarea>
     </div>
 
     <!-- Annotators select -->
-    <div class="col-sm-8">
+    <div class="col-md-8">
       <label for="annotators" class="label">&mdash; Annotations &mdash;</label>
       <select id="annotators" data-placeholder="CoreNLP annotators"
               multiple class="chosen-select" title="Select CoreNLP annotators">
@@ -66,7 +67,7 @@
       </select>
     </div>
 
-    <div class="col-sm-2">
+    <div class="col-md-2">
         <label for="language" class="label">&mdash; Language &mdash;</label>
         <select id="language" data-placeholder="Language"
                 class="chosen-select" title="Language">
@@ -82,35 +83,35 @@
     </div>
 
     <!-- Submit button -->
-    <div class="col-sm-2" style="text-align: center; margin-top: 7px; ">
-        <button id="submit" class="btn btn-block">Submit</button>
+    <div class="col-md-2" style="text-align: center; margin-top: 7px; ">
+        <button id="submit" class="btn btn-secondary w-100">Submit</button>
     </div>
     </form>
 
   </div>
-  <div class="row">
+  <div>
     <!-- A panel for errors to show up in -->
-    <div id="errors" class="row">
+    <div id="errors">
     </div>
 
     <!-- Loading gif -->
-    <div id="loading" class="row" style="display:none">
+    <div id="loading" style="display:none">
       <img src="img/loading.gif" height="100px" style="margin-left: 100px"/>
     </div>
 
     <!-- Annotation population area -->
-    <div id="annotations" class="row" style="display:none">
+    <div id="annotations" style="display:none">
     </div>
   </div>
 
 
   <!-- Patterns -->
-  <div id="patterns_row" class="row" hidden>
+  <div id="patterns_row" style="display:none">
     <!-- Nav tabs -->
     <ul class="nav nav-tabs" role="tablist">
-      <li class="active"><a href="#div_tokensregex" role="tab" data-toggle="tab">TokensRegex</a></li>
-      <li               ><a href="#div_semgrex"     role="tab" data-toggle="tab">Semgrex</a></li>
-      <li               ><a href="#div_tregex"      role="tab" data-toggle="tab">Tregex</a></li>
+      <li class="nav-item"><a class="nav-link active" href="#div_tokensregex" role="tab" data-bs-toggle="tab">TokensRegex</a></li>
+      <li class="nav-item"><a class="nav-link"        href="#div_semgrex"     role="tab" data-bs-toggle="tab">Semgrex</a></li>
+      <li class="nav-item"><a class="nav-link"        href="#div_tregex"      role="tab" data-bs-toggle="tab">Tregex</a></li>
     </ul>
 
     <!-- Tab panes -->
@@ -123,9 +124,7 @@
           expression to run against the above sentence:</label>
         <div class="input-group">
           <input id="tokensregex_search" type="text" class="form-control" placeholder='e.g., (?$foxtype [{pos:JJ}]+ ) fox'/>
-          <span class="input-group-btn">
-            <input id="button_tokensregex" class="btn btn-default" type="submit" value="Match"/>
-          </span>
+          <input id="button_tokensregex" class="btn btn-secondary" type="submit" value="Match"/>
         </div>
         </form>
       </div>
@@ -137,9 +136,7 @@
           expression to run against the "enhanced dependencies" above:</label>
         <div class="input-group">
           <input id="semgrex_search" type="text" class="form-control" placeholder='e.g., {pos:/VB.*/} >nsubj {}=subject >/nmod:.*/ {}=prep_phrase'/>
-        <span class="input-group-btn">
-          <input id="button_semgrex" class="btn btn-default" type="submit" value="Match"/>
-        </span>
+          <input id="button_semgrex" class="btn btn-secondary" type="submit" value="Match"/>
         </div>
         </form>
       </div>
@@ -151,9 +148,7 @@
           expression to run against the above sentence:</label>
         <div class="input-group">
           <input id="tregex_search" type="text" class="form-control" placeholder='e.g., NP < NN=animal'/>
-        <span class="input-group-btn">
-          <input id="button_tregex" class="btn btn-default" type="submit" value="Match"/>
-        </span>
+          <input id="button_tregex" class="btn btn-secondary" type="submit" value="Match"/>
         </div>
         </form>
       </div>
@@ -166,10 +161,11 @@
 <!-- The footer of the page -->
 <footer id="footer" class="footer">
   <div class="container">
-    <p class="text-muted">
+    <p class="text-body-secondary">
       Visualisation provided using the <a href="http://brat.nlplab.org/">brat visualisation/annotation software</a>.
     </p>
   </div>
 </footer>
 
 </body>
+</html>
