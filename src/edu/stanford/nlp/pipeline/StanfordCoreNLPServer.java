@@ -1551,7 +1551,7 @@ public class StanfordCoreNLPServer implements Runnable {
       final String path = httpExchange.getRequestURI().getRawPath();
       final boolean missingSlash = this.contextRoot.equals(path + "/");
       if ( ! this.contextRoot.equals(path) && ! missingSlash) {
-        System.out.println("Can't find " + httpExchange.getRequestURI().getRawPath());
+        log("Can't find " + httpExchange.getRequestURI().getRawPath());
         String response = "URI " + httpExchange.getRequestURI().getRawPath() + " not handled";
         respondText(HTTP_NOT_FOUND, response, httpExchange);
         return;
@@ -2483,13 +2483,44 @@ public class StanfordCoreNLPServer implements Runnable {
 
 
   /**
-   * Enable authentication for this endpoint
+   * Log anything a handler throws which it did not expect, such as an OutOfMemoryError, and tell the client.
+   *<br>
+   * Otherwise, Java's HttpServer does not log exceptions, only prints errors to stderr, and leaves
+   * the client waiting for a response in the case of an error.
+   */
+  private static class UnexpectedErrorFilter extends Filter {
+    @Override
+    public String description() {
+      return "Logs unexpected errors";
+    }
+
+    @Override
+    public void doFilter(HttpExchange httpExchange, Chain chain) throws IOException {
+      try {
+        chain.doFilter(httpExchange);
+      } catch (RuntimeException | Error e) {
+        err("Unexpected error when handling " + httpExchange.getRequestURI().getRawPath());
+        err(e);
+        try {
+          respondError(e.getClass().getName() + ": " + e.getMessage(), httpExchange);
+        } catch (IOException ignored) {
+          // either the client is gone, or part of a response was already sent
+        } finally {
+          httpExchange.close();
+        }
+      }
+    }
+  }
+
+  /**
+   * Enable authentication for this endpoint, along with the logging of unexpected errors
    *
    * @param context The context to enable authentication for.
    * @param credentials The optional credentials to enforce. This is a (key,value) pair
    */
   @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
   private static void withAuth(HttpContext context, Optional<Pair<String,String>> credentials) {
+    context.getFilters().add(new UnexpectedErrorFilter());
     credentials.ifPresent(c -> context.setAuthenticator(new BasicAuthenticator("corenlp") {
       @Override
       public boolean checkCredentials(String user, String pwd) {
@@ -2691,6 +2722,11 @@ public class StanfordCoreNLPServer implements Runnable {
    * launched it, such as systemd or a script, can tell.
    */
   public static void main(String[] args) {
+    // Java prints these to stderr by default, which might not be where the log is
+    Thread.setDefaultUncaughtExceptionHandler((thread, e) -> {
+      err("Uncaught exception in thread " + thread.getName());
+      err(e);
+    });
     try {
       launchServer(args);
     } catch (Throwable e) {

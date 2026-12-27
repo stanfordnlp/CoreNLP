@@ -24,9 +24,11 @@ import java.util.Deque;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Properties;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -216,6 +218,60 @@ public class StanfordCoreNLPServerITest {
     Assert.assertTrue(output, output.contains("Could not listen on port " + port));
     Assert.assertTrue("The shutdown key was removed", Files.exists(keyFile));
     Assert.assertEquals("otherkey", IOUtils.slurpFile(keyFile.toFile()).trim());
+  }
+
+  /** If something throws an Error, such as when out of memory, the client should get a response */
+  @Test
+  public void testUnexpectedError() throws IOException {
+    StanfordCoreNLPServer brokenServer = new StanfordCoreNLPServer(PropertiesUtils.asProperties("server_id", "broken"));
+    brokenServer.serverPort = 0;
+    brokenServer.statusPort = 0;
+    try {
+      brokenServer.run(Optional.empty(), props -> { throw new OutOfMemoryError("pretend"); }, res -> {},
+                       new StanfordCoreNLPServer.FileHandler("edu/stanford/nlp/pipeline/demo/corenlp-brat.html"),
+                       false, new AtomicBoolean(false));
+      int brokenPort = brokenServer.getServer().get().getAddress().getPort();
+      for (String path : new String[] { "/", "/tokensregex", "/semgrex", "/tregex", "/scenegraph" }) {
+        URL url = new URL("http", "localhost", brokenPort, path + "?pattern=x&" + propsQuery("annotators", "tokenize"));
+        Pair<Integer, String> result = postForStatus(url, "The dog ate a fish".getBytes("utf-8"));
+        Assert.assertEquals(path, Integer.valueOf(HttpURLConnection.HTTP_INTERNAL_ERROR), result.first());
+        Assert.assertEquals(path, "java.lang.OutOfMemoryError: pretend", result.second());
+      }
+    } finally {
+      brokenServer.getServer().ifPresent(s -> s.stop(0));
+    }
+  }
+
+  /** Unexpected errors should go to the slf4j log, rather than only to stderr */
+  @Test
+  public void testLogsUnexpectedError() throws IOException, InterruptedException {
+    File log = tempFolder.newFile("slf4j.log");
+    // the log file can only be chosen when Java starts
+    Process process = new ProcessBuilder(new File(System.getProperty("java.home"), "bin/java").getPath(),
+                                         "-cp", System.getProperty("java.class.path"),
+                                         "-Djava.io.tmpdir=" + tempFolder.newFolder().getPath(),
+                                         "-Dorg.slf4j.simpleLogger.logFile=" + log.getPath(),
+                                         StanfordCoreNLPServer.class.getName(), "-port", "0")
+      .redirectErrorStream(true).redirectOutput(tempFolder.newFile("console.log")).start();
+    try {
+      Pattern listening = Pattern.compile("listening at .*:([0-9]+)");
+      Matcher matcher = listening.matcher("");
+      for (int i = 0; i < 300 && process.isAlive() && ! matcher.find(); ++i) {
+        Thread.sleep(100);
+        matcher = listening.matcher(IOUtils.slurpFile(log));
+      }
+      matcher.reset();
+      Assert.assertTrue("The server did not start: " + IOUtils.slurpFile(log), matcher.find());
+
+      // the properties are missing the closing bracket
+      URL url = new URL("http", "localhost", Integer.parseInt(matcher.group(1)), "/tregex?pattern=NP&properties=%7Bbad");
+      Pair<Integer, String> result = postForStatus(url, "The dog ate a fish".getBytes("utf-8"));
+      Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_INTERNAL_ERROR), result.first());
+      // the server logs the error before responding
+      Assert.assertTrue(IOUtils.slurpFile(log).contains(result.second()));
+    } finally {
+      process.destroyForcibly();
+    }
   }
 
   /** With -uriContext, the web page and the requests should all work under that path */
