@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
@@ -65,6 +66,20 @@ public class StanfordCoreNLPServerTest {
     assertTrue(message.contains(path.toString()), message);
     // the key itself does not belong in the log
     assertFalse(message.contains("secretkey"), message);
+  }
+
+  /** The log should have the visitor from behind a proxy, but not whatever else is in the header */
+  @Test
+  public void testDescribeClient() {
+    InetSocketAddress connection = new InetSocketAddress("162.158.0.1", 4321);
+    assertEquals("/162.158.0.1:4321", StanfordCoreNLPServer.describeClient(connection, null));
+    assertEquals("/162.158.0.1:4321 for 203.0.113.9", StanfordCoreNLPServer.describeClient(connection, "203.0.113.9"));
+    assertEquals("/162.158.0.1:4321 for 2001:db8::1", StanfordCoreNLPServer.describeClient(connection, "2001:db8::1"));
+
+    String[] invalid = { "", "unknown", "203.0.113.9] Can't find", "203.0.113.9\nfake line", "203.0.113.9\n" };
+    for (String visitor : invalid) {
+      assertEquals("/162.158.0.1:4321", StanfordCoreNLPServer.describeClient(connection, visitor), visitor);
+    }
   }
 
   @Test
