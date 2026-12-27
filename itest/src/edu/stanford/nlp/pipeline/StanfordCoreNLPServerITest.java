@@ -15,6 +15,7 @@ import java.net.URLConnection;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -184,7 +185,8 @@ public class StanfordCoreNLPServerITest {
 
   /**
    * If the port is already in use, the server should say so and exit with an error,
-   * even if the status port is free.
+   * even if the status port is free.  It should leave the shutdown key alone, as that
+   * belongs to the server which is using the port.
    */
   @Test
   public void testPortInUse() throws IOException, InterruptedException {
@@ -192,11 +194,14 @@ public class StanfordCoreNLPServerITest {
     try (ServerSocket unused = new ServerSocket(0)) {
       statusPort = unused.getLocalPort();
     }
+    File tmpdir = tempFolder.newFolder();
+    Path keyFile = tmpdir.toPath().resolve(StanfordCoreNLPServer.SHUTDOWN_KEY_FILE);
+    Files.write(keyFile, "otherkey".getBytes(StandardCharsets.UTF_8));
     File log = tempFolder.newFile("server.log");
     // the exit status is only visible from a separate process
     Process process = new ProcessBuilder(new File(System.getProperty("java.home"), "bin/java").getPath(),
                                          "-cp", System.getProperty("java.class.path"),
-                                         "-Djava.io.tmpdir=" + tempFolder.newFolder().getPath(),
+                                         "-Djava.io.tmpdir=" + tmpdir.getPath(),
                                          StanfordCoreNLPServer.class.getName(),
                                          "-port", Integer.toString(port), "-status_port", Integer.toString(statusPort))
       .redirectErrorStream(true).redirectOutput(log).start();
@@ -208,6 +213,8 @@ public class StanfordCoreNLPServerITest {
     String output = IOUtils.slurpFile(log);
     Assert.assertEquals(output, 1, process.exitValue());
     Assert.assertTrue(output, output.contains("Could not listen on port " + port));
+    Assert.assertTrue("The shutdown key was removed", Files.exists(keyFile));
+    Assert.assertEquals("otherkey", IOUtils.slurpFile(keyFile.toFile()).trim());
   }
 
   /** With -uriContext, the web page and the requests should all work under that path */
