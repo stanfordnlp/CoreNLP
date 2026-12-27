@@ -22,6 +22,7 @@ import java.security.KeyStoreException;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -80,6 +81,12 @@ public class StanfordCoreNLPServerTest {
     for (String visitor : invalid) {
       assertEquals("/162.158.0.1:4321", StanfordCoreNLPServer.describeClient(connection, visitor), visitor);
     }
+  }
+
+  @Test
+  public void testParseBlockList() {
+    List<String> lines = Arrays.asList("# spammers", "192.0.2.0/24", "", "  ", " 203.0.113.9/32 ", "198.51.100.0/foo", "");
+    assertEquals("[(/192.0.2.0,24), (/203.0.113.9,32)]", StanfordCoreNLPServer.parseBlockList(lines).toString());
   }
 
   @Test
