@@ -320,4 +320,14 @@ public class StanfordCoreNLPServerTest {
     KeyStoreException e = assertThrows(KeyStoreException.class, () -> StanfordCoreNLPServer.loadSSLContext(key, "sesame"));
     assertTrue(e.getMessage().contains("does not have a private key"), e.getMessage());
   }
+
+  @Test
+  public void testNormalizeUriContext() {
+    assertEquals("", StanfordCoreNLPServer.normalizeUriContext(""));
+    assertEquals("", StanfordCoreNLPServer.normalizeUriContext("/"));
+    for (String context : new String[] { "/nlp", "/nlp/", "nlp", "nlp/" }) {
+      assertEquals("/nlp", StanfordCoreNLPServer.normalizeUriContext(context));
+    }
+    assertEquals("/tools/nlp", StanfordCoreNLPServer.normalizeUriContext("/tools/nlp/"));
+  }
 }

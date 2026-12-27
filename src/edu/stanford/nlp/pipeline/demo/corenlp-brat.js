@@ -2,7 +2,8 @@
 // and uses brat to render everything.
 
 //var serverAddress = 'http://localhost:9000';
-var serverAddress = '';
+// The address of this page, which ends with a slash
+var serverAddress = '.';
 
 // Load Brat libraries
 var bratLocation = 'https://nlp.stanford.edu/js/brat/';
@@ -1085,7 +1086,7 @@ $(document).ready(function() {
     // Run query
     $.ajax({
       type: 'POST',
-      url: serverAddress + '?properties=' + encodeURIComponent(
+      url: serverAddress + '/?properties=' + encodeURIComponent(
         '{"annotators": "' + annotators() + '", "date": "' + date() + '"}') +
         '&pipelineLanguage=' + encodeURIComponent($('#language').val()),
       data: encodeURIComponent(currentQuery), //jQuery doesn't automatically URI encode strings

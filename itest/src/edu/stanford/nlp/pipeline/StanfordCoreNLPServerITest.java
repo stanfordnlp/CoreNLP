@@ -144,16 +144,20 @@ public class StanfordCoreNLPServerITest {
    */
   @Test
   public void testWebFiles() throws IOException, InterruptedException {
+    checkWebFiles(URI.create("http://localhost:" + port + "/"));
+  }
+
+  /** Check the web page at a URL, which should end with a slash */
+  private static void checkWebFiles(URI base) throws IOException, InterruptedException {
     HttpClient client = HttpClient.newHttpClient();
-    URI base = URI.create("http://localhost:" + port + "/");
     Set<String> seen = new LinkedHashSet<>();
     Deque<String> todo = new ArrayDeque<>();
-    seen.add("/");
-    todo.add("/");
+    seen.add(base.getPath());
+    todo.add(base.getPath());
     List<String> errors = new ArrayList<>();
     while ( ! todo.isEmpty()) {
       String path = todo.remove();
-      String name = path.equals("/") ? "corenlp-brat.html" : path.substring(path.lastIndexOf('/') + 1);
+      String name = path.equals(base.getPath()) ? "corenlp-brat.html" : path.substring(path.lastIndexOf('/') + 1);
       name = RENAMED_WEB_FILES.getOrDefault(name, name);
       String extension = name.substring(name.lastIndexOf('.') + 1);
 
@@ -190,8 +194,48 @@ public class StanfordCoreNLPServerITest {
     }
     Assert.assertTrue(String.join("\n", errors), errors.isEmpty());
     // make sure the references were found, including those in the javascript
-    Assert.assertTrue(seen.toString(), seen.contains("/corenlp-brat.js"));
-    Assert.assertTrue(seen.toString(), seen.contains("/visualizer.js"));
+    Assert.assertTrue(seen.toString(), seen.contains(base.getPath() + "corenlp-brat.js"));
+    Assert.assertTrue(seen.toString(), seen.contains(base.getPath() + "visualizer.js"));
+  }
+
+  /** With -uriContext, the web page and the requests should all work under that path */
+  @Test
+  public void testUriContext() throws IOException, InterruptedException {
+    String oldPreload = StanfordCoreNLPServer.preloadedAnnotators;
+    StanfordCoreNLPServer contextServer = null;
+    try {
+      String[] args = { "-port", "0", "-preload", "tokenize,ssplit", "-uriContext", "/nlp" };
+      contextServer = StanfordCoreNLPServer.launchServer(args);
+      int contextPort = contextServer.getServer().get().getAddress().getPort();
+      URI base = URI.create("http://localhost:" + contextPort + "/nlp/");
+      checkWebFiles(base);
+
+      // without the slash, a browser would look for the files of the page in the wrong place
+      HttpClient client = HttpClient.newHttpClient();
+      HttpResponse<String> response = client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + contextPort + "/nlp?a=b")).timeout(Duration.ofSeconds(30)).build(),
+                                                  HttpResponse.BodyHandlers.ofString());
+      Assert.assertEquals(HttpURLConnection.HTTP_MOVED_TEMP, response.statusCode());
+      Assert.assertEquals(base.resolve("?a=b"), response.uri().resolve(response.headers().firstValue("Location").get()));
+
+      byte[] message = "The dog ate a fish".getBytes("utf-8");
+      String properties = propsQuery("annotators", "tokenize,ssplit", "outputFormat", "json");
+      // annotation requests do not need the slash
+      for (String path : new String[] { "/nlp?", "/nlp/?", "/nlp/tokensregex?pattern=dog&" }) {
+        Pair<Integer, String> result = postForStatus(new URL("http", "localhost", contextPort, path + properties), message);
+        Assert.assertEquals(path + " -> " + result.second(), Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+        Assert.assertTrue(path + " -> " + result.second(), result.second().contains("\"dog\""));
+      }
+      for (String path : new String[] { "/?", "/nlp2?", "/nlp/other?" }) {
+        Pair<Integer, String> result = postForStatus(new URL("http", "localhost", contextPort, path + properties), message);
+        Assert.assertEquals(path + " -> " + result.second(), Integer.valueOf(HttpURLConnection.HTTP_NOT_FOUND), result.first());
+      }
+    } finally {
+      if (contextServer != null) {
+        contextServer.getServer().ifPresent(s -> s.stop(0));
+      }
+      // launchServer fills this static option, so put it back afterwards for the shared server
+      StanfordCoreNLPServer.preloadedAnnotators = oldPreload;
+    }
   }
 
 
