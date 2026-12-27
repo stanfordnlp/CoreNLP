@@ -13,10 +13,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 import java.nio.file.attribute.PosixFilePermissions;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.security.KeyStoreException;
+import java.time.Instant;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -50,6 +52,20 @@ public class StanfordCoreNLPServerTest {
     "\\\\.|[!?]+|\\\\.\\\\.\\\\.",
     ".",
   };
+
+  /** A key file which is still there means the last server did not exit normally */
+  @Test
+  public void testUncleanExit(@TempDir Path dir) throws IOException {
+    assertNull(StanfordCoreNLPServer.describeUncleanExit(dir.resolve("corenlp.shutdown")));
+
+    Path path = StanfordCoreNLPServer.writeShutdownKey(dir, "corenlp.shutdown", "secretkey");
+    Files.setLastModifiedTime(path, FileTime.from(Instant.parse("2026-01-15T12:00:00Z")));
+    String message = StanfordCoreNLPServer.describeUncleanExit(path);
+    assertTrue(message.contains("2026-01-15T"), message);
+    assertTrue(message.contains(path.toString()), message);
+    // the key itself does not belong in the log
+    assertFalse(message.contains("secretkey"), message);
+  }
 
   @Test
   public void testURLs() {
