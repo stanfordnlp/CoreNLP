@@ -1672,8 +1672,9 @@ public class StanfordCoreNLPServer implements Runnable {
       final String path = httpExchange.getRequestURI().getRawPath();
       final boolean missingSlash = this.contextRoot.equals(path + "/");
       if ( ! this.contextRoot.equals(path) && ! missingSlash) {
-        log("Can't find " + httpExchange.getRequestURI().getRawPath());
-        String response = "URI " + httpExchange.getRequestURI().getRawPath() + " not handled";
+        log("Can't find " + path + "  This server annotates requests sent to " + contextRoot);
+        String response = "URI " + path + " not handled.  This server annotates requests sent to " + contextRoot +
+          "  To use a different path, start the server with -uriContext";
         respondText(HTTP_NOT_FOUND, response, httpExchange);
         return;
       }
