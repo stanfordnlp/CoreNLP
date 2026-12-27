@@ -1975,7 +1975,75 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
   /**
-   * A handler for matching tregrex patterns against dependency trees.
+   * Add the character offsets of a tree, and its codepoint offsets if there are any.
+   *<br>
+   * They come from the tokens at the leaves.  Trees which were sent to the server without
+   * offsets, such as those from Stanza's client, do not get any.
+   */
+  private static void setTregexOffsets(JSONOutputter.Writer writer, Tree match) {
+    List<Tree> leaves = match.getLeaves();
+    Label label = leaves.get(0).label();
+    if (label instanceof CoreLabel) {
+      CoreLabel core = (CoreLabel) label;
+      writer.set("characterOffsetBegin", core.get(CoreAnnotations.CharacterOffsetBeginAnnotation.class));
+      writer.set("codepointOffsetBegin", core.get(CoreAnnotations.CodepointOffsetBeginAnnotation.class));
+    }
+    label = leaves.get(leaves.size() - 1).label();
+    if (label instanceof CoreLabel) {
+      CoreLabel core = (CoreLabel) label;
+      writer.set("characterOffsetEnd", core.get(CoreAnnotations.CharacterOffsetEndAnnotation.class));
+      writer.set("codepointOffsetEnd", core.get(CoreAnnotations.CodepointOffsetEndAnnotation.class));
+    }
+  }
+
+  /**
+   * Describe one matched node: its offsets, tree, and text.
+   */
+  private static void setTregexNode(JSONOutputter.Writer writer, Tree node) {
+    setTregexOffsets(writer, node);
+    writer.set("match", node.pennString());
+    writer.set("spanString", node.spanString());
+  }
+
+  /**
+   * Search each constituency tree of a document, and format the matches as the JSON sent by /tregex.
+   *<br>
+   * Each sentence is an object with its matches numbered from 0, or an empty object if there
+   * were none.  A named node which was not part of a match, such as an optional one, is left out
+   * of the {@code namedNodes} of that match.
+   *
+   * @param doc The document, which may have been annotated here or sent by the client
+   * @param pattern The pattern to search for
+   *
+   * @throws IllegalStateException if a sentence does not have a tree
+   */
+  static String tregexToJSON(Annotation doc, TregexPattern pattern) {
+    List<CoreMap> sentences = doc.get(CoreAnnotations.SentencesAnnotation.class);
+    return JSONOutputter.JSONWriter.objectToJSON((docWriter) ->
+      docWriter.set("sentences", sentences.stream().map(sentence -> (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer sentWriter) -> {
+        int sentIndex = sentence.get(CoreAnnotations.SentenceIndexAnnotation.class);
+        Tree tree = sentence.get(TreeCoreAnnotations.TreeAnnotation.class);
+        if (tree == null) {
+          throw new IllegalStateException("Error: cannot process tregex operations with no constituency tree annotations.  Perhaps need to reinitialize the server with the parse annotator");
+        }
+        TregexMatcher matcher = pattern.matcher(tree);
+
+        int i = 0;
+        while (matcher.find()) {
+          sentWriter.set(Integer.toString(i++), (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer matchWriter) -> {
+            matchWriter.set("sentIndex", sentIndex);
+            setTregexNode(matchWriter, matcher.getMatch());
+            matchWriter.set("namedNodes", matcher.getNodeNames().stream().map(nodeName -> (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer namedNodeWriter) ->
+              namedNodeWriter.set(nodeName, (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer nodeWriter) ->
+                setTregexNode(nodeWriter, matcher.getNode(nodeName)))
+            ));
+          });
+        }
+      })));
+  }
+
+  /**
+   * A handler for matching tregex patterns against constituency trees.
    */
   protected class TregexHandler implements HttpHandler {
 
@@ -1996,26 +2064,6 @@ public class StanfordCoreNLPServer implements Runnable {
     public TregexHandler(Predicate<Properties> authenticator, Consumer<FinishedRequest> callback) {
       this.callback = callback;
       this.authenticator = authenticator;
-    }
-
-    public void setTregexOffsets(JSONOutputter.Writer writer, Tree match) {
-      List<Tree> leaves = match.getLeaves();
-      Label label = leaves.get(0).label();
-      if (label instanceof CoreLabel) {
-        CoreLabel core = (CoreLabel) label;
-        writer.set("characterOffsetBegin", core.get(CoreAnnotations.CharacterOffsetBeginAnnotation.class));
-        if (core.containsKey(CoreAnnotations.CodepointOffsetBeginAnnotation.class)) {
-          writer.set("codepointOffsetBegin", core.get(CoreAnnotations.CodepointOffsetBeginAnnotation.class));
-        }
-      }
-      label = leaves.get(leaves.size() - 1).label();
-      if (label instanceof CoreLabel) {
-        CoreLabel core = (CoreLabel) label;
-        writer.set("characterOffsetEnd", core.get(CoreAnnotations.CharacterOffsetEndAnnotation.class));
-        if (core.containsKey(CoreAnnotations.CodepointOffsetEndAnnotation.class)) {
-          writer.set("codepointOffsetEnd", core.get(CoreAnnotations.CodepointOffsetEndAnnotation.class));
-        }
-      }
     }
 
     @Override
@@ -2062,34 +2110,7 @@ public class StanfordCoreNLPServer implements Runnable {
           TregexPattern pattern = compilePattern(rawPattern, TregexPattern::compile);
 
           // Run Tregex
-          return Pair.makePair(JSONOutputter.JSONWriter.objectToJSON((docWriter) ->
-            docWriter.set("sentences", doc.get(CoreAnnotations.SentencesAnnotation.class).stream().map(sentence -> (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer sentWriter) -> {
-                int sentIndex = sentence.get(CoreAnnotations.SentenceIndexAnnotation.class);
-                Tree tree = sentence.get(TreeCoreAnnotations.TreeAnnotation.class);
-                if (tree == null) {
-                  throw new IllegalStateException("Error: cannot process tregex operations with no constituency tree annotations.  Perhaps need to reinitialize the server with the parse annotator");
-                }
-                //sentWriter.set("tree", tree.pennString());
-                TregexMatcher matcher = pattern.matcher(tree);
-
-                int i = 0;
-                while (matcher.find()) {
-                  sentWriter.set(Integer.toString(i++), (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer matchWriter) -> {
-                    matchWriter.set("sentIndex", sentIndex);
-                    setTregexOffsets(matchWriter, matcher.getMatch());
-                    matchWriter.set("match", matcher.getMatch().pennString());
-                    matchWriter.set("spanString", matcher.getMatch().spanString());
-                    matchWriter.set("namedNodes", matcher.getNodeNames().stream().map(nodeName -> (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer namedNodeWriter) -> 
-                      namedNodeWriter.set(nodeName, (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer namedNodeSubWriter) -> {
-                        setTregexOffsets(namedNodeSubWriter, matcher.getNode(nodeName));
-                        namedNodeSubWriter.set("match", matcher.getNode(nodeName).pennString());
-                        namedNodeSubWriter.set("spanString", matcher.getNode(nodeName).spanString());
-                      })
-                    ));
-                  });
-                }
-            }))
-          ), doc);
+          return Pair.makePair(tregexToJSON(doc, pattern), doc);
         } catch (BadPatternException e) {
           warn(e.getMessage());
           try {
