@@ -143,19 +143,18 @@ label {
   stroke: #ffff00;
 }
 
-/* Each tree scrolls by itself if it is wider than the page */
+/* The trees are in one row, which scrolls if it is wider than the page */
 .parse-pane {
   display: inline-block;
-  /* leave room for the margins */
-  max-width: calc(100% - 10px);
-  margin: 0 5px 10px;
+  max-width: 100%;
   overflow-x: auto;
-  vertical-align: top;
+  white-space: nowrap;
   border: 1px solid #7fa2ff;
 }
 
+/* With the bottoms aligned, the words of all of the sentences are in a line */
 .parse-pane svg {
-  display: block;
+  vertical-align: bottom;
   border: none;
 }
 
