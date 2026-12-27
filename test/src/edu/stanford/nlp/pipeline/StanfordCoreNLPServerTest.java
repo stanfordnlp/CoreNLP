@@ -68,6 +68,13 @@ public class StanfordCoreNLPServerTest {
   }
 
   @Test
+  public void testRobotsText() {
+    assertEquals("User-agent: *\nDisallow: /tokensregex\nDisallow: /semgrex\nDisallow: /tregex\nDisallow: /scenegraph\nDisallow: /shutdown\n",
+                 StanfordCoreNLPServer.robotsText(""));
+    assertTrue(StanfordCoreNLPServer.robotsText("/nlp").contains("Disallow: /nlp/tregex\n"));
+  }
+
+  @Test
   public void testURLs() {
     for (boolean checkUncPaths : new boolean[] { true, false }) {
       assertTrue(StanfordCoreNLPServer.namesRemoteResource("http://example.com/evil.ser.gz", checkUncPaths));

@@ -415,6 +415,12 @@ public class StanfordCoreNLPServerITest {
       Assert.assertEquals(HttpURLConnection.HTTP_MOVED_TEMP, response.statusCode());
       Assert.assertEquals(base.resolve("?a=b"), response.uri().resolve(response.headers().firstValue("Location").get()));
 
+      // crawlers only look for this at the root
+      response = client.send(HttpRequest.newBuilder(base.resolve("/robots.txt")).timeout(Duration.ofSeconds(30)).build(),
+                             HttpResponse.BodyHandlers.ofString());
+      Assert.assertEquals(HttpURLConnection.HTTP_OK, response.statusCode());
+      Assert.assertTrue(response.body(), response.body().contains("Disallow: /nlp/tregex\n"));
+
       byte[] message = "The dog ate a fish".getBytes("utf-8");
       String properties = propsQuery("annotators", "tokenize,ssplit", "outputFormat", "json");
       // annotation requests do not need the slash
