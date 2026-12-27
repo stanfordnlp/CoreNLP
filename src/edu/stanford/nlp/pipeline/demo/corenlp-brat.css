@@ -143,6 +143,22 @@ label {
   stroke: #ffff00;
 }
 
+/* Each tree scrolls by itself if it is wider than the page */
+.parse-pane {
+  display: inline-block;
+  /* leave room for the margins */
+  max-width: calc(100% - 10px);
+  margin: 0 5px 10px;
+  overflow-x: auto;
+  vertical-align: top;
+  border: 1px solid #7fa2ff;
+}
+
+.parse-pane svg {
+  display: block;
+  border: none;
+}
+
 .parse-LINE {
   stroke: DarkGray;
   fill: none;
