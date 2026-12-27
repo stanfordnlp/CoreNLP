@@ -89,6 +89,13 @@ public class StanfordCoreNLPServerTest {
     assertEquals("[(/192.0.2.0,24), (/203.0.113.9,32)]", StanfordCoreNLPServer.parseBlockList(lines).toString());
   }
 
+  /** Only IPv4 is supported, but an IPv6 subnet should not keep the server from starting */
+  @Test
+  public void testParseBlockListIPv6() {
+    List<String> lines = Arrays.asList("2001:db8::/32", "192.0.2.0/24");
+    assertEquals("[(/192.0.2.0,24)]", StanfordCoreNLPServer.parseBlockList(lines).toString());
+  }
+
   @Test
   public void testRobotsText() {
     assertEquals("User-agent: *\nDisallow: /tokensregex\nDisallow: /semgrex\nDisallow: /tregex\nDisallow: /scenegraph\nDisallow: /shutdown\n",

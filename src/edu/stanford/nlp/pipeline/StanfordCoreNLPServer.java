@@ -1348,7 +1348,7 @@ public class StanfordCoreNLPServer implements Runnable {
       try {
         subnets.add(parseSubnet(subnet));
       } catch (IllegalArgumentException e) {
-        warn("Could not parse subnet: " + subnet);
+        warn("Could not parse subnet: " + subnet + " (" + e.getMessage() + ")");
       }
     }
     return subnets;
@@ -1368,9 +1368,13 @@ public class StanfordCoreNLPServer implements Runnable {
       prefix = Integer.parseInt(parts[1]);
     }
     try {
-      return Pair.makePair((Inet4Address) InetAddress.getByName(ip), prefix);
+      InetAddress address = InetAddress.getByName(ip);
+      if ( ! (address instanceof Inet4Address)) {
+        throw new IllegalArgumentException("only IPv4 is supported");
+      }
+      return Pair.makePair((Inet4Address) address, prefix);
     } catch (UnknownHostException e) {
-      throw new IllegalArgumentException("Invalid subnet: " + subnet);
+      throw new IllegalArgumentException("invalid address");
     }
   }
 
