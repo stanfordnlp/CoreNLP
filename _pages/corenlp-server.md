@@ -291,6 +291,7 @@ The server can take a number of command-line flags, documented below:
 | --- | --- | --- | --- |
 | `-port`        | Integer | 9000    | The port to run the server on. |
 | `-status_port` | Integer | `-port` | The port to run the liveness and readiness server on. Defaults to running on the main server (i.e., also on port 9000). |
+| `-uriContext`  | String  | ""      | The path which the URLs of the server start with. For example, with `/corenlp`, send annotation requests to `localhost:9000/corenlp` instead of `localhost:9000/`. The other endpoints move as well, such as to `/corenlp/tokensregex` and `/corenlp/ping`. In version 4.6.1 and earlier, the web page does not work with this option, but requests do. |
 | `-timeout`     | Integer | 15000   | The maximum amount of time, in milliseconds, to wait for an annotation to finish before cancelling it. |
 | `-strict`      | Boolean | false   | If true, follow HTTP standards strictly -- this means not returning in UTF unless it's explicitly requested! |
 | `-quiet`       | Boolean | false   | If true, don't log the incoming requests to stdout (this does not affect CoreNLP's default logging) |
