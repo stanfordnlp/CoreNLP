@@ -1062,6 +1062,19 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
 
+  /**
+   * The contents of robots.txt.  Search engines are welcome to the web page, but should not run queries.
+   *<br>
+   * Crawlers can ignore this if they want, so it does not protect anything.
+   */
+  static String robotsText(String uriContext) {
+    StringBuilder text = new StringBuilder("User-agent: *\n");
+    for (String path : new String[] { "tokensregex", "semgrex", "tregex", "scenegraph", "shutdown" }) {
+      text.append("Disallow: ").append(uriContext).append("/").append(path).append("\n");
+    }
+    return text.toString();
+  }
+
   /** Respond to a request with a status and some plain text, encoded as UTF-8 */
   private static void respondText(int status, String response, HttpExchange httpExchange) throws IOException {
     byte[] content = response.getBytes(StandardCharsets.UTF_8);
@@ -2744,6 +2757,9 @@ public class StanfordCoreNLPServer implements Runnable {
       withAuth(server.createContext(uriContext+"/img/corenlp-title.png", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/corenlp-title.png", "image/png")), basicAuth);
       withAuth(server.createContext(uriContext+"/img/loading.gif", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/loading.gif", "image/gif")), basicAuth);
 
+      // crawlers only look for this at the root, so it does not use uriContext
+      String robots = robotsText(uriContext);
+      withAuth(server.createContext("/robots.txt", exchange -> respondText(HTTP_OK, robots, exchange)), Optional.empty());
       withAuth(server.createContext(uriContext+"/ping", new PingHandler()), Optional.empty());
       withAuth(server.createContext(uriContext+"/shutdown", new ShutdownHandler()), basicAuth);
       if (this.serverPort == this.statusPort) {
