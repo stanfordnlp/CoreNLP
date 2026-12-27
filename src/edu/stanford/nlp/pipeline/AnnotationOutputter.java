@@ -31,18 +31,22 @@ import java.util.Properties;
  */
 public abstract class AnnotationOutputter {
 
-  static final TreePrint DEFAULT_CONSTITUENCY_TREE_PRINTER = new TreePrint("penn");
-
-  private static final TreePrint DEFAULT_DEPENDENCY_TREE_PRINTER = new TreePrint("typedDependenciesCollapsed");
-
-  private static final String DEFAULT_KEYS = "idx,word,lemma,pos,ner,headidx,deprel";
-
-  private static final Options DEFAULT_OPTIONS = new Options(); // IMPORTANT: must come after DEFAULT_CONSTITUENCY_TREE_PRINTER
-
-  /** Some outputters output all of the SemanticGraphs.  Others may just output one */
-  private static final SemanticGraphFactory.Mode DEFAULT_SEMANTIC_GRAPH = SemanticGraphFactory.Mode.ENHANCED_PLUS_PLUS;
+  private static final Options DEFAULT_OPTIONS = new Options();
 
   public static class Options {
+
+    // These belong in Options, not AnnotationOutputter.  Java initializes them all before
+    // AnnotationOutputter can create an Options, regardless of the order they are in
+    // If they go in the outer class instead, initialization order may cause new Options()
+    // to produce an object with null values for its defaults
+    static final TreePrint DEFAULT_CONSTITUENCY_TREE_PRINTER = new TreePrint("penn");
+
+    private static final TreePrint DEFAULT_DEPENDENCY_TREE_PRINTER = new TreePrint("typedDependenciesCollapsed");
+
+    private static final String DEFAULT_KEYS = "idx,word,lemma,pos,ner,headidx,deprel";
+
+    /** Some outputters output all of the SemanticGraphs.  Others may just output one */
+    private static final SemanticGraphFactory.Mode DEFAULT_SEMANTIC_GRAPH = SemanticGraphFactory.Mode.ENHANCED_PLUS_PLUS;
 
     /** Should the document text be included as part of the XML output */
     public final boolean includeText;
