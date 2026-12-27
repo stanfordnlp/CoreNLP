@@ -145,7 +145,7 @@ public abstract class AnnotationOutputter {
     ByteArrayOutputStream os = new ByteArrayOutputStream();
     print(ann, os, options);
     os.close();
-    return new String(os.toByteArray());
+    return os.toString(options.encoding);
   }
 
   public String print(Annotation ann) throws IOException {
