@@ -309,33 +309,78 @@ public class StanfordCoreNLPServerITest {
     }
   }
 
+  /**
+   * Start a server as a separate process, as its log file can only be chosen when Java starts.
+   */
+  private Process startLoggedServer(File log, String... args) throws IOException {
+    List<String> command = new ArrayList<>(Arrays.asList(
+      new File(System.getProperty("java.home"), "bin/java").getPath(),
+      "-cp", System.getProperty("java.class.path"),
+      "-Djava.io.tmpdir=" + tempFolder.newFolder().getPath(),
+      "-Dorg.slf4j.simpleLogger.logFile=" + log.getPath(),
+      StanfordCoreNLPServer.class.getName(), "-port", "0"));
+    command.addAll(Arrays.asList(args));
+    return new ProcessBuilder(command).redirectErrorStream(true).redirectOutput(tempFolder.newFile("console.log")).start();
+  }
+
+  /** Wait for a server from startLoggedServer to be ready, and return its port */
+  private static int waitForPort(Process process, File log) throws InterruptedException {
+    Pattern listening = Pattern.compile("listening at .*:([0-9]+)");
+    for (int i = 0; i < 300 && process.isAlive(); ++i) {
+      Matcher matcher = listening.matcher(IOUtils.slurpFileNoExceptions(log));
+      if (matcher.find()) {
+        return Integer.parseInt(matcher.group(1));
+      }
+      Thread.sleep(100);
+    }
+    throw new AssertionError("The server did not start: " + IOUtils.slurpFileNoExceptions(log));
+  }
+
   /** Unexpected errors should go to the slf4j log, rather than only to stderr */
   @Test
   public void testLogsUnexpectedError() throws IOException, InterruptedException {
     File log = tempFolder.newFile("slf4j.log");
-    // the log file can only be chosen when Java starts
-    Process process = new ProcessBuilder(new File(System.getProperty("java.home"), "bin/java").getPath(),
-                                         "-cp", System.getProperty("java.class.path"),
-                                         "-Djava.io.tmpdir=" + tempFolder.newFolder().getPath(),
-                                         "-Dorg.slf4j.simpleLogger.logFile=" + log.getPath(),
-                                         StanfordCoreNLPServer.class.getName(), "-port", "0")
-      .redirectErrorStream(true).redirectOutput(tempFolder.newFile("console.log")).start();
+    Process process = startLoggedServer(log);
     try {
-      Pattern listening = Pattern.compile("listening at .*:([0-9]+)");
-      Matcher matcher = listening.matcher("");
-      for (int i = 0; i < 300 && process.isAlive() && ! matcher.find(); ++i) {
-        Thread.sleep(100);
-        matcher = listening.matcher(IOUtils.slurpFile(log));
-      }
-      matcher.reset();
-      Assert.assertTrue("The server did not start: " + IOUtils.slurpFile(log), matcher.find());
-
       // the properties are missing the closing bracket
-      URL url = new URL("http", "localhost", Integer.parseInt(matcher.group(1)), "/tregex?pattern=NP&properties=%7Bbad");
+      URL url = new URL("http", "localhost", waitForPort(process, log), "/tregex?pattern=NP&properties=%7Bbad");
       Pair<Integer, String> result = postForStatus(url, "The dog ate a fish".getBytes("utf-8"));
       Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_INTERNAL_ERROR), result.first());
       // the server logs the error before responding
       Assert.assertTrue(IOUtils.slurpFile(log).contains(result.second()));
+    } finally {
+      process.destroyForcibly();
+    }
+  }
+
+  /** The log should explain which request is using up the threads, and why the server exited */
+  @Test
+  public void testLogsTimeoutAndShutdown() throws IOException, InterruptedException {
+    File propsFile = tempFolder.newFile("broken.props");
+    Files.write(propsFile.toPath(),
+                ("customAnnotatorClass.broken = " + BrokenAnnotator.class.getName() + "\n").getBytes(StandardCharsets.UTF_8));
+    File log = tempFolder.newFile("slf4j.log");
+    Process process = startLoggedServer(log, "-threads", "1", "-serverProperties", propsFile.getPath());
+    try {
+      int loggedPort = waitForPort(process, log);
+      String query = "/tokensregex?pattern=" + URLEncoder.encode("dog\ncat", "utf-8") + "&" +
+        propsQuery("annotators", "tokenize,broken", "timeout", "100");
+      URL url = new URL("http", "localhost", loggedPort, query);
+      // the first request has extra time to load the pipeline, so do not use it to test the timeout
+      postForStatus(url, "dog".getBytes("utf-8"));
+      Pair<Integer, String> result = postForStatus(url, "slow".getBytes("utf-8"));
+      Assert.assertTrue(result.second(), result.second().startsWith("Timeout "));
+
+      String logged = IOUtils.slurpFile(log);
+      Assert.assertTrue(logged, logged.contains("/tokensregex call w/annotators tokenize,broken and pattern dog cat"));
+      Assert.assertTrue(logged, logged.contains("1 of 1 threads are in use"));
+      Assert.assertTrue(logged, Pattern.compile("0 seconds on \\[.*\\] /tokensregex, now in .*BrokenAnnotator").matcher(logged).find());
+
+      Assume.assumeTrue("needs POSIX signals", new File("/bin/sh").canExecute());
+      process.destroy();
+      Assert.assertTrue("The server did not exit", process.waitFor(60, TimeUnit.SECONDS));
+      logged = IOUtils.slurpFile(log);
+      Assert.assertTrue(logged, logged.contains("Received SIGTERM"));
     } finally {
       process.destroyForcibly();
     }
