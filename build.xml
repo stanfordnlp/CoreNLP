@@ -630,7 +630,7 @@
                   file="${source.path}/edu/stanford/nlp/time/rules/*"/>
       <zipfileset prefix="WEB-INF/data/holidays"
                   file="${source.path}/edu/stanford/nlp/time/holidays/*"/>
-      <zipfileset file="${data.path}/webapps/favicon.ico"/>
+      <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/demo/favicon.ico"/>
       <zipfileset file="${source.path}/edu/stanford/nlp/time/suservlet/header.jsp"/>
       <zipfileset file="${source.path}/edu/stanford/nlp/time/suservlet/footer.jsp"/>
       <zipfileset file="${source.path}/edu/stanford/nlp/time/suservlet/sutime.css"/>
@@ -667,7 +667,7 @@
                     file="/u/nlp/data/gale/segtool/stanford-seg/classifiers/dict-chris6.ser.gz"/>
         <zipfileset prefix="WEB-INF/data"
                     file="/u/nlp/data/lexparser/spanishPCFG.ser.gz"/>
-        <zipfileset file="${data.path}/webapps/favicon.ico"/>
+        <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/demo/favicon.ico"/>
       </webapp.data>
     </buildjsp>
   </target>
@@ -698,7 +698,7 @@
                   file="/u/nlp/data/ner/goodClassifiers/german.distsim.crf.ser.gz"/>
       <zipfileset prefix="WEB-INF/data/models"
                   file="/u/nlp/data/ner/goodClassifiers/chinese.misc.distsim.crf.ser.gz"/>
-      <zipfileset file="${data.path}/webapps/favicon.ico"/>
+      <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/demo/favicon.ico"/>
     </war>
   </target>
 
@@ -735,7 +735,7 @@
       <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/webapp/header.jsp"/>
       <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/webapp/footer.jsp"/>
       <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/webapp/brat.js"/>
-      <zipfileset file="${data.path}/webapps/favicon.ico"/>
+      <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/demo/favicon.ico"/>
       <zipfileset prefix="WEB-INF/data"
                   file="${doc.path}/corenlp/CoreNLP-to-HTML.xsl"/>
     </war>
