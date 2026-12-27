@@ -24,19 +24,39 @@ SERVER_USER="nlp"
 CORENLP_DIR="/opt/corenlp"
 
 
+# Everything needed to figure out why a server died is in CORENLP_DIR:
+#   stderr.log          the log of the server, along with its exit status.
+#                       137 means it was killed, usually because the machine was out of memory
+#   stdout.log          the text of each request
+#   gc.log*             memory usage over time
+#   hs_err_pid*.log     only exists if Java itself crashed
+# The logs are kept when restarting, so they grow over time.  If using logrotate on
+# stderr.log and stdout.log, use copytruncate.  gc.log is rotated by Java.
+
+is_running()
+{
+  curl --silent --max-time 10 --output /dev/null "localhost/ping"
+}
+
 do_start()
 {
-  if [ -e "$CORENLP_DIR/corenlp.shutdown" ]; then
+  if is_running; then
     echo "CoreNLP server is already running!"
-    echo "If you are sure this is a mistake, delete the file:"
-    echo "$CORENLP_DIR/corenlp.shutdown"
   else
+    if [ -e "$CORENLP_DIR/corenlp.shutdown" ]; then
+      echo "The last CoreNLP server was killed or crashed.  Check the end of:"
+      echo "$CORENLP_DIR/stderr.log"
+    fi
     export CLASSPATH=""
     for JAR in `find "$CORENLP_DIR" -name "*.jar"`; do
       CLASSPATH="$CLASSPATH:$JAR"
     done
-    nohup su nlp -c "/usr/local/bin/authbind --deep java -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/opt/corenlp -cp "$CLASSPATH" -XX:+UseG1GC -XX:MaxGCPauseMillis=500 -XX:+UseStringDeduplication -XX:SoftRefLRUPolicyMSPerMB=100 -mx20g edu.stanford.nlp.pipeline.StanfordCoreNLPServer -port 80" \
-      > "$CORENLP_DIR/stdout.log" 2> "$CORENLP_DIR/stderr.log" &
+    LOG_OPTIONS="-Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.dateTimeFormat=yyyy-MM-dd_HH:mm:ss"
+    LOG_OPTIONS="$LOG_OPTIONS -Xlog:gc*:file=$CORENLP_DIR/gc.log:time,uptime:filecount=5,filesize=20m"
+    LOG_OPTIONS="$LOG_OPTIONS -XX:ErrorFile=$CORENLP_DIR/hs_err_pid%p.log"
+    # The shell which runs java is still there afterwards to write down how it exited
+    nohup su "$SERVER_USER" -c "/usr/local/bin/authbind --deep java -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=$CORENLP_DIR -cp '$CLASSPATH' $LOG_OPTIONS -XX:+UseG1GC -XX:MaxGCPauseMillis=500 -XX:+UseStringDeduplication -XX:SoftRefLRUPolicyMSPerMB=100 -mx20g edu.stanford.nlp.pipeline.StanfordCoreNLPServer -port 80; STATUS=\$?; echo \"\`date +%Y-%m-%d_%H:%M:%S\` CoreNLP server exited with status \$STATUS\" >&2" \
+      >> "$CORENLP_DIR/stdout.log" 2>> "$CORENLP_DIR/stderr.log" &
     echo "CoreNLP server started."
   fi  
 }
@@ -47,8 +67,11 @@ do_stop()
     echo "CoreNLP server is not running"
   else
     KEY=`cat "$CORENLP_DIR/corenlp.shutdown"`
-    curl "localhost/shutdown?key=$KEY"
-    echo "CoreNLP server stopped"
+    if curl "localhost/shutdown?key=$KEY"; then
+      echo "CoreNLP server stopped"
+    else
+      echo "CoreNLP server did not respond.  Either it is stuck, or it was killed or crashed"
+    fi
   fi
 }
 
