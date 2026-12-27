@@ -1056,6 +1056,26 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
   /**
+   * Log why a pattern or scenegraph query did not finish, and tell the client.
+   *
+   * @param name The type of query, such as Tregex
+   * @param e What happened when waiting for the result.  An ExecutionException means the query failed
+   * @param httpExchange The exchange to send the error over.
+   *
+   * @throws IOException Thrown if the HttpExchange cannot communicate the error.
+   */
+  private static void respondQueryFailed(String name, Exception e, HttpExchange httpExchange) throws IOException {
+    warn(e);
+    if (e instanceof ExecutionException) {
+      Throwable cause = e.getCause();
+      respondError(cause.getClass().getName() + ": " + cause.getMessage(), httpExchange);
+    } else {
+      // Stanza's client recognizes a timeout by the first word
+      respondError("Timeout when executing " + name + " query", httpExchange);
+    }
+  }
+
+  /**
    * A helper function to respond to a request with an error specifically indicating
    * bad input from the user.
    *
@@ -1801,7 +1821,7 @@ public class StanfordCoreNLPServer implements Runnable {
           callback.accept(new FinishedRequest(props, completedAnnotation, params.get("pattern"), null));
         }
       } catch (InterruptedException | ExecutionException | TimeoutException e) {
-        respondError("Timeout when executing TokensRegex query", httpExchange);
+        respondQueryFailed("TokensRegex", e, httpExchange);
       }
     }
   }
@@ -1970,7 +1990,7 @@ public class StanfordCoreNLPServer implements Runnable {
           callback.accept(new FinishedRequest(props, completedAnnotation, params.get("pattern"), null));
         }
       } catch (InterruptedException | ExecutionException | TimeoutException e) {
-        respondError("Timeout when executing Semgrex query", httpExchange);
+        respondQueryFailed("Semgrex", e, httpExchange);
       }
     }
   }
@@ -2145,7 +2165,7 @@ public class StanfordCoreNLPServer implements Runnable {
           callback.accept(new FinishedRequest(props, completedAnnotation, params.get("pattern"), null));
         }
       } catch (InterruptedException | ExecutionException | TimeoutException e) {
-        respondError("Timeout when executing Tregex query", httpExchange);
+        respondQueryFailed("Tregex", e, httpExchange);
       }
     }
   }
@@ -2263,7 +2283,7 @@ public class StanfordCoreNLPServer implements Runnable {
         byte[] content = result.getBytes(StandardCharsets.UTF_8);
         sendAndGetResponse(httpExchange, content);
       } catch (InterruptedException | ExecutionException | TimeoutException e) {
-        respondError("Timeout when executing scenegraph query", httpExchange);
+        respondQueryFailed("scenegraph", e, httpExchange);
       }
     }
   }

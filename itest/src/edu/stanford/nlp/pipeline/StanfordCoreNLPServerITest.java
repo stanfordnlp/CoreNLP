@@ -20,6 +20,7 @@ import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Deque;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -42,11 +43,13 @@ import org.junit.Assume;
 
 import edu.stanford.nlp.io.IOUtils;
 import edu.stanford.nlp.io.RuntimeIOException;
+import edu.stanford.nlp.ling.CoreAnnotation;
 import edu.stanford.nlp.ling.CoreAnnotations;
 import edu.stanford.nlp.trees.Tree;
 import edu.stanford.nlp.util.CoreMap;
 import edu.stanford.nlp.util.Pair;
 import edu.stanford.nlp.util.PropertiesUtils;
+import edu.stanford.nlp.util.RuntimeInterruptedException;
 import edu.stanford.nlp.util.StringUtils;
 
 /**
@@ -239,6 +242,70 @@ public class StanfordCoreNLPServerITest {
       }
     } finally {
       brokenServer.getServer().ifPresent(s -> s.stop(0));
+    }
+  }
+
+  /** An annotator which takes too long if the text is "slow", and otherwise runs out of memory */
+  public static class BrokenAnnotator implements Annotator {
+    public BrokenAnnotator(String name, Properties props) { }
+
+    @Override
+    public void annotate(Annotation annotation) {
+      if (annotation.get(CoreAnnotations.TextAnnotation.class).equals("slow")) {
+        try {
+          Thread.sleep(2000);
+        } catch (InterruptedException e) {
+          throw new RuntimeInterruptedException(e);
+        }
+      } else {
+        throw new OutOfMemoryError("pretend");
+      }
+    }
+
+    @Override
+    public Set<Class<? extends CoreAnnotation>> requirementsSatisfied() {
+      return Collections.emptySet();
+    }
+
+    @Override
+    public Set<Class<? extends CoreAnnotation>> requires() {
+      return Collections.emptySet();
+    }
+  }
+
+  /** The pattern endpoints should only say there was a timeout if there was one */
+  @Test
+  public void testErrorIsNotTimeout() throws IOException {
+    File propsFile = tempFolder.newFile("broken.props");
+    Files.write(propsFile.toPath(),
+                ("customAnnotatorClass.broken = " + BrokenAnnotator.class.getName() + "\n").getBytes(StandardCharsets.UTF_8));
+
+    // launchServer fills these static options, so put them back afterwards for the shared server
+    String oldPropertiesPath = StanfordCoreNLPServer.serverPropertiesPath;
+    String oldPreload = StanfordCoreNLPServer.preloadedAnnotators;
+    StanfordCoreNLPServer brokenServer = null;
+    try {
+      String[] args = { "-port", "0", "-preload", "tokenize", "-serverProperties", propsFile.getAbsolutePath() };
+      brokenServer = StanfordCoreNLPServer.launchServer(args);
+      int brokenPort = brokenServer.getServer().get().getAddress().getPort();
+      String[] queries = { "/tokensregex?pattern=dog&", "/semgrex?pattern=" + URLEncoder.encode("{}", "utf-8") + "&", "/tregex?pattern=NP&" };
+      for (String query : queries) {
+        URL url = new URL("http", "localhost", brokenPort, query + propsQuery("annotators", "tokenize,broken"));
+        Pair<Integer, String> result = postForStatus(url, "dog".getBytes("utf-8"));
+        Assert.assertEquals(query, Integer.valueOf(HttpURLConnection.HTTP_INTERNAL_ERROR), result.first());
+        Assert.assertEquals(query, "java.lang.OutOfMemoryError: pretend", result.second());
+
+        url = new URL("http", "localhost", brokenPort, query + propsQuery("annotators", "tokenize,broken", "timeout", "100"));
+        result = postForStatus(url, "slow".getBytes("utf-8"));
+        Assert.assertEquals(query, Integer.valueOf(HttpURLConnection.HTTP_INTERNAL_ERROR), result.first());
+        Assert.assertTrue(query + " -> " + result.second(), result.second().startsWith("Timeout "));
+      }
+    } finally {
+      if (brokenServer != null) {
+        brokenServer.getServer().ifPresent(s -> s.stop(0));
+      }
+      StanfordCoreNLPServer.serverPropertiesPath = oldPropertiesPath;
+      StanfordCoreNLPServer.preloadedAnnotators = oldPreload;
     }
   }
 
