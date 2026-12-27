@@ -1097,6 +1097,35 @@ public class StanfordCoreNLPServer implements Runnable {
     respondText(HTTP_INTERNAL_ERROR, response, httpExchange);
   }
 
+  /** The header in which Cloudflare sends the address of the original visitor */
+  private static final String VISITOR_ADDRESS_HEADER = "CF-Connecting-IP";
+
+  /** The characters of an IPv4 or IPv6 address.  Anything else in the header does not belong in the log */
+  private static final Pattern VISITOR_ADDRESS = Pattern.compile("[0-9A-Fa-f.:]{2,45}");
+
+  /** Describe who sent a request, for the log. */
+  private static String describeClient(HttpExchange httpExchange) {
+    return describeClient(httpExchange.getRemoteAddress(), httpExchange.getRequestHeaders().getFirst(VISITOR_ADDRESS_HEADER));
+  }
+
+  /**
+   * Describe who sent a request, for the log.
+   *<br>
+   * If the server is behind Cloudflare, every connection comes from Cloudflare itself, so the
+   * address of the visitor is added, such as {@code /162.158.0.1:4321 for 203.0.113.9}.
+   * Anyone who connects directly can put whatever address they like in the header,
+   * which is why this always includes the address of the connection as well.
+   *
+   * @param connection The address which connected to the server
+   * @param visitor The address from the header, or null if there was no header
+   */
+  static String describeClient(InetSocketAddress connection, String visitor) {
+    if (visitor == null || ! VISITOR_ADDRESS.matcher(visitor).matches()) {
+      return String.valueOf(connection);
+    }
+    return connection + " for " + visitor;
+  }
+
   /** A request which is being processed */
   private static class RunningRequest {
     final String description;
@@ -1111,7 +1140,7 @@ public class StanfordCoreNLPServer implements Runnable {
    * Process a request on one of the threads of {@link #corenlpExecutor}, keeping track of it in the meantime.
    */
   private <T> Future<T> submitRequest(HttpExchange httpExchange, Callable<T> work) {
-    String description = "[" + httpExchange.getRemoteAddress() + "] " + httpExchange.getRequestURI().getRawPath();
+    String description = "[" + describeClient(httpExchange) + "] " + httpExchange.getRequestURI().getRawPath();
     return corenlpExecutor.submit(() -> {
       runningRequests.put(Thread.currentThread(), new RunningRequest(description));
       try {
@@ -1159,7 +1188,7 @@ public class StanfordCoreNLPServer implements Runnable {
     if (quiet) {
       return;
     }
-    String message = "[" + httpExchange.getRemoteAddress() + "] " + httpExchange.getRequestURI().getRawPath() + " call w/annotators " +
+    String message = "[" + describeClient(httpExchange) + "] " + httpExchange.getRequestURI().getRawPath() + " call w/annotators " +
       props.getProperty("annotators", "<unknown>") + (pattern == null ? "" : " and pattern " + pattern);
     // line breaks would let a client write its own lines in the log
     log(message.replaceAll("\\p{Cntrl}", " "));
@@ -1251,7 +1280,7 @@ public class StanfordCoreNLPServer implements Runnable {
    * @throws IOException Thrown if the HttpExchange cannot communicate the error.
    */
   private static void respondUnauthorized(HttpExchange httpExchange) throws IOException {
-    log("Responding unauthorized to " + httpExchange.getRemoteAddress());
+    log("Responding unauthorized to " + describeClient(httpExchange));
     httpExchange.getResponseHeaders().add("Content-type", "application/javascript");
     byte[] content = "{\"message\": \"Unauthorized API request\"}".getBytes(StandardCharsets.UTF_8);
     httpExchange.sendResponseHeaders(HTTP_UNAUTHORIZED, content.length);
@@ -1499,9 +1528,9 @@ public class StanfordCoreNLPServer implements Runnable {
           MessageDigest.isEqual(urlParams.get("key").getBytes(StandardCharsets.UTF_8), shutdownKey.getBytes(StandardCharsets.UTF_8))) {
         response = "Shutdown successful!\n";
         doExit = true;
-        shutdownReason = "/shutdown was called by " + httpExchange.getRemoteAddress();
+        shutdownReason = "/shutdown was called by " + describeClient(httpExchange);
       } else {
-        warn("Ignoring a call to /shutdown with the wrong key from " + httpExchange.getRemoteAddress());
+        warn("Ignoring a call to /shutdown with the wrong key from " + describeClient(httpExchange));
       }
       httpExchange.sendResponseHeaders(HTTP_OK, response.getBytes().length);
       httpExchange.getResponseBody().write(response.getBytes());
@@ -1685,7 +1714,7 @@ public class StanfordCoreNLPServer implements Runnable {
       final String path = httpExchange.getRequestURI().getRawPath();
       final boolean missingSlash = this.contextRoot.equals(path + "/");
       if ( ! this.contextRoot.equals(path) && ! missingSlash) {
-        log("[" + httpExchange.getRemoteAddress() + "] Can't find " + path + "  This server annotates requests sent to " + contextRoot);
+        log("[" + describeClient(httpExchange) + "] Can't find " + path + "  This server annotates requests sent to " + contextRoot);
         String response = "URI " + path + " not handled.  This server annotates requests sent to " + contextRoot +
           "  To use a different path, start the server with -uriContext";
         respondText(HTTP_NOT_FOUND, response, httpExchange);
@@ -1721,7 +1750,7 @@ public class StanfordCoreNLPServer implements Runnable {
             return;
           }
           if ( ! quiet) {
-            log("[" + httpExchange.getRemoteAddress() + "] API call w/annotators " + props.getProperty("annotators", "<unknown>"));
+            log("[" + describeClient(httpExchange) + "] API call w/annotators " + props.getProperty("annotators", "<unknown>"));
           }
           ann = getDocument(props, httpExchange);
           of = StanfordCoreNLP.OutputFormat.valueOf(props.getProperty("outputFormat", "json").toUpperCase(Locale.ROOT));
