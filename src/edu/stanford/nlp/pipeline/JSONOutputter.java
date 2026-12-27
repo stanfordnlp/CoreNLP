@@ -539,12 +539,14 @@ public class JSONOutputter extends AnnotationOutputter {
         NumberFormat formatter = NumberFormat.getInstance(locale);
         formatter.setMaximumFractionDigits(7);
         formatter.setMinimumFractionDigits(0);
+        formatter.setGroupingUsed(false);  // 1,234.5 is not a number in json
         writer.write(formatter.format(value));
       } else if (value instanceof Double) {
         Locale locale = Locale.US;
         NumberFormat formatter = NumberFormat.getInstance(locale);
         formatter.setMaximumFractionDigits(14);
         formatter.setMinimumFractionDigits(0);
+        formatter.setGroupingUsed(false);  // 1,234.5 is not a number in json
         writer.write(formatter.format(value));
       } else if (value instanceof Boolean) {
         writer.write(Boolean.toString((Boolean) value));
