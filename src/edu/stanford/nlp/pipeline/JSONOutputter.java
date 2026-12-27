@@ -82,7 +82,7 @@ public class JSONOutputter extends AnnotationOutputter {
           // (constituency tree)
           StringWriter treeStrWriter = new StringWriter();
           TreePrint treePrinter = options.constituencyTreePrinter;
-          if (treePrinter == AnnotationOutputter.DEFAULT_CONSTITUENCY_TREE_PRINTER) {
+          if (treePrinter == Options.DEFAULT_CONSTITUENCY_TREE_PRINTER) {
             // note the '==' -- we're overwriting the default, but only if it was not explicitly set otherwise
             treePrinter = new TreePrint("oneline");
           }
@@ -95,7 +95,7 @@ public class JSONOutputter extends AnnotationOutputter {
           if (sentence.get(TreeCoreAnnotations.BinarizedTreeAnnotation.class) != null) {
             StringWriter binaryTreeStrWriter = new StringWriter();
             TreePrint binaryTreePrinter = options.constituencyTreePrinter;
-            if (binaryTreePrinter == AnnotationOutputter.DEFAULT_CONSTITUENCY_TREE_PRINTER) {
+            if (binaryTreePrinter == Options.DEFAULT_CONSTITUENCY_TREE_PRINTER) {
               binaryTreePrinter = new TreePrint("oneline");
             }
             binaryTreePrinter.printTree(sentence.get(TreeCoreAnnotations.BinarizedTreeAnnotation.class),

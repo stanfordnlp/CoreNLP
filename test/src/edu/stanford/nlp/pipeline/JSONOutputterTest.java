@@ -326,4 +326,15 @@ public class JSONOutputterTest {
     Assert.assertEquals(expected, actual);
   }
 
+
+  /** The other outputters should also work without setting any options */
+  @Test
+  public void testDefaultOptions() throws IOException {
+    Annotation document = new Annotation("JSON is neat.");
+    new StanfordCoreNLP(PropertiesUtils.asProperties("annotators", "tokenize")).annotate(document);
+    for (AnnotationOutputter outputter : new AnnotationOutputter[] { new TextOutputter(), new XMLOutputter(), new CoNLLOutputter() }) {
+      String output = outputter.print(document);
+      Assert.assertTrue(output, output.contains("neat"));
+    }
+  }
 }
