@@ -396,6 +396,23 @@ public class StanfordCoreNLPServerITest {
     Assert.assertTrue(result.second(), result.second().contains("-uriContext"));
   }
 
+  /** The offsets should match the text exactly as it was sent, including any whitespace at the start */
+  @Test
+  public void testLeadingWhitespace() throws IOException {
+    String text = " \n Samsung\nis a company.\n";
+    URL url = new URL("http", "localhost", port, "/?" + propsQuery("annotators", "tokenize", "outputFormat", "json"));
+    Pair<Integer, String> result = postForStatus(url, text.getBytes("utf-8"));
+    Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+
+    Matcher matcher = Pattern.compile("\"originalText\": \"([^\"]*)\",\\s*\"characterOffsetBegin\": ([0-9]+),\\s*\"characterOffsetEnd\": ([0-9]+)").matcher(result.second());
+    List<String> words = new ArrayList<>();
+    while (matcher.find()) {
+      words.add(matcher.group(1));
+      Assert.assertEquals(matcher.group(1), text.substring(Integer.parseInt(matcher.group(2)), Integer.parseInt(matcher.group(3))));
+    }
+    Assert.assertEquals(Arrays.asList("Samsung", "is", "a", "company", "."), words);
+  }
+
   /** With -uriContext, the web page and the requests should all work under that path */
   @Test
   public void testUriContext() throws IOException, InterruptedException {
