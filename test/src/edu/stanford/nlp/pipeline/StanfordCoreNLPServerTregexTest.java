@@ -270,6 +270,17 @@ public class StanfordCoreNLPServerTregexTest {
     assertFalse(match.containsKey("characterOffsetEnd"), match.toString());
   }
 
+  /** The sentence index is optional in the protobuf.  Without it, use the position of the sentence */
+  @Test
+  public void testSerializedWithoutSentenceIndex() throws IOException, ClassNotFoundException {
+    CoreNLPProtos.Document.Builder request = buildRequest(DOG, HOME);
+    request.getSentenceBuilder(0).clearSentenceIndex();
+    request.getSentenceBuilder(1).clearSentenceIndex();
+    List<JsonObject> sentences = search(readRequest(request), "NP");
+    assertEquals(0, sentences.get(0).getJsonObject("1").getInt("sentIndex"));
+    assertEquals(1, sentences.get(1).getJsonObject("0").getInt("sentIndex"));
+  }
+
   /** If the client does send offsets with its trees, they should be in the response */
   @Test
   public void testSerializedOffsets() throws IOException, ClassNotFoundException {

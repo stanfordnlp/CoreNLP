@@ -52,6 +52,7 @@ import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import static edu.stanford.nlp.pipeline.StanfordCoreNLP.CUSTOM_ANNOTATOR_PREFIX;
 import static edu.stanford.nlp.util.logging.Redwood.Util.*;
@@ -2020,8 +2021,11 @@ public class StanfordCoreNLPServer implements Runnable {
   static String tregexToJSON(Annotation doc, TregexPattern pattern) {
     List<CoreMap> sentences = doc.get(CoreAnnotations.SentencesAnnotation.class);
     return JSONOutputter.JSONWriter.objectToJSON((docWriter) ->
-      docWriter.set("sentences", sentences.stream().map(sentence -> (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer sentWriter) -> {
-        int sentIndex = sentence.get(CoreAnnotations.SentenceIndexAnnotation.class);
+      docWriter.set("sentences", IntStream.range(0, sentences.size()).mapToObj(position -> (Consumer<JSONOutputter.Writer>) (JSONOutputter.Writer sentWriter) -> {
+        CoreMap sentence = sentences.get(position);
+        // the index is optional in sentences sent by a client
+        Integer annotatedIndex = sentence.get(CoreAnnotations.SentenceIndexAnnotation.class);
+        int sentIndex = annotatedIndex != null ? annotatedIndex : position;
         Tree tree = sentence.get(TreeCoreAnnotations.TreeAnnotation.class);
         if (tree == null) {
           throw new IllegalStateException("Error: cannot process tregex operations with no constituency tree annotations.  Perhaps need to reinitialize the server with the parse annotator");
