@@ -584,6 +584,28 @@ public class StanfordCoreNLPServerITest {
     }
   }
 
+  /** A pattern which cannot be compiled is a mistake in the request, not an error in the server */
+  @Test
+  public void testRejectsBadPatterns() throws IOException {
+    String[][] badPatterns = {
+      { "/tokensregex", "[{word:/a/" },
+      // a bad regex inside the pattern
+      { "/tokensregex", "[{word:/[/}]" },
+      { "/semgrex", "{pos:NN" },
+      { "/semgrex", "{word:/[/}" },
+      { "/tregex", "NP <<<< brown" },
+      { "/tregex", "/[/" },
+    };
+    String properties = propsQuery("annotators", "tokenize,ssplit");
+    for (String[] test : badPatterns) {
+      String query = test[0] + "?pattern=" + URLEncoder.encode(test[1], "utf-8") + "&" + properties;
+      Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, query),
+                                                   "The dog ate a fish".getBytes("utf-8"));
+      Assert.assertEquals(query + " -> " + result.second(), Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+      Assert.assertTrue(query + " -> " + result.second(), result.second().contains("Exception: "));
+    }
+  }
+
   @Test
   public void testTregexJson() throws IOException {
 
