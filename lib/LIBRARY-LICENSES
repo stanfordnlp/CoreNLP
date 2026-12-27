@@ -61,3 +61,16 @@ License: LGPL v2.1 Gnu lesser general public license
 
 -----------------------------------------
 
+jQuery 3.8.0, Bootstrap 5.3.9, and Chosen 1.8.7
+
+These are in the CoreNLP jar, for the web page of the server.
+
+URL: https://jquery.com/
+     https://getbootstrap.com/
+     https://github.com/harvesthq/chosen
+
+License: MIT License
+    The full text is in edu/stanford/nlp/pipeline/demo/web-library-licenses.txt
+
+-----------------------------------------
+

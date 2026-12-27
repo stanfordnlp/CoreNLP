@@ -2469,6 +2469,15 @@ public class StanfordCoreNLPServer implements Runnable {
 
       withAuth(server.createContext(uriContext+"/favicon.ico", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/favicon.ico", "image/x-icon")), basicAuth);
 
+      // libraries for the web page.  see web-library-licenses.txt
+      withAuth(server.createContext(uriContext+"/jquery-3.8.0.min.js", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/jquery-3.8.0.min.js", "application/javascript")), basicAuth);
+      withAuth(server.createContext(uriContext+"/bootstrap-5.3.9.min.css", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/bootstrap-5.3.9.min.css", "text/css")), basicAuth);
+      withAuth(server.createContext(uriContext+"/bootstrap-5.3.9.min.js", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/bootstrap-5.3.9.min.js", "application/javascript")), basicAuth);
+      withAuth(server.createContext(uriContext+"/chosen-1.8.7.min.css", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/chosen-1.8.7.min.css", "text/css")), basicAuth);
+      withAuth(server.createContext(uriContext+"/chosen-1.8.7.jquery.min.js", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/chosen-1.8.7.jquery.min.js", "application/javascript")), basicAuth);
+      withAuth(server.createContext(uriContext+"/chosen-sprite.png", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/chosen-sprite.png", "image/png")), basicAuth);
+      withAuth(server.createContext(uriContext+"/chosen-sprite@2x.png", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/chosen-sprite@2x.png", "image/png")), basicAuth);
+
       withAuth(server.createContext(uriContext+"/annotation_log.js", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/annotation_log.js", "application/javascript")), basicAuth);
       withAuth(server.createContext(uriContext+"/configuration.js", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/configuration.js", "application/javascript")), basicAuth);
       withAuth(server.createContext(uriContext+"/dispatcher.js", new BytesFileHandler("edu/stanford/nlp/pipeline/demo/dispatcher.js", "application/javascript")), basicAuth);

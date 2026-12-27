@@ -117,26 +117,27 @@ public class StanfordCoreNLPServerITest {
            "gif", "image/gif",
            "ico", "image/x-icon");
 
-  /** The paths on this server which are used by one web file.  Links to other hosts are left out */
-  private static Set<String> localReferences(String extension, byte[] contents, URI base) {
-    Set<String> paths = new LinkedHashSet<>();
+  /** The files used by one web file.  Images which are inside the file itself, as data URLs, are left out */
+  private static Set<URI> webReferences(String extension, byte[] contents, URI base) {
+    Set<URI> references = new LinkedHashSet<>();
     Pattern pattern = WEB_REFERENCES.get(extension);
     if (pattern == null) {
-      return paths;
+      return references;
     }
     Matcher matcher = pattern.matcher(new String(contents, StandardCharsets.UTF_8));
     while (matcher.find()) {
       String reference = matcher.group(1) != null ? matcher.group(1) : matcher.group(2);
-      URI uri = base.resolve(reference);
-      if (base.getAuthority().equals(uri.getAuthority())) {
-        paths.add(uri.getPath());
+      if ( ! reference.startsWith("data:")) {
+        references.add(base.resolve(reference));
       }
     }
-    return paths;
+    return references;
   }
 
   /**
-   * The server should have each local file used by its web page, with the same contents as the original.
+   * The server should have each file used by its web page, with the same contents as the original.
+   *<br>
+   * The page should not load anything from other servers, so that it works without an internet connection.
    *<br>
    * The files are found by following the references from the page itself, so a new file used by
    * the page is tested without changing this test.
@@ -179,9 +180,11 @@ public class StanfordCoreNLPServerITest {
         }
       }
 
-      for (String reference : localReferences(extension, expected, base)) {
-        if (seen.add(reference)) {
-          todo.add(reference);
+      for (URI reference : webReferences(extension, expected, base)) {
+        if ( ! base.getAuthority().equals(reference.getAuthority())) {
+          errors.add(path + " uses a file from another server: " + reference);
+        } else if (seen.add(reference.getPath())) {
+          todo.add(reference.getPath());
         }
       }
     }
