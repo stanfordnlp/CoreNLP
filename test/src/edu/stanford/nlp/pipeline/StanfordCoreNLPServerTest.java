@@ -330,4 +330,25 @@ public class StanfordCoreNLPServerTest {
     }
     assertEquals("/tools/nlp", StanfordCoreNLPServer.normalizeUriContext("/tools/nlp/"));
   }
+
+  @Test
+  public void testGetCharset() {
+    String[] latin1 = {
+      "text/plain;charset=iso-8859-1",
+      "text/plain; charset=iso-8859-1",
+      "text/plain; charset=ISO-8859-1; format=flowed",
+      "text/plain; format=flowed; Charset=\"iso-8859-1\"",
+      "text/plain ; charset = latin1",
+    };
+    for (String contentType : latin1) {
+      assertEquals("ISO-8859-1", StanfordCoreNLPServer.getCharset(contentType, "UTF-8"), contentType);
+    }
+    assertEquals("UTF-8", StanfordCoreNLPServer.getCharset("text/plain; charset=utf-8", "ISO-8859-1"));
+
+    String[] unspecified = { null, "", "text/plain", "text/plain; charset", "text/plain; charset=",
+                             "text/plain; charset=foo", "text/plain; charset=???", "text/plain; notcharset=utf-8" };
+    for (String contentType : unspecified) {
+      assertEquals("ISO-8859-1", StanfordCoreNLPServer.getCharset(contentType, "ISO-8859-1"), contentType);
+    }
+  }
 }
