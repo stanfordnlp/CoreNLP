@@ -2,8 +2,8 @@
 // vim:set ft=javascript ts=2 sw=2 sts=2 cindent:
 
 var Visualizer = (function($, window, undefined) {
-    var fontLoadTimeout = 0; // 0 seconds
-    fontLoadTimeout = 0;
+    // Draw with other fonts if these take longer than this many milliseconds
+    var fontLoadTimeout = 3000;
   
     var DocumentData = function(text) {
       this.text = text;
@@ -3074,7 +3074,6 @@ Util.profileStart('before render');
         var webFontConfig = {
           custom: {
             families: [
-              'Astloch',
               'PT Sans Caption',
               //        'Ubuntu',
               'Liberation Sans'
@@ -3082,7 +3081,6 @@ Util.profileStart('before render');
             /* For some cases, in particular for embedding, we need to
               allow for fonts being hosted elsewhere */
             urls: webFontURLs !== undefined ? webFontURLs : [
-              'static/fonts/Astloch-Bold.ttf',
               'static/fonts/PT_Sans-Caption-Web-Regular.ttf',
               //
               'static/fonts/Liberation_Sans-Regular.ttf'
