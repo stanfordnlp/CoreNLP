@@ -41,6 +41,7 @@ import org.junit.Assume;
 import edu.stanford.nlp.io.IOUtils;
 import edu.stanford.nlp.io.RuntimeIOException;
 import edu.stanford.nlp.ling.CoreAnnotations;
+import edu.stanford.nlp.trees.Tree;
 import edu.stanford.nlp.util.CoreMap;
 import edu.stanford.nlp.util.Pair;
 import edu.stanford.nlp.util.PropertiesUtils;
@@ -715,6 +716,34 @@ public class StanfordCoreNLPServerITest {
     String response = slurpURL(serverURL, message);
 
     Assert.assertEquals(expected, response.replaceAll(" ", "").replaceAll("\n", ""));
+  }
+
+  /**
+   * A client can send trees it already has, in which case the server does not parse anything.
+   * This is how Stanza's client sends trees.
+   */
+  @Test
+  public void testTregexSerializedTrees() throws IOException {
+    CoreNLPProtos.Document.Builder doc = CoreNLPProtos.Document.newBuilder().setText("The dog ate a fish");
+    CoreNLPProtos.Sentence.Builder sentence = doc.addSentenceBuilder()
+      .setSentenceIndex(0).setTokenOffsetBegin(0).setTokenOffsetEnd(5);
+    for (String word : doc.getText().split(" ")) {
+      sentence.addTokenBuilder().setWord(word).setValue(word).setAfter(" ");
+    }
+    // an unusual label shows that this tree was used, rather than parsing the text
+    Tree tree = Tree.valueOf("(ROOT (S (ANIMAL (DT The) (NN dog)) (VP (VBD ate) (NP (DT a) (NN fish)))))");
+    sentence.setParseTree(ProtobufAnnotationSerializer.toProto(tree));
+    ByteArrayOutputStream message = new ByteArrayOutputStream();
+    doc.build().writeDelimitedTo(message);
+
+    String query = "/tregex?pattern=" + URLEncoder.encode("ANIMAL < NN=noun", "utf-8") +
+      "&" + propsQuery("annotators", "tokenize,ssplit,pos,parse", "inputFormat", "serialized");
+    Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, query), message.toByteArray());
+    Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+
+    String expected = "{\"sentences\":[{\"0\":{\"sentIndex\":0,\"match\":\"(ANIMAL(DTThe)(NNdog))\\n\",\"spanString\":\"Thedog\"," +
+      "\"namedNodes\":[{\"noun\":{\"match\":\"(NNdog)\\n\",\"spanString\":\"dog\"}}]}}]}";
+    Assert.assertEquals(expected, result.second().replaceAll("[ \n]", ""));
   }
 
   @Test
