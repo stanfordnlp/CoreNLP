@@ -166,7 +166,10 @@ public class StanfordCoreNLPServer implements Runnable {
   /**
    * An executor to time out CoreNLP execution with.
    */
-  private final ExecutorService corenlpExecutor;
+  private final ThreadPoolExecutor corenlpExecutor;
+
+  /** What each thread of {@link #corenlpExecutor} is working on.  Threads which are not in use are not here */
+  private final Map<Thread, RunningRequest> runningRequests = new ConcurrentHashMap<>();
 
 
   /**
@@ -255,7 +258,7 @@ public class StanfordCoreNLPServer implements Runnable {
                 k -> String.format("\t\t\t%s = %s", k, this.defaultProps.get(k))).collect(Collectors.joining("\n")));
 
     this.serverExecutor = Executors.newFixedThreadPool(ArgumentParser.threads);
-    this.corenlpExecutor = Executors.newFixedThreadPool(ArgumentParser.threads);
+    this.corenlpExecutor = (ThreadPoolExecutor) Executors.newFixedThreadPool(ArgumentParser.threads);
 
     // Generate a shutdown key, get optional server_id from passed in properties
     // this way if multiple servers running can shut them all down with different ids
@@ -1081,6 +1084,74 @@ public class StanfordCoreNLPServer implements Runnable {
     respondText(HTTP_INTERNAL_ERROR, response, httpExchange);
   }
 
+  /** A request which is being processed */
+  private static class RunningRequest {
+    final String description;
+    final long startTime = System.nanoTime();
+
+    RunningRequest(String description) {
+      this.description = description;
+    }
+  }
+
+  /**
+   * Process a request on one of the threads of {@link #corenlpExecutor}, keeping track of it in the meantime.
+   */
+  private <T> Future<T> submitRequest(HttpExchange httpExchange, Callable<T> work) {
+    String description = "[" + httpExchange.getRemoteAddress() + "] " + httpExchange.getRequestURI().getRawPath();
+    return corenlpExecutor.submit(() -> {
+      runningRequests.put(Thread.currentThread(), new RunningRequest(description));
+      try {
+        return work.call();
+      } finally {
+        runningRequests.remove(Thread.currentThread());
+      }
+    });
+  }
+
+  /**
+   * Log what the server is working on, in order to explain a timeout.
+   *<br>
+   * The client gets its timeout, but Java has no way to stop a thread which does not cooperate.
+   * If enough requests never finish, such as from a pattern with a slow regex, there are no
+   * threads left, and every request after that has a timeout even though the server looks fine.
+   */
+  private void logRunningRequests() {
+    StringBuilder message = new StringBuilder();
+    // take a snapshot, as requests may finish while we do this
+    Map<Thread, RunningRequest> running = new HashMap<>(runningRequests);
+    int threads = corenlpExecutor.getMaximumPoolSize();
+    message.append(running.size()).append(" of ").append(threads).append(" threads are in use, with ")
+      .append(corenlpExecutor.getQueue().size()).append(" more requests waiting");
+    running.forEach((thread, request) -> {
+      message.append(String.format("\n  %s: %d seconds on %s", thread.getName(), (System.nanoTime() - request.startTime) / 1000000000, request.description));
+      // the first of our own methods is more useful than something inside of java.util
+      Arrays.stream(thread.getStackTrace()).filter(frame -> frame.getClassName().startsWith("edu.stanford.nlp.")).findFirst()
+        .ifPresent(frame -> message.append(", now in ").append(frame));
+    });
+    if (running.size() >= threads) {
+      message.append("\nOther requests cannot start until one of these finishes.  If they never do, the server needs to be restarted");
+      err(message);
+    } else {
+      warn(message);
+    }
+  }
+
+  /**
+   * Log a request, along with its pattern if it has one.
+   *<br>
+   * If the server dies, the last of these is a clue as to what it was doing.
+   */
+  private void logRequest(HttpExchange httpExchange, Properties props, String pattern) {
+    if (quiet) {
+      return;
+    }
+    String message = "[" + httpExchange.getRemoteAddress() + "] " + httpExchange.getRequestURI().getRawPath() + " call w/annotators " +
+      props.getProperty("annotators", "<unknown>") + (pattern == null ? "" : " and pattern " + pattern);
+    // line breaks would let a client write its own lines in the log
+    log(message.replaceAll("\\p{Cntrl}", " "));
+  }
+
   /**
    * Log why a pattern or scenegraph query did not finish, and tell the client.
    *
@@ -1090,12 +1161,13 @@ public class StanfordCoreNLPServer implements Runnable {
    *
    * @throws IOException Thrown if the HttpExchange cannot communicate the error.
    */
-  private static void respondQueryFailed(String name, Exception e, HttpExchange httpExchange) throws IOException {
+  private void respondQueryFailed(String name, Exception e, HttpExchange httpExchange) throws IOException {
     warn(e);
     if (e instanceof ExecutionException) {
       Throwable cause = e.getCause();
       respondError(cause.getClass().getName() + ": " + cause.getMessage(), httpExchange);
     } else {
+      logRunningRequests();
       // Stanza's client recognizes a timeout by the first word
       respondError("Timeout when executing " + name + " query", httpExchange);
     }
@@ -1662,7 +1734,7 @@ public class StanfordCoreNLPServer implements Runnable {
       try {
         // Annotate
         StanfordCoreNLP pipeline = mkStanfordCoreNLP(props);
-        completedAnnotationFuture = corenlpExecutor.submit(() -> {
+        completedAnnotationFuture = submitRequest(httpExchange, () -> {
           pipeline.annotate(ann);
           return ann;
         });
@@ -1693,6 +1765,7 @@ public class StanfordCoreNLPServer implements Runnable {
       } catch (TimeoutException e) {
         // Print the stack trace for debugging
         warn(e);
+        logRunningRequests();
         // Return error message.
         respondError("CoreNLP request timed out. Your document may be too long.", httpExchange);
         // Cancel the future if it's alive
@@ -1762,8 +1835,9 @@ public class StanfordCoreNLPServer implements Runnable {
         return;
       }
       Map<String, String> params = getURLParams(httpExchange.getRequestURI());
+      logRequest(httpExchange, props, params.get("pattern"));
 
-      Future<Pair<String, Annotation>> future = corenlpExecutor.submit(() -> {
+      Future<Pair<String, Annotation>> future = submitRequest(httpExchange, () -> {
         try {
           // Get the document
           Annotation doc = getDocument(props, httpExchange);
@@ -1903,8 +1977,9 @@ public class StanfordCoreNLPServer implements Runnable {
         return;
       }
       Map<String, String> params = getURLParams(httpExchange.getRequestURI());
+      logRequest(httpExchange, props, params.get("pattern"));
 
-      Future<Pair<byte[], Annotation>> response = corenlpExecutor.submit(() -> {
+      Future<Pair<byte[], Annotation>> response = submitRequest(httpExchange, () -> {
         try {
           // Get the document
           Annotation doc = getDocument(props, httpExchange);
@@ -2141,8 +2216,9 @@ public class StanfordCoreNLPServer implements Runnable {
         return;
       }
       Map<String, String> params = getURLParams(httpExchange.getRequestURI());
+      logRequest(httpExchange, props, params.get("pattern"));
 
-      Future<Pair<String, Annotation>> response = corenlpExecutor.submit(() -> {
+      Future<Pair<String, Annotation>> response = submitRequest(httpExchange, () -> {
         try {
           // Get the document
           Annotation doc = getDocument(props, httpExchange);
@@ -2243,8 +2319,9 @@ public class StanfordCoreNLPServer implements Runnable {
         return;
       }
       Map<String, String> params = getURLParams(httpExchange.getRequestURI());
+      logRequest(httpExchange, props, params.get("pattern"));
 
-      Future<Pair<String, SceneGraph>> response = corenlpExecutor.submit(() -> {
+      Future<Pair<String, SceneGraph>> response = submitRequest(httpExchange, () -> {
           try {
             // Get the document
             String request = getSceneGraphRequest(props, httpExchange);
