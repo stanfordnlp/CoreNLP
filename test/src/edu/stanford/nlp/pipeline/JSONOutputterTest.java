@@ -1,13 +1,22 @@
 package edu.stanford.nlp.pipeline;
 
+import edu.stanford.nlp.ling.CoreAnnotations;
+import edu.stanford.nlp.ling.CoreLabel;
+import edu.stanford.nlp.neural.rnn.RNNCoreAnnotations;
+import edu.stanford.nlp.sentiment.SentimentCoreAnnotations;
+import edu.stanford.nlp.trees.LabeledScoredTreeReaderFactory;
+import edu.stanford.nlp.trees.Tree;
+import edu.stanford.nlp.util.CoreMap;
 import edu.stanford.nlp.util.PropertiesUtils;
 import edu.stanford.nlp.util.StringUtils;
 
+import org.ejml.simple.SimpleMatrix;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Locale;
 import java.util.function.Consumer;
 
@@ -348,6 +357,33 @@ public class JSONOutputterTest {
       AnnotationOutputter.Options options = new AnnotationOutputter.Options(PropertiesUtils.asProperties("encoding", encoding));
       String output = new TextOutputter().print(document, options);
       Assert.assertTrue(encoding + ": " + output, output.contains(text));
+    }
+  }
+
+  /** The probabilities in the sentiment tree should not depend on the user's locale, in either format */
+  @Test
+  public void testSentimentTreeLocale() throws IOException {
+    Tree tree = Tree.valueOf("(ROOT good)", new LabeledScoredTreeReaderFactory(CoreLabel.factory()));
+    CoreLabel label = (CoreLabel) tree.label();
+    label.set(RNNCoreAnnotations.PredictedClass.class, 1);
+    label.set(RNNCoreAnnotations.Predictions.class, new SimpleMatrix(new double[][] {{0.25}, {0.75}}));
+
+    CoreMap sentence = new Annotation("good");
+    sentence.set(CoreAnnotations.TokensAnnotation.class, Collections.singletonList(CoreLabel.wordFromString("good")));
+    sentence.set(SentimentCoreAnnotations.SentimentAnnotatedTree.class, tree);
+    sentence.set(SentimentCoreAnnotations.SentimentClass.class, "Positive");
+    Annotation document = new Annotation("good");
+    document.set(CoreAnnotations.SentencesAnnotation.class, Collections.singletonList(sentence));
+
+    Locale original = Locale.getDefault();
+    try {
+      Locale.setDefault(Locale.GERMANY);
+      for (AnnotationOutputter outputter : new AnnotationOutputter[] { new JSONOutputter(), new TextOutputter() }) {
+        String output = outputter.print(document);
+        Assert.assertTrue(output, output.contains("ROOT|sentiment=1|prob=0.750"));
+      }
+    } finally {
+      Locale.setDefault(original);
     }
   }
 }

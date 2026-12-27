@@ -5,6 +5,7 @@ import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import edu.stanford.nlp.coref.CorefCoreAnnotations;
@@ -140,7 +141,7 @@ public class TextOutputter extends AnnotationOutputter {
                 label -> (label.value() == null) ? "" :
                     (RNNCoreAnnotations.getPredictedClass(label) != -1) ?
                         (label.value() + "|sentiment=" + RNNCoreAnnotations.getPredictedClass(label) + "|prob=" +
-                            (String.format("%.3f", RNNCoreAnnotations.getPredictedClassProb(label)))) : label.value());
+                            (String.format(Locale.US, "%.3f", RNNCoreAnnotations.getPredictedClassProb(label)))) : label.value());
             pw.println();
           }
         }
