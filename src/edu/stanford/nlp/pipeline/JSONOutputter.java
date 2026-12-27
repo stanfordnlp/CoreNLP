@@ -124,7 +124,7 @@ public class JSONOutputter extends AnnotationOutputter {
                 label -> (label.value() == null) ? "" :
                     (RNNCoreAnnotations.getPredictedClass(label) != -1) ?
                         (label.value() + "|sentiment=" + RNNCoreAnnotations.getPredictedClass(label) + "|prob=" +
-                            (String.format("%.3f", RNNCoreAnnotations.getPredictedClassProb(label)))) : label.value());
+                            (String.format(Locale.US, "%.3f", RNNCoreAnnotations.getPredictedClassProb(label)))) : label.value());
             String treeString = sentimentTreeStringWriter.toString();
             l2.set("sentimentTree", treeString.trim());
           }
