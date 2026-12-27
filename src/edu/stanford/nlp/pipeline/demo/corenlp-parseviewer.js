@@ -1,25 +1,28 @@
 //'use strict';
 
 /**
- * Draws constituency parses as trees of boxes, using d3-hierarchy for the
- * layout and d3-selection to make the svg.
+ * Draws constituency parses as trees of boxes, using d3-hierarchy to
+ * represent the trees and d3-selection to make the svg.
+ *
+ * The words of a sentence are in order along the bottom, each in a column of
+ * its own, and the other nodes are centered above their children.  Each tree
+ * has a pane of its own, which scrolls sideways if the tree does not fit.
  *
  * params.selector is the element to draw in.  It needs to be visible, as
  * otherwise the browser does not measure the text.
  */
 var ParseViewer = function(params) {
-  this.svg = d3.select(params.selector).append('svg');
+  this.container = d3.select(params.selector);
 };
 
 // Space between the text of a node and its box
 ParseViewer.PADDING = 10;
 // Vertical space between a box and its children
-ParseViewer.LEVEL_GAP = 50;
-// Smallest horizontal space between neighboring boxes
-ParseViewer.NODE_GAP = 50;
-// Space above and below the drawing, and on each side
-ParseViewer.MARGIN_Y = 20;
-ParseViewer.MARGIN_X = 10;
+ParseViewer.LEVEL_GAP = 35;
+// Horizontal space between neighboring columns
+ParseViewer.NODE_GAP = 15;
+// Space between a drawing and the edges of its pane
+ParseViewer.MARGIN = 15;
 ParseViewer.ARROW_LENGTH = 8;
 ParseViewer.ARROW_WIDTH = 8;
 
@@ -34,29 +37,25 @@ ParseViewer.childNodes = function(node) {
   return node.children;
 };
 
-/** Draw the parse of each sentence, next to each other */
+/** Draw the parse of each sentence.  Small trees share a row, if there is space */
 ParseViewer.prototype.showAnnotation = function(annotation) {
-  var trees = annotation.sentences
-    .filter(function(s) { return s && s.parseTree; })
-    .map(function(s) { return d3.hierarchy(s.parseTree, ParseViewer.childNodes); });
-  this.showTrees(trees);
+  var container = this.container;
+  container.selectAll('*').remove();
+  annotation.sentences.forEach(function(sentence) {
+    if (sentence && sentence.parseTree) {
+      var svg = container.append('div').attr('class', 'parse-pane').append('svg');
+      ParseViewer.drawTree(svg, d3.hierarchy(sentence.parseTree, ParseViewer.childNodes));
+    }
+  });
 };
 
-ParseViewer.prototype.showTrees = function(trees) {
-  this.svg.selectAll('*').remove();
-
-  var nodes = [];
-  trees.forEach(function(tree) {
-    nodes = nodes.concat(tree.descendants());
-  });
-  if (nodes.length === 0) {
-    return;
-  }
+ParseViewer.drawTree = function(svg, tree) {
+  var nodes = tree.descendants();
 
   // Draw the text first, as the size of the boxes depends on it.
   // The arrows go in a group before the nodes so that they are underneath
-  var edgeGroup = this.svg.append('g');
-  var nodeElements = this.svg.append('g')
+  var edgeGroup = svg.append('g');
+  var nodeElements = svg.append('g')
     .selectAll('g')
     .data(nodes)
     .join('g')
@@ -73,25 +72,7 @@ ParseViewer.prototype.showTrees = function(trees) {
     boxHeight = Math.max(boxHeight, d.textBox.height + 2 * ParseViewer.PADDING);
   });
 
-  // Lay out each tree, to the right of the previous one.
-  // With a node width of 1, the separation is in pixels
-  var layout = d3.tree()
-    .nodeSize([1, boxHeight + ParseViewer.LEVEL_GAP])
-    .separation(function(a, b) { return (a.width + b.width) / 2 + ParseViewer.NODE_GAP; });
-  var right = ParseViewer.MARGIN_X - ParseViewer.NODE_GAP;
-  var bottom = 0;
-  trees.forEach(function(tree) {
-    layout(tree);
-    var treeNodes = tree.descendants();
-    var treeLeft = Math.min.apply(null, treeNodes.map(function(d) { return d.x - d.width / 2; }));
-    var offset = right + ParseViewer.NODE_GAP - treeLeft;
-    treeNodes.forEach(function(d) {
-      d.x += offset;
-      d.y += ParseViewer.MARGIN_Y;
-      right = Math.max(right, d.x + d.width / 2);
-      bottom = Math.max(bottom, d.y + boxHeight);
-    });
-  });
+  ParseViewer.layoutTree(tree, boxHeight);
 
   // The y of a node is the top of its box, and the x is the middle
   nodeElements.attr('transform', function(d) { return 'translate(' + d.x + ',' + d.y + ')'; });
@@ -112,19 +93,65 @@ ParseViewer.prototype.showTrees = function(trees) {
     .attr('class', 'parse-ARROW')
     .attr('d', ParseViewer.arrowPath);
 
-  var width = right + ParseViewer.MARGIN_X;
-  var height = bottom + ParseViewer.MARGIN_Y;
-  this.svg
+  var width = tree.span + 2 * ParseViewer.MARGIN;
+  var height = ParseViewer.levelTop(tree.height, boxHeight) + boxHeight + ParseViewer.MARGIN;
+  svg
     .attr('width', width)
     .attr('height', height)
     .style('width', width + 'px')
     .style('height', height + 'px');
 };
 
+/** The top of the boxes at some depth in the tree */
+ParseViewer.levelTop = function(depth, boxHeight) {
+  return ParseViewer.MARGIN + depth * (boxHeight + ParseViewer.LEVEL_GAP);
+};
+
+/**
+ * Set the x and y of each node, given the width of its box.
+ *
+ * Each node gets a range of the drawing, d.span wide, which only it and its
+ * descendants use.  That keeps the words in order, and it means that no box
+ * or line can overlap one from another part of the tree.
+ */
+ParseViewer.layoutTree = function(tree, boxHeight) {
+  // Children first: a range has room for the ranges of the children and for the box itself
+  tree.eachAfter(function(d) {
+    d.childSpan = 0;
+    (d.children || []).forEach(function(child, i) {
+      d.childSpan += child.span + (i > 0 ? ParseViewer.NODE_GAP : 0);
+    });
+    d.span = Math.max(d.width, d.childSpan);
+  });
+
+  // Parents first: divide the range of each node between its children
+  tree.left = ParseViewer.MARGIN;
+  tree.eachBefore(function(d) {
+    var left = d.left + (d.span - d.childSpan) / 2;
+    (d.children || []).forEach(function(child) {
+      child.left = left;
+      left += child.span + ParseViewer.NODE_GAP;
+    });
+  });
+
+  // Children first again: center each box over its children, without leaving its range
+  tree.eachAfter(function(d) {
+    if (d.children) {
+      var middle = (d.children[0].x + d.children[d.children.length - 1].x) / 2;
+      d.x = Math.max(d.left + d.width / 2, Math.min(d.left + d.span - d.width / 2, middle));
+    } else {
+      d.x = d.left + d.span / 2;
+    }
+    // the words are all at the bottom
+    d.y = ParseViewer.levelTop(d.data.isWord ? tree.height : d.depth, boxHeight);
+  });
+};
+
 /** The line from the parent of a node to its arrow.  It slants until it is over the node, then goes straight down */
 ParseViewer.linePath = function(node, boxHeight) {
-  return 'M' + node.parent.x + ',' + (node.parent.y + boxHeight) +
-    'L' + node.x + ',' + (node.y - ParseViewer.LEVEL_GAP / 2) +
+  var parentBottom = node.parent.y + boxHeight;
+  return 'M' + node.parent.x + ',' + parentBottom +
+    'L' + node.x + ',' + (parentBottom + ParseViewer.LEVEL_GAP / 2) +
     'L' + node.x + ',' + (node.y - ParseViewer.ARROW_LENGTH);
 };
 
