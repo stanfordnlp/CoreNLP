@@ -32,6 +32,7 @@ import java.net.*;
 import javax.net.ssl.*;
 import java.nio.ByteBuffer;
 import java.nio.channels.SeekableByteChannel;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
@@ -48,6 +49,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -442,18 +444,32 @@ public class StanfordCoreNLPServer implements Runnable {
     // The default encoding by the HTTP standard is ISO-8859-1, but most
     // real users of CoreNLP would likely assume UTF-8 by default.
     String defaultEncoding = this.strict ? "ISO-8859-1" : "UTF-8";
-    if (headers.containsKey("Content-type")) {
-      String[] charsetPair = Arrays.stream(headers.getFirst("Content-type").split(";"))
-          .map(x -> x.split("="))
-          .filter(x -> x.length > 0 && "charset".equals(x[0]))
-          .findFirst().orElse(new String[]{"charset", defaultEncoding});
-      if (charsetPair.length == 2) {
-        return charsetPair[1];
-      } else {
-        return defaultEncoding;
-      }
-    } else {
-      return defaultEncoding;
+    return getCharset(headers.getFirst("Content-type"), defaultEncoding);
+  }
+
+  /** The charset parameter of a Content-type header, such as {@code text/plain; charset="utf-8"} */
+  private static final Pattern CHARSET_PARAMETER = Pattern.compile(";\\s*charset\\s*=\\s*\"?([^\\s\";]+)", Pattern.CASE_INSENSITIVE);
+
+  /**
+   * Get the charset from a Content-type header.
+   *
+   * @param contentType The header, or null if there was none
+   * @param defaultCharset What to use if the header does not have a charset, or has one which Java does not know
+   */
+  static String getCharset(String contentType, String defaultCharset) {
+    if (contentType == null) {
+      return defaultCharset;
+    }
+    Matcher matcher = CHARSET_PARAMETER.matcher(contentType);
+    if ( ! matcher.find()) {
+      return defaultCharset;
+    }
+    try {
+      return Charset.forName(matcher.group(1)).name();
+    } catch (IllegalArgumentException e) {
+      // either an illegal name or an unsupported charset
+      warn("Unknown charset in the Content-type '" + contentType + "', so using " + defaultCharset);
+      return defaultCharset;
     }
   }
 

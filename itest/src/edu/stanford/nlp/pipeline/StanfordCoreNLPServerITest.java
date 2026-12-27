@@ -653,6 +653,22 @@ public class StanfordCoreNLPServerITest {
     }
   }
 
+  /** The server should read the text of a request using the charset in its Content-type */
+  @Test
+  public void testRequestCharset() throws IOException, InterruptedException {
+    String text = "Un caf\u00e9 noir";
+    HttpClient client = HttpClient.newHttpClient();
+    URI uri = URI.create("http://localhost:" + port + "/?" + propsQuery("annotators", "tokenize,ssplit", "outputFormat", "json"));
+    for (String charset : new String[] { "utf-8", "iso-8859-1", "utf-16" }) {
+      HttpRequest request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(30))
+        .header("Content-Type", "text/plain; charset=" + charset)
+        .POST(HttpRequest.BodyPublishers.ofByteArray(text.getBytes(charset))).build();
+      HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+      Assert.assertEquals(charset, HttpURLConnection.HTTP_OK, response.statusCode());
+      Assert.assertTrue(charset + " -> " + response.body(), response.body().contains("\"caf\u00e9\""));
+    }
+  }
+
   /** Errors which quote text in other languages should arrive in one piece */
   @Test
   public void testErrorEncoding() throws IOException {
