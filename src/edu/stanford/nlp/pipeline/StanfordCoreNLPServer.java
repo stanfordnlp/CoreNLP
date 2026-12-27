@@ -26,6 +26,7 @@ import edu.stanford.nlp.util.*;
 import edu.stanford.nlp.util.logging.Redwood;
 
 import java.io.*;
+import java.lang.management.ManagementFactory;
 import java.lang.ref.SoftReference;
 import java.math.BigInteger;
 import java.net.*;
@@ -1388,6 +1389,9 @@ public class StanfordCoreNLPServer implements Runnable {
           MessageDigest.isEqual(urlParams.get("key").getBytes(StandardCharsets.UTF_8), shutdownKey.getBytes(StandardCharsets.UTF_8))) {
         response = "Shutdown successful!\n";
         doExit = true;
+        shutdownReason = "/shutdown was called by " + httpExchange.getRemoteAddress();
+      } else {
+        warn("Ignoring a call to /shutdown with the wrong key from " + httpExchange.getRemoteAddress());
       }
       httpExchange.sendResponseHeaders(HTTP_OK, response.getBytes().length);
       httpExchange.getResponseBody().write(response.getBytes());
@@ -2664,6 +2668,43 @@ public class StanfordCoreNLPServer implements Runnable {
     }
   }
 
+  /** Why the server is about to exit, if it is on purpose.  Otherwise, null */
+  private static volatile String shutdownReason; // = null;
+
+  /**
+   * Describe why Java is shutting down, along with how long it ran and how much memory it was using.
+   * To be called from a shutdown hook.
+   *<br>
+   * The thread which started the shutdown is still waiting for the hooks, so its stack shows
+   * what happened.  For a signal, Java uses a thread with a name such as "SIGTERM handler".
+   * There are no hooks at all for SIGKILL or a crash of Java itself.
+   */
+  private static String describeShutdown() {
+    Runtime runtime = Runtime.getRuntime();
+    long minutes = ManagementFactory.getRuntimeMXBean().getUptime() / 60000;
+    String status = String.format("Ran for %d days, %d hours, and %d minutes.  Using %d MB of memory, with a limit of %d MB",
+                                  minutes / (24 * 60), minutes / 60 % 24, minutes % 60,
+                                  (runtime.totalMemory() - runtime.freeMemory()) >> 20, runtime.maxMemory() >> 20);
+    if (shutdownReason != null) {
+      return shutdownReason + "\n" + status;
+    }
+    for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
+      StackTraceElement[] stack = entry.getValue();
+      if (Arrays.stream(stack).noneMatch(frame -> frame.getClassName().equals("java.lang.Shutdown"))) {
+        continue;
+      }
+      String name = entry.getKey().getName();
+      if (name.startsWith("SIG")) {
+        return "Received " + name.split(" ")[0] + "\n" + status;
+      }
+      if (Arrays.stream(stack).anyMatch(frame -> frame.getMethodName().equals("exit"))) {
+        return "System.exit was called by thread " + name + "\n" + status + "\n  " +
+          Arrays.stream(stack).map(StackTraceElement::toString).collect(Collectors.joining("\n  "));
+      }
+    }
+    return "The reason is unknown\n" + status;
+  }
+
   /**
    * Read the command line arguments and run the server.
    *
@@ -2678,7 +2719,7 @@ public class StanfordCoreNLPServer implements Runnable {
     if (build != null) {
       log("    Build: " + build);
     }
-    Runtime.getRuntime().addShutdownHook(new Thread(() -> log("CoreNLP Server is shutting down.")));
+    Runtime.getRuntime().addShutdownHook(new Thread(() -> log("CoreNLP Server is shutting down.  " + describeShutdown())));
 
     // Fill arguments
     ArgumentParser.fillOptions(StanfordCoreNLPServer.class, args);
@@ -2752,6 +2793,7 @@ public class StanfordCoreNLPServer implements Runnable {
     } catch (Throwable e) {
       err("Could not start the server:");
       err(e);
+      shutdownReason = "It could not start";
       // exit explicitly, as threads which are still running would keep the program alive
       System.exit(1);
     }
