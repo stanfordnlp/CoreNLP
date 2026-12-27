@@ -92,7 +92,7 @@ public class StanfordCoreNLPServer implements Runnable {
   protected int serverPort = 9000;
   @ArgumentParser.Option(name="status_port", gloss="The port to serve the status check endpoints on. If different from the server port, this will run in a separate thread.")
   protected int statusPort = serverPort;
-  @ArgumentParser.Option(name="uriContext", gloss="The URI context")
+  @ArgumentParser.Option(name="uriContext", gloss="The path which the URLs of the server start with. For example, with /nlp the web page is at http://localhost:9000/nlp/")
   protected String uriContext = "";
   @ArgumentParser.Option(name="timeout", gloss="The default timeout, in milliseconds")
   protected int timeoutMilliseconds = 15000;
@@ -1051,6 +1051,25 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
 
+  /**
+   * Redirect to the same URL with a slash at the end of its path.
+   * The location is relative, so this also works behind a proxy which uses a different path.
+   */
+  private static void redirectToSlash(HttpExchange httpExchange) throws IOException {
+    String path = httpExchange.getRequestURI().getRawPath();
+    String query = httpExchange.getRequestURI().getRawQuery();
+    String location = path.substring(path.lastIndexOf('/') + 1) + "/" + (query == null ? "" : "?" + query);
+    httpExchange.getResponseHeaders().add("Location", location);
+    httpExchange.sendResponseHeaders(HTTP_MOVED_TEMP, -1);
+    httpExchange.close();
+  }
+
+  /** Make the -uriContext option start with a slash and not end with one.  The empty string means no context */
+  static String normalizeUriContext(String uriContext) {
+    String path = uriContext.trim().replaceAll("^/+|/+$", "");
+    return path.isEmpty() ? "" : "/" + path;
+  }
+
   /** A pattern in a request could not be compiled */
   private static class BadPatternException extends Exception {
     private static final long serialVersionUID = 1L;
@@ -1455,6 +1474,7 @@ public class StanfordCoreNLPServer implements Runnable {
 
     private final FileHandler homepage;
 
+    /** The path of the web page, which ends with a slash.  Annotation requests can leave out the slash */
     private final String contextRoot;
 
     /**
@@ -1510,7 +1530,9 @@ public class StanfordCoreNLPServer implements Runnable {
       }
       setHttpExchangeResponseHeaders(httpExchange);
 
-      if (!this.contextRoot.equals(httpExchange.getRequestURI().getRawPath())) {
+      final String path = httpExchange.getRequestURI().getRawPath();
+      final boolean missingSlash = this.contextRoot.equals(path + "/");
+      if ( ! this.contextRoot.equals(path) && ! missingSlash) {
         System.out.println("Can't find " + httpExchange.getRequestURI().getRawPath());
         String response = "URI " + httpExchange.getRequestURI().getRawPath() + " not handled";
         respondText(HTTP_NOT_FOUND, response, httpExchange);
@@ -1525,7 +1547,12 @@ public class StanfordCoreNLPServer implements Runnable {
 
         if ("GET".equalsIgnoreCase(httpExchange.getRequestMethod())) {
           // Handle direct browser connections (i.e., not a POST request).
-          homepage.handle(httpExchange);
+          if (missingSlash) {
+            // The links in the page are relative, so its URL needs to end with a slash
+            redirectToSlash(httpExchange);
+          } else {
+            homepage.handle(httpExchange);
+          }
           return;
         } else if (httpExchange.getRequestMethod().equals("HEAD")) {
           // attempt to handle issue #368; see http://bugs.java.com/bugdatabase/view_bug.do?bug_id=6886723
@@ -2447,11 +2474,9 @@ public class StanfordCoreNLPServer implements Runnable {
       } else {
         server = HttpServer.create(new InetSocketAddress(serverPort), 0); // 0 is the default 'backlog'
       }
-      String contextRoot = uriContext;
-      if (contextRoot.isEmpty()) {
-        contextRoot = "/";
-      }
-      withAuth(server.createContext(contextRoot, new CoreNLPHandler(defaultProps, authenticator, callback, homepage, contextRoot)), basicAuth);
+      uriContext = normalizeUriContext(uriContext);
+      withAuth(server.createContext(uriContext.isEmpty() ? "/" : uriContext,
+                                    new CoreNLPHandler(defaultProps, authenticator, callback, homepage, uriContext + "/")), basicAuth);
       withAuth(server.createContext(uriContext+"/tokensregex", new TokensRegexHandler(authenticator, callback)), basicAuth);
       withAuth(server.createContext(uriContext+"/semgrex", new SemgrexHandler(authenticator, callback)), basicAuth);
       withAuth(server.createContext(uriContext+"/tregex", new TregexHandler(authenticator, callback)), basicAuth);
