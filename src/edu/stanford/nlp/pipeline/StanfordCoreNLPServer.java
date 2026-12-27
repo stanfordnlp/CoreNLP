@@ -132,7 +132,7 @@ public class StanfordCoreNLPServer implements Runnable {
   protected static String corsOrigins = null;
   @ArgumentParser.Option(name="maxCharLength", gloss="Max length string that will be processed (non-positive means no limit)")
   protected static int maxCharLength = 100000;
-  @ArgumentParser.Option(name="blockList", gloss="A file containing subnets that should be forbidden from accessing the server. Each line is a subnet. They are specified as an IPv4 address followed by a slash followed by how many leading bits to maintain as the subnet mask. E.g., '54.240.225.0/24'.")
+  @ArgumentParser.Option(name="blockList", gloss="A file containing subnets that should be forbidden from accessing the server. Each line is a subnet. They are specified as an IPv4 address followed by a slash followed by how many leading bits to maintain as the subnet mask. E.g., '54.240.225.0/24'.  Blank lines and lines starting with # are ignored.")
   protected static String blockList = null;
   @ArgumentParser.Option(name="stanford", gloss="If true, do special options (domain blockList, timeout modifications) for public Stanford server")
   protected boolean stanford = false;
@@ -278,14 +278,7 @@ public class StanfordCoreNLPServer implements Runnable {
     if (blockList == null) {
       this.blockListSubnets = Collections.emptyList();
     } else {
-      this.blockListSubnets = new ArrayList<>();
-      for (String subnet : IOUtils.readLines(blockList)) {
-        try {
-          this.blockListSubnets.add(parseSubnet(subnet));
-        } catch (IllegalArgumentException e) {
-          warn("Could not parse subnet: " + subnet);
-        }
-      }
+      this.blockListSubnets = parseBlockList(IOUtils.readLines(blockList));
     }
   }
 
@@ -1339,6 +1332,27 @@ public class StanfordCoreNLPServer implements Runnable {
     headers.add("Access-Control-Allow-Headers", "*");
   }
 
+
+  /**
+   * Parse the lines of a {@code -blockList} file, ignoring blank lines and comments, which start with #.
+   * Any other line which is not a subnet is logged and skipped.
+   */
+  static List<Pair<Inet4Address, Integer>> parseBlockList(Iterable<String> lines) {
+    List<Pair<Inet4Address, Integer>> subnets = new ArrayList<>();
+    for (String line : lines) {
+      String subnet = line.trim();
+      // InetAddress treats an empty name as localhost, so a blank line cannot go to parseSubnet
+      if (subnet.isEmpty() || subnet.startsWith("#")) {
+        continue;
+      }
+      try {
+        subnets.add(parseSubnet(subnet));
+      } catch (IllegalArgumentException e) {
+        warn("Could not parse subnet: " + subnet);
+      }
+    }
+    return subnets;
+  }
 
   /**
    * Adapted from: https://stackoverflow.com/questions/4209760/validate-an-ip-address-with-mask
