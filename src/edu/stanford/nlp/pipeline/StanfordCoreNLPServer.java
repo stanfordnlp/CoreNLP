@@ -1015,6 +1015,16 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
 
+  /** Respond to a request with a status and some plain text, encoded as UTF-8 */
+  private static void respondText(int status, String response, HttpExchange httpExchange) throws IOException {
+    byte[] content = response.getBytes(StandardCharsets.UTF_8);
+    httpExchange.getResponseHeaders().add("Content-type", "text/plain; charset=utf-8");
+    // the length is in bytes, not characters
+    httpExchange.sendResponseHeaders(status, content.length);
+    httpExchange.getResponseBody().write(content);
+    httpExchange.close();
+  }
+
   /**
    * A helper function to respond to a request with an error.
    *
@@ -1024,10 +1034,7 @@ public class StanfordCoreNLPServer implements Runnable {
    * @throws IOException Thrown if the HttpExchange cannot communicate the error.
    */
   private static void respondError(String response, HttpExchange httpExchange) throws IOException {
-    httpExchange.getResponseHeaders().add("Content-type", "text/plain");
-    httpExchange.sendResponseHeaders(HTTP_INTERNAL_ERROR, response.length());
-    httpExchange.getResponseBody().write(response.getBytes());
-    httpExchange.close();
+    respondText(HTTP_INTERNAL_ERROR, response, httpExchange);
   }
 
   /**
@@ -1040,10 +1047,7 @@ public class StanfordCoreNLPServer implements Runnable {
    * @throws IOException Thrown if the HttpExchange cannot communicate the error.
    */
   private static void respondBadInput(String response, HttpExchange httpExchange) throws IOException {
-    httpExchange.getResponseHeaders().add("Content-type", "text/plain");
-    httpExchange.sendResponseHeaders(HTTP_BAD_REQUEST, response.length());
-    httpExchange.getResponseBody().write(response.getBytes());
-    httpExchange.close();
+    respondText(HTTP_BAD_REQUEST, response, httpExchange);
   }
 
 
@@ -1509,10 +1513,7 @@ public class StanfordCoreNLPServer implements Runnable {
       if (!this.contextRoot.equals(httpExchange.getRequestURI().getRawPath())) {
         System.out.println("Can't find " + httpExchange.getRequestURI().getRawPath());
         String response = "URI " + httpExchange.getRequestURI().getRawPath() + " not handled";
-        httpExchange.getResponseHeaders().add("Content-type", "text/plain");
-        httpExchange.sendResponseHeaders(HTTP_NOT_FOUND, response.length());
-        httpExchange.getResponseBody().write(response.getBytes());
-        httpExchange.close();
+        respondText(HTTP_NOT_FOUND, response, httpExchange);
         return;
       }
       // Get sentence.
@@ -1749,7 +1750,7 @@ public class StanfordCoreNLPServer implements Runnable {
         }
         Pair<String, Annotation> response = future.get(timeout, TimeUnit.MILLISECONDS);
         Annotation completedAnnotation = response.second;
-        byte[] content = response.first.getBytes();
+        byte[] content = response.first.getBytes(StandardCharsets.UTF_8);
         sendAndGetResponse(httpExchange, content);
         if (completedAnnotation != null && ! StringUtils.isNullOrEmpty(props.getProperty("annotators"))) {
           callback.accept(new FinishedRequest(props, completedAnnotation, params.get("pattern"), null));
@@ -1874,7 +1875,7 @@ public class StanfordCoreNLPServer implements Runnable {
               }));
             }
             });
-            return Pair.makePair(content.getBytes(), doc);
+            return Pair.makePair(content.getBytes(StandardCharsets.UTF_8), doc);
           case SERIALIZED:
             if (filter) {
               respondBadInput("Interface semgrex does not support 'filter' for output format " + of, httpExchange);
@@ -2069,7 +2070,7 @@ public class StanfordCoreNLPServer implements Runnable {
         }
         Pair<String, Annotation> pair = response.get(timeout, TimeUnit.MILLISECONDS);
         Annotation completedAnnotation = pair.second;
-        byte[] content = pair.first.getBytes();
+        byte[] content = pair.first.getBytes(StandardCharsets.UTF_8);
         sendAndGetResponse(httpExchange, content);
         if (completedAnnotation != null && ! StringUtils.isNullOrEmpty(props.getProperty("annotators"))) {
           callback.accept(new FinishedRequest(props, completedAnnotation, params.get("pattern"), null));
@@ -2190,7 +2191,7 @@ public class StanfordCoreNLPServer implements Runnable {
           return;
         }
 
-        byte[] content = result.getBytes();
+        byte[] content = result.getBytes(StandardCharsets.UTF_8);
         sendAndGetResponse(httpExchange, content);
       } catch (InterruptedException | ExecutionException | TimeoutException e) {
         respondError("Timeout when executing scenegraph query", httpExchange);

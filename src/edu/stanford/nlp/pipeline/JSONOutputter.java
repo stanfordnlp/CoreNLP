@@ -626,7 +626,7 @@ public class JSONOutputter extends AnnotationOutputter {
         PrintWriter out = new PrintWriter(new OutputStreamWriter(os, "utf-8"));
         new JSONWriter(out, new Options()).object(callback);
         out.close();
-        return os.toString();
+        return os.toString("utf-8");
       } catch(UnsupportedEncodingException e) {
         throw new RuntimeException(e);
       }

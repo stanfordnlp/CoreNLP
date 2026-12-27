@@ -606,6 +606,18 @@ public class StanfordCoreNLPServerITest {
     }
   }
 
+  /** Errors which quote text in other languages should arrive in one piece */
+  @Test
+  public void testErrorEncoding() throws IOException {
+    // fox in Chinese, and an emoji
+    String pattern = "\u72d0\u72f8 \uD83E\uDD8A (";
+    String query = "/tregex?pattern=" + URLEncoder.encode(pattern, "utf-8") + "&" + propsQuery("annotators", "tokenize,ssplit");
+    Pair<Integer, String> result = postForStatus(new URL("http", "localhost", port, query),
+                                                 "The dog ate a fish".getBytes("utf-8"));
+    Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+    Assert.assertTrue(result.second(), result.second().endsWith(pattern));
+  }
+
   @Test
   public void testTregexJson() throws IOException {
 
