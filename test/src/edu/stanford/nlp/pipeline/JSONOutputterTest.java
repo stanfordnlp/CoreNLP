@@ -337,4 +337,17 @@ public class JSONOutputterTest {
       Assert.assertTrue(output, output.contains("neat"));
     }
   }
+
+  /** Printing to a string should read the text with the same encoding which was used to write it */
+  @Test
+  public void testEncoding() throws IOException {
+    String text = "caf\u00e9 \u72d0\u72f8";
+    Annotation document = new Annotation(text);
+    new StanfordCoreNLP(PropertiesUtils.asProperties("annotators", "tokenize")).annotate(document);
+    for (String encoding : new String[] { "utf-8", "utf-16" }) {
+      AnnotationOutputter.Options options = new AnnotationOutputter.Options(PropertiesUtils.asProperties("encoding", encoding));
+      String output = new TextOutputter().print(document, options);
+      Assert.assertTrue(encoding + ": " + output, output.contains(text));
+    }
+  }
 }
