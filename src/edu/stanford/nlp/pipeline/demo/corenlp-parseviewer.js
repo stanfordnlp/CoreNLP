@@ -5,8 +5,9 @@
  * represent the trees and d3-selection to make the svg.
  *
  * The words of a sentence are in order along the bottom, each in a column of
- * its own, and the other nodes are centered above their children.  Each tree
- * has a pane of its own, which scrolls sideways if the tree does not fit.
+ * its own, and the other nodes are centered above their children.  The
+ * trees are in one row, in the order of the sentences, in a pane which scrolls
+ * sideways if they do not fit.
  *
  * params.selector is the element to draw in.  It needs to be visible, as
  * otherwise the browser does not measure the text.
@@ -37,14 +38,13 @@ ParseViewer.childNodes = function(node) {
   return node.children;
 };
 
-/** Draw the parse of each sentence.  Small trees share a row, if there is space */
+/** Draw the parse of each sentence, next to each other */
 ParseViewer.prototype.showAnnotation = function(annotation) {
-  var container = this.container;
-  container.selectAll('*').remove();
+  this.container.selectAll('*').remove();
+  var pane = this.container.append('div').attr('class', 'parse-pane');
   annotation.sentences.forEach(function(sentence) {
     if (sentence && sentence.parseTree) {
-      var svg = container.append('div').attr('class', 'parse-pane').append('svg');
-      ParseViewer.drawTree(svg, d3.hierarchy(sentence.parseTree, ParseViewer.childNodes));
+      ParseViewer.drawTree(pane.append('svg'), d3.hierarchy(sentence.parseTree, ParseViewer.childNodes));
     }
   });
 };
