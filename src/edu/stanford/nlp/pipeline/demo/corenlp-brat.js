@@ -834,7 +834,7 @@ function render(data, reverse) {
     embed('sentiment', sentimentEntities);
 
     // Constituency parse
-    // Uses d3 (not brat)
+    // Uses corenlp-parseviewer.js (not brat)
     if ($('#parse').length > 0 && useParseViewer) {
       var parseViewer = new ParseViewer({ selector: '#parse' });
       parseViewer.showAnnotation(data);
