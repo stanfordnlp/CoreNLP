@@ -139,6 +139,8 @@ public class StanfordCoreNLPServer implements Runnable {
   private static final List<String> serverSpecificProperties = ArgumentParser.listOptions(StanfordCoreNLPServer.class);
 
   private final String shutdownKey;
+  /** The key is written here, in {@code java.io.tmpdir}, once the server has its port */
+  private final String shutdownKeyFileName;
 
   private final Properties serverIOProps;
 
@@ -251,17 +253,14 @@ public class StanfordCoreNLPServer implements Runnable {
     this.serverExecutor = Executors.newFixedThreadPool(ArgumentParser.threads);
     this.corenlpExecutor = Executors.newFixedThreadPool(ArgumentParser.threads);
 
-    // Generate and write a shutdown key, get optional server_id from passed in properties
+    // Generate a shutdown key, get optional server_id from passed in properties
     // this way if multiple servers running can shut them all down with different ids
-    String shutdownKeyFileName;
     if (props != null && props.getProperty("server_id") != null) {
       shutdownKeyFileName = SHUTDOWN_KEY_FILE + "." + props.getProperty("server_id");
     } else {
       shutdownKeyFileName = SHUTDOWN_KEY_FILE;
     }
     this.shutdownKey = new BigInteger(130, new SecureRandom()).toString(32);
-    Path keyFile = writeShutdownKey(Paths.get(System.getProperty("java.io.tmpdir")), shutdownKeyFileName, shutdownKey);
-    keyFile.toFile().deleteOnExit();
     // set status port
     if (props != null && props.containsKey("status_port")) {
       this.statusPort = Integer.parseInt(props.getProperty("status_port"));
@@ -2570,6 +2569,10 @@ public class StanfordCoreNLPServer implements Runnable {
 
       }
       server.setExecutor(serverExecutor);
+      // wait until we have the port before writing the key.  if another server is using the port,
+      // the file probably has the key for that server
+      Path keyFile = writeShutdownKey(Paths.get(System.getProperty("java.io.tmpdir")), shutdownKeyFileName, shutdownKey);
+      keyFile.toFile().deleteOnExit();
       server.start();
       live.set(true);
       log("StanfordCoreNLPServer listening at " + server.getAddress());
