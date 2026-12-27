@@ -45,6 +45,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
@@ -1046,6 +1047,29 @@ public class StanfordCoreNLPServer implements Runnable {
   }
 
 
+  /** A pattern in a request could not be compiled */
+  private static class BadPatternException extends Exception {
+    private static final long serialVersionUID = 1L;
+
+    BadPatternException(RuntimeException cause) {
+      super(cause.getClass().getName() + ": " + cause.getMessage(), cause);
+    }
+  }
+
+  /**
+   * Compile a TokensRegex, Semgrex, or Tregex pattern from a request.
+   *<br>
+   * They throw different exceptions for a bad pattern, some of which are not specific to patterns.
+   * This turns each of them into a BadPatternException, so that they can be reported as bad input.
+   */
+  private static <T> T compilePattern(String pattern, Function<String, T> compiler) throws BadPatternException {
+    try {
+      return compiler.apply(pattern);
+    } catch (RuntimeException e) {
+      throw new BadPatternException(e);
+    }
+  }
+
   /**
    * A helper function to respond to a request with an error stating that the user is not authorized
    * to make this request.
@@ -1664,7 +1688,7 @@ public class StanfordCoreNLPServer implements Runnable {
           String filterStr = params.getOrDefault("filter", "false");
           final boolean filter = filterStr.trim().isEmpty() || "true".equalsIgnoreCase(filterStr);
           // (create the matcher)
-          final TokenSequencePattern regex = TokenSequencePattern.compile(pattern);
+          final TokenSequencePattern regex = compilePattern(pattern, TokenSequencePattern::compile);
 
           // Run TokensRegex
           return new Pair<>(JSONOutputter.JSONWriter.objectToJSON((docWriter) -> {
@@ -1701,6 +1725,12 @@ public class StanfordCoreNLPServer implements Runnable {
               }));
             }
           }), doc);
+        } catch (BadPatternException e) {
+          warn(e.getMessage());
+          try {
+            respondBadInput(e.getMessage(), httpExchange);
+          } catch (IOException ignored) {
+          }
         } catch (Exception e) {
           warn(e);
           try {
@@ -1802,7 +1832,7 @@ public class StanfordCoreNLPServer implements Runnable {
           String uniqueStr = params.getOrDefault("unique", "false");
           final boolean unique = uniqueStr.trim().isEmpty() || "true".equalsIgnoreCase(uniqueStr);
           // (create the matcher)
-          final SemgrexPattern regex = SemgrexPattern.compile(pattern);
+          final SemgrexPattern regex = compilePattern(pattern, SemgrexPattern::compile);
           final SemanticGraphCoreAnnotations.DependenciesType dependenciesType =
             SemanticGraphCoreAnnotations.DependenciesType.valueOf(params.getOrDefault("dependenciesType", "enhancedPlusPlus").toUpperCase(Locale.ROOT));
 
@@ -1863,6 +1893,12 @@ public class StanfordCoreNLPServer implements Runnable {
           default:
             respondBadInput("Interface semgrex does not handle output format " + of, httpExchange);
             return Pair.makePair("".getBytes(), null);
+          }
+        } catch (BadPatternException e) {
+          warn(e.getMessage());
+          try {
+            respondBadInput(e.getMessage(), httpExchange);
+          } catch (IOException ignored) {
           }
         } catch (Exception e) {
           warn(e);
@@ -1978,7 +2014,7 @@ public class StanfordCoreNLPServer implements Runnable {
           String rawPattern = params.get("pattern");
 
           // (create the matcher)
-          TregexPattern pattern = TregexPattern.compile(rawPattern);
+          TregexPattern pattern = compilePattern(rawPattern, TregexPattern::compile);
 
           // Run Tregex
           return Pair.makePair(JSONOutputter.JSONWriter.objectToJSON((docWriter) ->
@@ -2009,6 +2045,12 @@ public class StanfordCoreNLPServer implements Runnable {
                 }
             }))
           ), doc);
+        } catch (BadPatternException e) {
+          warn(e.getMessage());
+          try {
+            respondBadInput(e.getMessage(), httpExchange);
+          } catch (IOException ignored) {
+          }
         } catch (Exception e) {
           warn(e);
           try {
