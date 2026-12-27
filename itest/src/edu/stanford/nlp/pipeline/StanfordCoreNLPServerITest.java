@@ -386,6 +386,16 @@ public class StanfordCoreNLPServerITest {
     }
   }
 
+  /** A request to the wrong path should explain which path to use, and how to change it */
+  @Test
+  public void testUnknownPath() throws IOException {
+    URL url = new URL("http", "localhost", port, "/corenlp?" + propsQuery("annotators", "tokenize"));
+    Pair<Integer, String> result = postForStatus(url, "The dog ate a fish".getBytes("utf-8"));
+    Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_NOT_FOUND), result.first());
+    Assert.assertTrue(result.second(), result.second().contains("requests sent to / "));
+    Assert.assertTrue(result.second(), result.second().contains("-uriContext"));
+  }
+
   /** With -uriContext, the web page and the requests should all work under that path */
   @Test
   public void testUriContext() throws IOException, InterruptedException {
