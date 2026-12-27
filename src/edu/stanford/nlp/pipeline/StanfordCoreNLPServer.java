@@ -43,6 +43,8 @@ import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.FileAttribute;
 import java.nio.file.attribute.PosixFilePermissions;
 import java.security.*;
+import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -336,6 +338,29 @@ public class StanfordCoreNLPServer implements Runnable {
       throw new IOException("Could not create the shutdown key file " + path + owner + ": " + e +
                             "  Remove it, or start the server with a different -server_id NAME to use " +
                             dir.resolve(SHUTDOWN_KEY_FILE + ".NAME") + " instead", e);
+    }
+  }
+
+  /**
+   * Check if a previous server left its shutdown key behind, which it deletes when it exits normally.
+   *<br>
+   * This is the only sign in the log of a server which was killed or crashed, as it had
+   * no chance to log anything at the time.
+   *
+   * @param keyFile Where this server is about to write its own key
+   * @return a message for the log, or null if there is no such file
+   */
+  static String describeUncleanExit(Path keyFile) {
+    try {
+      return "Found the shutdown key of a server which started at " +
+        Files.getLastModifiedTime(keyFile, LinkOption.NOFOLLOW_LINKS).toInstant().atZone(ZoneId.systemDefault()).truncatedTo(ChronoUnit.SECONDS) +
+        ": " + keyFile + "\n" +
+        "Unless it is still running on a different port, it was killed or crashed.  Places to look for the reason:\n" +
+        "  The system log, if the machine was out of memory.  On Linux, try: journalctl -k | grep -i 'killed process'\n" +
+        "  A file named hs_err_pid*.log in the directory where the server was started, if Java crashed";
+    } catch (IOException e) {
+      // normally because there is no such file
+      return null;
     }
   }
 
@@ -2651,7 +2676,12 @@ public class StanfordCoreNLPServer implements Runnable {
       server.setExecutor(serverExecutor);
       // wait until we have the port before writing the key.  if another server is using the port,
       // the file probably has the key for that server
-      Path keyFile = writeShutdownKey(Paths.get(System.getProperty("java.io.tmpdir")), shutdownKeyFileName, shutdownKey);
+      Path tmpdir = Paths.get(System.getProperty("java.io.tmpdir"));
+      String uncleanExit = describeUncleanExit(tmpdir.resolve(shutdownKeyFileName));
+      if (uncleanExit != null) {
+        warn(uncleanExit);
+      }
+      Path keyFile = writeShutdownKey(tmpdir, shutdownKeyFileName, shutdownKey);
       keyFile.toFile().deleteOnExit();
       server.start();
       live.set(true);
