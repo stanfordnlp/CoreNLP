@@ -8,6 +8,7 @@ import org.junit.Test;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
@@ -67,6 +68,27 @@ public class JSONOutputterTest {
     Assert.assertEquals(indent("{\n\t\"foo\": [\n\t\t\"bar\",\n\t\t\"baz\"\n\t]\n}"),
             JSONOutputter.JSONWriter.objectToJSON((JSONOutputter.Writer writer) -> writer.set("foo", Arrays.asList("bar", "baz"))));
 
+  }
+
+  /** Json numbers always look like 1234.5, regardless of how the user's language writes them */
+  @Test
+  public void testNumbers() {
+    Locale original = Locale.getDefault();
+    try {
+      // German uses a decimal comma, and Egyptian Arabic also has different digits
+      for (String locale : new String[] { "en-US", "de-DE", "ar-EG" }) {
+        Locale.setDefault(Locale.forLanguageTag(locale));
+        Assert.assertEquals(locale, indent("{\n\t\"double\": 0.90661984850769,\n\t\"float\": -0.25,\n\t\"large\": 1234567.5,\n\t\"int\": 12345\n}"),
+                JSONOutputter.JSONWriter.objectToJSON((JSONOutputter.Writer writer) -> {
+                  writer.set("double", 0.90661984850769);
+                  writer.set("float", -0.25f);
+                  writer.set("large", 1234567.5);
+                  writer.set("int", 12345);
+                }));
+      }
+    } finally {
+      Locale.setDefault(original);
+    }
   }
 
   @Test
