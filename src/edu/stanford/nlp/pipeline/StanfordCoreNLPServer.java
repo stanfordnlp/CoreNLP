@@ -87,6 +87,8 @@ import static java.net.HttpURLConnection.*;
 public class StanfordCoreNLPServer implements Runnable {
 
   protected HttpServer server;
+  /** Serves the status endpoints if they are on a different port from the server.  Otherwise, null */
+  private HttpServer statusServer; // = null;
   @SuppressWarnings("unused")
   @ArgumentParser.Option(name="server_id", gloss="a name for this server")
   protected String serverID; // = null; // currently not used
@@ -2414,17 +2416,17 @@ public class StanfordCoreNLPServer implements Runnable {
       try {
         // Create the server
         if (this.ssl) {
-          server = addSSLContext(HttpsServer.create(new InetSocketAddress(statusPort), 0)); // 0 is the default 'backlog'
+          statusServer = addSSLContext(HttpsServer.create(new InetSocketAddress(statusPort), 0)); // 0 is the default 'backlog'
         } else {
-          server = HttpServer.create(new InetSocketAddress(statusPort), 0); // 0 is the default 'backlog'
+          statusServer = HttpServer.create(new InetSocketAddress(statusPort), 0); // 0 is the default 'backlog'
         }
         // Add the two status endpoints
-        withAuth(server.createContext("/live", new LiveHandler()), Optional.empty());
-        withAuth(server.createContext("/ready", new ReadyHandler(live)), Optional.empty());
+        withAuth(statusServer.createContext("/live", new LiveHandler()), Optional.empty());
+        withAuth(statusServer.createContext("/ready", new ReadyHandler(live)), Optional.empty());
         // Start the server
-        server.start();
+        statusServer.start();
         // Server started
-        log("Liveness server started at " + server.getAddress());
+        log("Liveness server started at " + statusServer.getAddress());
       } catch (IOException e) {
         err("Could not start liveness server. This will probably result in very bad things happening soon.", e);
       }
@@ -2476,6 +2478,8 @@ public class StanfordCoreNLPServer implements Runnable {
   /**
    * Run the server.
    * This method registers the handlers, and initializes the HTTP server.
+   *<br>
+   * If the server cannot start, this logs the reason and returns.
    */
   @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
   public void run(Optional<Pair<String,String>> basicAuth,
@@ -2485,10 +2489,35 @@ public class StanfordCoreNLPServer implements Runnable {
                   boolean https,
                   AtomicBoolean live) {
     try {
-      if (https) {
-        server = addSSLContext(HttpsServer.create(new InetSocketAddress(serverPort), 0)); // 0 is the default 'backlog'
-      } else {
-        server = HttpServer.create(new InetSocketAddress(serverPort), 0); // 0 is the default 'backlog'
+      startServer(basicAuth, authenticator, callback, homepage, https, live);
+    } catch (IOException e) {
+      warn(e);
+    }
+  }
+
+  /**
+   * Does the work of {@link #run(Optional, Predicate, Consumer, FileHandler, boolean, AtomicBoolean)}.
+   *
+   * @throws IOException if the server could not start, such as when the port is already in use.
+   *                     Nothing is left running in that case, including the status server.
+   */
+  @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+  private void startServer(Optional<Pair<String,String>> basicAuth,
+                           Predicate<Properties> authenticator,
+                           Consumer<FinishedRequest> callback,
+                           FileHandler homepage,
+                           boolean https,
+                           AtomicBoolean live) throws IOException {
+    try {
+      try {
+        if (https) {
+          server = addSSLContext(HttpsServer.create(new InetSocketAddress(serverPort), 0)); // 0 is the default 'backlog'
+        } else {
+          server = HttpServer.create(new InetSocketAddress(serverPort), 0); // 0 is the default 'backlog'
+        }
+      } catch (SocketException e) {
+        // the original message does not say which port
+        throw new IOException("Could not listen on port " + serverPort + ": " + e.getMessage(), e);
       }
       uriContext = normalizeUriContext(uriContext);
       withAuth(server.createContext(uriContext.isEmpty() ? "/" : uriContext,
@@ -2544,13 +2573,19 @@ public class StanfordCoreNLPServer implements Runnable {
       server.start();
       live.set(true);
       log("StanfordCoreNLPServer listening at " + server.getAddress());
-    } catch (IOException e) {
-      warn(e);
+    } finally {
+      if (!live.get()) {
+        if (server != null) {
+          server.stop(0);
+        }
+        if (statusServer != null) {
+          statusServer.stop(0);
+        }
+      }
     }
   }
 
   /**
-   * The main method.
    * Read the command line arguments and run the server.
    *
    * @param args The command line arguments
@@ -2617,13 +2652,24 @@ public class StanfordCoreNLPServer implements Runnable {
 
     // Run the server
     log("Starting server...");
-    server.run(credentials, req -> true, res -> {}, homepage, server.ssl, live);
+    server.startServer(credentials, req -> true, res -> {}, homepage, server.ssl, live);
 
     return server;
   } // end launchServer
 
 
-  public static void main(String[] args) throws IOException {
-    launchServer(args);
+  /**
+   * The main method.  If the server cannot start, the exit status is 1, so that whatever
+   * launched it, such as systemd or a script, can tell.
+   */
+  public static void main(String[] args) {
+    try {
+      launchServer(args);
+    } catch (Throwable e) {
+      err("Could not start the server:");
+      err(e);
+      // exit explicitly, as threads which are still running would keep the program alive
+      System.exit(1);
+    }
   }
 }

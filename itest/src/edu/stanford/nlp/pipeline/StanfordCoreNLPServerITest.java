@@ -5,7 +5,7 @@ import java.io.File;
 import java.io.InputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
+import java.net.ServerSocket;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -62,23 +62,7 @@ public class StanfordCoreNLPServerITest {
 
     server = StanfordCoreNLPServer.launchServer(args);
     port = server.getServer().get().getAddress().getPort();
-    checkServerStarted();
     System.out.println("Server running on port " + port);
-  }
-
-  /**
-   * If the server had an error when starting, such as a missing web file, the port accepts
-   * connections but never answers.  Checking once here keeps each test from waiting forever.
-   */
-  private static void checkServerStarted() throws IOException {
-    URLConnection connection = new URL("http", "localhost", port, "/live").openConnection();
-    connection.setConnectTimeout(30 * 1000);
-    connection.setReadTimeout(30 * 1000);
-    try (InputStream is = connection.getInputStream()) {
-      is.readAllBytes();
-    } catch (SocketTimeoutException e) {
-      throw new IOException("The server did not start.  The log should have the reason", e);
-    }
   }
 
   @Test
@@ -196,6 +180,34 @@ public class StanfordCoreNLPServerITest {
     // make sure the references were found, including those in the javascript
     Assert.assertTrue(seen.toString(), seen.contains(base.getPath() + "corenlp-brat.js"));
     Assert.assertTrue(seen.toString(), seen.contains(base.getPath() + "visualizer.js"));
+  }
+
+  /**
+   * If the port is already in use, the server should say so and exit with an error,
+   * even if the status port is free.
+   */
+  @Test
+  public void testPortInUse() throws IOException, InterruptedException {
+    int statusPort;
+    try (ServerSocket unused = new ServerSocket(0)) {
+      statusPort = unused.getLocalPort();
+    }
+    File log = tempFolder.newFile("server.log");
+    // the exit status is only visible from a separate process
+    Process process = new ProcessBuilder(new File(System.getProperty("java.home"), "bin/java").getPath(),
+                                         "-cp", System.getProperty("java.class.path"),
+                                         "-Djava.io.tmpdir=" + tempFolder.newFolder().getPath(),
+                                         StanfordCoreNLPServer.class.getName(),
+                                         "-port", Integer.toString(port), "-status_port", Integer.toString(statusPort))
+      .redirectErrorStream(true).redirectOutput(log).start();
+    try {
+      Assert.assertTrue("The server did not exit", process.waitFor(60, TimeUnit.SECONDS));
+    } finally {
+      process.destroyForcibly();
+    }
+    String output = IOUtils.slurpFile(log);
+    Assert.assertEquals(output, 1, process.exitValue());
+    Assert.assertTrue(output, output.contains("Could not listen on port " + port));
   }
 
   /** With -uriContext, the web page and the requests should all work under that path */
