@@ -5,7 +5,8 @@
  * represent the trees and d3-selection to make the svg.
  *
  * The words of a sentence are in order along the bottom, each in a column of
- * its own, and the other nodes are centered above their children.  The
+ * its own under its part of speech tag, and the other nodes are centered
+ * above their children.  The
  * trees are in one row, in the order of the sentences, in a pane which scrolls
  * sideways if they do not fit.
  *
@@ -142,8 +143,9 @@ ParseViewer.layoutTree = function(tree, boxHeight) {
     } else {
       d.x = d.left + d.span / 2;
     }
-    // the words are all at the bottom
-    d.y = ParseViewer.levelTop(d.data.isWord ? tree.height : d.depth, boxHeight);
+    // The words are all at the bottom, with their tags just above them.
+    // Those have a height of 0 and 1, and other nodes are at their usual depth
+    d.y = ParseViewer.levelTop(d.data.isWord || d.data.isTerminal ? tree.height - d.height : d.depth, boxHeight);
   });
 };
 
