@@ -788,6 +788,43 @@ function render(data, reverse) {
   }  // End coreference block
 
   //
+  // Quotes
+  // Each one is labeled with who said it, and marked again where the text says who that is
+  //
+  var quoteEntities = [];
+  var quoteMentionsSet = {};
+  if (typeof data.quotes !== 'undefined') {
+    // the positions of quotes count tokens from the start of the document, and include the last token
+    var addQuoteEntity = function(id, label, speaker, beginToken, endToken) {
+      addEntityType('SPEAKER', label, speaker);
+      // use one entity for each sentence of the quote, as each sentence is on its own line
+      var sentenceBegin = 0;
+      data.sentences.forEach(function(sentence, sentI) {
+        var first = Math.max(beginToken - sentenceBegin, 0);
+        var last = Math.min(endToken - sentenceBegin, sentence.tokens.length - 1);
+        if (first <= last) {
+          quoteEntities.push([id + '_' + sentI, label,
+            [[sentence.tokens[first].characterOffsetBegin, sentence.tokens[last].characterOffsetEnd]]]);
+        }
+        sentenceBegin += sentence.tokens.length;
+      });
+    };
+    data.quotes.forEach(function(quote) {
+      var speaker = quote.canonicalSpeaker;
+      if (speaker === 'Unknown') {
+        speaker = quote.speaker;
+      }
+      addQuoteEntity('QUOTE_' + quote.id, 'Quote (' + speaker + ')', speaker, quote.beginToken, quote.endToken);
+      // several quotes can have the same mention of the speaker, which only needs one label
+      var mentionKey = quote.mentionBegin + '_' + speaker;
+      if (typeof quote.mentionBegin !== 'undefined' && !quoteMentionsSet[mentionKey]) {
+        quoteMentionsSet[mentionKey] = true;
+        addQuoteEntity('QUOTESPEAKER_' + quote.id, 'Speaker (' + speaker + ')', speaker, quote.mentionBegin, quote.mentionEnd);
+      }
+    });
+  }  // End quotes block
+
+  //
   // Actually render the elements
   //
 
@@ -833,6 +870,7 @@ function render(data, reverse) {
     embed('openie', openieEntities, openieRelations);
     embed('kbp',    kbpEntities, kbpRelations);
     embed('sentiment', sentimentEntities);
+    embed('quotes', quoteEntities);
 
     // Constituency parse
     // Uses corenlp-parseviewer.js (not brat)
@@ -1143,6 +1181,7 @@ $(document).ready(function() {
           createAnnotationDiv('entities', 'entitylink', 'entitylink',                          'Wikidict Entities'       );
           createAnnotationDiv('kbp',      'kbp',        'kbp',                                 'KBP Relations'           );
           createAnnotationDiv('sentiment','sentiment',  'sentiment',                           'Sentiment'               );
+          createAnnotationDiv('quotes',   'quote',      'quotes',                              'Quotes'                  );
           // Update UI
           $('#loading').hide();
           $('.corenlp_error').remove();  // Clear error messages
