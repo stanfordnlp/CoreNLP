@@ -209,7 +209,7 @@ version of the parser being used!
   1. If you're new to parsing, you can start by running the GUI to try out the parser. Scripts are included for linux (lexparser-gui.sh) and Windows (lexparser-gui.bat). 
   2. Take a look at the Javadoc `lexparser` package documentation and `LexicalizedParser` class documentation. (Point your web browser at the `index.html` file in the included `javadoc` directory and navigate to those items.)
   3. Look at the [parser FAQ](tools_parser_faq.md) for answers to common questions.
-  4. If none of that helps, please see [our email guidelines](https://nlp.stanford.edu/software/email.html) for instructions on how to reach us for further assistance.
+  4. If none of that helps, please see [our contact page](contact.md) for instructions on how to reach us for further assistance.
 
   
 
