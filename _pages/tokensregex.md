@@ -243,6 +243,25 @@ The options for the annotator are:
 
 `extractWithTokens`, `flatten`, `matchedExpressionsAnnotationKey`, and `setTokenOffsets` can also be set in a rules file, such as with `options.flatten = TRUE`.
 
+You can also run the annotator under a name of your own, which lets you use more than one in the same pipeline, each with its own rules
+and options. To do this, add it as a [custom annotator](new_annotator.html), and use its name in place of `tokensregex` in the options.
+For example, [`color.properties`](https://github.com/stanfordnlp/CoreNLP/blob/main/doc/tokensregex/examples/color.properties) sets up an annotator named `color`:
+
+```
+customAnnotatorClass.color = edu.stanford.nlp.pipeline.TokensRegexAnnotator
+color.rules = color.rules.txt
+```
+
+Its rules, in [`color.rules.txt`](https://github.com/stanfordnlp/CoreNLP/blob/main/doc/tokensregex/examples/color.rules.txt), are an example of a pattern which has a different value for each alternative.
+They set the `ner` of color words to `COLOR`, and the `normalized` value to the hex code of the color.
+You can run them on [`color.input.txt`](https://github.com/stanfordnlp/CoreNLP/blob/main/doc/tokensregex/examples/color.input.txt), which has the text `Both blue and light blue are nice colors.`:
+
+```bash
+java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,color -props color.properties -file color.input.txt -outputFormat text
+```
+
+In the output, `blue` is a `COLOR` with the value `#0000FF`, and `light blue` is a `COLOR` with the value `#ADD8E6`.
+
 There is also a demo of the annotator in CoreNLP, `edu.stanford.nlp.ling.tokensregex.demo.TokensRegexAnnotatorDemo`, which you can use
 to test rules from the command line. It takes two arguments, a rules file and a file to annotate. If either is left out, a default is used.
 
