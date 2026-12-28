@@ -1,6 +1,7 @@
 package edu.stanford.nlp.pipeline;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 
@@ -80,6 +81,26 @@ public class StanfordCoreNLPClientTest {
     runClient(dir.resolve("out"), "-file", input.toString());
     assertEquals(Arrays.asList("The", "dog", "barks", ".", "", "It", "is", "loud", ".", ""),
                  readWords(dir.resolve("out").resolve("input.txt.conll")));
+  }
+
+  /** All of the documents should be done by the time the program finishes */
+  @Test
+  public void testFileList(@TempDir Path dir) throws IOException {
+    Path first = writeText(dir.resolve("first.txt"), "Hello there.");
+    Path second = writeText(dir.resolve("second.txt"), "Goodbye.");
+    Path list = writeText(dir.resolve("list.txt"), first + "\n" + second + "\n");
+    runClient(dir.resolve("out"), "-filelist", list.toString());
+    assertEquals(Arrays.asList("Hello", "there", ".", ""), readWords(dir.resolve("out").resolve("first.txt.conll")));
+    assertEquals(Arrays.asList("Goodbye", ".", ""), readWords(dir.resolve("out").resolve("second.txt.conll")));
+  }
+
+  /** If there is an error, the program should finish, rather than waiting for a document which will never be ready */
+  @Test
+  public void testFinishesAfterError(@TempDir Path dir) throws IOException {
+    Path input = writeText(dir.resolve("input.txt"), "Hello there.");
+    // the server does not let clients choose files on the server
+    runClient(dir.resolve("out"), "-file", input.toString(), "-pos.model", dir.resolve("pos.tagger").toString());
+    assertFalse(Files.exists(dir.resolve("out").resolve("input.txt.conll")));
   }
 
   /** All of the options for reading and writing files should work, even though the server would refuse many of them */
