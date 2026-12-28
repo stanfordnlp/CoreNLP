@@ -2,6 +2,7 @@ package edu.stanford.nlp.pipeline;
 
 import edu.stanford.nlp.ling.AnnotationLookup;
 import edu.stanford.nlp.ling.CoreAnnotation;
+import edu.stanford.nlp.semgraph.SemanticGraph;
 import edu.stanford.nlp.semgraph.SemanticGraphCoreAnnotations;
 import edu.stanford.nlp.trees.TreePrint;
 import edu.stanford.nlp.util.PropertiesUtils;
@@ -10,7 +11,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
 
 /**
@@ -41,8 +44,6 @@ public abstract class AnnotationOutputter {
     // to produce an object with null values for its defaults
     static final TreePrint DEFAULT_CONSTITUENCY_TREE_PRINTER = new TreePrint("penn");
 
-    private static final TreePrint DEFAULT_DEPENDENCY_TREE_PRINTER = new TreePrint("typedDependenciesCollapsed");
-
     private static final String DEFAULT_KEYS = "idx,word,lemma,pos,ner,headidx,deprel";
 
     /** Should the document text be included as part of the XML output */
@@ -55,8 +56,8 @@ public abstract class AnnotationOutputter {
     public final boolean pretty;
     /** How to print a constituency tree for display. */
     public final TreePrint constituencyTreePrinter;
-    /** How to print a dependency tree by default for display. */
-    public final TreePrint dependencyTreePrinter;
+    /** How to print the dependencies for display. */
+    public final SemanticGraph.OutputFormat dependencyTreeFormat;
     /** Should a small window of context be provided with each coreference mention */
     public final int coreferenceContextSize;
     /** If false, will print only non-singleton entities */
@@ -86,7 +87,7 @@ public abstract class AnnotationOutputter {
       encoding = "UTF-8";
       this.pretty = pretty;
       constituencyTreePrinter = DEFAULT_CONSTITUENCY_TREE_PRINTER;
-      dependencyTreePrinter = DEFAULT_DEPENDENCY_TREE_PRINTER;
+      dependencyTreeFormat = SemanticGraph.OutputFormat.LIST;
       coreferenceContextSize = 0;
       printSingletons = false;
       relationsBeam = 0.0;
@@ -101,14 +102,32 @@ public abstract class AnnotationOutputter {
       pretty = PropertiesUtils.getBool(properties, "output.prettyPrint", true);
       String constituencyTreeStyle = properties.getProperty("output.constituencyTree", "penn");
       constituencyTreePrinter = new TreePrint(constituencyTreeStyle);
-      String dependencyTreeStyle = properties.getProperty("output.dependencyTree", "typedDependenciesCollapsed");
-      dependencyTreePrinter = new TreePrint(dependencyTreeStyle);
+      dependencyTreeFormat = getDependencyTreeFormat(properties.getProperty("output.dependencyTree", "list"));
       coreferenceContextSize = PropertiesUtils.getInt(properties,"output.coreferenceContextSize", 0);
       printSingletons = PropertiesUtils.getBool(properties, "output.printSingletonEntities", false);
       relationsBeam = PropertiesUtils.getDouble(properties, "output.relation.beam", 0.0);
       keysToPrint = getKeysToPrint(properties.getProperty("output.columns", DEFAULT_KEYS));
       printFakeDeps = PropertiesUtils.getBool(properties, "output.printFakeDeps", false);
       dependenciesType = getDependenciesType(properties);
+    }
+
+    /**
+     * Returns the format with the given name, ignoring case.
+     * The names TreePrint uses for a list of dependencies are also allowed.
+     *
+     * @throws IllegalArgumentException if there is no such format
+     */
+    private static SemanticGraph.OutputFormat getDependencyTreeFormat(String name) {
+      if (name.equalsIgnoreCase("typedDependencies") || name.equalsIgnoreCase("typedDependenciesCollapsed")) {
+        return SemanticGraph.OutputFormat.LIST;
+      }
+      for (SemanticGraph.OutputFormat format : SemanticGraph.OutputFormat.values()) {
+        if (format.name().equalsIgnoreCase(name)) {
+          return format;
+        }
+      }
+      throw new IllegalArgumentException("Unknown output.dependencyTree " + name + ", expected one of " +
+                                         Arrays.toString(SemanticGraph.OutputFormat.values()).toLowerCase(Locale.ROOT));
     }
 
     /**
