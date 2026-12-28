@@ -223,4 +223,7 @@ The majority of the code for dealing with Spanish in particular lives in the pac
 
 Code for reading, transforming, and creating new Spanish parse trees is in a separate package, [`edu.stanford.nlp.trees.international.spanish`](https://github.com/stanfordnlp/CoreNLP/tree/main/src/edu/stanford/nlp/trees/international/spanish).
 
-For general questions, see also the [Parser FAQ](tools_parser_faq.md). Please send any other questions or feedback, or extensions and bugfixes to [`parser-user@lists.stanford.edu`](mailto:parser-user@lists.stanford.edu) or [`parser-support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).
+For general questions, see also the [Parser FAQ](tools_parser_faq.md).
+
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).

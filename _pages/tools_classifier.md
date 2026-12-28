@@ -46,8 +46,7 @@ maintenance of these tools, we welcome gift funding.
 
 The download is a 9.6 MB zipped file. If you unpack that file, you should have
 everything needed, including example files and documentation. Start by reading
-the `README.txt` file. Send any questions or feedback to
-[`java-nlp-support@lists.stanford.edu`](mailto:java-nlp-support@lists.stanford.edu).
+the `README.txt` file.
 
 ### Introduction
 
@@ -65,14 +64,8 @@ The Stanford Classifier is included in the most recent versions of CoreNLP.
 
 ### Questions
 
-Have a support question, PR, or bug report?  Please post an issue [on our GitHub](https://github.com/stanfordnlp/CoreNLP)
-
-Feedback and licensing issues can also be
-sent to our mailing lists (see immediately below).
-
-### Mailing Lists
-
-The mailing lists are shared with the other JavaNLP tools. See [the contact page](contact.md#mailing-lists).
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).
 
 ### Release history
 

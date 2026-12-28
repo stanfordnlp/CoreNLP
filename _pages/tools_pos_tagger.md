@@ -82,7 +82,8 @@ Matthew Jockers kindly produced [an example and tutorial for running the
 tagger](http://www.matthewjockers.net/2008/05/29/pos-tagging-xml-with-xgrid-and-the-stanford-log-linear-part-of-speech-tagger/). This particularly
 concentrates on command-line usage with XML and (Mac OS X) xGrid.
 
-Have a support question, PR, or bug report? Please post an issue [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).
 
 #### Recipes
 
@@ -91,10 +92,6 @@ Tag text from a file _text.txt_ , producing tab-separated-column output:
 ```sh
 java -cp "*" edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/english-left3words-distsim.tagger -textFile text.txt -outputFormat tsv -outputFile text.tag
 ```
-
-### Mailing Lists
-
-The mailing lists are shared with the other JavaNLP tools. See [the contact page](contact.md#mailing-lists).
 
 ### Download
 

@@ -170,11 +170,8 @@ of [Frequently Asked Questions](tools_crf_faq.md) (FAQ), with answers! This
 includes some information on training models. Further documentation is
 provided in the included `README.txt` and in the javadocs.
 
-Have a support question, PR, or bug report? Please post an issue [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
-
-### Mailing Lists
-
-The mailing lists are shared with the other JavaNLP tools. See [the contact page](contact.md#mailing-lists).
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).
 
 ### Download
 

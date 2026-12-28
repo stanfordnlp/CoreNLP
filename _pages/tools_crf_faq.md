@@ -534,9 +534,5 @@ not label Captain correctly in all cases.
 Yes. You could start from [this searchbox blog
 post](http://www.searchbox.com/named-entity-recognition-ner-in-solr/).
 
-You can discuss other topics with Stanford NER developers and users by
-[joining the `java-nlp-user` mailing
-list](https://mailman.stanford.edu/mailman/listinfo/java-nlp-user) (via a
-webpage). Or you can send other questions and feedback to [`java-nlp-support@lists.stanford.edu`](mailto:java-nlp-support@lists.stanford.edu).
-Filing issues [on our git repo](https://github.com/stanfordnlp/CoreNLP/) is probably the most effective way to reach us.
-
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).

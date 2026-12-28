@@ -92,8 +92,10 @@ line invocation and a Java API.
 
 ### Questions
 
-There is a [tregex FAQ list](tools_tregex_faq.md) (with answers!). Please send any
-other questions or feedback, or extensions and bugfixes [to our GitHub](https://github.com/stanfordnlp/CoreNLP)
+There is a [tregex FAQ list](tools_tregex_faq.md) (with answers!).
+
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).
   
 ### Extensions: Packages by others using Tregex/Semgrex
 

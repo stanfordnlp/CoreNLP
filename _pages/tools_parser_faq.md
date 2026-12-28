@@ -726,7 +726,7 @@ faster, simpler model suitable for the RNN parser:
 
 At present, we don't have any documentation beyond what you get in the
 download and what's on this page. If _you_ would like to help by producing
-better documentation, feel free to write to [`parser-support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).
+better documentation, please open an issue or a pull request [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
 
 Some parser command-line options are documented. See the `parser.lexparser`
 package documentation, the `LexicalizedParser.main` method documentation, the

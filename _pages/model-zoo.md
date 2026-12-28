@@ -28,9 +28,8 @@ java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos -pos.mod
 ```
 
 If you would like to contribute to the Model Zoo,
-<a href="mailto:java-nlp-support@lists.stanford.edu">contact us</a>
-or issue a pull request on our
-<a href="https://github.com/stanfordnlp/CoreNLP/blob/gh-pages/_pages/model-zoo.md">GitHub</a>!
+please open an issue [on our GitHub](https://github.com/stanfordnlp/CoreNLP), or a pull request which edits
+[this page](https://github.com/stanfordnlp/CoreNLP/blob/gh-pages/_pages/model-zoo.md)!
 
 | Name | Language | Description | Group | Version | Requires | Download |
 | --- | --- | --- | --- | --- | --- | --- |

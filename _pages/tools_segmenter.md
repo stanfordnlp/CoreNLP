@@ -101,9 +101,10 @@ Simple scripts are included to invoke the segmenter.
 
 [Download Stanford Word Segmenter version 4.2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-4.2.0.zip)
 
-### Mailing Lists
+### Questions
 
-The mailing lists are shared with the other JavaNLP tools. See [the contact page](contact.md#mailing-lists).
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).
 
 ### Extensions: Packages by others using Stanford Word Segmenter
 

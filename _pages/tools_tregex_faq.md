@@ -95,7 +95,5 @@ easily be fixed with the following changed script:
 relabel haveaux /^(.*)$/$1-HAVE/
 ```
 
-For other questions, feedback, extensions, or bugfixes, please join and post
-to the `parser-user@lists.stanford.edu` mailing list. Or you can send email to
-[`parser-support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).
-
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).

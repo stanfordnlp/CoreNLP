@@ -401,7 +401,5 @@ classpath. This again contains an (even older) version of the Stanford POS
 tagger. You should probably have moved on to something that has been updated
 this decade.
 
-You can discuss other topics with [Stanford POS Tagger](tools_pos_tagger.md)
-developers and users by [joining the `java-nlp-user` mailing
-list](https://mailman.stanford.edu/mailman/listinfo/java-nlp-user) (via a
-webpage). Or you can send other questions and feedback to [`java-nlp-support@lists.stanford.edu`](mailto:java-nlp-support@lists.stanford.edu).
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).

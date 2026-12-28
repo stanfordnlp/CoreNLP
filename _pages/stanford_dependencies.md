@@ -174,6 +174,7 @@ Bernard Bou developed a GUI focusing on the typed dependencies, including an edi
 
 There is also a visualization of the dependencies in our [online CoreNLP demo](https://corenlp.run/), provided by [brat](https://github.com/nlplab/brat).
 
-## Mailing lists
+## Questions
 
-To ask questions about the dependencies, you can use the same mailing lists as for the parser: `parser-user@lists.stanford.edu` for questions and discussion ([join](https://mailman.stanford.edu/mailman/listinfo/parser-user) to be able to post), or `parser-support@lists.stanford.edu` to reach the maintainers.
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).

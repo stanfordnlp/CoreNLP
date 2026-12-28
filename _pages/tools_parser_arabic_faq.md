@@ -215,6 +215,7 @@ code and the top level entry to Arabic language resources is found in the
 `edu.stanford.nlp.parser.lexparser` package. There, you find the classes
 `ArabicTreebankParserParams` and `ArabicUnknownWordSignatures`.
 
-For general questions, see also the [Parser FAQ](tools_parser_faq.md). Please send
-any other questions or feedback, or extensions and bugfixes to [`parser-user@lists.stanford.edu`](mailto:parser-user@lists.stanford.edu) or [`parser-support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).
+For general questions, see also the [Parser FAQ](tools_parser_faq.md).
 
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).
