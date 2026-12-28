@@ -418,13 +418,16 @@ public class XMLOutputter extends AnnotationOutputter  {
     setSingleElement(mentionElem, "text", curNS, text);
     // Do you want context with your coreference?
     if (sentences != null && options.coreferenceContextSize > 0) {
-      // If so use sentences to get so context from sentences
+      // If so, use that many tokens from the sentence on each side of the mention
 
       List<CoreLabel> tokens = sentences.get(mention.sentNum - 1).get(CoreAnnotations.TokensAnnotation.class);
-      int contextStart = Math.max(mention.startIndex - 1 - 5, 0);
-      int contextEnd = Math.min(mention.endIndex - 1 + 5, tokens.size());
-      String leftContext = StringUtils.joinWords(tokens, " ", contextStart, mention.startIndex - 1);
-      String rightContext = StringUtils.joinWords(tokens, " ", mention.endIndex - 1, contextEnd);
+      int mentionStart = mention.startIndex - 1;
+      int mentionEnd = mention.endIndex - 1;
+      // checking the size of each side first avoids overflow if the context size is very large
+      int leftSize = Math.min(options.coreferenceContextSize, mentionStart);
+      int rightSize = Math.min(options.coreferenceContextSize, tokens.size() - mentionEnd);
+      String leftContext = StringUtils.joinWords(tokens, " ", mentionStart - leftSize, mentionStart);
+      String rightContext = StringUtils.joinWords(tokens, " ", mentionEnd, mentionEnd + rightSize);
       setSingleElement(mentionElem, "leftContext", curNS, leftContext);
       setSingleElement(mentionElem, "rightContext", curNS, rightContext);
     }
