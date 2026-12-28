@@ -294,8 +294,8 @@ $ java -cp stanford-ner-with-classifier.jar edu.stanford.nlp.ie.NERServer -port 
 With a bit of work, we're sure you can adapt that example to work in a REST,
 SOAP, AJAX, or whatever system. If not, pay us a lot of money, and we'll work
 it out for you. Or if you don't want to do that, maybe look at [what Hat Doang
-did](https://github.com/dat/stanford-ner). An adaptation of that code now runs
-[our online demo](http://nlp.stanford.edu:8080/ner/).
+did](https://github.com/dat/stanford-ner). An adaptation of that code used to run
+our online demo.
 
 ### What options are available for formatting the output of the classifier?
 

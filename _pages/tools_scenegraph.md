@@ -130,8 +130,8 @@ the program.
 -splitter.disable |  | [rare] Don't split clauses at all, and only extract relations centered around the root verb.  
 -affinity_model | /path/to/model_dir | [rare] A custom location to read the affinity models from.  
   
-The code can also be invoked programatically, using [Stanford
-CoreNLP](https://nlp.stanford.edu/software/corenlp.html). For this, simply
+The code can also be invoked programatically, using
+[Stanford CoreNLP](index.md). For this, simply
 include the annotators natlog and openie in the annotators property, and add
 any of the flags described above to the properties file prepended with the
 string "openie." Note that openie depends on the annotators

@@ -30,7 +30,7 @@ If you only need dependency parses, then you can get only dependency parses more
 | parse.treemap | Class | null | If set to the String name of a Java class that is a Function&lt;Tree,Tree&gt;, then this function will be applied to each tree output by the parser. |
 | parse.maxtime | long | 0 | This was supposed to be for a time-based cutoff for parsing, but it is currently unimplemented. |
 | parse.kbest | integer | 0 | If a positive number, store the k-best parses in `KBestTreesAnnotation`. Note that this option only has an effect if you parse sentences with a PCFG model. |
-| parse.originalDependencies | boolean | false | Generate original Stanford Dependencies grammatical relations instead of Universal Dependencies. Note, however, that some annotators that use dependencies such as `natlog` might not function properly if you use this option.  If you are using the [Neural Network dependency parser](http://nlp.stanford.edu/software/nndep.html) and want to get the original SD relations, see the [CoreNLP FAQ](faq.html#how-can-i-get-original-stanford-dependencies-instead-of-universal-dependencies) on how to use a model trained on Stanford Dependencies. |
+| parse.originalDependencies | boolean | false | Generate original Stanford Dependencies grammatical relations instead of Universal Dependencies. Note, however, that some annotators that use dependencies such as `natlog` might not function properly if you use this option.  If you are using the [Neural Network dependency parser](tools_nndep.md) and want to get the original SD relations, see the [CoreNLP FAQ](faq.html#how-can-i-get-original-stanford-dependencies-instead-of-universal-dependencies) on how to use a model trained on Stanford Dependencies. |
 | parse.buildgraphs | boolean | true | Generate dependency representations of the sentence, stored under the three Dependencies annotations mentioned in the introduction. |
 | parse.nthreads | int | 1 | Number of threads to use for parsing. |
 | parse.nosquash | boolean | false | If true, don't re-annotate sentences that already have a tree annotation. |
@@ -55,7 +55,7 @@ the shift reduce parser.  It takes quite a while to load, and the
 download is much larger, which is the main reason it is not the
 default.
 
-Details on how to use it are available on the [shift reduce parser](http://nlp.stanford.edu/software/srparser.html) page.
+Details on how to use it are available on the [shift reduce parser](tools_srparser.md) page.
 
 ## PoS tagging
 
@@ -67,8 +67,8 @@ In general: these parsers are good PoS taggers; they are not quite as accurate a
 
 ## More information 
 
-For more details on the original parsers, please see [this page](http://nlp.stanford.edu/software/lex-parser.html). 
-There is also a page on the [shift reduce parser](http://nlp.stanford.edu/software/srparser.html).
+For more details on the original parsers, please see [this page](tools_lex_parser.md). 
+There is also a page on the [shift reduce parser](tools_srparser.md).
 For more details about Stanford dependencies, please refer to [this page](stanford_dependencies.md).
 A separate site documents [Universal Dependencies](http://universaldependencies.org/).
 

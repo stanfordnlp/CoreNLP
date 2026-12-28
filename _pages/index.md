@@ -162,12 +162,10 @@ If you&rsquo;re just running the CoreNLP pipeline, please cite this CoreNLP pape
 If you&rsquo;re dealing in depth with particular annotators,
 you&rsquo;re also encouraged to cite the papers that cover individual
 components:
-[POS tagging](http://nlp.stanford.edu/software/tagger.html),
-[NER](http://nlp.stanford.edu/software/CRF-NER.html),
-[constituency parsing](http://nlp.stanford.edu/software/lex-parser.html),
-[dependency parsing](http://nlp.stanford.edu/software/nndep.html),
-[coreference resolution](http://nlp.stanford.edu/software/dcoref.html),
-[sentiment](http://nlp.stanford.edu/sentiment/), or [Open IE](http://nlp.stanford.edu/software/openie.html).
-You can find more information on the Stanford NLP
-[software pages](http://nlp.stanford.edu/software/) and/or
-[publications page](http://nlp.stanford.edu/pubs/).
+[POS tagging](tools_pos_tagger.md),
+[NER](tools_crf_ner.md),
+[constituency parsing](tools_lex_parser.md),
+[dependency parsing](tools_nndep.md),
+[coreference resolution](coref.md),
+[sentiment](https://aclanthology.org/D13-1170/), or [Open IE](https://aclanthology.org/P15-1034/).
+You can find more information on the pages for the [annotators](annotators.md) and the [additional tools](additional.md).

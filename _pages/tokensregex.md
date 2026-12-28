@@ -8,7 +8,7 @@ toc: false
 parent: Additional Tools
 ---
 
-StanfordCoreNLP includes [TokensRegex](http://nlp.stanford.edu/software/tokensregex.html), a framework for defining regular expressions over 
+StanfordCoreNLP includes TokensRegex, a framework for defining regular expressions over 
 text and tokens, and mapping matched text to semantic objects.
 
 TokensRegex is a complex and powerful library for identifying and acting on patterns in text.

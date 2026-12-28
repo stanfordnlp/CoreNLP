@@ -49,7 +49,7 @@ system.
 | ner.model | List(String) | null | A comma-separated list of NER model names (or just a single name is okay). If none are specified, a default list of English models is used (3class, 7class, and MISCclass, in that order). The names will be looked for as classpath resources, filenames, or URLs. |
 | ner.rulesOnly | boolean | false | Whether or not to only run rules based NER. |
 | ner.statisticalOnly | boolean | false | Whether or not to only run statistical NER. |
-| ner.applyNumericClassifiers | boolean | true | Whether or not to use numeric classifiers, for money, percent, numbers, including [SUTime](http://nlp.stanford.edu/software/regexner/).  These are hardcoded for English, so if using a different language, this should be set to false. |
+| ner.applyNumericClassifiers | boolean | true | Whether or not to use numeric classifiers, for money, percent, numbers, including [SUTime](sutime.md).  These are hardcoded for English, so if using a different language, this should be set to false. |
 | ner.applyFineGrained | boolean | true | whether or not to apply fine-grained NER tags (e.g. LOCATION --> CITY) ; this will slow down performance |
 | ner.buildEntityMentions | boolean | true | whether or not to build entity mentions from token NER tags |
 | ner.combinationMode | String | NORMAL | when set to NORMAL each tag can only be applied by the first CRF classifier that applies that tag ; when set to HIGH_RECALL all CRF classifiers can apply all of their tags |
@@ -398,7 +398,7 @@ public class NERPipelineDemo {
 
 ## SUTime
 
-Stanford CoreNLP includes [SUTime](http://nlp.stanford.edu/software/sutime.html), Stanford's temporal expression
+Stanford CoreNLP includes [SUTime](sutime.md), Stanford's temporal expression
 recognizer. SUTime is transparently called from the "ner" annotator,
 so no configuration is necessary. Furthermore, the "cleanxml"
 annotator can extract the reference date for a given XML document, so
@@ -579,7 +579,7 @@ featureDiffThresh=0.05
 
 ```
 
-There is more info about training a CRF model [here](https://nlp.stanford.edu/software/crf-faq.html#a).
+There is more info about training a CRF model [here](tools_crf_faq.md#how-can-i-train-my-own-ner-model).
 
 You can learn more about what the various properties above mean [here](https://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/ie/NERFeatureFactory.html).
 
@@ -589,4 +589,4 @@ etc.) requires changes to the Java source code.
 
 ## More information 
 
-For more details on the CRF tagger see [this page](http://nlp.stanford.edu/software/CRF-NER.html).
+For more details on the CRF tagger see [this page](tools_crf_ner.md).

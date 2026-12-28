@@ -18,7 +18,7 @@ sentences to try to produce the _most likely_ analysis of new sentences. These
 statistical parsers still make some mistakes, but commonly work rather well.
 Their development was one of the biggest breakthroughs in natural language
 processing in the 1990s. You can [try out our parser
-online](http://nlp.stanford.edu:8080/parser/).
+online](https://corenlp.run/).
 
 ### Package contents
 

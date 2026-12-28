@@ -42,4 +42,4 @@ java edu.stanford.nlp.parser.nndep.DependencyParser -trainFile fr-ud-train.conll
 
 ## More information 
 
-For details about the dependency software, see [this page](http://nlp.stanford.edu/software/nndep.html). For more details about dependency parsing in general, see [this page](stanford_dependencies.md).
+For details about the dependency software, see [this page](tools_nndep.md). For more details about dependency parsing in general, see [this page](stanford_dependencies.md).

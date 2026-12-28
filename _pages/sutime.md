@@ -8,7 +8,7 @@ toc: false
 parent: Additional Tools
 ---
 
-StanfordCoreNLP includes [SUTime](https://nlp.stanford.edu/software/sutime.shtml), a library for processing temporal expressions
+StanfordCoreNLP includes SUTime, a library for processing temporal expressions
 such as `February 4th, 2019.`  SUTime is built on top of [TokensRegex](https://stanfordnlp.github.io/CoreNLP/tokensregex.html).
 
 
