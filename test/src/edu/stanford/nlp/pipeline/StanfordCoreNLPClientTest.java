@@ -90,13 +90,21 @@ public class StanfordCoreNLPClientTest {
                  readWords(dir.resolve("out").resolve("input.txt.conll")));
   }
 
-  /** All of the documents should be done by the time the program finishes */
+  /**
+   * All of the documents should be done by the time the program finishes.
+   * Both spellings of the option should work, the same as in StanfordCoreNLP.
+   */
   @Test
   public void testFileList(@TempDir Path dir) throws IOException {
+    checkFileList(Files.createDirectory(dir.resolve("lower")), "-filelist");
+    checkFileList(Files.createDirectory(dir.resolve("camel")), "-fileList");
+  }
+
+  private static void checkFileList(Path dir, String option) throws IOException {
     Path first = writeText(dir.resolve("first.txt"), "Hello there.");
     Path second = writeText(dir.resolve("second.txt"), "Goodbye.");
     Path list = writeText(dir.resolve("list.txt"), first + "\n" + second + "\n");
-    runClient(dir.resolve("out"), "-filelist", list.toString());
+    runClient(dir.resolve("out"), option, list.toString());
     assertEquals(Arrays.asList("Hello", "there", ".", ""), readWords(dir.resolve("out").resolve("first.txt.conll")));
     assertEquals(Arrays.asList("Goodbye", ".", ""), readWords(dir.resolve("out").resolve("second.txt.conll")));
   }
