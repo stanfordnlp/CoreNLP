@@ -101,6 +101,9 @@ java -mx1g -cp stanford-corenlp-<version>.jar:stanford-corenlp-<version>-models.
 ```
 
 
+When running this program, the options are the same as in the [table above](#options), but without the `openie.` prefix.
+For example, `-format reverb` uses the ReVerb output format.
+
 ### API
 
 Relation triples can be accessed through the CoreNLP API using the standard
@@ -182,22 +185,3 @@ public class OpenIEDemo {
   }
 }
 ```
-
-## Standalone Version
-
-There was also a standalone version of OpenIE, which has not been updated since version 3.6.0.
-Current versions are only part of CoreNLP.
-
-| Version | Date | Description | Resources |
-| --- | --- | --- | --- |
-| 3.6.0 | 2015-12-09 | First release | [code](https://nlp.stanford.edu/projects/naturalli/stanford-openie-3.6.0.jar) / [models](https://nlp.stanford.edu/projects/naturalli/stanford-openie-models-3.6.0.jar) / [source](https://nlp.stanford.edu/projects/naturalli/stanford-openie-src-3.6.0.jar) |
-
-It reads lines from standard input, or from files given as arguments, and writes relation triples
-in a tab separated format: (confidence; subject; relation; object).
-
-```bash
-java -mx1g -cp stanford-openie.jar:stanford-openie-models.jar edu.stanford.nlp.naturalli.OpenIE /path/to/file1 /path/to/file2
-```
-
-The options are the same as in the [table above](#options), without the `openie.` prefix. `-resolve_coref` needs
-annotators which are only in CoreNLP.
