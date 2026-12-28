@@ -17,7 +17,11 @@ such as `February 4th, 2019.`  SUTime is built on top of [TokensRegex](tokensreg
 In addition to the info on this page, there are some other great resources to check out with very useful information:
 
 * [Original slides](https://downloads.cs.stanford.edu/nlp/software/SUTime.pptx)
-* [Original SUTime site](https://nlp.stanford.edu/software/sutime.shtml)
+* [Javadoc for SUTime](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/time/SUTime.html)
+
+SUTime was written by Angel Chang. There is a paper describing it, which you are encouraged to cite if you use SUTime:
+
+> Angel X. Chang and Christopher D. Manning. 2012. [SUTime: A Library for Recognizing and Normalizing Time Expressions](https://aclanthology.org/L12-1122.pdf). In *8th International Conference on Language Resources and Evaluation (LREC 2012)*. \[[bib](https://aclanthology.org/L12-1122.bib)\]
 
 ## High Level Overview
 
@@ -32,6 +36,8 @@ object.
 | TIME | 4:00pm |
 | DURATION | 15 years |
 | SET | Every 3rd Wednesday |
+
+(Note the slightly weird and non-specific name SET, which refers to a set of times, such as a recurring event.)
 
 Phrases are recognized and linked based on a set of TokensRegex rules.
 
@@ -115,6 +121,87 @@ Several properties can be set to alter the behavior of SUTime.
 | ner.docdate.useRegex | String | Specify a regular expression matching file names. The first group will be extracted as the date. |
 
 The document date used by SUTime can also be set by specifying a date in an `xml` file and using the `cleanxml` annotator.
+
+### Annotations
+
+SUTime sets these annotations on the tokens of a time expression:
+
+* `NamedEntityTagAnnotation` is one of the four temporal types, `DATE`, `TIME`, `DURATION`, or `SET`.
+* `NormalizedNamedEntityTagAnnotation` is the value of the normalized temporal expression.  For example, `next Wednesday at 3pm` could be `2016-02-17T15:00`, depending on the document date.
+* `TimexAnnotation` is a [`Timex`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/time/Timex.html) object, which has all of the TIMEX3 fields for the expression, such as `tid`, `type`, `value`, and `periodicity`.
+
+The type and value are the ones in the TIMEX3 standard. There is one extension to TIMEX3, the field `alt_value`, which is used when there is no standard TIMEX3 value. Typically, this is for unresolved dates, either because there was no document date, or because the expression was too complicated to resolve. For instance, `today` has the `alt_value` of `THIS P1D` if there is no document date to resolve it against. It is like the logical form of the time when there is no denotation.
+
+TIMEX3 is an extension of [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601), and for the core cases of definite times, you're probably best off by starting with that. For more details, see the TimeML Annotation Guidelines Version 1.2.1, the Guidelines for Temporal Expression Annotation for English for TempEval 2010, and the [TIDES 2003 Standard for the Annotation of Temporal Expressions](https://www.mitre.org/sites/default/files/pdf/ferro_tides.pdf) (TIMEX2 v1.3), which is still useful for its detailed discussion, even though it is partially superseded by TIMEX3.
+
+### Running SUTime Without NER
+
+If you only need the output of SUTime, you can make your own pipeline with just the [`TimeAnnotator`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/time/TimeAnnotator.html). This also gives you whole time expressions, rather than annotations on tokens. Here is a complete example:
+
+```java
+import java.util.List;
+import java.util.Properties;
+
+import edu.stanford.nlp.ling.CoreAnnotations;
+import edu.stanford.nlp.ling.CoreLabel;
+import edu.stanford.nlp.pipeline.*;
+import edu.stanford.nlp.time.*;
+import edu.stanford.nlp.util.CoreMap;
+
+public class SUTimeDemo {
+
+  /** Example usage:
+   *  java SUTimeDemo "Three interesting dates are 18 Feb 1997, the 20th of july and 4 days from today."
+   *
+   *  @param args Strings to interpret
+   */
+  public static void main(String[] args) {
+    Properties props = new Properties();
+    AnnotationPipeline pipeline = new AnnotationPipeline();
+    pipeline.addAnnotator(new TokenizerAnnotator(false));
+    pipeline.addAnnotator(new POSTaggerAnnotator(false));
+    pipeline.addAnnotator(new TimeAnnotator("sutime", props));
+
+    for (String text : args) {
+      Annotation annotation = new Annotation(text);
+      annotation.set(CoreAnnotations.DocDateAnnotation.class, "2013-07-14");
+      pipeline.annotate(annotation);
+      System.out.println(annotation.get(CoreAnnotations.TextAnnotation.class));
+      List<CoreMap> timexAnnsAll = annotation.get(TimeAnnotations.TimexAnnotations.class);
+      for (CoreMap cm : timexAnnsAll) {
+        List<CoreLabel> tokens = cm.get(CoreAnnotations.TokensAnnotation.class);
+        System.out.println(cm + " [from char offset " +
+            tokens.get(0).get(CoreAnnotations.CharacterOffsetBeginAnnotation.class) +
+            " to " + tokens.get(tokens.size() - 1).get(CoreAnnotations.CharacterOffsetEndAnnotation.class) + ']' +
+            " --> " + cm.get(TimeExpression.Annotation.class).getTemporal());
+      }
+      System.out.println("--");
+    }
+  }
+}
+```
+
+With the example in the comment, the output is:
+
+```
+Three interesting dates are 18 Feb 1997, the 20th of july and 4 days from today.
+18 Feb 1997 [from char offset 28 to 39] --> 1997-02-18
+the 20th of july [from char offset 41 to 57] --> 2013-07-20
+4 days from today [from char offset 62 to 79] --> 2013-07-18
+--
+```
+
+To do the same from the command line, add the `TimeAnnotator` as a [custom annotator](new_annotator.html):
+
+```bash
+java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,sutime -customAnnotatorClass.sutime edu.stanford.nlp.time.TimeAnnotator -file input.txt
+```
+
+There is also a stand-alone class, [`SUTimeMain`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/time/SUTimeMain.html). It is mainly intended for measuring the performance of SUTime on certain temporal data sets, but it can also annotate a text file with TIMEX3 tags:
+
+```bash
+java -cp "*" edu.stanford.nlp.time.SUTimeMain -in.type TEXTFILE -date 2013-07-14 -i input.txt -o output.txt
+```
 
 ## Example 1: Fiscal Year
 
@@ -368,3 +455,20 @@ WINTER = {
 
 If you have created a custom rules file, you can tell SUTime to use it by setting the `sutime.rules` property
 when running a pipeline.  This property takes in a list of rules files and reads them in order.
+
+## Extensions: Packages By Others Using SUTime
+
+The rules we distribute are for English and Spanish, but other people have written rules for other languages.
+
+* **Python:** sutime, a Python wrapper by Frank Blechschmidt: [PyPI](https://pypi.org/project/sutime/), [GitHub](https://github.com/FraBle/python-sutime)
+* **Swedish:** [sutime-swedish](https://github.com/klintan/sutime-swedish), a configuration file for Swedish by Andreas Klintberg
+
+## Release History
+
+SUTime is part of CoreNLP, and more recent changes are in the [CoreNLP release history](history.md).
+
+| Version | Date | Description |
+| :--- | :--- | :--- |
+| 1.3.3 | 2012-07-09 | SUTimeMain supports annotation of text files |
+| 1.3.2 | 2012-05-22 | SUTime can be configured using rules |
+| 1.2.0 | 2011-09-14 | Initial version of SUTime time phrase recognizer added to NER annotator |
