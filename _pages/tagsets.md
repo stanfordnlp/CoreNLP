@@ -221,9 +221,45 @@ Coordinated phrases have their own categories: CAC (adpositions), CAP, CAVP, CCP
 
 ## Spanish
 
-**Tags:** [universal tags](#universal-dependencies-tags). Before CoreNLP 4.0, the Spanish tagger used a reduced version of the AnCora tags instead.
+**Tags:** [universal tags](#universal-dependencies-tags). Before CoreNLP 4.0, the Spanish tagger used [a reduced version of the AnCora tags](tools_parser_spanish_faq.md#what-tag-set-did-older-versions-use) instead.
 
-**Phrases:** the categories of the AnCora corpus, along with several of our own (grup.cc, grup.cs, grup.prep, grup.pron, grup.w, and grup.z) for words which were part of a multi-word expression in the original corpus. The [Spanish FAQ](tools_parser_spanish_faq.md) has more details.
+**Phrases:** the categories of the [AnCora corpus](https://clic.ub.edu/corpus/en), as described in its [list of constituents](https://clic.ub.edu/corpus/sites/default/files/2022-02/constituents_tagset.pdf), along with several of our own. In the examples, the words in the phrase are in bold.
+
+| Category | Description | Examples |
+| :------- | :---------- | :------- |
+| conj | conjunction | **No obstante,** en el mercado …<br>la fauna **y** la flora |
+| gerundi | gerund | responder **atacando** |
+| grup.a | adjective group | |
+| grup.adv | adverb group | |
+| grup.cc\* | coordinating conjunction group | **sino que** lo pongo |
+| grup.cs\* | subordinating conjunction group | **mientras que** el Ibex … |
+| grup.nom | noun group | un **foro en Internet** recogerá …<br>permitieron a los **mercados bursátiles europeos** dar … |
+| grup.prep\* | preposition group | **a partir de** hoy<br>están **por encima de** los demás |
+| grup.pron\* | pronoun group | **El mío** está … |
+| grup.verb | verb group | Francfort **perdió** el 0,05%<br>las voces **empiezan a subir** de tono |
+| grup.w\* | date group | en el pleno del **pasado viernes**<br>desde el **19 de mayo** por … |
+| grup.z\* | numeral group | el **2,85 %** |
+| inc | inserted element | El Gobierno **, apuntó Pimentel,** se …<br>Testimoni silenciós **(foto derecha)** |
+| infinitiu | infinitive | permitiría **regular** actividades …<br>para no **empezar a regalar** un tiempo |
+| interjeccio | interjection | **Ojalá** Aznar<br>**Bueno,** hay una … |
+| morfema.pronominal | pronominal morpheme | él **se** reafirmó<br>a oír**se** con más frecuencia |
+| morfema.verbal | verbal morpheme | **se** habla español |
+| neg | negation | **no** sabía exactamente |
+| participi | participle | espléndidamente **decorada** |
+| prep | preposition | la sostuvo **con** cuidado |
+| relatiu | relative pronoun (complementizer) | lo **que** iba a hacer |
+| ROOT | sentence root | |
+| S | clause | lo **que iba a hacer** |
+| s.a | adjective phrase | un **hermoso** trabajo |
+| sadv | adverbial phrase | **Al final** se realizó …<br>se comprometió **anoche** |
+| sentence | main sentence | |
+| sn | noun phrase | En **este sentido** …<br>por **lo que aseguró** |
+| sp | prepositional phrase | … decisión tomada **por las autoridades** |
+| spec | specifier | **el** término<br>**todos** los objetivos |
+
+\* These are not in the original corpus. We added them to group the words which were part of a [multi-word expression](tools_parser_spanish_faq.md#how-did-you-modify-the-constituency-treebanks).
+
+Words such as _oírse_ and _al_ are split before parsing, so the parser sees _oír se_ and _a el_.
 
 ## Listing the tags of a model
 
