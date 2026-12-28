@@ -12,6 +12,7 @@ import java.util.*;
  * Outputter for printing NER/Entity Mention annotations in inlineXML style. This outputter will implicitly
  * show tokenization and sentence splitting by printing out sentences one per line with tokens separated by whitespace.
  * The NER/Entity Mention annotations will be shown inline via XML tags.
+ * If there are no Entity Mention annotations, such as when ner was not run, only the tokens are printed.
  */
 
 public class InlineXMLOutputter extends AnnotationOutputter {
@@ -33,7 +34,11 @@ public class InlineXMLOutputter extends AnnotationOutputter {
     for (CoreSentence sentence : doc.sentences()) {
       int entityIdx = 0;
       int tokenIdx = 0;
+      // null if the annotators which find entity mentions were not run
       List<CoreEntityMention> entities = sentence.entityMentions();
+      if (entities == null) {
+        entities = Collections.emptyList();
+      }
       int numEntities = entities.size();
       for (CoreLabel token : sentence.tokens()) {
         if (tokenIdx != 0) {
