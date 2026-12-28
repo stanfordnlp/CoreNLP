@@ -20,6 +20,8 @@ Stanford Pattern-based Information Extraction and Diagnostics (SPIED) is softwar
 * **Output:** More entities belonging to the classes extracted from the text.
 * **Algorithm:** bootstrapped pattern-based learning.
 
+![Entities are used to label the data, then patterns are created, scored, selected, and applied, and the best new entities are added before the next iteration](assets/images/bootstrapped-learning.png){: width="500" }
+
 The pattern learning system is described in:
 
 > Sonal Gupta and Christopher D. Manning. 2014. [Improved Pattern Learning for Bootstrapped Entity Extraction](https://aclanthology.org/W14-1611/). In *Proceedings of the Eighteenth Conference on Computational Natural Language Learning (CoNLL)*. \[[Supplementary](http://nlp.stanford.edu/pubs/gupta14evalpatterns-supplemental.pdf)\]
@@ -63,6 +65,14 @@ There are answers to commonly asked questions in [the SPIED FAQ](https://docs.go
 The visualization is meant to aid developers of information extraction systems in creating better systems efficiently and effectively. It has an entity centric view and a pattern centric view. An earlier version of the visual interface is described in:
 
 > Sonal Gupta and Christopher D. Manning. 2014. [SPIED: Stanford Pattern-based Information Extraction and Diagnostics](https://aclanthology.org/W14-3106/). In *Proceedings of the ACL 2014 Workshop on Interactive Language Learning, Visualization, and Interfaces (ACL-ILLVI)*.
+
+This is the entity centric view, comparing two systems:
+
+[![Entity centric view, with a list of the entities learned at each iteration](assets/images/patternviz-entity-centric.png)](assets/images/patternviz-entity-centric.png)
+
+This is the pattern centric view:
+
+[![Pattern centric view, with a list of the patterns learned at each iteration](assets/images/patternviz-pattern-centric.png)](assets/images/patternviz-pattern-centric.png)
 
 The code for the visualization, SPIED-viz, is [on GitHub](https://github.com/sonalgupta/SPIED-viz). See its [README](https://github.com/sonalgupta/SPIED-viz/blob/master/README.md) for how to set it up. It also has scripts which download Stanford CoreNLP 3.4.1 and set up the files for running a demo: [setupWithCoreNLP.sh](https://github.com/sonalgupta/SPIED-viz/blob/master/setupWithCoreNLP.sh) and [demo.sh](https://github.com/sonalgupta/SPIED-viz/blob/master/demo.sh).
 
