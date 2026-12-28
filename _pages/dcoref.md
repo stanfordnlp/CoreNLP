@@ -34,11 +34,13 @@ java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,
 | dcoref.postprocessing | false | Do post processing |
 | dcoref.score | false | Score the output of the system |
 | dcoref.replicate.conll | false | Turn on this to replicate the CoNLL shared task result |
-| dcoref.demonym | in the models | The path for a file that includes a list of demonyms |
+| dcoref.demonym | in the models | The path for a file that includes a list of demonyms. Each line is a place and then the words for its people, separated by tabs, such as `Algeria`, `Algerian`, `Algerians` |
 | dcoref.animate, dcoref.inanimate | in the models | The lists of animate and inanimate mentions (Ji and Lin, 2009) |
 | dcoref.male, dcoref.neutral, dcoref.female | in the models | The lists of male, neutral, and female mentions (Bergsma and Lin, 2006). Neutral means a mention that is usually referred to by *it* |
 | dcoref.plural, dcoref.singular | in the models | The lists of plural and singular mentions (Bergsma and Lin, 2006) |
 | dcoref.big.gender.number | in the models | A big list of gender and number information |
+
+The lists of animate, inanimate, male, neutral, female, plural, and singular mentions all have one word per line.
 
 The default sieves are `MarkRole`, `DiscourseMatch`, `ExactStringMatch`, `RelaxedExactStringMatch`, `PreciseConstructs`, `StrictHeadMatch1`, `StrictHeadMatch2`, `StrictHeadMatch3`, `StrictHeadMatch4`, `RelaxedHeadMatch`, and `PronounMatch`.
 
