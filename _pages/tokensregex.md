@@ -229,6 +229,20 @@ public class TokensRegexAnnotatorDemo {
 }
 ```
 
+The options for the annotator are:
+
+| Option name | Type | Default | Description |
+| --- | --- | --- | --- |
+| tokensregex.rules | List(String) | - | A comma-separated list of rules files. |
+| tokensregex.caseInsensitive | boolean | false | Ignore case when matching. |
+| tokensregex.matchedExpressionsAnnotationKey | class name | - | The annotation key under which to store the list of matched expressions, for each sentence and for the document. If there is none, only the actions of the rules have an effect. |
+| tokensregex.extractWithTokens | boolean | false | Include the tokens which did not match any rules in the list of matched expressions. |
+| tokensregex.flatten | boolean | false | Split the matched expressions into individual tokens in that list. |
+| tokensregex.setTokenOffsets | boolean | false | Set the index of each token before matching. The `tokenize` annotator already does this, so it is only needed for annotations which were made some other way. |
+| tokensregex.verbose | boolean | false | Log when the annotator starts and finishes. |
+
+`extractWithTokens`, `flatten`, `matchedExpressionsAnnotationKey`, and `setTokenOffsets` can also be set in a rules file, such as with `options.flatten = TRUE`.
+
 There is also a demo of the annotator in CoreNLP, `edu.stanford.nlp.ling.tokensregex.demo.TokensRegexAnnotatorDemo`, which you can use
 to test rules from the command line. It takes two arguments, a rules file and a file to annotate. If either is left out, a default is used.
 
