@@ -829,7 +829,7 @@ other than 1980s WSJ text.
 The `englishFactored` and `englishPCFG` models are currently trained on:
 
 * WSJ sections 1-21
-* Genia (biomedical English). Originally we used the treebank beta version reformatted by Andrew Clegg, his training split, but more recently (1.6.5+?) we've used the official Treebank, and [David McClosky's splits](http://nlp.stanford.edu/~mcclosky/biomedical.html)
+* Genia (biomedical English). Originally we used the treebank beta version reformatted by Andrew Clegg, his training split, but more recently (1.6.5+?) we've used the official Treebank, and [David McClosky's splits](https://github.com/allenai/genia-dependency-trees/tree/master/mclosky)
 * 2 English Chinese Translation Treebank and 3 English Arabic Translation Treebank files backported to the original treebank annotation standards (by us)
 * [209 sentences parsed by us](https://downloads.cs.stanford.edu/nlp/software/stanford-english-trees.txt) (mainly questions and imperatives; a few from recent newswire)
 * [100 imperative sentences parsed by us](https://github.com/stanfordnlp/handparsed-treebank/blob/master/english-handparsed/wsj_9034.mrg)
