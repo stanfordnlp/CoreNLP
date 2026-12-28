@@ -46,6 +46,30 @@ public class JSONOutputter extends AnnotationOutputter {
 
   protected static final String INDENT_CHAR = "  ";
 
+  /** The dependencies to output if output.dependenciesType is not set */
+  private static final Set<SemanticGraphCoreAnnotations.DependenciesType> DEFAULT_DEPENDENCIES =
+    Collections.unmodifiableSet(EnumSet.of(SemanticGraphCoreAnnotations.DependenciesType.BASIC,
+                                           SemanticGraphCoreAnnotations.DependenciesType.ENHANCED,
+                                           SemanticGraphCoreAnnotations.DependenciesType.ENHANCEDPLUSPLUS));
+
+  /** Returns the JSON key used for the given type of dependencies */
+  private static String dependenciesKey(SemanticGraphCoreAnnotations.DependenciesType type) {
+    switch (type) {
+    case BASIC:
+      return "basicDependencies";
+    case ENHANCED:
+      return "enhancedDependencies";
+    case ENHANCEDPLUSPLUS:
+      return "enhancedPlusPlusDependencies";
+    case COLLAPSED:
+      return "collapsedDependencies";
+    case CCPROCESSED:
+      return "collapsedCCProcessedDependencies";
+    default:
+      throw new IllegalArgumentException("JSONOutputter: unknown dependencies type " + type);
+    }
+  }
+
 
   /** {@inheritDoc} */
   @SuppressWarnings({"RedundantCast", "RedundantSuppression"})
@@ -106,9 +130,11 @@ public class JSONOutputter extends AnnotationOutputter {
             }
           }
           // (dependency trees)
-          l2.set("basicDependencies", buildDependencyTree(sentence.get(SemanticGraphCoreAnnotations.BasicDependenciesAnnotation.class)));
-          l2.set("enhancedDependencies", buildDependencyTree(sentence.get(SemanticGraphCoreAnnotations.EnhancedDependenciesAnnotation.class)));
-          l2.set("enhancedPlusPlusDependencies", buildDependencyTree(sentence.get(SemanticGraphCoreAnnotations.EnhancedPlusPlusDependenciesAnnotation.class)));
+          Set<SemanticGraphCoreAnnotations.DependenciesType> dependenciesTypes = options.dependenciesType == null ?
+            DEFAULT_DEPENDENCIES : EnumSet.of(options.dependenciesType);
+          for (SemanticGraphCoreAnnotations.DependenciesType type : dependenciesTypes) {
+            l2.set(dependenciesKey(type), buildDependencyTree(sentence.get(type.annotation())));
+          }
           // (sentiment)
           Tree sentimentTree = sentence.get(SentimentCoreAnnotations.SentimentAnnotatedTree.class);
           if (sentimentTree != null) {
