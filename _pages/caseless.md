@@ -38,7 +38,8 @@ models. Prior to version 3.6, caseless models were packaged separately as
 their own jar file (approximately treating "caseless English" like a
 separate language). Starting with version 3.6, caseless models for
 English are included in the new comprehensive English jar file. You
-can find these jar files on the [Release history](history.html) page.
+can find this jar file, English (extra), on the [download page](download.html), and the ones for earlier
+versions on the [Release history](history.html) page.
 
 Be sure to include the path to the case-insensitive models jar in the
 `-cp` classpath flag and then you can 

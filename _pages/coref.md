@@ -21,7 +21,7 @@ There are three different coreference systems available in CoreNLP.
 
 * **Neural:** Most accurate but slow neural-network-based coreference resolution for English and Chinese.
 
-(We briefly also had a fourth **hybrid** or **hcoref** system, but it is no longer supported and models are no longer provided in current releases.)
+(We briefly also had a fourth **hybrid** or **hcoref** system, but it is no longer supported and models are no longer provided in current releases. The deterministic system for Chinese still uses its code, so the properties files for Chinese have `coref.algorithm = hybrid`.)
 
 The following table gives an overview of the system performances.
 

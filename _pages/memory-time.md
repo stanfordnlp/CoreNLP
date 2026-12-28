@@ -77,7 +77,7 @@ But, in v.3.6, even if we turned off coreference altogether and ran with:
 java -cp "$STANFORD_CORENLP_v360_HOME/*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators "tokenize,pos,lemma,ner,parse" -file James-Joyce-Ulysses-ch13.txt -outputFormat json
 ```
 
-then the annotation speed was still only about 100 tokens per second, because the default parsing model of earlier versions (`englishPCFG.ser.gz`) was also very slow.
+then the annotation speed was still only about 100 tokens per second, because the default model of the `parse` annotator (`englishPCFG.ser.gz`) is also very slow.
 
 Returning to v.3.7.0 and continuing with turning annotators off, if all you need are parts of speech and named entities, you should run a pipeline like this:
 
@@ -106,7 +106,7 @@ For 1., you should avoid having documents that are too large. Don’t try to par
 
 For 2., the only thing you can do is to either remove annotators that you do not need or to make choices for smaller annotators.  These models are what fills the large models jar. They are even larger when they are uncompressed and represented in memory. Here are some examples.
 
-Currently, the largest models in the default pipeline are the neural networks for statistical coreference. The shift-reduce constituency parser also has very large models. If you run without them, you can annotate the sample document in 2GB of RAM:
+Currently, the largest models in the default pipeline are the ones for statistical coreference. The shift-reduce constituency parser also has very large models. If you run without them, you can annotate the sample document in 2GB of RAM:
 
 ```bash
 java -mx2g -cp "$STANFORD_CORENLP_HOME/*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators "tokenize,pos,lemma,ner,depparse" -file James-Joyce-Ulysses-ch13.txt -outputFormat text
@@ -165,7 +165,7 @@ The rule-based SUTime and TokensRegex NER is actually considerably slower than t
 
 ### parse
 
-Until v.3.6.0, the default parser was `englishPCFG.ser.gz`. It was small and quick to load, but takes quadratic space and cubic time with sentence length. Bad news! If you have long sentences, you should either limit the maximum length parsed with a flag like `-parse.maxlen 70` or choose a different parser.
+The default model of the `parse` annotator for English is `englishPCFG.ser.gz`. It is small and quick to load, but takes quadratic space and cubic time with sentence length. Bad news! If you have long sentences, you should either limit the maximum length parsed with a flag like `-parse.maxlen 70` or choose a different parser.
 
 The shift-reduce constituency parser takes space and time linear in sentence length. It still supports `parse.maxlen`, though. If you only need dependency parses, you can get even faster and more memory efficient parsing by using the `depparse` annotator instead.
 

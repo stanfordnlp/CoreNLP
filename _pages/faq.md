@@ -38,8 +38,7 @@ the text, and what options they support.
 ## What character encoding does Stanford CoreNLP use?
 
 By default, it uses Unicode's UTF-8.  You can change the encoding used when
-reading files by either setting the Java encoding property or more
-simply by supplying the program with the command line flag `-encoding FOO` (or including the
+reading files by supplying the program with the command line flag `-encoding FOO` (or including the
 corresponding property in a properties file that you are using).
 
 ## Can you say more about adding a custom annotator?
@@ -108,15 +107,17 @@ the sentence of the head word of this mention.
 Either give CoreNLP more memory, use fewer annotators, or give CoreNLP smaller documents.  Nearly all our
 annotators load large model files which use lots of memory.  Running the
 full CoreNLP pipeline requires the sum of all these memory
-requirements.  Typically, this means that CoreNLP needs about 2GB to run
-the entire pipeline.  Additionally, the coreference module operates over an
+requirements.  Typically, this means that CoreNLP needs at least 3GB to run
+the default pipeline, and more for long documents.  Additionally, the coreference module operates over an
 entire document.  Unless things are size-limited, as either sentence
 length or document size increases, processing time
 and space increase without bound.  
 
 On recent versions of Java, it should not be necessary to specify a
 memory flag.  On older versions, when running Java from the command
-line, you need to supply a flag like `-Xmx2g`.
+line, you need to supply a flag like `-Xmx4g`.
+
+See the page on [memory and time usage](memory-time.md) for more information.
 
 If running CoreNLP from within Eclipse, follow 
 [these instructions](http://stackoverflow.com/questions/4175188/setting-memory-of-java-programs-that-runs-from-eclipse)

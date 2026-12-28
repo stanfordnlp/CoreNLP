@@ -97,7 +97,7 @@ This example goes over how to set up CoreNLP from the latest official release. T
 
 ### Prerequisites
 
-* Java 11. The command `java -version` should complete successfully with a line like: openjdk version "11.0.20.1" 2023-08-24 LTS
+* Java 11 or later. The command `java -version` should complete successfully with a line like: openjdk version "11.0.20.1" 2023-08-24 LTS
 * Zip tool
 * For following exactly the steps below: bash or a similar shell, and
   wget or a similar downloader.
@@ -143,7 +143,7 @@ This example goes over how to set up CoreNLP from the latest official release. T
 
 ### Prerequisites
 
-* Java 11. The command `java -version` should complete successfully with a line like: openjdk version "11.0.20.1" 2023-08-24 LTS
+* Java 11 or later. The command `java -version` should complete successfully with a line like: openjdk version "11.0.20.1" 2023-08-24 LTS
 * [Apache Ant](http://ant.apache.org/)
 * Zip tool
 * For following exactly the steps below: bash or a similar shell, and

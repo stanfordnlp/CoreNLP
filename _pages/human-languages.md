@@ -25,6 +25,8 @@ Out-of-the-box, Stanford CoreNLP expects and processes English language text. Ho
 | Coreference          |    | ✔  | ✔  |    |    |    |    |    |
 | Open IE              |    |    | ✔  |    |    |    |    |    |
 
+The `lemma` annotator only knows the rules of English. The Chinese and Spanish pipelines also run it, as some of the later annotators require lemmas, but it does not find the lemmas of those languages.
+
 The part-of-speech tags and phrasal categories are different for each language. See the page on [tag sets](tagsets.md) for what they mean and where they came from.
 
 #### Models
