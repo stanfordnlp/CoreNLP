@@ -1091,7 +1091,7 @@ $(document).ready(function() {
   });
 
   // Submit on clicking the 'submit' button
-  $('#submit').click(function() {
+  $('#submit').click(function(event) {
     // Get the text to annotate
     currentQuery = $('#text').val();
     if (currentQuery.trim() == '') {
