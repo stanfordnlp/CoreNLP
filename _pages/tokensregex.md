@@ -4,23 +4,35 @@ title: TokensRegex
 keywords: tokensregex
 permalink: '/tokensregex.html'
 nav_order: 4
-toc: false
 parent: Additional Tools
 ---
 
 StanfordCoreNLP includes TokensRegex, a framework for defining regular expressions over 
-text and tokens, and mapping matched text to semantic objects.
+text and tokens, and mapping matched text to semantic objects. It emphasizes describing text as a sequence
+of tokens (words, punctuation marks, etc.), which may have additional attributes, and writing patterns over those tokens,
+rather than working at the character level, as with standard regular expression packages. For example, you might match
+names of people who are painters with a TokensRegex pattern like this:
+
+```
+([ner: PERSON]+) /was|is/ /an?/ []{0,3} /painter|artist/
+```
+
+TokensRegex was used to develop [SUTime](sutime.html), a rule-based temporal tagger for recognizing and normalizing temporal expressions.
 
 TokensRegex is a complex and powerful library for identifying and acting on patterns in text.
 To fully utilize TokensRegex, you should review the high level overview and then work through
 the specific examples below.
 
+TokensRegex was written by Angel Chang. If you use it, please cite:
+
+> Angel X. Chang and Christopher D. Manning. 2014. [TokensRegex: Defining cascaded regular expressions over tokens](https://nlp.stanford.edu/pubs/tokensregex-tr-2014.pdf). *Stanford University Technical Report*, 2014. \[[bib](https://nlp.stanford.edu/pubs/tokensregex-tr-2014.bib)\]
+
 ## Other Resources
 
 In addition to the info on this page, there are some other great resources to check out with very useful information:
 
-* [Original slides](https://downloads.cs.stanford.edu/nlp/software/tokensregex/TokensRegexOverview.pdf)
-* [Original TokensRegex site](https://nlp.stanford.edu/software/tokensregex.html)
+* [Slides with an overview of TokensRegex](https://downloads.cs.stanford.edu/nlp/software/tokensregex/TokensRegexOverview.pdf), and [older slides](https://downloads.cs.stanford.edu/nlp/software/tokensregex/TokensRegex.pdf) with some additional information
+* [TokenSequencePattern Javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/TokenSequencePattern.html), which describes the pattern language
 * [SequenceMatchRules Javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/SequenceMatchRules.html)
 * [Expressions Javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/types/Expressions.html)
 
@@ -217,6 +229,60 @@ public class TokensRegexAnnotatorDemo {
 }
 ```
 
+There is also a demo of the annotator in CoreNLP, `edu.stanford.nlp.ling.tokensregex.demo.TokensRegexAnnotatorDemo`, which you can use
+to test rules from the command line. It takes two arguments, a rules file and a file to annotate. If either is left out, a default is used.
+
+```bash
+java -cp "*" edu.stanford.nlp.ling.tokensregex.demo.TokensRegexAnnotatorDemo myfile.rules myfile.txt
+```
+
+If you only want to recognize named entities with regular expressions, the [`regexner` annotator](regexner.html) is simpler to use.
+
+### Matching Patterns In Java Code
+
+If you only need to match patterns, you don't need rules or a pipeline. TokensRegex follows a similar paradigm to the Java regular expression library.
+Regular expressions are defined using a string, which is then compiled into a [`TokenSequencePattern`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/TokenSequencePattern.html).
+For a given sequence of tokens, a [`TokenSequenceMatcher`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/TokenSequenceMatcher.html) is created that can match the pattern against that sequence.
+This allows the `TokenSequencePattern` to be compiled just once.
+
+```java
+List<CoreLabel> tokens = ...;
+TokenSequencePattern pattern = TokenSequencePattern.compile(...);
+TokenSequenceMatcher matcher = pattern.getMatcher(tokens);
+
+while (matcher.find()) {
+  String matchedString = matcher.group();
+  List<CoreMap> matchedTokens = matcher.groupNodes();
+  ...
+}
+```
+
+The `TokenSequenceMatcher` provides similar methods for obtaining the results as a Java `Matcher`.
+In addition, it offers methods to access the matched sequence of tokens, such as `groupNodes`.
+For a full list, see [`SequenceMatchResult`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/SequenceMatchResult.html).
+
+To ignore case, compile the pattern with an `Env`:
+
+```java
+Env env = TokenSequencePattern.getNewEnv();
+env.setDefaultStringMatchFlags(NodePattern.CASE_INSENSITIVE);
+env.setDefaultStringPatternFlags(Pattern.CASE_INSENSITIVE);
+TokenSequencePattern pattern = TokenSequencePattern.compile(env, patternString);
+```
+
+Often you may have not just one, but many regular expressions that you would like to match. The utility class
+[`MultiPatternMatcher`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/MultiPatternMatcher.html) gives higher performance than matching many patterns in turn.
+
+```java
+List<CoreLabel> tokens = ...;
+List<TokenSequencePattern> patterns = ...;
+MultiPatternMatcher<CoreMap> multiMatcher = TokenSequencePattern.getMultiPatternMatcher(patterns);
+
+// Finds all non-overlapping sequences using the specified list of patterns.
+// When multiple patterns overlap, matches are selected based on priority, length, etc.
+List<SequenceMatchResult<CoreMap>> matches = multiMatcher.findNonOverlapping(tokens);
+```
+
 ## TokensRegex Pipeline Overview
 
 As you work through the examples, it is helpful to understand the high level design of a TokensRegex pipeline.
@@ -240,6 +306,9 @@ shows a composite rule, and the Multi-Step NER example shows a filter rule.
 
 In the pipeline all of the text/token rules are run, then the composite rules are run over and over again
 until no changes occur, and finally the filter rules are run.
+
+Only non-overlapping matches are kept. Overlapping matches are resolved based on the priority of the rules,
+then the length of the match, and finally the order in which the rules are specified.
 
 Later in this documentation there will be a section focusing on each of the rule types to better explain the format.
 
@@ -274,6 +343,12 @@ all tokens in group match $1 with named entity tag "FOOD".
 
 Finally the "result" is the value that the MatchedExpression will have.  Here we just make it the String "PIZZA".
 
+As a shorthand, rules that only have the "pattern" and "result" fields can be written as `{ pattern => result }`:
+
+```
+{ ( [{word:"I"}] /like|love/ /pizza/ ) => "PIZZA" }
+```
+
 ## Tokens Rules Patterns
 
 There are a lot of ways to match patterns in token sequences.  Below is a helpful cheat sheet
@@ -292,6 +367,80 @@ There are a lot of ways to match patterns in token sequences.  Below is a helpfu
 * `[{word::IS_NUM}]` - matches a token parseable as a number (example: "3")...note this doesn't mean "three" or "1,000,000"
 * `[!{tag:/VB.*/}]` - any token that is not a verb
 * `/from/ /\d\d?:\d\d/ /to/ /\d\d?:\d\d/` - matches expressions like "from 8:00 to 10:00"
+
+## Pattern Language Reference
+
+The pattern language is designed to be similar to standard Java regular expressions. The main difference is in the syntax for matching individual tokens.
+
+The brackets mean the following:
+
+* Square brackets `[...]` indicate one token
+* Parentheses `(...)` indicate grouping, including capturing groups
+* Braces `{...}` indicate attributes matching an expression, or the number of times a group should repeat
+* Slashes `/.../` indicate regular expressions over strings
+* Quotes `"..."` indicate a string
+
+### Matching One Token
+
+| Expression | Meaning |
+| --- | --- |
+| <code>[]</code> | Any token |
+| <code>"abc"</code> | The text of the token is exactly <code>abc</code> |
+| <code>/abc/</code> | The text of the token matches the [Java regular expression](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) <code>abc</code>. The whole text has to match, as with <code>matches()</code> rather than <code>find()</code> |
+| <code>[{key:"abc"}]</code> | The annotation for <code>key</code> is exactly <code>abc</code> |
+| <code>[{key:/abc/}]</code> | The annotation for <code>key</code> matches the regular expression <code>abc</code> |
+| <code>[{key==number}]</code>, <code>[{key!=number}]</code>, <code>[{key&gt;number}]</code>, <code>[{key&lt;number}]</code>, <code>[{key&gt;=number}]</code>, <code>[{key&lt;=number}]</code> | The annotation for <code>key</code> is a number, and the comparison is true. None of these match if the annotation is not a number, including <code>!=</code> |
+| <code>[{key::IS&#95;NUM}]</code> | The annotation for <code>key</code> is a number |
+| <code>[{key::IS&#95;NIL}]</code>, <code>[{key::NOT&#95;EXISTS}]</code> | The token has no annotation for <code>key</code> |
+| <code>[{key::NOT&#95;NIL}]</code>, <code>[{key::EXISTS}]</code> | The token has an annotation for <code>key</code> |
+| <code>[{key1:"abc"; key2:"def"}]</code> | Both of the attributes match |
+| <code>[!{X}]</code> | <code>X</code> does not match |
+| <code>[{X} &amp; {Y}]</code> | Both <code>X</code> and <code>Y</code> match |
+| <code>[{X} &#124; {Y}]</code> | Either <code>X</code> or <code>Y</code> matches |
+
+These are the names of the most commonly used annotation keys. You can use other annotations by giving them a name in the rules file, as in the examples below.
+
+| Name | Annotation class |
+| --- | --- |
+| <code>word</code> | <code>CoreAnnotations.TextAnnotation</code> |
+| <code>tag</code> | <code>CoreAnnotations.PartOfSpeechTagAnnotation</code> |
+| <code>lemma</code> | <code>CoreAnnotations.LemmaAnnotation</code> |
+| <code>ner</code> | <code>CoreAnnotations.NamedEntityTagAnnotation</code> |
+| <code>normalized</code> | <code>CoreAnnotations.NormalizedNamedEntityTagAnnotation</code> |
+
+### Matching Sequences Of Tokens
+
+| Expression | Meaning |
+| --- | --- |
+| <code>X Y</code> | <code>X</code> followed by <code>Y</code> |
+| <code>X &#124; Y</code> | <code>X</code> or <code>Y</code> |
+| <code>X &amp; Y</code> | <code>X</code> and <code>Y</code>, matching the same tokens |
+| <code>(X)</code> | <code>X</code> as a capturing group |
+| <code>(?$name X)</code> | <code>X</code> as a capturing group with a name. In Java, use <code>matcher.group("$name")</code> to get it |
+| <code>(?: X)</code> | <code>X</code> as a non-capturing group |
+| <code>X?</code>, <code>X??</code> | <code>X</code>, once or not at all |
+| <code>X&#42;</code>, <code>X&#42;?</code> | <code>X</code>, zero or more times |
+| <code>X+</code>, <code>X+?</code> | <code>X</code>, one or more times |
+| <code>X{n}</code> | <code>X</code>, exactly <code>n</code> times |
+| <code>X{n,}</code>, <code>X{n,}?</code> | <code>X</code>, at least <code>n</code> times |
+| <code>X{n,m}</code>, <code>X{n,m}?</code> | <code>X</code>, at least <code>n</code> times but no more than <code>m</code> times |
+| <code>(?m){n,m} /abc/</code> | The text of a sequence of between <code>n</code> and <code>m</code> tokens matches the regular expression <code>abc</code>, irrespective of the tokenization. The tokens are concatenated for every match, so avoid using this with long sequences |
+
+The quantifiers with an extra `?` are reluctant, which means they match as few tokens as possible. The others are greedy.
+
+### Other Languages
+
+There is nothing English-specific about TokensRegex. You can also use it to match token sequences in any other human language. Here are a couple of rules for Chinese, from our knowledge base population system. (The two annotation classes are part of that system, not of CoreNLP.)
+
+```
+kbpentity = { type: "CLASS", value: "edu.stanford.nlp.kbp.slotfilling.classify.TokensRegexExtractor$KBPEntity" }
+slotvalue = { type: "CLASS", value: "edu.stanford.nlp.kbp.slotfilling.classify.TokensRegexExtractor$KBPSlotFill" }
+$ENTITY = ([ { kbpentity:true } ]+ )
+$AGE = ( [ { slotvalue::EXISTS } & { word:/[0-9]{1,2}/ } ] )
+
+{ result: "per:age", pattern: ( $AGE /岁/ /的/ $ENTITY ) }
+{ result: "per:age", pattern: ( $ENTITY []{0, 10} /享年|终年|圆寂|世寿/ $AGE /岁/) }
+```
 
 ## Example 1: Basic NER
 
@@ -812,3 +961,11 @@ matched expression value: LIST([STRING(EXPR), NUMBER(15)])
 matched expression char offsets: (0,11)
 matched expression tokens:[-LRB--1, 5-2, +-3, 5-4, -RRB--5, +-6, 5-7]
 ```
+
+## Release History
+
+| Version | Date | Description |
+| :--- | :--- | :--- |
+| | 2013 on | Subsequent enhancements to TokensRegex appear in [releases of CoreNLP](history.md) |
+| 1.3.2 | 2012-05-22 | Added TokensRegexAnnotator that can be configured using a rules file |
+| 1.2.0 | 2011-09-14 | Initial version of TokensRegex library |
