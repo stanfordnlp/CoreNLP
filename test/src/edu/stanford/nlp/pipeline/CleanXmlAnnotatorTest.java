@@ -143,6 +143,27 @@ public class CleanXmlAnnotatorTest {
     assertEquals(gold, original.toString());
   }
 
+  /**
+   * Checks that the before and after text of each token is exactly the
+   * text between that token and its neighbors, according to the character offsets.
+   * The first before and the last after go to the start and end of the document.
+   */
+  private static void checkBeforeAfterOffsets(Annotation annotation) {
+    String text = annotation.get(CoreAnnotations.TextAnnotation.class);
+    List<CoreLabel> labels = annotation.get(CoreAnnotations.TokensAnnotation.class);
+    for (int i = 0; i < labels.size(); ++i) {
+      CoreLabel label = labels.get(i);
+      int previousEnd = (i == 0) ? 0 : labels.get(i - 1).endPosition();
+      int nextBegin = (i == labels.size() - 1) ? text.length() : labels.get(i + 1).beginPosition();
+      assertEquals("Wrong before for token " + i + " |" + label.word() + "| of |" + text + "|",
+                   text.substring(previousEnd, label.beginPosition()),
+                   label.get(CoreAnnotations.BeforeAnnotation.class));
+      assertEquals("Wrong after for token " + i + " |" + label.word() + "| of |" + text + "|",
+                   text.substring(label.endPosition(), nextBegin),
+                   label.get(CoreAnnotations.AfterAnnotation.class));
+    }
+  }
+
   private static void checkContext(CoreLabel label, String... expectedContext) {
     List<String> xmlContext = label.get(CoreAnnotations.XmlContextAnnotation.class);
     assertEquals(expectedContext.length, xmlContext.size());
@@ -244,6 +265,53 @@ public class CleanXmlAnnotatorTest {
       checkResult(annotation, testNoTags);
       checkBeforeInvert(annotation, test);
       checkAfterInvert(annotation, test);
+    }
+  }
+
+  /**
+   * Checks the before and after text of the individual tokens next to a tag,
+   * using the example from https://github.com/stanfordnlp/CoreNLP/issues/1210
+   */
+  @Test
+  public void testBeforeAfterNextToTags() {
+    String text = "This is a <b>test</b> sentence.";
+    String[] words =  { "This", "is", "a",    "test",  "sentence", "." };
+    String[] before = { "",     " ",  " ",    " <b>",  "</b> ",    ""  };
+    String[] after =  { " ",    " ",  " <b>", "</b> ", "",         ""  };
+
+    Annotation annotation = annotate(text, ptbInvertible, cleanXmlAllTags, wtsSplitter);
+    List<CoreLabel> labels = annotation.get(CoreAnnotations.TokensAnnotation.class);
+    assertEquals(words.length, labels.size());
+    for (int i = 0; i < words.length; ++i) {
+      assertEquals(words[i], labels.get(i).word());
+      assertEquals("Wrong before for " + words[i], before[i],
+                   labels.get(i).get(CoreAnnotations.BeforeAnnotation.class));
+      assertEquals("Wrong after for " + words[i], after[i],
+                   labels.get(i).get(CoreAnnotations.AfterAnnotation.class));
+    }
+    checkBeforeAfterOffsets(annotation);
+  }
+
+  /**
+   * Checks the before and after text against the character offsets for
+   * several arrangements of tags and whitespace.
+   * Allows flawed XML, as the pipeline does by default, since a comment
+   * is treated as a tag which is never closed.
+   */
+  @Test
+  public void testBeforeAfterMatchOffsets() {
+    String[] texts = { "No tags at all.",
+                       "one<b>two</b>three four",
+                       "a <b><i>test</i></b> here",
+                       "a <b> <i> test </i> </b> here",
+                       "one <br/> two<br/>three",
+                       " <xml> tags on the edges </xml> ",
+                       "see <a href=\"foo bar\">this link</a>, please",
+                       "one <!-- a comment --> two",
+                       "a &amp; <b>b &lt; c</b> d",
+                       "I <b>can't</b> say <i>don't</i> go" };
+    for (String text : texts) {
+      checkBeforeAfterOffsets(annotate(text, ptbInvertible, cleanXmlWithFlaws, wtsSplitter));
     }
   }
 
