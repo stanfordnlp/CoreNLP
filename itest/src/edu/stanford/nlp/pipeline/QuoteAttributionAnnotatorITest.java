@@ -1,7 +1,13 @@
 package edu.stanford.nlp.pipeline;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Properties;
 import junit.framework.TestCase;
+
+import edu.stanford.nlp.io.RuntimeIOException;
 
 public class QuoteAttributionAnnotatorITest extends TestCase {
 
@@ -39,6 +45,39 @@ public class QuoteAttributionAnnotatorITest extends TestCase {
     assertEquals("Chris", quoteTwo.speaker().get());
     assertEquals("Chris Anderson", quoteTwo.canonicalSpeaker().get());
     assertEquals(1,corefDocTwo.quotes().size());
+  }
+
+  /** The speakers should use the names in the characters file, if there is one */
+  public void testCharactersFile() throws IOException {
+    File characters = File.createTempFile("characters", ".txt");
+    try {
+      Files.write(characters.toPath(),
+                  "Joseph Smith;M;Joe Smith;Joe\nChristopher Anderson;M;Chris Anderson;Chris\n".getBytes(StandardCharsets.UTF_8));
+      Properties props = new Properties();
+      props.setProperty("annotators", "tokenize,ssplit,pos,lemma,ner,depparse,coref,quote");
+      props.setProperty("quote.attribution.charactersPath", characters.getPath());
+      pipeline = new StanfordCoreNLP(props);
+      CoreDocument corefDocOne = new CoreDocument(COREF_EXAMPLE);
+      CoreDocument corefDocTwo = new CoreDocument(COREF_EXAMPLE_TWO);
+      pipeline.annotate(corefDocOne);
+      pipeline.annotate(corefDocTwo);
+      assertEquals("Joseph Smith", corefDocOne.quotes().get(0).speaker().get());
+      assertEquals("Christopher Anderson", corefDocTwo.quotes().get(0).speaker().get());
+    } finally {
+      characters.delete();
+    }
+  }
+
+  /** It should be an error if the characters file does not exist, not something to ignore */
+  public void testMissingCharactersFile() {
+    Properties props = new Properties();
+    props.setProperty("charactersPath", "this/file/does/not/exist.txt");
+    try {
+      new QuoteAttributionAnnotator(props);
+    } catch (RuntimeIOException e) {
+      return;
+    }
+    fail("Expected a RuntimeIOException");
   }
 
 }
