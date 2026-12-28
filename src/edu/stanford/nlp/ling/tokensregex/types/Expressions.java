@@ -14,6 +14,7 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.*;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
@@ -1067,6 +1068,63 @@ public class Expressions  {
       }
     }
 
+    /**
+     * Finds a method of a class or interface which can be called with the given types of arguments.
+     *
+     * @return The method, or null if there is no such method
+     */
+    private static Method findMethod(Class<?> c, String name, Class<?>[] paramTypes) {
+      try {
+        return c.getMethod(name, paramTypes);
+      } catch (NoSuchMethodException ex) {
+        for (Method m : c.getMethods()) {
+          if (m.getName().equals(name) && isArgTypesCompatible(paramTypes, m.getParameterTypes())) {
+            return m;
+          }
+        }
+        return null;
+      }
+    }
+
+    /**
+     * Finds a method of an object which we have permission to call.
+     * <br>
+     * The class of the object might not be public, in which case its methods cannot be
+     * called using reflection, even if they are public.  For example, this is the case for
+     * the MatchResult from {@code Matcher.toMatchResult()}, or for the List from {@code List.of()}.
+     * The same method can still be called if it comes from a public superclass or interface.
+     *
+     * @return The method, or null if there is no such method.
+     *         If the method exists, but there is no way to call it, it is still returned,
+     *         so that trying to call it will explain why not.
+     */
+    private static Method findCallableMethod(Object object, String name, Class<?>[] paramTypes) {
+      Method inaccessible = null;
+      Set<Class<?>> seen = new HashSet<>();
+      Deque<Class<?>> types = new ArrayDeque<>();
+      types.add(object.getClass());
+      while ( ! types.isEmpty()) {
+        Class<?> type = types.remove();
+        if ( ! seen.add(type)) {
+          continue;
+        }
+        Method method = findMethod(type, name, paramTypes);
+        if (method != null) {
+          if (method.canAccess(Modifier.isStatic(method.getModifiers()) ? null : object)) {
+            return method;
+          }
+          if (inaccessible == null) {
+            inaccessible = method;
+          }
+        }
+        if (type.getSuperclass() != null) {
+          types.add(type.getSuperclass());
+        }
+        types.addAll(Arrays.asList(type.getInterfaces()));
+      }
+      return inaccessible;
+    }
+
     public Value evaluate(Env env, Object... args) {
       Value evaledObj = object.evaluate(env, args);
       if (evaledObj == null || evaledObj.get() == null) return null;
@@ -1093,39 +1151,12 @@ public class Expressions  {
           //throw new RuntimeException("Missing evaluated value for " + params.get(i));
         }
       }
-      Method method = null;
-      try {
-        method = c.getMethod(function, paramTypes);
-      } catch (NoSuchMethodException ex) {
-        Method[] methods = c.getMethods();
-        for (Method m:methods) {
-          if (m.getName().equals(function)) {
-            Class[] mParamTypes = m.getParameterTypes();
-            if (mParamTypes.length == paramTypes.length) {
-              boolean compatible = isArgTypesCompatible(paramTypes, mParamTypes);
-              if (compatible) {
-                method = m;
-                break;
-              }
-            }
-          }
-        }
-        if (method == null) {
-          throw new RuntimeException("Cannot find method " + function + " on object of class " + c, ex);
-        }
+      Method method = findCallableMethod(mainObj, function, paramTypes);
+      if (method == null) {
+        throw new RuntimeException("Cannot find method " + function + " on object of class " + c);
       }
       try {
-        Object res;
-        if (mainObj instanceof MatchResult && method.getName().equals("group")
-                && objs.length == 1 && objs[0] instanceof Integer) {
-          // handle case of calling MatchResult's group(int group) method
-          // this requires casting the mainObj to a MatchResult post Java 8 because
-          // Matcher's toMatchResult() now returns a Matcher$ImmutableMatchResult
-          res = ((MatchResult) mainObj).group((Integer) objs[0]);
-        } else {
-          // handle all other cases
-          res = method.invoke(mainObj, objs);
-        }
+        Object res = method.invoke(mainObj, objs);
         return new PrimitiveValue<>(function, res);
       } catch (InvocationTargetException | IllegalAccessException ex) {
         throw new RuntimeException("Cannot evaluate method " + function + " on object " + mainObj, ex);
