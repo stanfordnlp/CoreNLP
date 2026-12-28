@@ -323,49 +323,49 @@ The server can take a number of command-line flags, documented below:
 ### Dedicated Server
 
 This section describes how to set up a dedicated CoreNLP server on a
-fresh Linux install. These instructions are definitely okay on a
-CentOS 6 system, which is what our demo server runs on. We include a
-couple of notes of variations below.
+fresh Linux install. These instructions are for Ubuntu. Our demo server runs on Ubuntu 22.04.
 As always, make sure you understand the commands being run below, as they largely require root permissions:
 
-1. Place all of the CoreNLP jars (code, models, and library dependencies) in a directory `/opt/corenlp`. The code will be in a jar named `stanford-corenlp-<version>.jar`. The models will be in a jar named `stanford-corenlp-<version>-models.jar`; other language, caseless or shift-reduce models can also be added here. The minimal library dependencies, included in the CoreNLP release, are:
-	* `joda-time.jar`
-	* `jollyday-<version>.jar`
-	* `protobuf.jar`
-	* `xom-<version>.jar`
+1. Place all of the CoreNLP jars (code, models, and library dependencies) in a directory `/opt/corenlp`. The code will be in a jar named `stanford-corenlp-<version>.jar`. The models will be in a jar named `stanford-corenlp-<version>-models.jar`; other language, caseless, or shift-reduce models can also be added here. The easiest way to get the library dependencies is to copy all of the other jars included in the CoreNLP release.
 
-2. Install [authbind](https://en.wikipedia.org/wiki/Authbind). On Ubuntu, this is as easy as `sudo apt-get install authbind`.
+2. Install [authbind](https://en.wikipedia.org/wiki/Authbind), which allows a user other than root to use port 80. The startup script looks for it in `/usr/local/bin`, but Ubuntu installs it in `/usr/bin`, so add a link:
 
-3. Create a user `nlp` with permissions to read the directory `/opt/corenlp`. Allow the user to bind to port 80:
+    ```bash
+    sudo apt-get install authbind
+    sudo ln -s /usr/bin/authbind /usr/local/bin/authbind
+    ```
+
+3. Create a user `nlp`. This user needs to be able to write to the directory `/opt/corenlp`, as the server saves its [shutdown key](#stopping-the-server) there:
+
+    ```bash
+    sudo useradd --create-home --shell /bin/bash nlp
+    sudo chown nlp:nlp /opt/corenlp
+    ```
+
+4. Allow the user to bind to port 80. Note that `authbind` checks for permission to execute this file, rather than to read or write it:
     
     ```bash
     sudo mkdir -p /etc/authbind/byport/
     sudo touch /etc/authbind/byport/80
     sudo chown nlp:nlp /etc/authbind/byport/80
-    sudo chmod 600 /etc/authbind/byport/80
+    sudo chmod 500 /etc/authbind/byport/80
     ```
 
-4. Copy the startup script from the source jar at path `edu/stanford/nlp/pipeline/demo/corenlp` to `/etc/init.d/corenlp`. An easy way to get this is:
+5. Copy the startup script from the source jar at path `edu/stanford/nlp/pipeline/demo/corenlp` to `/etc/init.d/corenlp`, and make it executable. An easy way to do this is:
 
     ```bash
     sudo wget https://raw.githubusercontent.com/stanfordnlp/CoreNLP/main/src/edu/stanford/nlp/pipeline/demo/corenlp -O /etc/init.d/corenlp
+    sudo chmod a+x /etc/init.d/corenlp
     ```
 
-5. Give executable permissions to the startup script:  ```sudo chmod a+x /etc/init.d/corenlp```
+    The script lets the server use up to 20GB of memory. If your machine has less than that, change `-mx20g` in the script.
 
-6. Link the script to `/etc/rc.d/`:
-    ```ln -s /etc/init.d/corenlp /etc/rc.d/rc2.d/S75corenlp```
+6. Link to the script, so that the server is started when the machine starts:
 
-    On Ubuntu, there is no intervening `rc.d` directory, so the equivalent is to do:
-    ```ln -s /etc/init.d/corenlp /etc/rc2.d/S75corenlp```
-
-The above steps work using traditional SysVinit scripts. The other
-   alternative on Ubuntu is to use Upstart instead. We haven't tried
-   that but believe that the corresponding thing to do is:
-   ```bash
-   sudo wget https://raw.githubusercontent.com/stanfordnlp/CoreNLP/main/src/edu/stanford/nlp/pipeline/demo/corenlp -O /etc/init/corenlp
-   initctl reload-configuration
-   ```
+    ```bash
+    sudo ln -s /etc/init.d/corenlp /etc/rc2.d/S75corenlp
+    sudo systemctl daemon-reload
+    ```
 
 The CoreNLP server will now start on startup, running on port 80 under the user `nlp`. To manually start/stop/restart the server, you can use:
 
