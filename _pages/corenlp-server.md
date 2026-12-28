@@ -384,10 +384,7 @@ The official HTTP 1.1 specification [recommends ISO-8859-1](https://www.w3.org/I
 
 ### Default Properties
 
-The server has different default properties than the regular CoreNLP pipeline. These are:
-
-  * The default output format is `json` rather than `text` (`-outputFormat json`). This is more natural for most cases when you would be making API calls against a server.
-  * By default, the server will not pretty print the output, opting instead for a minified output. This is the same as setting the property `-prettyPrint false`.
+The server's default output format is `json` rather than `text` (`-outputFormat json`). This is more natural for most cases when you would be making API calls against a server. The output is pretty printed, the same as in the regular CoreNLP pipeline. To get minified JSON instead, set the property `output.prettyPrint` to `false` in the request.
 
 The default annotators are the same: `tokenize, ssplit, pos, lemma, ner, depparse, coref, kbp`. This does not include the `parse` annotator, primarily for efficiency.
 

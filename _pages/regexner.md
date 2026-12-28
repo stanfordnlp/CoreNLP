@@ -38,7 +38,7 @@ For English, we distribute CoreNLP with two files containing a default list of r
 | Option name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `regexner.ignorecase` | boolean | `false` |  If `true`, case is ignored for all patterns in all files. |
-| `regexner.mapping` | String | `see below` | Comma separated list of mapping files to use.  Each mapping file is a <b>tab</b>-delimited file. |
+| `regexner.mapping` | String | [the default files of the `ner` annotator](ner.html#customizing-the-fine-grained-ner) | List of mapping files to use, separated by commas. If any of the files have [their own options](ner.html#customizing-the-fine-grained-ner), the files are separated by semicolons, and commas separate the options. Each mapping file is a <b>tab</b>-delimited file. |
 | `regexner.mapping.header` | String |`pattern,ner,overwrite,priority,group` | Comma separated list of header fields (or `true` if header is specified in the mapping file). |
 | `regexner.mapping.field.<fieldname>` | String | null | Class name for CoreLabel key for annotation fields other than NER. |
 | `regexner.commonWords` | String | null | Comma separated list of files for common words to not annotate (in case your mapping isn't very clean).  |

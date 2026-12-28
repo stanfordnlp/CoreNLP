@@ -41,7 +41,7 @@ For English (only), you can do this using the included `Morphology` class. You
 can do it with the flag `-outputFormatOptions lemmatize`. For instance:
 
 ```
-$ java -cp "*" edu.stanford.nlp.tagger.maxent.MaxentTagger -model edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-distsim.tagger -textFile samsawme.txt -outputFormat inlineXML -outputFormatOptions lemmatize
+$ java -cp "*" edu.stanford.nlp.tagger.maxent.MaxentTagger -model edu/stanford/nlp/models/pos-tagger/english-left3words-distsim.tagger -textFile samsawme.txt -outputFormat inlineXML -outputFormatOptions lemmatize
 <?xml version="1.0" encoding="UTF-8"?>
 <pos>
 <sentence id="0">

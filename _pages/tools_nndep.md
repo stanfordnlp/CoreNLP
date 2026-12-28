@@ -267,7 +267,7 @@ Option | Default | Description
 `-escaper` | N/A | Only applicable for testing with `-textFile`. If provided, use this word-escaper when parsing raw sentences. Should be a fully-qualified class name like `edu.stanford.nlp.trees.international.arabic.ATBEscaper`.
 `-numPreComputed` | 100000 | The parser pre-computes hidden-layer unit activations for particular inputs words at both training and testing time in order to speed up feedforward computation in the neural network. This parameter determines how many words for which we should compute hidden-layer activations.  
 `-sentenceDelimiter` | N/A | Only applicable for testing with `-textFile`. If provided, assume that the given `textFile` has already been sentence-split, and that sentences are separated by this delimiter.
-`-tagger.model` | edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-distsim.tagger | Only applicable for testing with `-textFile`. Path to a part-of-speech tagger to use to pre-tag the raw sentences before parsing.  
+`-tagger.model` | edu/stanford/nlp/models/pos-tagger/english-left3words-distsim.tagger | Only applicable for testing with `-textFile`. Path to a part-of-speech tagger to use to pre-tag the raw sentences before parsing.  
   
 ## Performance
 

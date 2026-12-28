@@ -670,8 +670,8 @@ java -mx1g edu.stanford.nlp.parser.lexparser.LexicalizedParser -PCFG -vMarkov 1 
 
 Going through the options, we ask for just the PCFG model (`-PCFG`), for just
 conditioning context-free rules based on their left-hand side (parent)
-(`-vMarkov 0`), whereas the default also conditions on grandparents (`-vMarkov
-1`), to use no language-specific heuristics for unknown word processing (`-uwm
+(`-vMarkov 1`), whereas the default also conditions on grandparents (`-vMarkov
+2`), to use no language-specific heuristics for unknown word processing (`-uwm
 0`), and to always just choose the left-most category on a rule RHS as the
 head (`-headFinder edu.stanford.nlp.trees.LeftHeadFinder`). When using a plain
 PCFG (i.e., no markovization of rules), the `headFinder` does not affect
@@ -877,7 +877,7 @@ turn off Americanization of spelling:
 Or this one to change several options:
 
 ```
--tokenizerOptions "americanize=false,normalizeCurrency=false,unicodeEllipsis=true"
+-tokenizerOptions "americanize=false,normalizeCurrency=false,ellipses=unicode"
 ```
 
 See the documentation of `PTBTokenizer` for details. Programmatically, you can

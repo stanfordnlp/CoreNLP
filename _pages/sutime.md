@@ -116,7 +116,7 @@ Several properties can be set to alter the behavior of SUTime.
 | sutime.teRelHeurLevel | String | Heuristic setting for resolving time expressions (NONE, BASIC, MORE) |
 | sutime.includeRange | boolean | Whether or not to add range info to the TIMEX3 object |
 | ner.docdate.useFixedDate | String | Provide a fixed date for each document. |
-| ner.docdate.useMappingFile | boolean | Use a tab-delimited file to specify doc dates. First column is document ID, second column is date. |
+| ner.docdate.useMappingFile | file, classpath, or URL | Use a tab-delimited file to specify doc dates. First column is document ID, second column is date. |
 | ner.docdate.usePresent | boolean | Give every document the present date. |
 | ner.docdate.useRegex | String | Specify a regular expression matching file names. The first group will be extracted as the date. |
 

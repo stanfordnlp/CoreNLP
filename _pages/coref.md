@@ -106,7 +106,7 @@ This is a mention-ranking model using a large set of features. It operates by it
 
 * **coref.maxMentionDistanceWithStringMatch:** The system will consider linking the current mention to a preceding one further than coref.maxMentionDistance away if they share a noun or proper noun. In this case, it looks coref.maxMentionDistanceWithStringMatch away instead. The default value is 500.
 
-* **coref.statistical.pairwiseScoreThresholds**: A number between 0 and 1 determining how greedy the model is about making coreference decisions. A value of 0 causes the system to add no coreference links and a value of 1 causes the system to link every pair of mentions, combining them all into a single coreference cluster. The default value is 0.35. The value can also be a comma-separated list of 4 numbers, in which case there are separate thresholds for when both mentions are pronouns, only the first mention is a pronoun, only the last mention is a pronoun, and neither mention is a pronoun.
+* **coref.statistical.pairwiseScoreThresholds**: A number between 0 and 1 determining how greedy the model is about making coreference decisions. Mentions are only linked if their score is above this threshold, so a lower value means more coreference links. A value of 1 causes the system to add no coreference links, and a value of 0 causes it to link nearly every pair of mentions which it considers. The default value is 0.35. The value can also be a comma-separated list of 4 numbers, in which case there are separate thresholds for when both mentions are pronouns, only the first mention is a pronoun, only the last mention is a pronoun, and neither mention is a pronoun.
 
 ### Neural System
 This is a neural-network-based mention-ranking model. Some relevant options:

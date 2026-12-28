@@ -301,7 +301,7 @@ did](https://github.com/dat/stanford-ner). An adaptation of that code is
 
 At the command line, there are five choices available for determining the
 output format of Stanford NER. You can choose an `outputFormat` of: `xml`,
-`inlineXML`, `tsv`, `taggedEntities` or `slashTags` (the default). See the
+`inlineXML`, `tsv`, `tabbedEntities` or `slashTags` (the default). See the
 examples of each below (these are `bash` shell command lines, the last bit of
 which suppresses message printing, so you can see just the output).
 

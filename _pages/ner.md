@@ -49,7 +49,7 @@ system.
 | ner.model | List(String) | null | A comma-separated list of NER model names (or just a single name is okay). If none are specified, a default list of English models is used (3class, 7class, and 4class, in that order). The names will be looked for as classpath resources, filenames, or URLs. |
 | ner.rulesOnly | boolean | false | Whether or not to only run rules based NER. |
 | ner.statisticalOnly | boolean | false | Whether or not to only run statistical NER. |
-| ner.applyNumericClassifiers | boolean | true | Whether or not to use numeric classifiers, for money, percent, numbers, including [SUTime](sutime.md).  These are hardcoded for English, so if using a different language, this should be set to false. |
+| ner.applyNumericClassifiers | boolean | true | Whether or not to use numeric classifiers, for money, percent, numbers, including [SUTime](sutime.md).  These support English, Chinese, and Spanish, depending on `ner.language`. For any other language, this should be set to false. |
 | ner.applyFineGrained | boolean | true | Whether or not to apply fine-grained NER tags (e.g. LOCATION --> CITY). This will slow down performance. |
 | ner.buildEntityMentions | boolean | true | Whether or not to build entity mentions from token NER tags. |
 | ner.combinationMode | String | NORMAL | When set to NORMAL, each tag can only be applied by the first CRF classifier that applies that tag. When set to HIGH_RECALL, all CRF classifiers can apply all of their tags. |
