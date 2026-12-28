@@ -172,13 +172,12 @@ Other more obscure output options are:
 * `output.prettyPrint` : Boolean. Whether to pretty print certain annotations (more friendly to humans; less space efficient).
 * `output.constituencyTree` : String. Style of constituency tree printing to be used. One known to `TreePrint`.
 * `output.dependencyTree` : String. How to print the dependencies in the "text" output: `list` (the default), `oneline`, `readable`, `recursive`, or `xml`. For instance, `-outputFormat text -output.dependencyTree oneline` prints all of the dependencies of a sentence on one line. Up through version 4.6.1, this option has no effect.
-* `output.coreferenceContextSize` : int. How many tokens of context to print around a coreference mention.
+* `output.coreferenceContextSize` : int. How many tokens of context to print on each side of a coreference mention in the "xml" output. The default is 0, which does not print any context. Up through version 4.6.1, any value above 0 prints 5 tokens on each side.
 * `output.dependenciesType` : String. Which type of dependencies to output: `basic`, `enhanced`, or `enhancedPlusPlus`. If you are using the original Stanford Dependencies, `text`, `json`, and `xml` output can also use `collapsed` or `ccprocessed`. For instance, `-outputFormat json -output.dependenciesType enhanced` only outputs the enhanced dependencies. The effect depends on the `outputFormat`:
   * "json" and "xml": Only the requested type is output. By default, "json" has the basic, enhanced, and enhanced++ dependencies, and "xml" has every type which is available.
   * "text": The requested type is output. The default is `enhancedPlusPlus`.
   * "conllu": The basic dependencies are always in the HEAD and DEPREL columns. If `enhanced` or `enhancedPlusPlus` is requested, those dependencies are in the DEPS column. By default, the DEPS column is empty.
   * Up through version 4.6.1, "json" and "xml" ignore this option, and "text" uses the name `output.dependencyType` instead, with `enhanced_plus_plus` for the enhanced++ dependencies.
-* `output.coreferenceContextSize` : int. Whether to print some context around a coreference mention.
 * `output.printSingletonEntities` : Boolean. Whether to print singleton entity mentions in coreference output.
 * `output.relation.beam` : double. Whether to filter relations extracted by goodness score.
 * `output.columns` : String. Which columns to print in `conll` output. A list of names like: `idx,word,pos,ner`.
