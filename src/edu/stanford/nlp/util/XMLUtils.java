@@ -1255,6 +1255,18 @@ public class XMLUtils  {
     }
 
     /**
+     * Whether this is the start or end of an element, or an empty element.
+     * Comments, declarations such as {@code <!DOCTYPE html>}, and processing
+     * instructions such as {@code <?xml version="1.0"?>} are not elements,
+     * so there will not be an end tag for them.
+     *
+     * @return true if this tag is part of an element
+     */
+    public boolean isElement() {
+      return ! name.startsWith("!") && ! name.startsWith("?");
+    }
+
+    /**
      * Given a list of attributes, return the first one that is non-null
      *
      * @param attributesList The attribute names to try, in order

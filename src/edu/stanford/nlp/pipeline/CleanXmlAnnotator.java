@@ -506,6 +506,25 @@ public class CleanXmlAnnotator implements Annotator {
     }
   }
 
+  private static final String COMMENT_START = "<!--";
+  private static final String COMMENT_END = "-->";
+
+  /**
+   * Returns the offset of the end of the XML comment which starts at {@code begin}.
+   *
+   * @param text the text of the document, or null if it is not known
+   * @param begin the character offset to check
+   * @return the offset immediately after the end of the comment, or -1 if
+   *         no comment starts there or if the comment is never closed
+   */
+  private static int findCommentEnd(String text, int begin) {
+    if (text == null || ! text.startsWith(COMMENT_START, begin)) {
+      return -1;
+    }
+    int end = text.indexOf(COMMENT_END, begin + COMMENT_START.length());
+    return end < 0 ? -1 : end + COMMENT_END.length();
+  }
+
   private List<CoreLabel> process(Annotation annotation, List<CoreLabel> tokens) {
     // As we are processing, this stack keeps track of which tags we
     // are currently inside
@@ -562,7 +581,20 @@ public class CleanXmlAnnotator implements Annotator {
 
     boolean markSingleSentence = false;
 
+    // The tokenizer splits a comment into several tokens if there are
+    // newlines or a > in it, so we use the text to find where it ends
+    String text = (annotation == null) ? null : annotation.get(CoreAnnotations.TextAnnotation.class);
+    int commentEnd = -1;
+
     for (CoreLabel token : tokens) {
+      if (token.beginPosition() >= commentEnd) {
+        commentEnd = findCommentEnd(text, token.beginPosition());
+      }
+      if (token.beginPosition() < commentEnd) {
+        appendRemovedToken(removedText, token, token == tokens.get(tokens.size() - 1));
+        continue;
+      }
+
       String word = token.word().trim();
       if (DEBUG) { log.info("CleanXML: token begins as " + word); }
       XMLUtils.XMLTag tag = XMLUtils.parseTag(word);
@@ -671,6 +703,12 @@ public class CleanXmlAnnotator implements Annotator {
       // we are removing a token and its associated text...
       // keep track of that
       appendRemovedToken(removedText, token, token == tokens.get(tokens.size() - 1));
+
+      // Declarations, processing instructions, and any comments not already
+      // removed do not open or close anything, so there is nothing else to do
+      if ( ! tag.isElement()) {
+        continue;
+      }
 
       // Process tag
 
@@ -922,7 +960,7 @@ public class CleanXmlAnnotator implements Annotator {
     // appended to the "AfterAnnotation" of one of the tokens...
     // Note that we clear removedText when we keep a token, so
     // if removedText is not empty, that must be because we just
-    // dropped an xml tag or some text outside the elements we are
+    // dropped an xml tag, a comment, or some text outside the elements we are
     // keeping.  Therefore we ignore that old After annotation, since
     // that text was already absorbed in the Before annotation of the
     // token we threw away

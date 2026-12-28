@@ -25,6 +25,15 @@ public class XMLUtilsTest extends TestCase {
     assertEquals(expectedNoBreakingResult, result);
   }
 
+  public void testIsElement() {
+    for (String tag : new String[]{ "<p>", "</p>", "<p/>", "<a href=\"foo\">" }) {
+      assertTrue(tag, new XMLUtils.XMLTag(tag).isElement());
+    }
+    for (String tag : new String[]{ "<!-- a comment -->", "<!---->", "<!DOCTYPE html>", "<?xml version=\"1.0\"?>" }) {
+      assertFalse(tag, new XMLUtils.XMLTag(tag).isElement());
+    }
+  }
+
   public void testXMLTag() {
     XMLUtils.XMLTag foo = new XMLUtils.XMLTag("<br />");
     assertEquals("br", foo.name);
