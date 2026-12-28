@@ -137,11 +137,10 @@ to a parser), and that dependency accuracy is relatively better than
 constituency accuracy (we regard this as evidence of inconsistent constituency
 annotation in the ATB).
 
-    
-                                       factF1   factDA  factEx  pcfgF1  depDA   factTA   num
-    arabicFactored.ser.gz          77.44    84.05   13.27   69.49   80.07   96.09   1567
-    atb3FactoredBuckwalter.ser.gz  75.76    83.08   14.41   68.09   77.75   95.91    951
-    
+| Model | factF1 | factDA | factEx | pcfgF1 | depDA | factTA | num |
+| :---- | -----: | -----: | -----: | -----: | ----: | -----: | --: |
+| `arabicFactored.ser.gz` | 77.44 | 84.05 | 13.27 | 69.49 | 80.07 | 96.09 | 1567 |
+| `atb3FactoredBuckwalter.ser.gz` | 75.76 | 83.08 | 14.41 | 68.09 | 77.75 | 95.91 | 951 |
 
 ### Can you give me some examples of how to use the parser for Arabic?
 

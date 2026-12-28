@@ -476,11 +476,11 @@ Chinese Treebank](http://www.cis.upenn.edu/~chinese/), and you should consult
 their site for details of the syntactic representation of Chinese which they
 use. They are:
 
-| PCFG| Factored| Factored, segmenting  
----|---|---|---  
-Xinhua (mainland, newswire) | `xinhuaPCFG.ser.gz` | `xinhuaFactored.ser.gz` | `xinhuaFactoredSegmenting.ser.gz`  
-Mixed Chinese | `chinesePCFG.ser.gz` | `chineseFactored.ser.gz`  
-  
+| | PCFG | Factored | Factored, segmenting |
+| :-- | :-- | :-- | :-- |
+| Xinhua (mainland, newswire) | `xinhuaPCFG.ser.gz` | `xinhuaFactored.ser.gz` | `xinhuaFactoredSegmenting.ser.gz` |
+| Mixed Chinese | `chinesePCFG.ser.gz` | `chineseFactored.ser.gz` | |
+
 The PCFG parsers are smaller and faster. But the Factored parser is
 significantly better for Chinese, and we would generally recommend its use.
 The `xinhua` grammars are trained solely on Xinhua newspaper text from
@@ -701,11 +701,14 @@ paper](http://nlp.stanford.edu/~manning/papers/unlexicalized-parsing.pdf)
 lists several modifications that gradually improve the performance of the
 Stanford parser for English. The last three in particular each make very small
 improvements to accuracy but increase the state space quite a bit. To turn
-these off, you can use the following options:  BASE-NP| `-baseNP 0`  
----|---  
-DOMINATES-V| `-dominatesV 0`  
-RIGHT-REC-NP| `-noRightRec`  
-  
+these off, you can use the following options:
+
+| Modification | Option |
+| :----------- | :----- |
+| BASE-NP | `-baseNP 0` |
+| DOMINATES-V | `-dominatesV 0` |
+| RIGHT-REC-NP | `-noRightRec` |
+
 Depending on the analysis you are doing, you may also want to turn off grammar
 compaction, as this obfuscates many of the internal rules. This can be done
 with the flag `-compactGrammar 0`

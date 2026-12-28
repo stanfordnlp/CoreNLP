@@ -259,62 +259,51 @@ list. For example:
 
 #### Additional Options
 
-‑trainingMethod| See below.  
----|---  
-‑beamSize| Size of the beam to use when running beam search. 4 is already sufficient to greatly increase accuracy without affecting speed too badly.  
-‑trainBeamSize| Size of the beam to use when training.  
-‑trainingThreads| Training can be run in parallel. This is done by training on multiple trees simultaneously.  
-‑batchSize| How many trees to batch together when training. This allows training in parallel to get repeatable results, as each of the trees are scored using the weights at the start of the training batch, and then all updates are applied at once.  
-‑trainingIterations| The maximum number of iterations to train. Defaults to 40.  
-‑stalledIterationLimit| The heuristic for ending training before `-trainingIterations` iterations is to stop when the current dev set score has not improved for this many iterations. Defaults to 20.  
-‑averagedModels| When the perceptron has finished training, in general, the model with the best score on the dev set is kept. This flag averages together the best K models and uses that as the final model instead. Defaults to 8. This has the potential to greatly increase the amount of memory needed, so can be set to a lower number if memory is a barrier.  
-‑featureFrequencyCutoff| If a feature is not seen this many times when training, it is removed from the final model. This can eliminate rarely seen features without impacting overall accuracy too much. It is especially useful in the case of model training using a beam (or oracle, if that method is ever made to work), as that training method results in many features that were only seen once and don't really have much impact on the final model.
-‑saveIntermediateModels| By default, training does not save the intermediate models any more, since they basically don't do anything. Use this flag to turnit back on.  
-‑featureFactory| The feature factory class to use.  
-  
+| Option | Description |
+| :----- | :---------- |
+| `-trainingMethod` | See below. |
+| `-beamSize` | Size of the beam to use when running beam search. 4 is already sufficient to greatly increase accuracy without affecting speed too badly. |
+| `-trainBeamSize` | Size of the beam to use when training. |
+| `-trainingThreads` | Training can be run in parallel. This is done by training on multiple trees simultaneously. |
+| `-batchSize` | How many trees to batch together when training. This allows training in parallel to get repeatable results, as each of the trees are scored using the weights at the start of the training batch, and then all updates are applied at once. |
+| `-trainingIterations` | The maximum number of iterations to train. Defaults to 40. |
+| `-stalledIterationLimit` | The heuristic for ending training before `-trainingIterations` iterations is to stop when the current dev set score has not improved for this many iterations. Defaults to 20. |
+| `-averagedModels` | When the perceptron has finished training, in general, the model with the best score on the dev set is kept. This flag averages together the best K models and uses that as the final model instead. Defaults to 8. This has the potential to greatly increase the amount of memory needed, so can be set to a lower number if memory is a barrier. |
+| `-featureFrequencyCutoff` | If a feature is not seen this many times when training, it is removed from the final model. This can eliminate rarely seen features without impacting overall accuracy too much. It is especially useful in the case of model training using a beam (or oracle, if that method is ever made to work), as that training method results in many features that were only seen once and don't really have much impact on the final model. |
+| `-saveIntermediateModels` | By default, training does not save the intermediate models any more, since they basically don't do anything. Use this flag to turnit back on. |
+| `-featureFactory` | The feature factory class to use. |
+
 There are several training methods implemented. The default is
 `EARLY_TERMINATION`, in which training on an individual tree is halted as soon
 as the current model is incorrect. Alternatives are:
 
--trainingMethod  
----  
-GOLD| Force the parser to make the correct transition while training,
-continuing after errors. Takes longer than EARLY_TERMINATION and does not
-improve accuracy.  
-EARLY_TERMINATION| As soon as the current model gets a transition wrong when
-parsing a tree, stops training on that tree for this iteration.  
-BEAM| An agenda of the highest scoring candidate states is kept. Training
-continues until the gold state is no longer on the agenda. At each step, the
-gold transition for the gold state gets its feature weights increased, and
-transition chosen for the highest scoring state gets its feature weights
-decreased.  
-ORACLE| An experimental training method in which an oracle is used to figure
-out what transition would result in the best possible parse from the current
-state. Unfortunately, this results in poor scores, either because of a bug in
-the oracle training code or incorrect oracle logic.  
-  
+| `-trainingMethod` | Description |
+| :-- | :-- |
+| `GOLD` | Force the parser to make the correct transition while training, continuing after errors. Takes longer than EARLY_TERMINATION and does not improve accuracy. |
+| `EARLY_TERMINATION` | As soon as the current model gets a transition wrong when parsing a tree, stops training on that tree for this iteration. |
+| `BEAM` | An agenda of the highest scoring candidate states is kept. Training continues until the gold state is no longer on the agenda. At each step, the gold transition for the gold state gets its feature weights increased, and transition chosen for the highest scoring state gets its feature weights decreased. |
+| `ORACLE` | An experimental training method in which an oracle is used to figure out what transition would result in the best possible parse from the current state. Unfortunately, this results in poor scores, either because of a bug in the oracle training code or incorrect oracle logic. |
+
 ### Performance
 
 The tables below summarize the Shift-Reduce Parser's performance, based on
 experiments run in 2014.
 
-| English Penn WSJ sec 23 (all lengths) |
-|---|
-|  |
-|  |
+English Penn WSJ sec 23 (all lengths):
+
+| Model | Loading (sec.) | Parsing (sec.) | LP/LR F1 |
+| :---- | -------------: | -------------: | -------: |
 | wsjPCFG.ser.gz | 1.0 | 426 | 85.54 |
 | wsjSR.ser.gz | 4.5 | 14 | 85.99 |
 | wsjFactored.ser.gz | 7.6 | 1759 | 86.53 |
-| wsjSR.beam.ser.gz, beam size
-        4 | 15.4 | 34 | 88.55 |
+| wsjSR.beam.ser.gz, beam size 4 | 15.4 | 34 | 88.55 |
 | wsjRNN.ser.gz | 2.6 | 1038 | 89.96 |
 
-  
+Other languages:
+
 | SR Model | Previous Best Stanford model F1 | SR Parser F1 |
-|---|---|---|
-|  |
+| :------- | ------------------------------: | -----------: |
 | Arabic | 78.15 | 79.66 |
 | Chinese | 75.66 | 80.23 |
 | French (beam) | 76.22 | 80.27 |
 | German | 72.19 | 74.04 |
-
