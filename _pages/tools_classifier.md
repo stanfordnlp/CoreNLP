@@ -54,6 +54,23 @@ An introduction to the classifier and some examples of its use are available
 on our [Wiki page](http://nlp.stanford.edu/wiki/Software/Classifier). You can
 also look at the [javadoc for ColumnDataClassifier](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/classify/ColumnDataClassifier.html).
 
+When writing a properties file for `ColumnDataClassifier`, there are two kinds of properties:
+
+- **Global properties** apply to the entire classifier, such as `trainFile`, `sigma`, `l1reg`, `useAdaptL1`, and `limitFeatures`. Write them without a column number: `sigma=3`, not `1.sigma=3`, which would be ignored.
+- **Column properties** turn one column of the data into features, such as `useString` and `splitWordsRegexp`. Write them with the column number first: `1.useString=true`. Columns are counted from 0, and by default column 0 is the correct class.
+
+For example, for a tab-separated file with the class followed by some text:
+
+```
+trainFile=train.tsv
+testFile=test.tsv
+sigma=3
+1.useSplitWords=true
+1.splitWordsRegexp=\\s+
+```
+
+The javadoc lists which properties are which.
+
 ### Extensions: Packages by others using the Stanford Classifier
 
 - **JavaScript/npm:** Milos Bejda has written the [stanford-classifier](https://www.npmjs.com/package/stanford-classifier) Node.js wrapper. [Source](https://github.com/mbejda/Nodejs-Stanford-Classifier) on GitHub.
