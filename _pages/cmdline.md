@@ -171,7 +171,7 @@ Other more obscure output options are:
 * `output.includeText` : Boolean. Whether to include text of document in document annotations.
 * `output.prettyPrint` : Boolean. Whether to pretty print certain annotations (more friendly to humans; less space efficient).
 * `output.constituencyTree` : String. Style of constituency tree printing to be used. One known to `TreePrint`.
-* `output.dependencyTree` : String. Style of dependency tree printing to be used. One known to `TreePrint`.
+* `output.dependencyTree` : String. How to print the dependencies in the "text" output: `list` (the default), `oneline`, `readable`, `recursive`, or `xml`. For instance, `-outputFormat text -output.dependencyTree oneline` prints all of the dependencies of a sentence on one line. Up through version 4.6.1, this option has no effect.
 * `output.coreferenceContextSize` : int. How many tokens of context to print around a coreference mention.
 * `output.dependenciesType` : String. Which type of dependencies to output: `basic`, `enhanced`, or `enhancedPlusPlus`. If you are using the original Stanford Dependencies, `text`, `json`, and `xml` output can also use `collapsed` or `ccprocessed`. For instance, `-outputFormat json -output.dependenciesType enhanced` only outputs the enhanced dependencies. The effect depends on the `outputFormat`:
   * "json" and "xml": Only the requested type is output. By default, "json" has the basic, enhanced, and enhanced++ dependencies, and "xml" has every type which is available.
