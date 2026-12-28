@@ -315,6 +315,30 @@ public class CleanXmlAnnotatorTest {
     }
   }
 
+  /**
+   * If only some elements are kept, the text of the other elements is part of
+   * the before and after text of the neighboring tokens, the same as the tags are.
+   */
+  @Test
+  public void testInvertibleDiscardedText() {
+    String[][] tests = {
+      // the text to process, followed by the tokens which should be kept
+      { "<p>This is a test string.</p><foo>This should not be found</foo>", "This is a test string." },
+      { "<p>One two</p> <foo>skip these words</foo> <p>three four</p>", "One two three four" },
+      { "<p>One</p> <foo>skip  these words</foo> <p>three four</p>", "One three four" },
+      { "<foo>skip these</foo> <p>three four</p>", "three four" },
+      { "outside text <p>three four</p> trailing  text ", "three four" },
+      { "<p>One <b>two</b></p> <foo>skip <b>these</b> </foo><p>three</p> ", "One two three" },
+    };
+    for (String[] test : tests) {
+      Annotation annotation = annotate(test[0], ptbInvertible, cleanXmlSomeTags, null);
+      checkResult(annotation, test[1]);
+      checkBeforeInvert(annotation, test[0]);
+      checkAfterInvert(annotation, test[0]);
+      checkBeforeAfterOffsets(annotation);
+    }
+  }
+
   @Test
   public void testContext() {
     String testManyTags =
