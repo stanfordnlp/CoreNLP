@@ -80,6 +80,10 @@ After the expansion, _del_ has been split into _de_ and _el_. Note that _el_ mov
         (grup.nom (nc0s000 petróleo))))))
 ```
 
+These are the trees for another example, _del partido_, before and after the expansion:
+
+![The tree for del partido, where del is one word](assets/images/spanish-contraction-before.png) ![The tree for del partido, where del is split into de and el](assets/images/spanish-contraction-after.png){: style="margin-left: 4em" }
+
 ### How does CoreNLP tokenize Spanish text?
 
 Much the same as for English, with a few differences:
