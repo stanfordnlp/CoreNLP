@@ -96,7 +96,7 @@ public class CorefExample {
 ## More Details
 
 ### Deterministic System
-This is a multi-pass sieve rule-based coreference system. See [the Stanford Deterministic Coreference Resolution System page](http://nlp.stanford.edu/software/dcoref.html) for usage and more details.
+This is a multi-pass sieve rule-based coreference system. See [the Stanford Deterministic Coreference Resolution System page](dcoref.html) for usage and more details.
 
 ### Statistical System
 This is a mention-ranking model using a large set of features. It operates by iterating through each mention in the document, possibly adding a coreference link between the current one and a preceding mention at each step. Some relevant options:
@@ -119,7 +119,7 @@ This is a neural-network-based mention-ranking model. Some relevant options:
 
 ### Deterministic System
 
-If you'd like to benchmark our deterministic system of the CoNLL 2011/2012 shared tasks, see [the Usage section for the Stanford Deterministic Coreference Resolution System](https://nlp.stanford.edu/software/dcoref.shtml#Usage).
+If you'd like to benchmark our deterministic system of the CoNLL 2011/2012 shared tasks, see [how to replicate the shared task results](dcoref.html#replicating-the-conll-shared-task-2011-results).
 
 #### Usage Example
 
@@ -156,7 +156,7 @@ Because of this, we train models with a few extra features for running on this d
 
 ### Deterministic System
 
-As a rule-based system, there is nothing to train, but there are various data files for demonyms and to indicate noun gender, animacy, and plurality, which can be edited. See [the Stanford Deterministic Coreference Resolution System page](http://nlp.stanford.edu/software/dcoref.html).
+As a rule-based system, there is nothing to train, but there are various data files for demonyms and to indicate noun gender, animacy, and plurality, which can be edited. See [the Stanford Deterministic Coreference Resolution System page](dcoref.html).
 
 ### Statistical System
 Training a statistical model on the CoNLL data can be done with the following command:
