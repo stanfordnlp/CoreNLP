@@ -12,6 +12,7 @@ import edu.stanford.nlp.util.logging.StanfordRedwoodConfiguration;
 import java.io.*;
 import java.net.*;
 import java.util.*;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
@@ -151,30 +152,29 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
     public void run() {
       try {
         while (doRun) {
-          // Wait for a request
+          // Wait for a request and a free annotator.
+          // The request stays in the queue until there is an annotator for it.  Otherwise,
+          // when the last annotator is freed, it would look like there is nothing left to do.
           BiConsumer<Backend, Consumer<Backend>> request;
           Backend annotator;
           stateLock.lock();
           try {
-            while (queue.isEmpty()) {
-              enqueued.await();
-              if (!doRun) {
-                return;
+            while (doRun && (queue.isEmpty() || freeAnnotators.isEmpty())) {
+              if (queue.isEmpty()) {
+                enqueued.await();
+              } else {
+                newlyFree.await();
               }
             }
-            // Get the actual request
-            request = queue.poll();
-            // We have a request
-
-            // Find a free annotator
-            while (freeAnnotators.isEmpty()) {
-              newlyFree.await();
+            if (!doRun) {
+              return;
             }
+            request = queue.poll();
             annotator = freeAnnotators.poll();
           } finally {
             stateLock.unlock();
           }
-          // We have an annotator
+          // We have a request and an annotator
 
           // Run the annotation
           request.accept(annotator, freedAnnotator -> {
@@ -419,23 +419,14 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
    */
   @Override
   public void annotate(Annotation annotation) {
-    final Lock lock = new ReentrantLock();
-    final Condition annotationDone = lock.newCondition();
-    annotate(Collections.singleton(annotation), 1, (Annotation annInput) -> {
-      try {
-        lock.lock();
-        annotationDone.signal();
-      } finally {
-        lock.unlock();
-      }
-    });
+    // Only wait for one callback to complete; only annotating one document
+    // A latch remembers that it was released, in case the callback happens before the await
+    final CountDownLatch annotationDone = new CountDownLatch(1);
+    annotate(Collections.singleton(annotation), 1, (Annotation annInput) -> annotationDone.countDown());
     try {
-      lock.lock();
-      annotationDone.await();  // Only wait for one callback to complete; only annotating one document
+      annotationDone.await();
     } catch (InterruptedException e) {
       log.info("Interrupt while waiting for annotation to return");
-    } finally {
-      lock.unlock();
     }
   }
 
@@ -496,8 +487,13 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
           annotation.set(CoreAnnotations.ExceptionAnnotation.class, t);
         }
       } finally {
-        callback.accept(annotation);
-        isFinishedCallback.accept(backend);
+        try {
+          callback.accept(annotation);
+        } finally {
+          // The callback may throw an exception, such as if there was an error annotating.
+          // The backend still needs to be freed, or shutdown() would wait for it forever.
+          isFinishedCallback.accept(backend);
+        }
       }
     }).start());
   }
