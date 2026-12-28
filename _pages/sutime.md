@@ -17,7 +17,7 @@ such as `February 4th, 2019.`  SUTime is built on top of [TokensRegex](https://s
 In addition to the info on this page, there are some other great resources to check out with very useful information:
 
 * [Original slides](https://downloads.cs.stanford.edu/nlp/software/SUTime.pptx)
-* [Original TokensRegex site](https://nlp.stanford.edu/software/sutime.shtml)
+* [Original SUTime site](https://nlp.stanford.edu/software/sutime.shtml)
 
 ## High Level Overview
 

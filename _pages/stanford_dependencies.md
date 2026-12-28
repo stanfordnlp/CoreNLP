@@ -115,7 +115,7 @@ java -mx1g edu.stanford.nlp.trees.international.pennchinese.ChineseGrammaticalSt
 
 ## Other languages
 
-Versions of Stanford Dependencies were also developed by outside groups for a number of other languages. Two prominent examples are the Turku Dependency Treebank for Finnish and the Uppsala Persian Dependency Treebank, both of which have since been converted to Universal Dependencies, as [UD_Finnish-TDT](https://github.com/UniversalDependencies/UD_Finnish-TDT) and [UD_Persian-Seraji](https://github.com/UniversalDependencies/UD_Persian-Seraji). The [Universal Dependencies](https://universaldependencies.org/) site has treebanks for a broad range of languages, using a compatible dependency taxonomy.
+Versions of Stanford Dependencies were also developed by outside groups for a number of other languages. Two prominent examples are the [Turku Dependency Treebank](http://bionlp.utu.fi/fintreebank.html) for Finnish and the [Uppsala Persian Dependency Treebank](http://stp.lingfil.uu.se/~mojgan/UPDT.html), both of which have since been converted to Universal Dependencies, as [UD_Finnish-TDT](https://github.com/UniversalDependencies/UD_Finnish-TDT) and [UD_Persian-Seraji](https://github.com/UniversalDependencies/UD_Persian-Seraji). The [Universal Dependencies](https://universaldependencies.org/) site has treebanks for a broad range of languages, using a compatible dependency taxonomy.
 
 ## From Stanford Dependencies to Universal Dependencies
 
@@ -143,21 +143,22 @@ While the original and canonical approach to generating the Stanford Dependencie
 
 The table below, from 2010, summarizes some methods for generating the Stanford Dependencies along with the speed and accuracy of each approach on section 22 of the Penn Treebank. All the accuracies and timings here are for SDs corresponding to Stanford Parser version 1.6.2. The tree or basic dependency output is in each case converted to CCprocessed dependencies using our `EnglishGrammaticalStructure` class, and then **evaluation is on CCprocessed dependencies**. (I.e., you cannot directly compare these numbers with results on recovering Stanford basic dependencies, which is an easier task.)
 
-| Type | Parser | Labeled Attachment (F1) | Time (mm:ss) |
-| :--- | :----- | ----------------------: | -----------: |
-| Constituent | [Charniak-Johnson](https://github.com/BLLIP/bllip-parser), default (T210) | 89.1 | 11:18 |
-| | Charniak-Johnson, T50 | 86.7 | 3:32 |
-| | Charniak-Johnson, T10 | 75.7 | 2:17 |
-| | [Berkeley Parser](https://github.com/slavpetrov/berkeleyparser) | 87.9 | 10:14 |
-| | Bikel | 85.3 | 29:57 |
-| | [Stanford](tools_lex_parser.md) (englishPCFG) | 84.2 | 11:05 |
-| Dependency | Ensemble Malt ([paper](https://aclanthology.org/N10-1091/)) | 82.4 | 1:56 |
-| | [MaltParser](https://maltparser.org/), Nivre Eager, SVM poly deg:2 | 81.1 | 3:23 |
-| | [MaltParser](https://maltparser.org/), Nivre Eager, LibLinear | 76.2 | 0:16 |
-| | [MSTParser](https://sourceforge.net/projects/mstparser/) (Eisner) | 78.8 | 6:01 |
-| | [RelEx](https://github.com/opencog/relex) | 48.1 | 31:38 |
+| Type | Parser | Labeled Attachment (F1) | Time (mm:ss) | Models |
+| :--- | :----- | ----------------------: | -----------: | :----- |
+| Constituent | [Charniak-Johnson](https://github.com/BLLIP/bllip-parser), default (T210) | 89.1 | 11:18 | |
+| | Charniak-Johnson, T50 | 86.7 | 3:32 | |
+| | Charniak-Johnson, T10 | 75.7 | 2:17 | |
+| | [Berkeley Parser](https://github.com/slavpetrov/berkeleyparser) | 87.9 | 10:14 | [eng_sm5](http://berkeleyparser.googlecode.com/files/eng_sm5.gr) |
+| | [Bikel](http://www.cis.upenn.edu/~dbikel/software.html#stat-parser) | 85.3 | 29:57 | [model data](http://www.cis.upenn.edu/~dbikel/download/dbparser/wsj-02-21.observed.gz) |
+| | [Stanford](tools_lex_parser.md) (englishPCFG) | 84.2 | 11:05 | |
+| Dependency | [Ensemble Malt](http://www.surdeanu.name/mihai/ensemble/index.php) ([paper](https://aclanthology.org/N10-1091/)) | 82.4 | 1:56 | [model](http://www.surdeanu.name/mihai/ensemble/models.tar.gz) |
+| | [MaltParser](https://maltparser.org/), Nivre Eager, SVM poly deg:2 | 81.1 | 3:23 | [ours](http://nlp.stanford.edu/software/stanford-dependencies/nivre_eager_simkernel.mco), [MaltParser](http://maltparser.org/mco/english_parser/engmalt.poly.mco) |
+| | [MaltParser](https://maltparser.org/), Nivre Eager, LibLinear | 76.2 | 0:16 | [ours](https://downloads.cs.stanford.edu/nlp/software/stanford-dependencies/nivre_eager.mco), [MaltParser](http://maltparser.org/mco/english_parser/engmalt.linear.mco) |
+| | [MSTParser](https://sourceforge.net/projects/mstparser/) (Eisner) | 78.8 | 6:01 | [ours](http://nlp.stanford.edu/software/stanford-dependencies/mst-eisner.mod.gz) |
+| | [RelEx](https://github.com/opencog/relex) | 48.1 | 31:38 | |
+| | [Easy-First Parser](http://www.cs.bgu.ac.il/~yoavg/software/sdparser/) | | | |
 
-The Charniak-Johnson parser includes a model for parsing English. The MaltParser site has [English models](http://maltparser.org/mco/english_parser/engmalt.html). The Bikel parser requires users to train their own model, which can be done using the included `train-from-observed` utility. The RelEx package is rule-based and provides a Stanford Dependency compatibility mode.
+The Charniak-Johnson parser includes a model for parsing English. The MaltParser site has more information about its [English models](http://maltparser.org/mco/english_parser/engmalt.html). The Bikel parser requires users to train their own model, which can be done using the included `train-from-observed` utility and the model data linked above. The RelEx package is rule-based and provides a Stanford Dependency compatibility mode.
 
 For the dependency parsers, part-of-speech (POS) tags were generated using the [Stanford POS tagger](tools_pos_tagger.md) and the included left3words-wsj-0-18 model. Times represent the total time required to produce the dependencies including: POS tagging (if applicable), parsing, and extraction of the CCprocessed Stanford Dependency representation. Benchmarking was done on a dual CPU Intel Xeon E5520. Multithreading was disabled for the Charniak-Johnson parser, in order to obtain a per CPU-core estimate of parsing speed.
 

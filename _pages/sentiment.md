@@ -26,4 +26,4 @@ SentimentAnnotator implements Socher et al's sentiment model.  Attaches a binari
 
 ## More information 
 
-See the [paper on the model and the Sentiment Treebank](https://aclanthology.org/D13-1170/) for more information about this project. 
+See the [sentiment page](http://nlp.stanford.edu/sentiment) and the [paper on the model and the Sentiment Treebank](https://aclanthology.org/D13-1170/) for more information about this project. 

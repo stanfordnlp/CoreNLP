@@ -75,7 +75,8 @@ corpora, and as a result the models are fairly robust across domains.
 
 ### Getting started
 
-You can try out [Stanford NER as part of
+You can try out [Stanford NER CRF
+classifiers](http://nlp.stanford.edu:8080/ner/) or [Stanford NER as part of
 Stanford CoreNLP](https://corenlp.run/) on the web, to understand what Stanford
 NER is and whether it will be useful to you.
 
@@ -324,9 +325,11 @@ some other Chinese word segmenter, and then run NER on the output of that!
 
 ### Online Demo
 
-NER is part of the [online demo of CoreNLP](https://corenlp.run/). Special thanks to
-[Dat Hoang](https://github.com/dat), who provided the initial version of our earlier
-NER demo.
+We have an [online demo](http://nlp.stanford.edu:8080/ner) of several of our
+NER models. Special thanks to [Dat Hoang](https://github.com/dat), who
+provided the initial version. Note that the online demo demonstrates single
+CRF models; in order to see the effect of the time annotator or the combined
+models, see the [online demo of CoreNLP](https://corenlp.run/).
 
   
 
