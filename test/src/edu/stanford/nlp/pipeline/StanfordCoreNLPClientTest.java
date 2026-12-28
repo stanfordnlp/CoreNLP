@@ -129,6 +129,24 @@ public class StanfordCoreNLPClientTest {
     }
   }
 
+  /** The client should use the output options when writing files, the same as StanfordCoreNLP does */
+  @Test
+  public void testOutputOptions(@TempDir Path dir) throws IOException {
+    String text = "Unban m\u00f6x \u00f6pal!";
+    Path input = Files.write(dir.resolve("input.txt"), text.getBytes(StandardCharsets.ISO_8859_1));
+    runClient(dir.resolve("out"), "-file", input.toString(), "-outputFormat", "json", "-encoding", "ISO-8859-1");
+    Path outputFile = dir.resolve("out").resolve("input.txt.json");
+    String output = new String(Files.readAllBytes(outputFile), StandardCharsets.ISO_8859_1);
+    assertTrue(output.contains("\"m\u00f6x\""), output);
+    assertFalse(output.contains("\"text\""), output);
+
+    runClient(dir.resolve("out"), "-file", input.toString(), "-outputFormat", "json", "-encoding", "ISO-8859-1",
+              "-output.includeText", "true", "-output.prettyPrint", "false");
+    output = new String(Files.readAllBytes(outputFile), StandardCharsets.ISO_8859_1);
+    assertTrue(output.contains("\"text\":\"" + text + "\""), output);
+    assertFalse(output.trim().contains("\n"), output);
+  }
+
   @Test
   public void testAnnotate(@TempDir Path dir) throws Exception {
     Properties props = new Properties();
