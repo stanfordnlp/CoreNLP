@@ -596,9 +596,9 @@ public class PropertiesUtils {
    * Returns a signature of all the properties relevant to the annotator
    * {@code name}, as {@code name:value;} for each property whose name starts
    * with {@code name} and a period.  Some annotators use several prefixes
-   * without the period (e.g. tokenize, ssplit and segment share their
-   * properties), and parse gets {@code parse.binaryTrees=true} if sentiment
-   * is among the annotators and that property is not set.
+   * without the period (e.g. tokenize, ssplit, segment, clean, and cdc_tokenize
+   * share their properties), and parse gets {@code parse.binaryTrees=true} if
+   * sentiment is among the annotators and that property is not set.
    *
    * @param name the name of the annotator, or null or empty to include every property
    * @param properties the properties to read from
@@ -608,8 +608,9 @@ public class PropertiesUtils {
     String[] prefixes = new String[]{(name != null && !name.isEmpty())? name + '.' : ""};
     // TODO(gabor) This is a hack, as tokenize and ssplit depend on each other so heavily
     // the tokenize annotator also uses segment properties to determine which model to use, etc
+    // cleanxml and cdc_tokenize both run as part of the tokenize annotator, so their properties are included as well
     if ("tokenize".equals(name) || "ssplit".equals(name) || "segment".equals(name)) {
-      prefixes = new String[]{"tokenize", "ssplit", "segment"};
+      prefixes = new String[]{"tokenize", "ssplit", "segment", "clean", "cdc_tokenize"};
     }
     // TODO [chris 2017]: Another hack. Traditionally, we have called the cleanxml properties clean!
     if ("clean".equals(name) || "cleanxml".equals(name)) {
