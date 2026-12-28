@@ -1,6 +1,7 @@
 package edu.stanford.nlp.pipeline;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -104,6 +105,21 @@ public class DependenciesTypeOutputTest {
     for (DependenciesType type : DependenciesType.values()) {
       checkTypes(new TextOutputter().print(annotation, options("output.dependenciesType", type.name())), EnumSet.of(type));
     }
+  }
+
+  /** JSON has the three standard types of dependencies unless a specific type is requested */
+  @Test
+  public void testJSON() throws IOException {
+    checkTypes(new JSONOutputter().print(annotation, options()),
+               EnumSet.of(DependenciesType.BASIC, DependenciesType.ENHANCED, DependenciesType.ENHANCEDPLUSPLUS));
+    for (DependenciesType type : DependenciesType.values()) {
+      checkTypes(new JSONOutputter().print(annotation, options("output.dependenciesType", type.name())), EnumSet.of(type));
+    }
+
+    String enhanced = new JSONOutputter().print(annotation, options("output.dependenciesType", "enhanced"));
+    assertTrue(enhanced, enhanced.contains("\"enhancedDependencies\""));
+    assertFalse(enhanced, enhanced.contains("\"basicDependencies\""));
+    assertFalse(enhanced, enhanced.contains("\"enhancedPlusPlusDependencies\""));
   }
 
   /** CoNLL-U always has the basic dependencies, and puts the type requested in the DEPS column */
