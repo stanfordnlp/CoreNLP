@@ -8,10 +8,14 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.List;
 import java.util.Properties;
+import java.util.stream.Collectors;
 
 import static org.junit.Assert.*;
 
+import edu.stanford.nlp.ling.CoreAnnotations;
+import edu.stanford.nlp.ling.CoreLabel;
 import edu.stanford.nlp.util.PropertiesUtils;
 import edu.stanford.nlp.util.ReflectionLoading;
 
@@ -119,6 +123,46 @@ public class StanfordCoreNLPTest {
       assertEquals(expected[i], props.getProperty("annotators"));
       assertEquals(option[i], PropertiesUtils.getBool(props, "tokenize.cleanxml", false));
     }
+  }
+
+  private static List<String> cleanXmlWords(String text, String... extraProperties) {
+    Properties props = PropertiesUtils.asProperties(extraProperties);
+    props.setProperty("annotators", "tokenize,cleanxml,ssplit");
+    Annotation annotation = new Annotation(text);
+    new StanfordCoreNLP(props).annotate(annotation);
+    return annotation.get(CoreAnnotations.TokensAnnotation.class).stream()
+      .map(CoreLabel::word).collect(Collectors.toList());
+  }
+
+  /**
+   * Annotators are cached and reused between pipelines.  The clean properties are
+   * used by the tokenize annotator, so pipelines where those properties
+   * are different must not share a tokenize annotator.
+   */
+  @Test
+  public void testCleanXmlPropertiesNotShared() {
+    String text = "<p>keep this</p> <foo>and that</foo>";
+    assertEquals(List.of("keep", "this", "and", "that"), cleanXmlWords(text));
+    assertEquals(List.of("keep", "this"), cleanXmlWords(text, "clean.xmltags", "p"));
+    assertEquals(List.of("and", "that"), cleanXmlWords(text, "clean.xmltags", "foo"));
+    assertEquals(List.of("keep", "this", "and", "that"), cleanXmlWords(text));
+  }
+
+  /**
+   * The cache signature of tokenize must reflect each family of properties it uses,
+   * and must not change because of properties it does not use.
+   */
+  @Test
+  public void testTokenizeSignature() {
+    String[] used = { "tokenize.options", "ssplit.newlineIsSentenceBreak", "segment.model",
+                      "clean.xmltags", "cdc_tokenize.model" };
+    String signature = PropertiesUtils.getSignature("tokenize", new Properties());
+    for (String property : used) {
+      assertNotEquals(property + " should be part of the tokenize signature", signature,
+                      PropertiesUtils.getSignature("tokenize", PropertiesUtils.asProperties(property, "foo")));
+    }
+    assertEquals(signature,
+                 PropertiesUtils.getSignature("tokenize", PropertiesUtils.asProperties("pos.model", "foo")));
   }
 
   /**
