@@ -1026,7 +1026,8 @@ function renderSemgrex(data) {
  */
 function renderTregex(data) {
   $('#tregex').empty();
-  $('#tregex').append('<pre>' + JSON.stringify(data, null, 4) + '</pre>');
+  // text() escapes any markup in the text being annotated
+  $('#tregex').append($('<pre></pre>').text(JSON.stringify(data, null, 4)));
 }  // END renderTregex
 
 // ----------------------------------------------------------------------------
