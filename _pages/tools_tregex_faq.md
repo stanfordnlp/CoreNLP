@@ -13,7 +13,7 @@ parent: Additional Tools
 At present, no. There is:
 
 * The information in the README-tregex.txt, README-tsurgeon.txt, and README-gui.txt files
-* The information on patterns and programmatic use in the Javadocs. The `TregexPattern` and `Tsurgeon` class javadoc give relatively complete information on the pattern languages of these tools.
+* The information on patterns and programmatic use in the Javadocs. The [`TregexPattern`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/tregex/TregexPattern.html) and [`Tsurgeon`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/tregex/tsurgeon/Tsurgeon.html) class javadoc give relatively complete information on the pattern languages of these tools.
 * The GUI has help screens, available within the graphical interface by clicking on the Help buttons, which provide similar information on Tregex and Tsurgeon syntax, as does [this page](http://nlp.stanford.edu/~manning/courses/ling289/Tregex.html).
 * There are brief powerpoint tutorials for [Tregex](https://downloads.cs.stanford.edu/nlp/software/tregex/The_Wonderful_World_of_Tregex.ppt) (by Galen Andrew) and [Tsurgeon](https://downloads.cs.stanford.edu/nlp/software/tregex/Tsurgeon2.ppt) (by Marie-Catherine de Marneffe).
 * For `tregex`, you may also usefully consult user guides for `tgrep` and `tgrep2`, with which `tregex` is mainly compatible.
@@ -21,7 +21,7 @@ At present, no. There is:
 ### What command-line options does Tregex have?
 
 Here are some details on the command-line options of Tregex, taken from the
-javadoc for the main method of `TregexPattern`:
+javadoc for [the main method of `TregexPattern`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/tregex/TregexPattern.html#main(java.lang.String%5B%5D)):
 
 Usage:  
   
@@ -45,9 +45,9 @@ Options:
 - `-t` causes only the yield (terminal words) of the selected node to be printed (or the yield of the whole tree, if the `-w` option is used). 
 - `-encoding <charset_encoding>` option allows specification of character encoding of trees. 
 - `-h <node-handle>` If a `-h` option is given, the root tree node will not be printed. Instead, for each `node-handle` specified, the node matched and given that handle will be printed. Multiple nodes can be printed by using the `-h` option multiple times on a single command line. 
-- `-hf <headfinder-class-name>` use the specified `HeadFinder` class to determine headship relations. 
-- `-hfArg <string>` pass a string argument in to the `HeadFinder` class's constructor. `-hfArg` can be used multiple times to pass in multiple arguments. 
-- `-trf <TreeReaderFactory-class-name>` use the specified `TreeReaderFactory` class to read trees from files. 
+- `-hf <headfinder-class-name>` use the specified [`HeadFinder`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/HeadFinder.html) class to determine headship relations. 
+- `-hfArg <string>` pass a string argument in to the [`HeadFinder`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/HeadFinder.html) class's constructor. `-hfArg` can be used multiple times to pass in multiple arguments. 
+- `-trf <TreeReaderFactory-class-name>` use the specified [`TreeReaderFactory`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/TreeReaderFactory.html) class to read trees from files. 
 - `-v` print every tree that contains no matches of the specified pattern, but print no matches to the pattern. 
 - `-x` Instead of the matched subtree, print the matched subtree's identifying number as defined in `tgrep2`: a unique identifier for the subtree and is in the form s:n, where s is an integer specifying the sentence number in the corpus (starting with 1), and n is an integer giving the order in which the node is encountered in a depth-first search starting with 1 at top node in the sentence tree. 
 - `-extract <code> <tree-file>` extracts the subtree s:n specified by `code` from the specified `tree-file`. Overrides all other behavior of tregex. Can't specify multiple encodings etc. yet. 
