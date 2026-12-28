@@ -40,34 +40,39 @@ for general discussion of the Java classpath.
 For English (only), you can do this using the included `Morphology` class. You
 can do it with the flag `-outputFormatOptions lemmatize`. For instance:
 
-> ` $ java -cp "*" edu.stanford.nlp.tagger.maxent.MaxentTagger -model
-> edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-
-> distsim.tagger -textFile samsawme.txt -outputFormat inlineXML
-> -outputFormatOptions lemmatize  
->  <?xml version="1.0" encoding="UTF-8"?>  
->  <pos>  
->  <sentence id="0">  
->  <word wid="0" pos="NNP" lemma="Sam">Sam</word>  
->  <word wid="1" pos="VBD" lemma="see">saw</word>  
->  <word wid="2" pos="PRP" lemma="I">me</word>  
->  <word wid="3" pos="." lemma=".">.</word>  
->  </sentence>  
->  </pos> `
+```
+$ java -cp "*" edu.stanford.nlp.tagger.maxent.MaxentTagger -model edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-distsim.tagger -textFile samsawme.txt -outputFormat inlineXML -outputFormatOptions lemmatize
+<?xml version="1.0" encoding="UTF-8"?>
+<pos>
+<sentence id="0">
+<word wid="0" pos="NNP" lemma="Sam">Sam</word>
+<word wid="1" pos="VBD" lemma="see">saw</word>
+<word wid="2" pos="PRP" lemma="I">me</word>
+<word wid="3" pos="." lemma=".">.</word>
+</sentence>
+</pos>
+```
 
 ### How do I tag pre-tokenized and/or one-sentence per line text?
 
 You can tag already tokenized text, with one pre-tokenized sentence per line
 with the flags:
 
-> `-sentenceDelimiter newline -tokenize false`
+```
+-sentenceDelimiter newline -tokenize false
+```
 
 You can tag already tokenized text with the flag:
 
-> `-tokenize false`
+```
+-tokenize false
+```
 
 You can tag one sentence per line text with the flag:
 
-> `-sentenceDelimiter newline`
+```
+-sentenceDelimiter newline
+```
 
 ### How can I achieve a single jar file deployment of the POS tagger?
 
@@ -124,20 +129,19 @@ Unix/Linux/Mac OS X system. For Windows, you reverse the slashes, etc. You
 start the server on some host by specifying a model and a port for it to run
 on:
 
-> ` java -mx300m -cp stanford-postagger-withModel.jar
-> edu.stanford.nlp.tagger.maxent.MaxentTaggerServer -model
-> edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-
-> distsim.tagger -port 2020 & `
+```sh
+java -mx300m -cp stanford-postagger-withModel.jar edu.stanford.nlp.tagger.maxent.MaxentTaggerServer -model edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-distsim.tagger -port 2020 &
+```
 
 The same class then includes a demonstration client, which you'll want to
 adapt to your own needs. You can invoke it like this:
 
-> ` $ java -cp stanford-postagger.jar
-> edu.stanford.nlp.tagger.maxent.MaxentTaggerServer -client -host
-> nlp.stanford.edu -port 2020  
->  Input some text and press RETURN to POS tag it, or just RETURN to finish.  
->  I hope this'll show the server working.  
->  I_PRP hope_VBP this_DT 'll_MD show_VB the_DT server_NN working_VBG ._. `
+```
+$ java -cp stanford-postagger.jar edu.stanford.nlp.tagger.maxent.MaxentTaggerServer -client -host nlp.stanford.edu -port 2020
+Input some text and press RETURN to POS tag it, or just RETURN to finish.
+I hope this'll show the server working.
+I_PRP hope_VBP this_DT 'll_MD show_VB the_DT server_NN working_VBG ._.
+```
 
 If you're running the server and client on the same machine, then you can omit
 the `-host` argument. You can provide other `MaxentTagger` options to the
@@ -175,54 +179,45 @@ default, with an underscore as the separator), or you can get two tab-
 separated columns (good for spreadsheets or the Unix `cut` command), or you
 can get ouptput in XML. An example of each option appears below:
 
->
->     $ cat > short.txt
->     This is a short sentence.
->     So is this.
->     $ java -cp stanford-postagger.jar
-> edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/left3words-
-> wsj-0-18.tagger -textFile short.txt -outputFormat slashTags 2> /dev/null
->     This_DT is_VBZ a_DT short_JJ sentence_NN ._.
->     So_RB is_VBZ this_DT ._.
->     $ java -cp stanford-postagger.jar
-> edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/left3words-
-> wsj-0-18.tagger -textFile short.txt -outputFormat slashTags -tagSeparator \#
-> 2> /dev/null
->     This#DT is#VBZ a#DT short#JJ sentence#NN .#.
->     So#RB is#VBZ this#DT .#.
->     $ java -cp stanford-postagger.jar
-> edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/left3words-
-> wsj-0-18.tagger -textFile short.txt -outputFormat tsv 2> /dev/null
->     This      DT
->     is        VBZ
->     a DT
->     short     JJ
->     sentence  NN
->     . .
->  
->     So        RB
->     is        VBZ
->     this      DT
->     . .
->  
->     $ java -cp stanford-postagger.jar
-> edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/left3words-
-> wsj-0-18.tagger -textFile short.txt -outputFormat xml 2> /dev/null
->     <sentence id="0">
->       <word wid="0" pos="DT">This</word>
->       <word wid="1" pos="VBZ">is</word>
->       <word wid="2" pos="DT">a</word>
->       <word wid="3" pos="JJ">short</word>
->       <word wid="4" pos="NN">sentence</word>
->       <word wid="5" pos=".">.</word>
->     </sentence>
->     <sentence id="1">
->       <word wid="0" pos="RB">So</word>
->       <word wid="1" pos="VBZ">is</word>
->       <word wid="2" pos="DT">this</word>
->       <word wid="3" pos=".">.</word>
->     </sentence>
->  
+```
+$ cat > short.txt
+This is a short sentence.
+So is this.
+$ java -cp stanford-postagger.jar edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/left3words-wsj-0-18.tagger -textFile short.txt -outputFormat slashTags 2> /dev/null
+This_DT is_VBZ a_DT short_JJ sentence_NN ._.
+So_RB is_VBZ this_DT ._.
+$ java -cp stanford-postagger.jar edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/left3words-wsj-0-18.tagger -textFile short.txt -outputFormat slashTags -tagSeparator \# 2> /dev/null
+This#DT is#VBZ a#DT short#JJ sentence#NN .#.
+So#RB is#VBZ this#DT .#.
+$ java -cp stanford-postagger.jar edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/left3words-wsj-0-18.tagger -textFile short.txt -outputFormat tsv 2> /dev/null
+This      DT
+is        VBZ
+a         DT
+short     JJ
+sentence  NN
+.         .
+
+So        RB
+is        VBZ
+this      DT
+.         .
+
+$ java -cp stanford-postagger.jar edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/left3words-wsj-0-18.tagger -textFile short.txt -outputFormat xml 2> /dev/null
+<sentence id="0">
+  <word wid="0" pos="DT">This</word>
+  <word wid="1" pos="VBZ">is</word>
+  <word wid="2" pos="DT">a</word>
+  <word wid="3" pos="JJ">short</word>
+  <word wid="4" pos="NN">sentence</word>
+  <word wid="5" pos=".">.</word>
+</sentence>
+<sentence id="1">
+  <word wid="0" pos="RB">So</word>
+  <word wid="1" pos="VBZ">is</word>
+  <word wid="2" pos="DT">this</word>
+  <word wid="3" pos=".">.</word>
+</sentence>
+```
 
 ### Is your tagger slow?
 
@@ -288,8 +283,10 @@ process). The other is the `trainFile` parameter, which specifies the file to
 load the training data from (data that you must provide). So you might have
 something like:
 
-> ` model = icelandic.tagger  
->  trainFile = tagged-icelandic.tsv `
+```
+model = icelandic.tagger
+trainFile = tagged-icelandic.tsv
+```
 
 You can specify input files in a few different formats. This is part of the
 `trainFile` property. To learn more about the formats you can use and what
@@ -368,12 +365,16 @@ to crash if you base your training file off a .props file that used owlqn
 internally. We do distribute our own experimental L1-regularized optimizer,
 though, which you can use with the option
 
-> `search=owlqn2`
+```
+search=owlqn2
+```
 
 or you can use a different optimizer, such as the L2-regularized L-BFGS
 optimizer
 
-> `search=qn`
+```
+search=qn
+```
 
 ### How do I output the results to a file?
 
@@ -383,40 +384,35 @@ Use the shell redirect > filename
 
 If you see an Exception stacktrace message like:
 
->
->     Exception in thread "main" java.lang.NoSuchFieldError:
-> featureFactoryArgs
->         at
-> edu.stanford.nlp.ie.AbstractSequenceClassifier.(AbstractSequenceClassifier.java:127)
->         at edu.stanford.nlp.ie.crf.CRFClassifier.(CRFClassifier.java:173)
+```
+Exception in thread "main" java.lang.NoSuchFieldError: featureFactoryArgs
+    at edu.stanford.nlp.ie.AbstractSequenceClassifier.<init>(AbstractSequenceClassifier.java:127)
+    at edu.stanford.nlp.ie.crf.CRFClassifier.<init>(CRFClassifier.java:173)
+```
 
 or
 
->
->     Exception in thread "main" java.lang.NoSuchMethodError:
-> edu.stanford.nlp.tagger.maxent.TaggerConfig.getTaggerDataInputStream(Ljava/lang/String;)Ljava/io/DataInputStream;
+```
+Exception in thread "main" java.lang.NoSuchMethodError: edu.stanford.nlp.tagger.maxent.TaggerConfig.getTaggerDataInputStream(Ljava/lang/String;)Ljava/io/DataInputStream;
+```
 
 or
 
->
->     Caused by: java.lang.NoSuchMethodError:
-> edu.stanford.nlp.util.Generics.newHashMap()Ljava/util/Map;
->         at edu.stanford.nlp.pipeline.AnnotatorPool.(AnnotatorPool.java:27)
->         at
-> edu.stanford.nlp.pipeline.StanfordCoreNLP.getDefaultAnnotatorPool(StanfordCoreNLP.java:305)
+```
+Caused by: java.lang.NoSuchMethodError: edu.stanford.nlp.util.Generics.newHashMap()Ljava/util/Map;
+    at edu.stanford.nlp.pipeline.AnnotatorPool.<init>(AnnotatorPool.java:27)
+    at edu.stanford.nlp.pipeline.StanfordCoreNLP.getDefaultAnnotatorPool(StanfordCoreNLP.java:305)
+```
 
 or you have errors in model loading that look like this (the filename may be
 different but note the telltale file extensions):
 
->
->     edu.stanford.nlp.io.RuntimeIOException:
->     english-left3words-distsim.tagger.dict (The system cannot find the file
-> specified)
->     english-left3words-distsim.tagger.tags (The system cannot find the file
-> specified)
->     english-left3words-distsim.tagger.ex (The system cannot find the file
-> specified)
->  
+```
+edu.stanford.nlp.io.RuntimeIOException:
+english-left3words-distsim.tagger.dict (The system cannot find the file specified)
+english-left3words-distsim.tagger.tags (The system cannot find the file specified)
+english-left3words-distsim.tagger.ex (The system cannot find the file specified)
+```
 
 then this _isn't_ caused by the shiny new Stanford NLP tools that you've just
 downloaded. It is because you also have _old_ versions of one or more Stanford

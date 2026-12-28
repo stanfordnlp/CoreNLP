@@ -91,9 +91,9 @@ Feedback and bug reports / fixes can be sent to our mailing lists.
 
 Tag text from a file _text.txt_ , producing tab-separated-column output:
 
-> java -cp "*" edu.stanford.nlp.tagger.maxent.MaxentTagger -model
-> models/english-left3words-distsim.tagger -textFile text.txt -outputFormat
-> tsv -outputFile text.tag
+```sh
+java -cp "*" edu.stanford.nlp.tagger.maxent.MaxentTagger -model models/english-left3words-distsim.tagger -textFile text.txt -outputFormat tsv -outputFile text.tag
+```
 
 ### Mailing Lists
 

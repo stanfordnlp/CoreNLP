@@ -23,11 +23,11 @@ the [Chinese Treebank 7.0](http://catalog.ldc.upenn.edu/LDC2010T07) data set.
 
 You will need to convert your data set to text in the following format:  
 
-    
-    中国 进出口 银行 与 中国 银行 加强 合作
-    新华社 北京 十二月 二十六日 电 （ 记者 周根良 ）
-    ...
-    
+```
+中国 进出口 银行 与 中国 银行 加强 合作
+新华社 北京 十二月 二十六日 电 （ 记者 周根良 ）
+...
+```
 
 Each individual sentence is on its own line, and spaces are used to denote
 word breaks.
@@ -36,9 +36,9 @@ Some data sets will come in the format of Penn trees. There are various ways
 to convert this to segmented text; one way which uses our tool suite is to use
 the `Treebanks` tool:
 
-    
-        java edu.stanford.nlp.trees.Treebanks -words ctb7.mrg
-    
+```sh
+java edu.stanford.nlp.trees.Treebanks -words ctb7.mrg
+```
 
 The `Treebanks` tool is not included in the segmenter download, but it is
 available in the [corenlp](index.md) download.
@@ -49,20 +49,20 @@ as a single word. This is not actually required, but it will help identity
 named entities which the segmenter has not seen before. For example, our file
 of named entities includes names such as
 
-    
-    吳毅成
-    吳浩康
-    吳淑珍
-    ...
-    
+```
+吳毅成
+吳浩康
+吳淑珍
+...
+```
 
 To build a dictionary usable by our model, you want to collect lists of words
 and then use the `ChineseDictionary` tool to combine them into one serialized
 dictionary.
 
-    
-        java edu.stanford.nlp.wordseg.ChineseDictionary -inputDicts names.txt,places.txt,words.txt,... -output dict.ser.gz
-    
+```sh
+java edu.stanford.nlp.wordseg.ChineseDictionary -inputDicts names.txt,places.txt,words.txt,... -output dict.ser.gz
+```
 
 If you want to use our existing dictionary as a starting point, you can
 include it as one of the filenames. Words have a maximum lexicon length
@@ -85,9 +85,9 @@ reuse the existing data files.
 Once you have all of these components, you can then train a new model with a
 command line such as
 
-    
-          java -mx15g edu.stanford.nlp.ie.crf.CRFClassifier -prop ctb.prop -serDictionary dict-chris6.ser.gz -sighanCorporaDict data -trainFile train.txt -serializeTo newmodel.ser.gz > newmodel.log 2> newmodel.err
-    
+```sh
+java -mx15g edu.stanford.nlp.ie.crf.CRFClassifier -prop ctb.prop -serDictionary dict-chris6.ser.gz -sighanCorporaDict data -trainFile train.txt -serializeTo newmodel.ser.gz > newmodel.log 2> newmodel.err
+```
 
 It really does take a lot of memory to train a new classifier. The [NER
 FAQ](http://nlp.stanford.edu/software/crf-faq.html#d) presents some tips for

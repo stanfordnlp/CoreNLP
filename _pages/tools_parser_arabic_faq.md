@@ -150,55 +150,55 @@ parser. They assume you are sitting in the root directory of the parser
 distribution. [GALE ROSETTA: The last illustrates the removal of the IBM "+"
 and "#" marks mentioned earlier.]
 
-    
-        $ java -cp stanford-parser.jar -mx500m edu.stanford.nlp.parser.lexparser.LexicalizedParser arabicFactored.ser.gz arabic-onesent-utf8.txt
-    Loading parser from serialized file arabicFactored.ser.gz ... done [14.3 sec].
-    Parsing file: arabic-onesent-utf8.txt with 1 sentences.
-    Parsing [sent. 1 len. 8]: و نشر العدل من خلال قضاء مستقل .
-    (ROOT
-      (S (CC و)
-        (VP (VBD نشر)
-          (NP (DTNN العدل))
-          (PP (IN من)
-            (NP (NN خلال)
-              (NP (NN قضاء) (JJ مستقل)))))
-        (PUNC .)))
-    
-    Parsed file: arabic-onesent-utf8.txt [1 sentences].
-    Parsed 8 words in 1 sentences (5.15 wds/sec; 0.64 sents/sec).
-    $ java -cp stanford-parser.jar -mx500m edu.stanford.nlp.parser.lexparser.LexicalizedParser arabicFactoredBuckwalter.ser.gz arabic-onesent-buck.txt
-    Loading parser from serialized file arabicFactoredBuckwalter.ser.gz ... done [9.4 sec].
-    Parsing file: arabic-onesent-buck.txt with 1 sentences.
-    Parsing [sent. 1 len. 8]: w n$r AlEdl mn xlAl qDA' mstql .
-    (ROOT
-      (S (CC w)
-        (VP (VBD n$r)
-          (NP (DTNN AlEdl))
-          (PP (IN mn)
-            (NP (NN xlAl)
-              (NP (NN qDA') (JJ mstql)))))
-        (PUNC .)))
-    
-    Parsed file: arabic-onesent-buck.txt [1 sentences].
-    Parsed 8 words in 1 sentences (7.92 wds/sec; 0.99 sents/sec).
-    $ cat arabic-onesent-ibm-utf8.txt 
-    و# نشر العدل من خلال قضاء مستقل .
-    $ java -cp stanford-parser.jar -mx500m edu.stanford.nlp.parser.lexparser.LexicalizedParser -escaper edu.stanford.nlp.trees.international.arabic.IBMArabicEscaper arabicFactored.ser.gz arabic-onesent-ibm-utf8.txt
-    Loading parser from serialized file arabicFactored.ser.gz ... done [9.3 sec].
-    Parsing file: arabic-onesent-ibm-utf8.txt with 1 sentences.
-    Parsing [sent. 1 len. 8]: و نشر العدل من خلال قضاء مستقل .
-    (ROOT
-      (S (CC و)
-        (VP (VBD نشر)
-          (NP (DTNN العدل))
-          (PP (IN من)
-            (NP (NN خلال)
-              (NP (NN قضاء) (JJ مستقل)))))
-        (PUNC .)))
-    
-    Parsed file: arabic-onesent-ibm-utf8.txt [1 sentences].
-    Parsed 8 words in 1 sentences (5.87 wds/sec; 0.73 sents/sec).
-    
+```
+$ java -cp stanford-parser.jar -mx500m edu.stanford.nlp.parser.lexparser.LexicalizedParser arabicFactored.ser.gz arabic-onesent-utf8.txt
+Loading parser from serialized file arabicFactored.ser.gz ... done [14.3 sec].
+Parsing file: arabic-onesent-utf8.txt with 1 sentences.
+Parsing [sent. 1 len. 8]: و نشر العدل من خلال قضاء مستقل .
+(ROOT
+  (S (CC و)
+    (VP (VBD نشر)
+      (NP (DTNN العدل))
+      (PP (IN من)
+        (NP (NN خلال)
+          (NP (NN قضاء) (JJ مستقل)))))
+    (PUNC .)))
+
+Parsed file: arabic-onesent-utf8.txt [1 sentences].
+Parsed 8 words in 1 sentences (5.15 wds/sec; 0.64 sents/sec).
+$ java -cp stanford-parser.jar -mx500m edu.stanford.nlp.parser.lexparser.LexicalizedParser arabicFactoredBuckwalter.ser.gz arabic-onesent-buck.txt
+Loading parser from serialized file arabicFactoredBuckwalter.ser.gz ... done [9.4 sec].
+Parsing file: arabic-onesent-buck.txt with 1 sentences.
+Parsing [sent. 1 len. 8]: w n$r AlEdl mn xlAl qDA' mstql .
+(ROOT
+  (S (CC w)
+    (VP (VBD n$r)
+      (NP (DTNN AlEdl))
+      (PP (IN mn)
+        (NP (NN xlAl)
+          (NP (NN qDA') (JJ mstql)))))
+    (PUNC .)))
+
+Parsed file: arabic-onesent-buck.txt [1 sentences].
+Parsed 8 words in 1 sentences (7.92 wds/sec; 0.99 sents/sec).
+$ cat arabic-onesent-ibm-utf8.txt 
+و# نشر العدل من خلال قضاء مستقل .
+$ java -cp stanford-parser.jar -mx500m edu.stanford.nlp.parser.lexparser.LexicalizedParser -escaper edu.stanford.nlp.trees.international.arabic.IBMArabicEscaper arabicFactored.ser.gz arabic-onesent-ibm-utf8.txt
+Loading parser from serialized file arabicFactored.ser.gz ... done [9.3 sec].
+Parsing file: arabic-onesent-ibm-utf8.txt with 1 sentences.
+Parsing [sent. 1 len. 8]: و نشر العدل من خلال قضاء مستقل .
+(ROOT
+  (S (CC و)
+    (VP (VBD نشر)
+      (NP (DTNN العدل))
+      (PP (IN من)
+        (NP (NN خلال)
+          (NP (NN قضاء) (JJ مستقل)))))
+    (PUNC .)))
+
+Parsed file: arabic-onesent-ibm-utf8.txt [1 sentences].
+Parsed 8 words in 1 sentences (5.87 wds/sec; 0.73 sents/sec).
+```
 
 ### Can you get dependencies output from the Arabic parser?
 

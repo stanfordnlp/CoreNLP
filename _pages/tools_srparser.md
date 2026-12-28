@@ -51,16 +51,22 @@ line.
 The new parser is integrated into [Stanford CoreNLP](index.md). The
 simplest way to use it is to give StanfordCoreNLP the flag
 
-> `-parse.model <location>`
+```
+-parse.model <location>
+```
 
 Using resources from a release of `English Extra Models`,
 you might use:
 
-> `-parse.model edu/stanford/nlp/models/srparser/englishSR.ser.gz`
+```
+-parse.model edu/stanford/nlp/models/srparser/englishSR.ser.gz
+```
 
 On the Stanford cluster, the location is in `/u/nlp/data/srparser`, so
 
-> `-parse.model /u/nlp/data/srparser/englishSR.ser.gz`
+```
+-parse.model /u/nlp/data/srparser/englishSR.ser.gz
+```
 
 There are other models as well. For example, there is a model trained to use
 beam search. By default, this model will use a beam of size 4. If you want to
@@ -68,12 +74,14 @@ change that, you can use the flag `-parse.flags " -beamsize 4"` Note that the
 space after the quote is necessary for our options processing code. The full
 list of models currently distributed is:
 
->  edu/stanford/nlp/models/srparser/arabicSR.ser.gz  
->  edu/stanford/nlp/models/srparser/englishSR.beam.ser.gz  
->  edu/stanford/nlp/models/srparser/englishSR.ser.gz  
->  edu/stanford/nlp/models/srparser/germanSR.ser.gz  
->  edu/stanford/nlp/models/srparser/chineseSR.ser.gz  
->  edu/stanford/nlp/models/srparser/frenchSR.beam.ser.gz `
+```
+edu/stanford/nlp/models/srparser/arabicSR.ser.gz
+edu/stanford/nlp/models/srparser/englishSR.beam.ser.gz
+edu/stanford/nlp/models/srparser/englishSR.ser.gz
+edu/stanford/nlp/models/srparser/germanSR.ser.gz
+edu/stanford/nlp/models/srparser/chineseSR.ser.gz
+edu/stanford/nlp/models/srparser/frenchSR.beam.ser.gz
+```
 
 ### Calling Parsing from Java
 
@@ -83,21 +91,26 @@ the parser package, there is a ShiftReduceDemo.java class.
 To compile it (the two jar files are provided by Stanford Parser and the
 Stanford Tagger, respectively):
 
-> javac -cp stanford-parser.jar:stanford-postagger-3.5.0.jar ShiftReduceDemo.java
+```sh
+javac -cp stanford-parser.jar:stanford-postagger-3.5.0.jar ShiftReduceDemo.java
+```
 
 To run it:
 
 ```
 java -cp .:stanford-parser.jar:stanford-postagger-3.5.0.jar:stanford-srparser-2014-10-23-models.jar ShiftReduceDemo -model edu/stanford/nlp/models/srparser/englishSR.ser.gz -tagger english-left3words-distsim.tagger
+```
 
 Note that we need to include the jar file where the parser models are stored,
 as well as specifying the tagger model (which came from the Stanford Tagger
 package). This should load the tagger, parser, and parse the example sentence,
 finishing in under 20 seconds. The output:
 
-> Reading POS tagger model from stanford-postagger-full-2014-10-23/models/english-left3words-distsim.tagger ... done [1.2 sec].  
-> Loading parser from serialized file edu/stanford/nlp/models/srparser/englishSR.ser.gz ...done [14.8 sec].  
->  (ROOT (S (NP (PRP$ My) (NN dog)) (VP (VBZ likes) (S (VP (TO to) (VP (VB shake) (NP (PRP$ his) (VBN stuffed) (NN chickadee) (NN toy)))))) (. .))) `
+```
+Reading POS tagger model from stanford-postagger-full-2014-10-23/models/english-left3words-distsim.tagger ... done [1.2 sec].
+Loading parser from serialized file edu/stanford/nlp/models/srparser/englishSR.ser.gz ...done [14.8 sec].
+(ROOT (S (NP (PRP$ My) (NN dog)) (VP (VBZ likes) (S (VP (TO to) (VP (VB shake) (NP (PRP$ his) (VBN stuffed) (NN chickadee) (NN toy)))))) (. .)))
+```
 
 ### How Shift-Reduce Parsing Works
 

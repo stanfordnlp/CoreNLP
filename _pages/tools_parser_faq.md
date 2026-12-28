@@ -427,7 +427,7 @@ fast (about 100,000 tokens per second on an Intel box in 2007). You can use it
 as follows:
 
 ```
-java edu.stanford.nlp.process.PTBTokenizer _inputFile_ > _outputFile_
+java edu.stanford.nlp.process.PTBTokenizer inputFile > outputFile
 ```
 
 There are several options, including one for batch-processing lots of files;
@@ -469,7 +469,7 @@ parser on Chinese from within the GUI.
 
 The parser is supplied with 5 Chinese grammars (and, with access to suitable
 training data, you could train other versions). You can find them _inside_ the
-supplied `stanford-parser- _YYYY-MM-DD_ -models.jar` file (in the GUI, select
+supplied `stanford-parser-YYYY-MM-DD-models.jar` file (in the GUI, select
 this file and then navigate inside it; at the command line, use `jar -tf` to
 see its contents). All of these grammars are trained on data from the [Penn
 Chinese Treebank](http://www.cis.upenn.edu/~chinese/), and you should consult
@@ -499,8 +499,8 @@ begin with `chinese`.
 encoding of the text you wish to parse. By default, our Chinese parser uses
 GB18030 (the native character encoding of the Penn Chinese Treebank and the
 national encoding of China) for input and output. However, it is very easy to
-parse text in another character encoding: you simply give the flag `-encoding
-_encoding_` to the parser, where `_encoding_` is a [character set encoding
+parse text in another character encoding: you simply give the flag `-encoding <encoding>`
+to the parser, where `<encoding>` is a [character set encoding
 name recognized within
 Java](http://java.sun.com/j2se/1.5.0/docs/guide/intl/encoding.doc.html), such
 as: `UTF-8`, `Big5-HKSCS`, or `GB18030`. This changes the input and output
@@ -515,8 +515,7 @@ this is being run on is set up to work with `UTF-8` (and this webpage is also in
 `iconv` utility for display.
 
 ```
-$ java -server -mx500m
-edu.stanford.nlp.parser.lexparser.LexicalizedParser -encoding utf-8 /u/nlp/data/lexparser/chineseFactored.ser.gz chinese-onesent-utf8.txt
+$ java -server -mx500m edu.stanford.nlp.parser.lexparser.LexicalizedParser -encoding utf-8 /u/nlp/data/lexparser/chineseFactored.ser.gz chinese-onesent-utf8.txt
 
 Loading parser from serialized file /u/nlp/data/lexparser/chineseFactored.ser.gz ... done [20.7 sec].
 Parsing file: chinese-onesent-utf8.txt with 2 sentences.
@@ -667,9 +666,9 @@ Treebank format, then, yes, this is easy to do. You can train and test the
 parser as follows, assuming that your training trees are in `train.txt` and
 your test trees are in `test.txt`:
 
-> ` java -mx1g edu.stanford.nlp.parser.lexparser.LexicalizedParser -PCFG
-> -vMarkov 1 -uwm 0 -headFinder edu.stanford.nlp.trees.LeftHeadFinder -train
-> train.txt -test test.txt > output.txt `
+```sh
+java -mx1g edu.stanford.nlp.parser.lexparser.LexicalizedParser -PCFG -vMarkov 1 -uwm 0 -headFinder edu.stanford.nlp.trees.LeftHeadFinder -train train.txt -test test.txt > output.txt
+```
 
 Going through the options, we ask for just the PCFG model (`-PCFG`), for just
 conditioning context-free rules based on their left-hand side (parent)
@@ -686,7 +685,9 @@ binarization.
 If you would like to also get out the true probabilities that a vanilla PCFG
 parser would produce, there are a couple more options that you need to set:
 
-> -smoothTagsThresh 0 -scTags
+```
+-smoothTagsThresh 0 -scTags
+```
 
 The option `-smoothTagsThresh 0` stops any probability mass being reserved for
 unknown words. The `-scTags` option ensures that true values for P(w|t) are
@@ -744,8 +745,9 @@ which demostrates how to use the `DocumentPreprocessor`.
 With this code, you should be able to parse the sentence in a file with a
 command like this (details depending on your shell, OS, etc.):
 
-> ` java -mx200m -cp "stanford-parser.jar:." ParserDemo2 englishPCFG.ser.gz
-> testsent.txt `
+```sh
+java -mx200m -cp "stanford-parser.jar:." ParserDemo2 englishPCFG.ser.gz testsent.txt
+```
 
 By default, `DocumentPreprocessor` uses `PTBTokenizer` for tokenization. If
 you need to change that, either because you have a better `Tokenizer` for your
@@ -760,8 +762,8 @@ of the parser).
 
 ### What output formats can I get with the `-outputFormat` and `-outputFormatOptions` options?
 
-You can give the options `-outputFormat typedDependencies` or `-outputFormat
-typedDependenciesCollapsed` to get typed dependencies (or grammatical
+You can give the options `-outputFormat typedDependencies` or
+`-outputFormat typedDependenciesCollapsed` to get typed dependencies (or grammatical
 relations) output (for English and Chinese only, currently). You can print out
 lexicalized trees (head words and tags at each phrasal node with the
 `-outputFormatOptions lexicalize` option. You can see all the other options by
@@ -775,15 +777,16 @@ do that with `-outputFormatOptions includePunctuationDependencies`.
 
 Yes, you use a filename of a single dash/minus character: -. E.g.,
 
-> ` java -cp stanford-parser.jar
-> edu.stanford.nlp.parser.lexparser.LexicalizedParser englishPCFG.ser.gz - `
+```sh
+java -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser englishPCFG.ser.gz -
+```
 
 For interactive use, you may find it convenient to turn off the stderr output.
 For example, in bash you could use the command:
 
-> ` java -cp stanford-parser.jar
-> edu.stanford.nlp.parser.lexparser.LexicalizedParser englishPCFG.ser.gz - 2>
-> /dev/null `
+```sh
+java -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser englishPCFG.ser.gz - 2> /dev/null
+```
 
 ### Can you explain the different parsers? How can the PCFG parser produce typed dependency parses? Why if I use the getBestDependencyParse() method do I get `null` or an untyped dependency parse?
 
@@ -860,19 +863,23 @@ Starting with version 1.6.2 of the parser, there is a fairly flexible scheme
 for options in tokenization style. You can give options such as this one to
 turn off Americanization of spelling:
 
-> ` -tokenizerOptions "americanize=false"`
+```
+-tokenizerOptions "americanize=false"
+```
 
 Or this one to change several options:
 
-> ` -tokenizerOptions
-> "americanize=false,normalizeCurrency=false,unicodeEllipsis=true"`
+```
+-tokenizerOptions "americanize=false,normalizeCurrency=false,unicodeEllipsis=true"
+```
 
 See the documentation of `PTBTokenizer` for details. Programmatically, you can
 do the same things by creating a TokenizerFactory with the appropriate
 options, such as:
 
-> `parse(new
-> DocumentPreprocessor(PTBTokenizerFactory.newWordTokenizerFactory("americanize=false")).getWordsFromString(str));`
+```java
+parse(new DocumentPreprocessor(PTBTokenizerFactory.newWordTokenizerFactory("americanize=false")).getWordsFromString(str));
+```
 
 There is nevertheless a potential cost of making tokenization changes. This
 normalization was added in the first place because the parser is trained on
@@ -905,7 +912,9 @@ defaults are:
 However, the parser is able to parse text in any encoding, providing you pass
 the correct encoding option on the command line, for example:
 
-> `-encoding ISO_8859-15`
+```
+-encoding ISO_8859-15
+```
 
 (Or, when used within a program, it is your job to open files with the right
 kind of Reader/Writer.)
@@ -922,33 +931,33 @@ page](index.html).
 
 So try something like this:
 
-    
-        $ java -cp "*" edu.stanford.nlp.parser.lexparser.LexicalizedParser edu/stanford/nlp/models/lexparser/englishPCFG.caseless.ser.gz -
-    Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.caseless.ser.gz ... done [2.3 sec].
-    Parsing file: -
-    i can't believe @mistamau doesn't know who channing tatum is ... #loser
-    Parsing [sent. 1 len. 14]: i ca n't believe @mistamau does n't know who channing tatum is ... #loser
-    (ROOT
-      (S
-        (NP (PRP i))
-        (VP (MD ca) (RB n't)
-          (VP (VB believe)
-            (SBAR
-              (S
-                (NP (NNP @mistamau))
-                (VP (VBZ does) (RB n't)
-                  (VP (VB know)
-                    (SBAR
-                      (WHNP (WP who))
+```
+$ java -cp "*" edu.stanford.nlp.parser.lexparser.LexicalizedParser edu/stanford/nlp/models/lexparser/englishPCFG.caseless.ser.gz -
+Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.caseless.ser.gz ... done [2.3 sec].
+Parsing file: -
+i can't believe @mistamau doesn't know who channing tatum is ... #loser
+Parsing [sent. 1 len. 14]: i ca n't believe @mistamau does n't know who channing tatum is ... #loser
+(ROOT
+  (S
+    (NP (PRP i))
+    (VP (MD ca) (RB n't)
+      (VP (VB believe)
+        (SBAR
+          (S
+            (NP (NNP @mistamau))
+            (VP (VBZ does) (RB n't)
+              (VP (VB know)
+                (SBAR
+                  (WHNP (WP who))
+                  (S
+                    (NP (NNP channing) (NNP tatum))
+                    (VP (VBZ is) (: ...)
                       (S
-                        (NP (NNP channing) (NNP tatum))
-                        (VP (VBZ is) (: ...)
-                          (S
-                            (VP (VB #loser))))))))))))))
-    
-    Parsed file: - [1 sentences].
-    Parsed 14 words in 1 sentences (4.29 wds/sec; 0.31 sents/sec).
-    
+                        (VP (VB #loser))))))))))))))
+
+Parsed file: - [1 sentences].
+Parsed 14 words in 1 sentences (4.29 wds/sec; 0.31 sents/sec).
+```
 
 This parse isn't quite correct (it messes up the hashtag at the end), but the
 caseless model does correctly parse "Channing Tatum" as a proper name.
@@ -971,8 +980,9 @@ If you want to obtain the same results, you can either POS-tag your corpus
 before tagging it (see #12) or you can disable the POS tagger in CoreNLP by
 updating the list of annotators:
 
-    
-        -annotators "tokenize,ssplit,parse,lemma,ner,dcoref"
+```
+-annotators "tokenize,ssplit,parse,lemma,ner,dcoref"
+```
 
 ### How can I get original Stanford Dependencies instead of Universal Dependencies?
 
@@ -984,20 +994,20 @@ list of grammatical relations, you have to call
 `setGenerateOriginalDependencies(true)` on your instance of
 `TreebankLanguagePack` as shown in the following snippet:
 
-    
-        LexicalizedParser lp = LexicalizedParser.loadModel(
-                             "edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz",
-                             "-maxLength", "80", "-retainTmpSubcategories");
-    TreebankLanguagePack tlp = new PennTreebankLanguagePack();
-    tlp.setGenerateOriginalDependencies(true);
-    GrammaticalStructureFactory gsf = tlp.grammaticalStructureFactory();
-    
-    String[] sent = "This", "is", "an", "easy", "sentence", "." ;
-    Tree parse = lp.apply(Sentence.toWordList(sent));
-    GrammaticalStructure gs = gsf.newGrammaticalStructure(parse);
-    Collection<TypedDependency> tdl = gs.typedDependenciesCCprocessed();
-    System.out.println(tdl);
-    
+```java
+LexicalizedParser lp = LexicalizedParser.loadModel(
+                         "edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz",
+                         "-maxLength", "80", "-retainTmpSubcategories");
+TreebankLanguagePack tlp = new PennTreebankLanguagePack();
+tlp.setGenerateOriginalDependencies(true);
+GrammaticalStructureFactory gsf = tlp.grammaticalStructureFactory();
+
+String[] sent = { "This", "is", "an", "easy", "sentence", "." };
+Tree parse = lp.apply(SentenceUtils.toWordList(sent));
+GrammaticalStructure gs = gsf.newGrammaticalStructure(parse);
+Collection<TypedDependency> tdl = gs.typedDependenciesCCprocessed();
+System.out.println(tdl);
+```
 
 Alternatively, if you use `SemanticGraphFactory.makeFromTree()` to build a
 `SemanticGraph` from a constitueny tree, then use the following method with
@@ -1005,21 +1015,21 @@ Alternatively, if you use `SemanticGraphFactory.makeFromTree()` to build a
 parser, the method had an additional `boolean threadSafe` parameter, which we
 have now eliminated.)
 
-    
-        SemanticGraphFactory.makeFromTree(Tree tree,
-                                        Mode mode,
-                                        GrammaticalStructure.Extras includeExtras,
-                                        Predicate filter,
-                                        boolean originalDependencies)
-    
+```java
+SemanticGraphFactory.makeFromTree(Tree tree,
+                                    Mode mode,
+                                    GrammaticalStructure.Extras includeExtras,
+                                    Predicate<TypedDependency> filter,
+                                    boolean originalDependencies)
+```
 
 ### Can I get hold of the PCFG grammar for your PCFG models?
 
 Yes, you can. You use a command like this to get it in a text file:
 
-> `java -cp "*" edu.stanford.nlp.parser.lexparser.LexicalizedParser
-> -loadFromSerializedFile edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz
-> -saveToTextFile englishPCFG.txt `
+```sh
+java -cp "*" edu.stanford.nlp.parser.lexparser.LexicalizedParser -loadFromSerializedFile edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz -saveToTextFile englishPCFG.txt
+```
 
 However, there are a few caveats:
 
@@ -1033,7 +1043,9 @@ However, there are a few caveats:
 If your dependency output is missing punctuation tokens, you can get them by
 adding the flag:
 
-> ` -outputFormatOptions includePunctuationDependencies `
+```
+-outputFormatOptions includePunctuationDependencies
+```
 
 (We were originally too linguistic, and the default output did not have
 punctuation tokens and punctuation dependencies. We're gradually moving the

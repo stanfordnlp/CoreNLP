@@ -115,8 +115,9 @@ StanfordCoreNLP with the `depparse` annotator. This annotator has dependencies
 on the `tokenize` and `pos` annotators. An example invocation
 follows (assuming CoreNLP is on your classpath):
 
-> `java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators
-> tokenize,pos,depparse -file <INPUT_FILE>`
+```sh
+java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,depparse -file <INPUT_FILE>
+```
 
 #### Direct access (with Stanford Parser or CoreNLP)
 
@@ -134,20 +135,21 @@ describes all possible options in details. Some usage examples follow:
 
   * **Parse raw text from a file:**
 
-> `java edu.stanford.nlp.parser.nndep.DependencyParser -model
-> modelOutputFile.txt.gz -textFile rawTextToParse -outFile
-> dependenciesOutputFile.txt`
+```sh
+java edu.stanford.nlp.parser.nndep.DependencyParser -model modelOutputFile.txt.gz -textFile rawTextToParse -outFile dependenciesOutputFile.txt
+```
 
   * **Parse raw text from standard input, writing to standard output:**
 
-> `java edu.stanford.nlp.parser.nndep.DependencyParser -model
-> modelOutputFile.txt.gz -textFile - -outFile -`
+```sh
+java edu.stanford.nlp.parser.nndep.DependencyParser -model modelOutputFile.txt.gz -textFile - -outFile -
+```
 
   * **Parse a CoNLL-X file, writing the output as a CoNLL-X file:**
 
-> `java edu.stanford.nlp.parser.nndep.DependencyParser -model
-> edu/stanford/nlp/models/parser/nndep/english_UD.gz -testFile test.conllx
-> -outFile test-output.conllx`
+```sh
+java edu.stanford.nlp.parser.nndep.DependencyParser -model edu/stanford/nlp/models/parser/nndep/english_UD.gz -testFile test.conllx -outFile test-output.conllx
+```
 
 The options for specifying files to the parser at training and test time are:
 
@@ -199,19 +201,16 @@ own improved embeddings and save them as part of the learned model.
 To start training with the data described above, run this command with the
 parser on your classpath:
 
-> `java edu.stanford.nlp.parser.nndep.DependencyParser -trainFile <trainPath>
-> -devFile <devPath> -embedFile <wordEmbeddingFile> -embeddingSize
-> <wordEmbeddingDimensionality> -model nndep.model.txt.gz`
+```sh
+java edu.stanford.nlp.parser.nndep.DependencyParser -trainFile <trainPath> -devFile <devPath> -embedFile <wordEmbeddingFile> -embeddingSize <wordEmbeddingDimensionality> -model nndep.model.txt.gz
+```
 
 On the Stanford NLP machines, training data is available in
 `/u/nlp/data/depparser/nn/data`:
 
-> `java edu.stanford.nlp.parser.nndep.DependencyParser  -trainFile
->  /u/nlp/data/depparser/nn/data/dependency_treebanks/PTB_Stanford/train.conll
->  -devFile /u/nlp/data/depparser/nn/data/dependency_treebanks/PTB_Stanford/dev.conll
->  -embedFile /u/nlp/data/depparser/nn/data/embeddings/en-cw.txt
->  -embeddingSize 50
->  -model nndep.model.txt.gz`
+```sh
+java edu.stanford.nlp.parser.nndep.DependencyParser -trainFile /u/nlp/data/depparser/nn/data/dependency_treebanks/PTB_Stanford/train.conll -devFile /u/nlp/data/depparser/nn/data/dependency_treebanks/PTB_Stanford/dev.conll -embedFile /u/nlp/data/depparser/nn/data/embeddings/en-cw.txt -embeddingSize 50 -model nndep.model.txt.gz
+```
 
 #### Training models for other languages
 
@@ -229,10 +228,9 @@ difference from the English case (apart from the fact that we changed
 datasets) is that we also provide a different `TreebankLanguagePack` class
 with the `-tlp` option.
 
-> `java edu.stanford.nlp.parser.nndep.DependencyParser **-tlp
-> edu.stanford.nlp.trees.international.pennchinese.ChineseTreebankLanguagePack**
-> -trainFile chinese/train.conll -devFile chinese/dev.conll -embedFile
-> chinese/embeddings.txt -embeddingSize 50 -model nndep.chinese.model.txt.gz`
+```sh
+java edu.stanford.nlp.parser.nndep.DependencyParser -tlp edu.stanford.nlp.trees.international.pennchinese.ChineseTreebankLanguagePack -trainFile chinese/train.conll -devFile chinese/dev.conll -embedFile chinese/embeddings.txt -embeddingSize 50 -model nndep.chinese.model.txt.gz
+```
 
 The only complicated part here is the `TreebankLanguagePack`, which is a Java
 class you need to provide. It's not hard to write. It's only used for a couple
