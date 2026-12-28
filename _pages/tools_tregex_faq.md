@@ -14,7 +14,7 @@ At present, no. There is:
 
 * The information in the README-tregex.txt, README-tsurgeon.txt, and README-gui.txt files
 * The information on patterns and programmatic use in the Javadocs. The [`TregexPattern`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/tregex/TregexPattern.html) and [`Tsurgeon`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/tregex/tsurgeon/Tsurgeon.html) class javadoc give relatively complete information on the pattern languages of these tools.
-* The GUI has help screens, available within the graphical interface by clicking on the Help buttons, which provide similar information on Tregex and Tsurgeon syntax, as does [this page](http://nlp.stanford.edu/~manning/courses/ling289/Tregex.html).
+* The GUI has help screens, available within the graphical interface by clicking on the Help buttons, which provide similar information on Tregex and Tsurgeon syntax.
 * There are brief powerpoint tutorials for [Tregex](https://downloads.cs.stanford.edu/nlp/software/tregex/The_Wonderful_World_of_Tregex.ppt) (by Galen Andrew) and [Tsurgeon](https://downloads.cs.stanford.edu/nlp/software/tregex/Tsurgeon2.ppt) (by Marie-Catherine de Marneffe).
 * For `tregex`, you may also usefully consult user guides for `tgrep` and `tgrep2`, with which `tregex` is mainly compatible.
 
