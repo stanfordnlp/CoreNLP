@@ -200,6 +200,26 @@ public class StanfordCoreNLPTest {
     return new File(input.getPath() + extension);
   }
 
+  /** If there is a directory in the filelist, the files in that directory should be annotated */
+  @Test
+  public void testFileListWithDirectory() throws IOException {
+    File inputDir = tempFolder.newFolder("in");
+    Files.write(new File(inputDir, "inner.txt").toPath(), "Hello there.".getBytes(StandardCharsets.UTF_8));
+    Files.write(new File(inputDir, "inner.dat").toPath(), "Not this one.".getBytes(StandardCharsets.UTF_8));
+    File plain = tempFolder.newFile("plain.txt");
+    Files.write(plain.toPath(), "Goodbye.".getBytes(StandardCharsets.UTF_8));
+    File list = tempFolder.newFile("list.txt");
+    Files.write(list.toPath(), Arrays.asList(inputDir.getPath(), plain.getPath()), StandardCharsets.UTF_8);
+
+    File outputDir = tempFolder.newFolder("out");
+    new StanfordCoreNLP(PropertiesUtils.asProperties("annotators", "tokenize", "outputFormat", "conll",
+                                                     "filelist", list.getPath(), "extension", ".txt",
+                                                     "outputDirectory", outputDir.getPath())).run();
+    String[] outputs = outputDir.list();
+    Arrays.sort(outputs);
+    assertArrayEquals(new String[]{ "inner.txt.conll", "plain.txt.conll" }, outputs);
+  }
+
   /**
    * Tokenizes a document, writes it in the serialized format using the output serializer, and reads it
    * back in using the input serializer.  A serializer of null means to use the default.

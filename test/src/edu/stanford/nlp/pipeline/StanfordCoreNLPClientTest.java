@@ -101,6 +101,22 @@ public class StanfordCoreNLPClientTest {
     assertEquals(Arrays.asList("Goodbye", ".", ""), readWords(dir.resolve("out").resolve("second.txt.conll")));
   }
 
+  /** If there is a directory in the filelist, the files in that directory should be annotated */
+  @Test
+  public void testFileListWithDirectory(@TempDir Path dir) throws IOException {
+    Path inputDir = Files.createDirectory(dir.resolve("in"));
+    writeText(inputDir.resolve("inner.txt"), "Hello there.");
+    writeText(inputDir.resolve("inner.dat"), "Not this one.");
+    Path plain = writeText(dir.resolve("plain.txt"), "Goodbye.");
+    Path list = writeText(dir.resolve("list.txt"), inputDir + "\n" + plain + "\n");
+    runClient(dir.resolve("out"), "-filelist", list.toString(), "-extension", ".txt");
+    assertEquals(Arrays.asList("Hello", "there", ".", ""), readWords(dir.resolve("out").resolve("inner.txt.conll")));
+    assertEquals(Arrays.asList("Goodbye", ".", ""), readWords(dir.resolve("out").resolve("plain.txt.conll")));
+    try (Stream<Path> files = Files.list(dir.resolve("out"))) {
+      assertEquals(2, files.count());
+    }
+  }
+
   /** If there is an error, the program should finish, rather than waiting for a document which will never be ready */
   @Test
   public void testFinishesAfterError(@TempDir Path dir) throws IOException {

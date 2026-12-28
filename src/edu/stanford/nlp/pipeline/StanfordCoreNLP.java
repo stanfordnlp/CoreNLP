@@ -1469,7 +1469,7 @@ public class StanfordCoreNLP extends AnnotationPipeline  {
       Collection<File> files = new ArrayList<>(inputFiles.size());
       for (File file : inputFiles) {
         if (file.isDirectory()) {
-          files.addAll(new FileSequentialCollection(new File(fileName), properties.getProperty("extension"), true));
+          files.addAll(new FileSequentialCollection(file, properties.getProperty("extension"), true));
         } else {
           files.add(file);
         }
