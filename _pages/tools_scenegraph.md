@@ -85,5 +85,5 @@ The [CoreNLP server](corenlp-server.md) can also do this, with its `/scenegraph`
 
 ### Questions
 
-Please email [Sebastian Schuster](http://sebschu.com) if you have any
-questions.
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP).
+There are also [mailing lists](contact.md#mailing-lists).
