@@ -573,6 +573,26 @@ public class CoreMapExpressionExtractor<T extends MatchedExpression>  {
     return matchedExpressions;
   }
 
+  /**
+   * Logs an exception from applying a rule to the text it matched.
+   * <br>
+   * The text is skipped, but the exception is not thrown, since it might only be that the text
+   * is not valid for the rule.  For example, "30pm" matches a rule for times, but is not a time.
+   * It could also be that there is something wrong with the rule, though, so it is always logged.
+   * The stack trace is included if verbose is set.
+   */
+  private void logExtractError(T te, Exception ex) {
+    Throwable cause = ex;
+    while (cause.getCause() != null) {
+      cause = cause.getCause();
+    }
+    log.warn("Error extracting annotation from \"" + te + "\": " + ex.getMessage() +
+             (cause == ex ? "" : ": " + cause));
+    if (verbose) {
+      log.warn(ex);
+    }
+  }
+
   private void annotateExpressions(CoreMap annotation, List<T> expressions) {
     // TODO: Logging can be excessive
     List<T> toDiscard = new ArrayList<>();
@@ -590,10 +610,7 @@ public class CoreMapExpressionExtractor<T extends MatchedExpression>  {
             log.warn("Error extracting annotation from " + te /*+ ", " + te.getExtractErrorMessage() */);
           }
         } catch (Exception ex) {
-          if (verbose) {
-            log.warn("Error extracting annotation from " + te);
-            log.warn(ex);
-          }
+          logExtractError(te, ex);
         }
       }
     }
@@ -616,10 +633,7 @@ public class CoreMapExpressionExtractor<T extends MatchedExpression>  {
           log.warn("Error extracting annotation from " + te /*+ ", " + te.getExtractErrorMessage() */);
         }
       } catch (Exception ex) {
-        if (verbose) {
-          log.warn("Error extracting annotation from " + te);
-          log.warn(ex);
-        }
+        logExtractError(te, ex);
       }
     }
     expressions.removeAll(toDiscard);
