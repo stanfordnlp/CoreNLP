@@ -842,7 +842,7 @@ The `englishFactored` and `englishPCFG` models are currently trained on:
 * 2 English Chinese Translation Treebank and 3 English Arabic Translation Treebank files backported to the original treebank annotation standards (by us)
 * [209 sentences parsed by us](https://downloads.cs.stanford.edu/nlp/software/stanford-english-trees.txt) (mainly questions and imperatives; a few from recent newswire)
 * [100 imperative sentences parsed by us](https://nlp.stanford.edu/software/stanford-english-imperative-trees.txt)
-* 3924 questions from QuestionBank, with some [hand-correction done at Stanford](https://nlp.stanford.edu/data/QuestionBank-Stanford.html).
+* 3924 questions from QuestionBank, with some [hand-correction done at Stanford](questionbank.md).
 * [50 Tagged but not parsed sentences](https://downloads.cs.stanford.edu/nlp/software/train-tech-english.txt) with tech vocabulary not seen in the WSJ
 
 The Stanford-written trees are licensed under [Creative Commons Attribution
