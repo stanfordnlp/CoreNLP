@@ -74,33 +74,38 @@ You can tag one sentence per line text with the flag:
 You can insert one or more tagger models into the jar file and give options to
 load a model from there. Here are detailed instructions.
 
-    1. Start in the home directory of the unpacked tagger download
-    2. Make a copy of the jar file, into which we'll insert a tagger model: 
+1. Start in the home directory of the unpacked tagger download.
 
-> `cp stanford-postagger.jar stanford-postagger-withModel.jar `
+2. Make a copy of the jar file, into which we'll insert a tagger model:
 
-    3. Put the model on a path for inclusion in the jar file: 
+   ```sh
+   cp stanford-postagger.jar stanford-postagger-withModel.jar
+   ```
 
-> ` mkdir -p edu/stanford/nlp/models/pos-tagger/english-left3words  
->  cp models/english-left3words-distsim.tagger edu/stanford/nlp/models/pos-
-> tagger/english-left3words `
+3. Put the model on a path for inclusion in the jar file:
 
-    4. Insert one or more models into the jar file - we usually do it under `edu/stanford/nlp/models/`. 
+   ```sh
+   mkdir -p edu/stanford/nlp/models/pos-tagger/english-left3words
+   cp models/english-left3words-distsim.tagger edu/stanford/nlp/models/pos-tagger/english-left3words
+   ```
 
-> `jar -uf stanford-postagger-withModel.jar edu/stanford/nlp/models/pos-
-> tagger/english-left3words/english-left3words-distsim.tagger `
+4. Insert one or more models into the jar file - we usually do it under `edu/stanford/nlp/models/`:
 
-    5. You can now specify loading this model by loading it directly from the classpath. 
+   ```sh
+   jar -uf stanford-postagger-withModel.jar edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-distsim.tagger
+   ```
 
-> ` java -mx300m -cp stanford-postagger-withModel.jar
-> edu.stanford.nlp.tagger.maxent.MaxentTagger -model
-> edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-
-> distsim.tagger -textFile sample-input.txt `
+5. You can now specify loading this model by loading it directly from the classpath:
 
-  7. Or, in code, you can similarly load the tagger like this: 
+   ```sh
+   java -mx300m -cp stanford-postagger-withModel.jar edu.stanford.nlp.tagger.maxent.MaxentTagger -model edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-distsim.tagger -textFile sample-input.txt
+   ```
 
-> ` MaxentTagger tagger = new MaxentTagger("edu/stanford/nlp/models/pos-
-> tagger/english-left3words/english-left3words-distsim.tagger"); `
+6. Or, in code, you can similarly load the tagger like this:
+
+   ```java
+   MaxentTagger tagger = new MaxentTagger("edu/stanford/nlp/models/pos-tagger/english-left3words/english-left3words-distsim.tagger");
+   ```
 
 The tagger will load paths in the CLASSPATH in preference to those on the file
 system.

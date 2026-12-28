@@ -461,9 +461,9 @@ Use the following options:
 
 Flags that may be useful for handling different types of text input are:
 
-    * `-plainTextDocumentReaderAndWriter CLASSNAME` Specify a class to read text documents (which extends `DocumentReaderAndWriter`) 
-    * `-tokenizerFactory CLASSNAME` Specify a class to do tokenization (which extends `TokenizerFactory`) 
-    * `-tokenizerOptions "tokenizeNLs=true,quotes=ascii"` Give options to the tokenizer, such as the two example options here.
+* `-plainTextDocumentReaderAndWriter CLASSNAME` Specify a class to read text documents (which extends `DocumentReaderAndWriter`)
+* `-tokenizerFactory CLASSNAME` Specify a class to do tokenization (which extends `TokenizerFactory`)
+* `-tokenizerOptions "tokenizeNLs=true,quotes=ascii"` Give options to the tokenizer, such as the two example options here.
    
 ### Does the NER use part-of-speech tags?
 

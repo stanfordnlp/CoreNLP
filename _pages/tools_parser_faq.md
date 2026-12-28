@@ -830,13 +830,13 @@ other than 1980s WSJ text.
 
 english{Factored|PCFG} is currently trained on:
 
-    * WSJ sections 1-21 
-    * Genia (biomedical English). Originally we used the treebank beta version reformatted by Andrew Clegg, his training split, but more recently (1.6.5+?) we've used the official Treebank, and [David McClosky's splits](http://nlp.stanford.edu/~mcclosky/biomedical.html)
-    * 2 English Chinese Translation Treebank and 3 English Arabic Translation Treebank files backported to the original treebank annotation standards (by us) 
-    * [209 sentences parsed by us](stanford-english-trees.txt) (mainly questions and imperatives; a few from recent newswire) 
-    * [100 imperative sentences parsed by us](stanford-english-imperative-trees.txt)
-    * 3924 questions from QuestionBank, with some [hand-correction done at Stanford](/data/QuestionBank-Stanford.html). 
-    * [50 Tagged but not parsed sentences](train-tech-english.txt) with tech vocabulary not seen in the WSJ 
+* WSJ sections 1-21
+* Genia (biomedical English). Originally we used the treebank beta version reformatted by Andrew Clegg, his training split, but more recently (1.6.5+?) we've used the official Treebank, and [David McClosky's splits](http://nlp.stanford.edu/~mcclosky/biomedical.html)
+* 2 English Chinese Translation Treebank and 3 English Arabic Translation Treebank files backported to the original treebank annotation standards (by us)
+* [209 sentences parsed by us](stanford-english-trees.txt) (mainly questions and imperatives; a few from recent newswire)
+* [100 imperative sentences parsed by us](stanford-english-imperative-trees.txt)
+* 3924 questions from QuestionBank, with some [hand-correction done at Stanford](/data/QuestionBank-Stanford.html).
+* [50 Tagged but not parsed sentences](train-tech-english.txt) with tech vocabulary not seen in the WSJ
 
 The Stanford-written trees are licensed under [Creative Commons Attribution
 4.0 International](https://creativecommons.org/licenses/by/4.0/).
@@ -891,12 +891,12 @@ It is defined in the appropriate TreebankLanguagePack class. That is, it will
 never default to your platform default character encoding. The current
 defaults are:
 
-    * Arabic: UTF-8
-    * Chinese: GB18030
-    * English: UTF-8
-    * French: ISO_8859-1
-    * German: ISO_8859-1
-    * Hebrew: UTF-8
+* Arabic: UTF-8
+* Chinese: GB18030
+* English: UTF-8
+* French: ISO_8859-1
+* German: ISO_8859-1
+* Hebrew: UTF-8
 
 However, the parser is able to parse text in any encoding, providing you pass
 the correct encoding option on the command line, for example:
@@ -1019,10 +1019,10 @@ Yes, you can. You use a command like this to get it in a text file:
 
 However, there are a few caveats:
 
-    1. The grammar is induced from data, not hand-written, and so expect something messy and ugly. 
-    2. It’s already a binarized grammar with automatically generated labels for binarized nodes. 
-    3. It includes the kind of state refinement introduced in the Klein and Manning (2003) paper. 
-    4. The grammar includes word class based signatures for unknown words, and to fully use the grammar, you have to map unknown words on to those signatures. 
+1. The grammar is induced from data, not hand-written, and so expect something messy and ugly.
+2. It’s already a binarized grammar with automatically generated labels for binarized nodes.
+3. It includes the kind of state refinement introduced in the Klein and Manning (2003) paper.
+4. The grammar includes word class based signatures for unknown words, and to fully use the grammar, you have to map unknown words on to those signatures.
 
 ### How can I get the missing punctuation in my dependency output?
 
