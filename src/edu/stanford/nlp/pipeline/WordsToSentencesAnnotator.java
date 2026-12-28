@@ -317,27 +317,37 @@ public class WordsToSentencesAnnotator implements Annotator  {
     // reset token indexes
     List<CoreLabel> finalTokens = new ArrayList<>();
     int tokenIndex = 0;
+    // the last token we kept
     CoreLabel prevToken = null;
+    // the newline token immediately before the current token, if any
+    CoreLabel prevNewline = null;
+    // the newlines removed since the last token we kept, along with the text before each of them
+    StringBuilder removedText = new StringBuilder();
     for (CoreLabel currToken : annotation.get(CoreAnnotations.TokensAnnotation.class)) {
-      if (!currToken.isNewline()) {
-        finalTokens.add(currToken);
-        currToken.set(CoreAnnotations.TokenBeginAnnotation.class, tokenIndex);
-        currToken.set(CoreAnnotations.TokenEndAnnotation.class, tokenIndex + 1);
-        tokenIndex++;
-        // fix before text for this token
-        if (prevToken != null && prevToken.isNewline() &&
-            currToken.get(CoreAnnotations.BeforeAnnotation.class) != null) {
-          String prevNewlineTokenText = prevToken.get(CoreAnnotations.OriginalTextAnnotation.class);
-          currToken.set(CoreAnnotations.BeforeAnnotation.class, prevNewlineTokenText);
-        }
-      } else {
-        String newlineText = currToken.get(CoreAnnotations.OriginalTextAnnotation.class);
-        // fix after text for last token
-        if (prevToken != null && prevToken.get(CoreAnnotations.AfterAnnotation.class) != null) {
-          prevToken.set(CoreAnnotations.AfterAnnotation.class, newlineText);
-        }
+      if (currToken.isNewline()) {
+        removedText.append(textOrEmpty(currToken, CoreAnnotations.BeforeAnnotation.class));
+        removedText.append(textOrEmpty(currToken, CoreAnnotations.OriginalTextAnnotation.class));
+        prevNewline = currToken;
+        continue;
+      }
+      finalTokens.add(currToken);
+      currToken.set(CoreAnnotations.TokenBeginAnnotation.class, tokenIndex);
+      currToken.set(CoreAnnotations.TokenEndAnnotation.class, tokenIndex + 1);
+      tokenIndex++;
+      if (prevNewline != null) {
+        // everything between the two tokens we kept
+        removedText.append(textOrEmpty(currToken, CoreAnnotations.BeforeAnnotation.class));
+        replaceIfPresent(currToken, CoreAnnotations.BeforeAnnotation.class, removedText.toString());
+        replaceIfPresent(prevToken, CoreAnnotations.AfterAnnotation.class, removedText.toString());
+        removedText = new StringBuilder();
+        prevNewline = null;
       }
       prevToken = currToken;
+    }
+    if (prevNewline != null) {
+      // the document ended with newlines
+      removedText.append(textOrEmpty(prevNewline, CoreAnnotations.AfterAnnotation.class));
+      replaceIfPresent(prevToken, CoreAnnotations.AfterAnnotation.class, removedText.toString());
     }
     annotation.set(CoreAnnotations.TokensAnnotation.class, finalTokens);
     // set sentence token begin and token end values
@@ -352,6 +362,22 @@ public class WordsToSentencesAnnotator implements Annotator  {
 
     // add the sentences annotations to the document
     annotation.set(CoreAnnotations.SentencesAnnotation.class, sentences);
+  }
+
+  /** Returns the text of an annotation, or an empty string if the token does not have it */
+  private static String textOrEmpty(CoreLabel token, Class<? extends CoreAnnotation<String>> key) {
+    String text = token.get(key);
+    return text == null ? "" : text;
+  }
+
+  /**
+   * Updates the text of an annotation, but only if the token already has it.
+   * Tokenizers which are not invertible do not keep the before and after text.
+   */
+  private static void replaceIfPresent(CoreLabel token, Class<? extends CoreAnnotation<String>> key, String text) {
+    if (token != null && token.get(key) != null) {
+      token.set(key, text);
+    }
   }
 
 
