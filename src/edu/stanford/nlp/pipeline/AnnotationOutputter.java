@@ -58,7 +58,7 @@ public abstract class AnnotationOutputter {
     public final TreePrint constituencyTreePrinter;
     /** How to print the dependencies for display. */
     public final SemanticGraph.OutputFormat dependencyTreeFormat;
-    /** Should a small window of context be provided with each coreference mention */
+    /** How many tokens of context to provide on each side of a coreference mention.  0 for no context */
     public final int coreferenceContextSize;
     /** If false, will print only non-singleton entities */
     public final boolean printSingletons;
