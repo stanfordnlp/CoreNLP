@@ -337,8 +337,10 @@ There are four types of extraction rule: text, token, composite, and filter.
 The Basic NER example shows token rules, the Extract Quotes example shows a text rule, the Process Math Expressions example
 shows a composite rule, and the Multi-Step NER example shows a filter rule.
 
-In the pipeline all of the text/token rules are run, then the composite rules are run over and over again
+In each stage of the pipeline, all of the text/token rules are run, then the composite rules are run over and over again
 until no changes occur, and finally the filter rules are run.
+
+![One stage of the pipeline: token and text rules, then composite rules, which repeat, then filter rules](https://downloads.cs.stanford.edu/nlp/software/tokensregex/tokensRegexPipeline.png){: width="600" }
 
 Only non-overlapping matches are kept. Overlapping matches are resolved based on the priority of the rules,
 then the length of the match, and finally the order in which the rules are specified.
