@@ -1840,12 +1840,14 @@ public class SemanticGraph implements Serializable  {
     /** A table of dependent, relation, and governor */
     READABLE,
     /** The indented tree printed by {@link #toString()} */
-    RECURSIVE
+    RECURSIVE,
+    /** The same as LIST, but all on one line */
+    ONELINE
   }
 
   /**
    * Returns a String representation of the result of this set of typed
-   * dependencies in a user-specified format. Currently, four formats are
+   * dependencies in a user-specified format. Currently, five formats are
    * supported ({@link OutputFormat}):
    * <dl>
    * <dt>list</dt>
@@ -1890,6 +1892,15 @@ public class SemanticGraph implements Serializable  {
    * The default output for {@link #toString()}
    * </dd>
    *
+   * <dt>oneline</dt>
+   * <dd>The same as list, but with spaces instead of newlines, as exemplified by the following:
+   *
+   * <pre>
+   *  nsubj(died-1, Sam-0) tmod(died-1, today-2)
+   * </pre>
+   *
+   * </dd>
+   *
    * </dl>
    *
    * @param format the desired format
@@ -1906,6 +1917,8 @@ public class SemanticGraph implements Serializable  {
       return toList();
     case RECURSIVE:
       return toString();
+    case ONELINE:
+      return toOneLineString();
     default:
       throw new IllegalArgumentException("Unsupported format " + format);
     }
@@ -1934,6 +1947,17 @@ public class SemanticGraph implements Serializable  {
       buf.append(edge.getTarget().toString(CoreLabel.OutputFormat.VALUE_INDEX)).append(")\n");
     }
     return buf.toString();
+  }
+
+  /**
+   * Returns the same typed dependencies as {@link #toList()}, but separated by
+   * spaces instead of newlines, so that the entire graph is on one line.
+   * There is no newline at the end.
+   *
+   * @return a one line {@code String} representation of this set of typed dependencies
+   */
+  public String toOneLineString() {
+    return toList().trim().replace('\n', ' ');
   }
 
   /**

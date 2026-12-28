@@ -603,6 +603,19 @@ public class SemanticGraphTest {
     Assert.assertThrows(IllegalArgumentException.class, () -> onlyEmpty.getNodeByIndex(0));
   }
 
+  /** The example from https://github.com/stanfordnlp/CoreNLP/issues/1074 */
+  @Test
+  public void testToOneLineString() {
+    SemanticGraph sg = SemanticGraph.valueOf("[available-5 nsubj> [information-2 compound> citizens-1] cop> is-3 advmod> also-4]");
+    String expected = "root(ROOT-0, available-5) compound(information-2, citizens-1) " +
+      "nsubj(available-5, information-2) cop(available-5, is-3) advmod(available-5, also-4)";
+    Assert.assertEquals(expected, sg.toOneLineString());
+    Assert.assertEquals(expected, sg.toString(SemanticGraph.OutputFormat.ONELINE));
+    Assert.assertEquals(sg.toList(), expected.replace(") ", ")\n") + "\n");
+
+    Assert.assertEquals("", new SemanticGraph().toOneLineString());
+  }
+
   /** A bad pattern for either matchPatternToVertex is an error which quotes it */
   @Test
   public void testMatchPatternToVertexBadPattern() {
