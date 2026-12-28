@@ -408,10 +408,10 @@
 
   # Generic decade
   { ( /the/? ( /\w+teen|twenty/ /$Decades/ ) )
-       => IsoDate( Concat( Format("%02d", $0[0].numcompvalue), DECADES_MAP[Lowercase($0[1].word)]), NIL, NIL)
+       => IsoDate( Concat( Format("%02d", $1[0].numcompvalue), DECADES_MAP[Lowercase($1[1].word)]), NIL, NIL)
   }
   { ( /the/? ( /$Decades/ ) )
-       => IsoDate( Concat("XX", DECADES_MAP[Lowercase($0[0].word)]) , NIL, NIL)
+       => IsoDate( Concat("XX", DECADES_MAP[Lowercase($1[0].word)]) , NIL, NIL)
   }
   { (/the/?  /'|’/ /\d\d/ ) => IsoDate( Format( "XX%02d", $0[-1].numcompvalue), NIL, NIL) }
   { (/the/?  /'/ /\d0s/ | /the/? /'\d0s/ ) => IsoDate( Replace($0[-1].word, /'?(\d)0s/, "XX$1X"), NIL, NIL) }
