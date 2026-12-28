@@ -2,10 +2,14 @@ package edu.stanford.nlp.pipeline;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -13,6 +17,7 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -20,6 +25,8 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+
+import com.sun.net.httpserver.HttpServer;
 
 import edu.stanford.nlp.ling.CoreAnnotations;
 
@@ -133,6 +140,51 @@ public class StanfordCoreNLPClientTest {
     assertNull(annotation.get(CoreAnnotations.ExceptionAnnotation.class));
     assertEquals(2, annotation.get(CoreAnnotations.SentencesAnnotation.class).size());
     assertEquals(8, annotation.get(CoreAnnotations.TokensAnnotation.class).size());
+  }
+
+  /** The user should get to see why the server refused a request */
+  @Test
+  public void testServerExplainsError(@TempDir Path dir) throws Exception {
+    Properties props = new Properties();
+    props.setProperty("annotators", "tokenize");
+    props.setProperty("pos.model", dir.resolve("pos.tagger").toString());
+    StanfordCoreNLPClient client = new StanfordCoreNLPClient(props, host, port);
+    Annotation annotation = assertTimeoutPreemptively(TIMEOUT, () -> client.process("Hello there."));
+    client.shutdown();
+    Throwable error = annotation.get(CoreAnnotations.ExceptionAnnotation.class);
+    assertNotNull(error);
+    assertTrue(error.toString().contains("The server does not accept file system paths"), error.toString());
+  }
+
+  /** Counts the requests the client makes for one document if the response always has the given HTTP code */
+  private static int countTries(int responseCode) throws Exception {
+    AtomicInteger requests = new AtomicInteger();
+    HttpServer failing = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+    failing.createContext("/", exchange -> {
+      requests.incrementAndGet();
+      exchange.getRequestBody().readAllBytes();
+      exchange.sendResponseHeaders(responseCode, -1);
+      exchange.close();
+    });
+    failing.start();
+    try {
+      Properties props = new Properties();
+      props.setProperty("annotators", "tokenize");
+      StanfordCoreNLPClient client = new StanfordCoreNLPClient(props, host, failing.getAddress().getPort());
+      Annotation annotation = assertTimeoutPreemptively(TIMEOUT, () -> client.process("Hello there."));
+      client.shutdown();
+      assertNotNull(annotation.get(CoreAnnotations.ExceptionAnnotation.class));
+      return requests.get();
+    } finally {
+      failing.stop(0);
+    }
+  }
+
+  /** Errors which might go away are worth another try, but a request the server refused is not */
+  @Test
+  public void testTries() throws Exception {
+    assertEquals(StanfordCoreNLPClient.MAX_TRIES, countTries(500));
+    assertEquals(1, countTries(400));
   }
 
   /** What the server gets should be how to annotate, but not what the client does with it */
