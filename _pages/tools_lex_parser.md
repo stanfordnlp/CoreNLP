@@ -48,15 +48,12 @@ parsers based on the Penn Arabic Treebank are also included. The parser has
 also been used for other languages, such as Italian, Bulgarian, and
 Portuguese.
 
-The parser provides [Universal Dependencies (v1) and Stanford
-Dependencies](https://nlp.stanford.edu/software/stanford-dependencies.html) output as well as phrase structure
+The parser provides [Universal Dependencies and Stanford Dependencies](stanford_dependencies.md)
+output as well as phrase structure
 trees. Typed dependencies are otherwise known **grammatical relations**. This
 style of output is available only for English and Chinese. For more details,
-please refer to the [Stanford Dependencies webpage](https://nlp.stanford.edu/software/stanford-dependencies.html) and the [Universal Dependencies v1
-documentation](http://universaldependencies.org/docsv1/). (See also [the
-current Universal Dependencies
-documentation](https://universaldependencies.org/), but we are yet
-to update to it.).
+please refer to the [Stanford Dependencies page](stanford_dependencies.md) and the
+[Universal Dependencies documentation](https://universaldependencies.org/).
 
 #### Shift-reduce constituency parser
 

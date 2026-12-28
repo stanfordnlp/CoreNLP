@@ -69,7 +69,7 @@ In general: these parsers are good PoS taggers; they are not quite as accurate a
 
 For more details on the original parsers, please see [this page](http://nlp.stanford.edu/software/lex-parser.html). 
 There is also a page on the [shift reduce parser](http://nlp.stanford.edu/software/srparser.html).
-For more details about Stanford dependencies, please refer to [this page](http://nlp.stanford.edu/software/stanford-dependencies.html).
+For more details about Stanford dependencies, please refer to [this page](stanford_dependencies.md).
 A separate site documents [Universal Dependencies](http://universaldependencies.org/).
 
 ## Examples

@@ -78,7 +78,7 @@ by default now produces [Universal Dependencies](https://universaldependencies.o
 extensively documented on that page. You can also have it produce the prior
 Stanford Dependencies representation. For this, and for the Chinese
 dependencies, you can find links to documentation on the [Stanford
-Dependencies](https://nlp.stanford.edu/software/stanford-dependencies.html)
+Dependencies](stanford-dependencies.html)
 page.
 
 Further information (definitions and examples of nearly all the grammatical
@@ -823,7 +823,7 @@ better than the PCFG models, and are what people generally use. (Since these
 parsers were written, direct typed dependency parsers have been increasingly
 explored. Both us and others have now built parsers that directly parse to
 Stanford Dependencies. See the [Stanford
-Dependencies](https://nlp.stanford.edu/software/stanford-dependencies.html)
+Dependencies](stanford-dependencies.html)
 page for more information.)
 
 ### What are the training sets for the different parser models?
