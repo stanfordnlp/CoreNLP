@@ -57,4 +57,15 @@ public class SUTimeRulesTest {
     checkTimes("There are monthly meetings and a biweekly call.", "monthly=P1M", "biweekly=P2W");
     checkTimes("The newspaper is published daily.", "daily=P1D");
   }
+
+  /** Decades written as words should work with or without "the" */
+  @Test
+  public void testDecades() {
+    checkTimes("Nineties music is back.", "Nineties=199X");
+    checkTimes("She retired in the nineties.", "the nineties=199X");
+    checkTimes("The Sixties were turbulent.", "The Sixties=196X");
+    checkTimes("Nineteen nineties music is back.", "Nineteen nineties=199X");
+    checkTimes("She retired in the nineteen nineties.", "the nineteen nineties=199X");
+    checkTimes("The bridge was built in the eighteen sixties.", "the eighteen sixties=186X");
+  }
 }
