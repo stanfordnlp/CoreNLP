@@ -2,6 +2,7 @@ package edu.stanford.nlp.pipeline;
 
 import edu.stanford.nlp.io.IOUtils;
 import edu.stanford.nlp.ling.*;
+import edu.stanford.nlp.util.XMLUtils;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -13,6 +14,7 @@ import java.util.*;
  * show tokenization and sentence splitting by printing out sentences one per line with tokens separated by whitespace.
  * The NER/Entity Mention annotations will be shown inline via XML tags.
  * If there are no Entity Mention annotations, such as when ner was not run, only the tokens are printed.
+ * Special characters in the tokens are escaped, so each line is valid as the content of an XML element.
  */
 
 public class InlineXMLOutputter extends AnnotationOutputter {
@@ -41,25 +43,26 @@ public class InlineXMLOutputter extends AnnotationOutputter {
       }
       int numEntities = entities.size();
       for (CoreLabel token : sentence.tokens()) {
+        String word = XMLUtils.escapeElementXML(token.word());
         if (tokenIdx != 0) {
           pw.printf(" ");
         }
         if (numEntities > entityIdx) {
           if (entities.get(entityIdx).charOffsets().first() == token.beginPosition()) {
-            pw.printf("<%s>%s", entities.get(entityIdx).entityType(), token.word());
+            pw.printf("<%s>%s", entities.get(entityIdx).entityType(), word);
             // handle single token entities
             if (entities.get(entityIdx).charOffsets().second() == token.endPosition()) {
               pw.printf("</%s>", entities.get(entityIdx).entityType());
               entityIdx++;
             }
           } else if (entities.get(entityIdx).charOffsets().second() == token.endPosition()) {
-            pw.printf("%s</%s>", token.word(), entities.get(entityIdx).entityType());
+            pw.printf("%s</%s>", word, entities.get(entityIdx).entityType());
             entityIdx++;
           } else {
-            pw.printf("%s", token.word());
+            pw.printf("%s", word);
           }
         } else {
-          pw.printf("%s", token.word());
+          pw.printf("%s", word);
         }
         tokenIdx++;
       }
