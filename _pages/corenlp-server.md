@@ -216,6 +216,8 @@ You can also run the client from the command line, and get an interface similar 
 java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLPClient -annotators tokenize,pos,lemma,ner,parse,dcoref -file input.txt
 ```
 
+**Note:** in version 4.6.1, the server refuses requests from the command line client. This will be fixed in the next version.
+
 > **NOTE**: Again, please do **not** make API calls against `http://corenlp.run`. It is not set up to handle a large volume of requests. Instructions for setting up your own server can be found in the [Dedicated Server](#dedicated-server) section.
 
 Once you have your own server(s) set up, you can run against them with a command like this:
