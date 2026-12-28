@@ -245,7 +245,7 @@ Tree parse = lp.parse(sentence3);
 parse.pennPrint();
 ```
 
-### What other on the chosen parse constraints are possible?
+### What other constraints on the chosen parse are possible?
 
 There are other constraints which can be added, but they have to be added
 programmatically. Look at the `LexicalizedParserQuery` object, which you can get
