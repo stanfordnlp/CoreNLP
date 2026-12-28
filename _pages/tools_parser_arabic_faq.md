@@ -81,24 +81,21 @@ English Treebank (but some with different meanings). We augment this set to
 represent which words have the determiner "Al" (ال) cliticized to them. These
 extra tags start with "DT", and appear for all parts of speech that can be
 preceded by "Al", so we have DTNN, DTCD, etc. This is an early definition of
-the [Bies mapping](http://www.ircs.upenn.edu/arabic/Jan03release/arabic-
-POStags-collapse-to-PennPOStags.txt). For something more up-to-date with
+the [Bies mapping](http://www.ircs.upenn.edu/arabic/Jan03release/arabic-POStags-collapse-to-PennPOStags.txt). For something more up-to-date with
 recent updates of the Arabic Treebank tag taxonomy, it is also be useful to
 look at [the recent documentation and
 articles](http://www.ldc.upenn.edu/Catalog/docs/LDC2010T13/). In particular,
 the Bies mapping is defined in the file
 [`http://catalog.ldc.upenn.edu/docs/LDC2010T13/atb1-v4.1-taglist-conversion-
 to-PennPOS-
-forrelease.lisp`](http://catalog.ldc.upenn.edu/docs/LDC2010T13/atb1-v4.1-taglist-
-conversion-to-PennPOS-forrelease.lisp), included with recent ATB releases.
+forrelease.lisp`](http://catalog.ldc.upenn.edu/docs/LDC2010T13/atb1-v4.1-taglist-conversion-to-PennPOS-forrelease.lisp), included with recent ATB releases.
 This revised version now includes a few new tags that are not in the English
 PTB tag set (NOUN_QUANT, ADJ_NUM, and VN). We also include them now.
 
 ### What phrasal category set does the parser use?
 
 The set used in the Penn Arabic Treebank. See [the original Penn Arabic
-Treebank Guidelines](http://www.ircs.upenn.edu/arabic/Jan03release/guidelines-
-TB-1-28-03.htm), or, better, the up-to-date [Penn Arabic Treebank
+Treebank Guidelines](http://www.ircs.upenn.edu/arabic/Jan03release/guidelines-TB-1-28-03.htm), or, better, the up-to-date [Penn Arabic Treebank
 Guidelines](http://projects.ldc.upenn.edu/ArabicTreebank/).
 
 ### What's not in the box?
@@ -119,8 +116,7 @@ parsing, but we do provide an escaper which does this.]
 
 Two of the 3 grammars (`arabicFactored.ser.gz` and
 `arabicFactoredBuckwalter.ser.gz`) are trained on the training data of the
-["Mona Diab" (a.k.a. "Johns Hopkins 2005 Workshop") data splits](parser-
-arabic-data-splits.html) of parts 1-3 of the Penn Arabic Treebank. The other
+["Mona Diab" (a.k.a. "Johns Hopkins 2005 Workshop") data splits](parser-arabic-data-splits.html) of parts 1-3 of the Penn Arabic Treebank. The other
 grammar (`atbP3FactoredBuckwalter.ser.gz` or `atb3FactoredBuckwalter.ser.gz`)
 is trained on a _decimation_ of the ATBp3 treebank data. (That is, heading
 sentence-by-sentence through the trees, you put 8 sentences in training, 1 in

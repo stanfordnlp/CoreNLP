@@ -97,6 +97,5 @@ relabel haveaux /^(.*)$/$1-HAVE/
 
 For other questions, feedback, extensions, or bugfixes, please join and post
 to the `parser-user@lists.stanford.edu` mailing list. Or you can send email to
-[`parser-support@lists.stanford.edu`](mailto:parser-
-support@lists.stanford.edu).
+[`parser-support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).
 

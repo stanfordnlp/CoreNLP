@@ -38,8 +38,7 @@ in:
 
 > Will Monroe, Spence Green, and Christopher D. Manning. 2014. [_Word
 > Segmentation of Informal Arabic with Domain
-> Adaptation_](http://nlp.stanford.edu/pubs/monroe-green-manning-
-> acls2014.pdf). In ACL.
+> Adaptation_](http://nlp.stanford.edu/pubs/monroe-green-manning-acls2014.pdf). In ACL.
 
 ### Chinese
 

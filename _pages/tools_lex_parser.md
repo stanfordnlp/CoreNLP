@@ -52,8 +52,7 @@ The parser provides [Universal Dependencies (v1) and Stanford
 Dependencies](https://nlp.stanford.edu/software/stanford-dependencies.html) output as well as phrase structure
 trees. Typed dependencies are otherwise known **grammatical relations**. This
 style of output is available only for English and Chinese. For more details,
-please refer to the [Stanford Dependencies webpage](stanford-
-dependencies.html) and the [Universal Dependencies v1
+please refer to the [Stanford Dependencies webpage](stanford-dependencies.html) and the [Universal Dependencies v1
 documentation](http://universaldependencies.org/docsv1/). (See also [the
 current Universal Dependencies
 documentation](http://universaldependencies.github.com/docs/), but we are yet
@@ -104,8 +103,7 @@ For another system, you merely need to similarly configure the classpath.
 
 The parser code is dual licensed (in a similar manner to MySQL, etc.). Open
 source licensing is under the _full_ GPL, which allows many free uses. For
-distributors of [proprietary software](http://www.gnu.org/licenses/gpl-
-faq.html#GPLInProprietarySystem), [commercial
+distributors of [proprietary software](http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem), [commercial
 licensing](http://otlportal.stanford.edu/techfinder/technology/ID=24472) is
 available. (Fine print: The traditional (dynamic programmed) Stanford Parser
 does part-of-speech tagging as it works, but the newer constituency and neural
@@ -168,8 +166,7 @@ version of the parser being used!
 > Universal Dependencies representation:_  
 >  Sebastian Schuster and Christopher D. Manning. 2016. [Enhanced English
 > Universal Dependencies: An Improved Representation for Natural Language
-> Understanding Tasks.](http://nlp.stanford.edu/~sebschu/pubs/schuster-
-> manning-lrec2016.pdf) In _LREC 2016_.
+> Understanding Tasks.](http://nlp.stanford.edu/~sebschu/pubs/schuster-manning-lrec2016.pdf) In _LREC 2016_.
 
 > _For the (English) Stanford Dependencies representation:_  
 >  Marie-Catherine de Marneffe, Bill MacCartney and Christopher D. Manning.

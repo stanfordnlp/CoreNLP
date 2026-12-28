@@ -282,11 +282,9 @@ B-MISC, O. It is trained over the CoNLL 2003 data with distributional
 similarity classes built from the Huge German Corpus.
 
 German resources (written in German): [a help page for Stanford
-NER](https://fortext.net/routinen/lerneinheiten/named-entity-recognition-mit-
-dem-stanford-named-entity-recognizer); [a workshop on using Stanford CoreNLP
+NER](https://fortext.net/routinen/lerneinheiten/named-entity-recognition-mit-dem-stanford-named-entity-recognizer); [a workshop on using Stanford CoreNLP
 for NER](https://dh3.hypotheses.org/886) with [materials
-available](https://github.com/MarieFlueh/Workshop-NER-fuer-
-GeisteswissenschaftlerInnen).
+available](https://github.com/MarieFlueh/Workshop-NER-fuer-GeisteswissenschaftlerInnen).
 
 Here are a couple of commands using these models, two sample files, and a
 couple of notes. Running on TSV files: the models were saved with options for

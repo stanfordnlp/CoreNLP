@@ -83,8 +83,7 @@ We published a more complete description of Semgrex and Ssurgeon at GURT 2023:
 
 Tregex, Tsurgeon, Semgrex, and Ssurgoen are **licensed under the [GNU General Public License](http://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later). Note that
 this is the _full_ GPL, which allows many free uses. For distributors of
-[proprietary software](http://www.gnu.org/licenses/gpl-
-faq.html#GPLInProprietarySystem), [commercial
+[proprietary software](http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem), [commercial
 licensing](http://otlportal.stanford.edu/techfinder/technology/ID=24472) is
 available. Source is included. The package includes components for command-
 line invocation and a Java API.

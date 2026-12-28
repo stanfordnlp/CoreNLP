@@ -18,10 +18,8 @@ into a scene graph as described in the paper:
 > Sebastian Schuster, Ranjay Krishna, Angel Chang, Li Fei-Fei, and Christopher
 > D. Manning. 2015. [Generating Semantically Precise Scene Graphs from Textual
 > Descriptions for Improved Image
-> Retrieval](https://nlp.stanford.edu/pubs/schuster-krishna-chang-feifei-
-> manning-vl15.pdf). In _Proceedings of the Fourth Workshop on Vision and
-> Language (VL15)_. [[bib](https://nlp.stanford.edu/pubs/schuster-krishna-
-> chang-feifei-manning-vl15.bib)]
+> Retrieval](https://nlp.stanford.edu/pubs/schuster-krishna-chang-feifei-manning-vl15.pdf). In _Proceedings of the Fourth Workshop on Vision and
+> Language (VL15)_. [[bib](https://nlp.stanford.edu/pubs/schuster-krishna-chang-feifei-manning-vl15.bib)]
 
 
 The system requires Java 1.8+ to be installed.  The current version of SceneGraph is included in [Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/).

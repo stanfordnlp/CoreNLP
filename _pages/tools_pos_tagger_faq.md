@@ -157,8 +157,7 @@ use less so your computer doesn't start paging. For running a tagger,
 memory.
 
 When running from within Eclipse, follow [these
-instructions](http://stackoverflow.com/questions/4175188/setting-memory-of-
-java-programs-that-runs-from-eclipse) to increase the memory given to a
+instructions](http://stackoverflow.com/questions/4175188/setting-memory-of-java-programs-that-runs-from-eclipse) to increase the memory given to a
 program being run from inside Eclipse. Increasing the amount of memory given
 to Eclipse itself won't help.
 
@@ -245,8 +244,7 @@ classifiers; both are trained on about the same amount of data; both are in
 Java). Compared to MXPOST, the Stanford POS Tagger with this model is **both**
 _more accurate_ and _considerably faster_. Want a number? It all depends, but
 on a 2008 nothing-special Intel server, it tags about 15000 words per second.
-This is also about 4 times faster than [Tsuruoka's C++ tagger](http://www-
-tsujii.is.s.u-tokyo.ac.jp/~tsuruoka/postagger/) which has an accuracy in
+This is also about 4 times faster than [Tsuruoka's C++ tagger](http://www-tsujii.is.s.u-tokyo.ac.jp/~tsuruoka/postagger/) which has an accuracy in
 between our left3words and bidirectional-distsim models. The [LTAG-
 spinal](http://www.cis.upenn.edu/~xtag/spinal/) POS tagger, another recent
 Java POS tagger, is minutely more accurate than our best model (97.33%

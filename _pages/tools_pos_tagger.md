@@ -59,8 +59,7 @@ tagger is **licensed under the[GNU General Public
 License](http://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later), which
 allows many free uses. Source is included. The package includes components for
 command-line invocation, running as a server, and a Java API. For distributors
-of [proprietary software](http://www.gnu.org/licenses/gpl-
-faq.html#GPLInProprietarySystem), [commercial
+of [proprietary software](http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem), [commercial
 licensing](http://otlportal.stanford.edu/techfinder/technology/ID=26062) is
 available. If you don't need a commercial license, but would like to support
 maintenance of these tools, we welcome gift funding.
@@ -72,8 +71,7 @@ maintenance of these tools, we welcome gift funding.
 For documentation, first take a look at the included `README.txt`.
 
 Galal Aly wrote a [tagging
-tutorial](http://www.galalaly.me/index.php/2011/05/tagging-text-with-stanford-
-pos-tagger-in-java-applications/) focused on usage in Java with Eclipse.
+tutorial](http://www.galalaly.me/index.php/2011/05/tagging-text-with-stanford-pos-tagger-in-java-applications/) focused on usage in Java with Eclipse.
 
 For more details, look at our included javadocs, particularly [the javadoc for
 MaxentTagger](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/tagger/maxent/MaxentTagger.html).
@@ -81,8 +79,7 @@ MaxentTagger](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/tagge
 There is a [FAQ](http://nlp.stanford.edu/software/pos-tagger-faq.html).
 
 Matthew Jockers kindly produced [ an example and tutorial for running the
-tagger](http://www.matthewjockers.net/2008/05/29/pos-tagging-xml-with-xgrid-
-and-the-stanford-log-linear-part-of-speech-tagger/). This particularly
+tagger](http://www.matthewjockers.net/2008/05/29/pos-tagging-xml-with-xgrid-and-the-stanford-log-linear-part-of-speech-tagger/). This particularly
 concentrates on command-line usage with XML and (Mac OS X) xGrid.
 
 Have a support question? Ask us on [Stack Overflow](http://stackoverflow.com)
