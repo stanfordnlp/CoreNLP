@@ -5,6 +5,7 @@ import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -49,6 +50,16 @@ public class XMLOutputter extends AnnotationOutputter  {
   // the namespace is set in the XSLT file
   private static final String NAMESPACE_URI = null;
   private static final String STYLESHEET_NAME = "CoreNLP-to-HTML.xsl";
+
+  /** The names used in the XML for each type of dependencies, in the order they are output */
+  private static final Map<String, SemanticGraphCoreAnnotations.DependenciesType> DEPENDENCIES_TYPES = new LinkedHashMap<>();
+  static {
+    DEPENDENCIES_TYPES.put("basic-dependencies", SemanticGraphCoreAnnotations.DependenciesType.BASIC);
+    DEPENDENCIES_TYPES.put("collapsed-dependencies", SemanticGraphCoreAnnotations.DependenciesType.COLLAPSED);
+    DEPENDENCIES_TYPES.put("collapsed-ccprocessed-dependencies", SemanticGraphCoreAnnotations.DependenciesType.CCPROCESSED);
+    DEPENDENCIES_TYPES.put("enhanced-dependencies", SemanticGraphCoreAnnotations.DependenciesType.ENHANCED);
+    DEPENDENCIES_TYPES.put("enhanced-plus-plus-dependencies", SemanticGraphCoreAnnotations.DependenciesType.ENHANCEDPLUSPLUS);
+  }
 
   public XMLOutputter() {}
 
@@ -153,30 +164,16 @@ public class XMLOutputter extends AnnotationOutputter  {
         SemanticGraph basicDependencies = sentence.get(SemanticGraphCoreAnnotations.BasicDependenciesAnnotation.class);
 
         if (basicDependencies != null) {
-          // add the dependencies for this sentence
-          Element depInfo = buildDependencyTreeInfo("basic-dependencies", sentence.get(SemanticGraphCoreAnnotations.BasicDependenciesAnnotation.class), tokens, NAMESPACE_URI);
-          if (depInfo != null) {
-            sentElem.appendChild(depInfo);
-          }
-
-          depInfo = buildDependencyTreeInfo("collapsed-dependencies", sentence.get(SemanticGraphCoreAnnotations.CollapsedDependenciesAnnotation.class), tokens, NAMESPACE_URI);
-          if (depInfo != null) {
-            sentElem.appendChild(depInfo);
-          }
-
-          depInfo = buildDependencyTreeInfo("collapsed-ccprocessed-dependencies", sentence.get(SemanticGraphCoreAnnotations.CollapsedCCProcessedDependenciesAnnotation.class), tokens, NAMESPACE_URI);
-          if (depInfo != null) {
-            sentElem.appendChild(depInfo);
-          }
-
-          depInfo = buildDependencyTreeInfo("enhanced-dependencies", sentence.get(SemanticGraphCoreAnnotations.EnhancedDependenciesAnnotation.class), tokens, NAMESPACE_URI);
-          if (depInfo != null) {
-            sentElem.appendChild(depInfo);
-          }
-
-          depInfo = buildDependencyTreeInfo("enhanced-plus-plus-dependencies", sentence.get(SemanticGraphCoreAnnotations.EnhancedPlusPlusDependenciesAnnotation.class), tokens, NAMESPACE_URI);
-          if (depInfo != null) {
-            sentElem.appendChild(depInfo);
+          // add the dependencies for this sentence: all of them, unless a specific type was requested
+          for (Map.Entry<String, SemanticGraphCoreAnnotations.DependenciesType> entry : DEPENDENCIES_TYPES.entrySet()) {
+            SemanticGraphCoreAnnotations.DependenciesType type = entry.getValue();
+            if (options.dependenciesType != null && options.dependenciesType != type) {
+              continue;
+            }
+            Element depInfo = buildDependencyTreeInfo(entry.getKey(), sentence.get(type.annotation()), tokens, NAMESPACE_URI);
+            if (depInfo != null) {
+              sentElem.appendChild(depInfo);
+            }
           }
         }
 
