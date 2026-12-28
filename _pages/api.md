@@ -52,7 +52,7 @@ public class BasicPipelineExample {
     pipeline.annotate(document);
     // examples
 
-    // 10th token of the document
+    // 11th token of the document
     CoreLabel token = document.tokens().get(10);
     System.out.println("Example: token");
     System.out.println(token);
@@ -242,8 +242,8 @@ for(CoreMap sentence: sentences) {
   // this is the parse tree of the current sentence
   Tree tree = sentence.get(TreeAnnotation.class);
 
-  // this is the Stanford dependency graph of the current sentence
-  SemanticGraph dependencies = sentence.get(CollapsedCCProcessedDependenciesAnnotation.class);
+  // this is the dependency graph of the current sentence
+  SemanticGraph dependencies = sentence.get(EnhancedPlusPlusDependenciesAnnotation.class);
 }
 
 // This is the coreference link graph

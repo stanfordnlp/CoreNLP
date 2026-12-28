@@ -198,7 +198,7 @@ The constructors to `StanfordCoreNLPClient` take the following 3 required argume
 An example programmatic usage of the client, hitting a server at localhost:9000 with up to 2 threads, is as follows. Note that this exactly mirrors the usage of the conventional pipeline.
 
 ```java
-// creates a StanfordCoreNLP object with POS tagging, lemmatization, NER, parsing, and coreference resolution
+// creates a StanfordCoreNLPClient object with POS tagging, lemmatization, NER, parsing, and coreference resolution
 Properties props = new Properties();
 props.setProperty("annotators", "tokenize, ssplit, pos, lemma, ner, parse, dcoref");
 StanfordCoreNLPClient pipeline = new StanfordCoreNLPClient(props, "http://localhost", 9000, 2);

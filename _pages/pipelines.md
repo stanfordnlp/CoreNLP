@@ -20,10 +20,10 @@ type presented by Bloch (2008) “Effective Java”.
 Around this basic skeleton, `StanfordCoreNLP` adds a lot of stuff, for processing options, caching `Annotator`s, writing output in different formats, and all the other modcons of life. Normally, this stuff is convenient to have. However, if it is getting in your way, you can actually fairly easily make your own `AnnotationPipeline` using either or both the various `Annotator`s provided with CoreNLP or additional implementations of `Annotator` that you write. In Java code, creating an `AnnotationPipeline` looks something like this:
 
 ```java
-  public AnnotationPipeline buildPipeline() {
+  public AnnotationPipeline buildPipeline(Properties props) {
     AnnotationPipeline pl = new AnnotationPipeline();
+    // this also splits the text into sentences
     pl.addAnnotator(new TokenizerAnnotator(false));
-    pl.addAnnotator(new WordsToSentencesAnnotator(false));
     pl.addAnnotator(new POSTaggerAnnotator(false));
     pl.addAnnotator(new MorphaAnnotator(false));
     pl.addAnnotator(new TimeAnnotator("sutime", props));
@@ -34,7 +34,7 @@ Around this basic skeleton, `StanfordCoreNLP` adds a lot of stuff, for processin
 This pipeline could be used like this:
 
 ```java
-AnnotationPipeline pipeline = buildPipeline();
+AnnotationPipeline pipeline = buildPipeline(new Properties());
 Annotation annotation = new Annotation("It's like a topography that is made from cartography of me.");
 pipeline.annotate(annotation);
 ```

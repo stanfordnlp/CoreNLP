@@ -88,7 +88,7 @@ java -cp "$STANFORD_CORENLP_HOME/*" edu.stanford.nlp.pipeline.StanfordCoreNLP -a
 and the annotation speed is about 1300 tokens per second – about 6 times faster. If really you only need 3 class PERSON, LOCATION, ORGANIZATION NER, then you could turn off more stuff like this:
 
 ```bash
-java -cp "$STANFORD_CORENLP_HOME/*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,ner -ner.model edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz -ner.useSUTime false -ner.applyNumericClassifiers false -file James-Joyce-Ulysses-ch13.txt -outputFormat json
+java -cp "$STANFORD_CORENLP_HOME/*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,ner -ner.model edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz -ner.useSUTime false -ner.applyNumericClassifiers false -ner.applyFineGrained false -file James-Joyce-Ulysses-ch13.txt -outputFormat json
 ```
 
 and the annotation speed is about 6500 tokens per second – another 5 times faster. **Limiting the number of annotators run can improve speed by orders of magnitude.**
@@ -115,7 +115,7 @@ java -mx2g -cp "$STANFORD_CORENLP_HOME/*" edu.stanford.nlp.pipeline.StanfordCore
 But once you include coreference – here, we’ve explicitly listed the annotators, but these are the default options – then the system really needs 4GB of RAM for this document (and if you run constituency parsing and coreference on a large document, you can easily need 5–6GB of RAM).
 
 ```bash
-java -mx4g -cp "$STANFORD_CORENLP_HOME/*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators "tokenize,pos,lemma,ner,depparse,mention,coref" -file James-Joyce-Ulysses-ch13.txt -outputFormat text
+java -mx4g -cp "$STANFORD_CORENLP_HOME/*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators "tokenize,pos,lemma,ner,depparse,coref" -file James-Joyce-Ulysses-ch13.txt -outputFormat text
 ```
 
 In the other direction, if you turn off parsing as well, then 1GB of RAM is fine:
@@ -161,7 +161,7 @@ The POS tagger does support a `pos.maxlen` flag, but this should rarely be neede
 
 ### ner
 
-The rule-based SUTime and tokensregex NER is actually considerably slower than the statistical CRF NER. If you don’t need the rule-based NER, you can turn it off with `-ner.useSUTime false -ner.applyNumericClassifiers false`.
+The rule-based SUTime and tokensregex NER is actually considerably slower than the statistical CRF NER. If you don’t need the rule-based NER, you can turn it off with `-ner.useSUTime false -ner.applyNumericClassifiers false -ner.applyFineGrained false`.
 
 ### parse
 
@@ -171,7 +171,7 @@ The shift-reduce constituency parser takes space and time linear in sentence len
 
 ### depparse
 
-The dependency parser (`depparse`) annotator is faster and uses less space than even the shift-reduce constituency parser. It should be your tool of choice for parsing large amounts of data, unless you need constituency parses, of course. It does not at present support any options to limit parsing time or sentence length.
+The dependency parser (`depparse`) annotator is faster and uses less space than even the shift-reduce constituency parser. It should be your tool of choice for parsing large amounts of data, unless you need constituency parses, of course. It does not support limiting the sentence length, but `depparse.sentenceTimeout` limits the time to spend on a sentence, in milliseconds.
 
 ### coref
 

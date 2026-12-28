@@ -172,7 +172,7 @@ Other more obscure output options are:
 * `output.dependencyTree` : String. Style of dependency tree printing to be used. One known to `TreePrint`.
 * `output.coreferenceContextSize` : int. Whether to print some context around a coreference mention.
 * `output.printSingletonEntities` : Boolean. Whether to print singleton entity mentions in coreference output.
-* `output.relationsBeam` : double. Whether to filter relations extracted by goodness score.
+* `output.relation.beam` : double. Whether to filter relations extracted by goodness score.
 * `output.columns` : String. Which columns to print in `conll` output. A list of names like: `idx,word,pos,ner`.
 
 

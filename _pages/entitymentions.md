@@ -9,7 +9,7 @@ parent: Full List Of Annotators
 
 ## Description
 
-This annotator generates a list of the mentions, identified by NER, found in each sentence of a document. Rather than per-token labeling, it produces whole entity mentions. For example, "New York City" will be identified as one entity mention. The "sentences" element of a document annotation will additionally contain an "entitymentions" element. The value of this is a list of individual entity mentions, including their text, their span in tokens and character offsets, their NER tag, and for quantities, their normalized value and TIMEX form, as appropriate. This detail is available to API users. At present, entity mentions are only included in the output of the JSON outputter.
+This annotator generates a list of the mentions, identified by NER, found in each sentence of a document. Rather than per-token labeling, it produces whole entity mentions. For example, "New York City" will be identified as one entity mention. The "sentences" element of a document annotation will additionally contain an "entitymentions" element. The value of this is a list of individual entity mentions, including their text, their span in tokens and character offsets, their NER tag, and for quantities, their normalized value and TIMEX form, as appropriate. This detail is available to API users. Of the output formats, `json`, `text`, and `inlinexml` include the entity mentions.
 
 | Property name | Annotator class name | Generated Annotation |
 | --- | --- | --- |

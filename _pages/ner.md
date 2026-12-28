@@ -28,8 +28,8 @@ single annotator or only rule-based quantity NER.
 For English, by default, this annotator recognizes
 named (PERSON, LOCATION, ORGANIZATION, MISC), numerical (MONEY,
 NUMBER, ORDINAL, PERCENT), and temporal (DATE, TIME, DURATION, SET)
-entities (12 classes). Adding the `regexner` annotator and using the supplied [RegexNER](regexner.html) pattern
-files adds support for the fine-grained and additional entity classes
+entities (12 classes). It also runs a set of [RegexNER](regexner.html) pattern
+files, which add the fine-grained and additional entity classes
 EMAIL, URL, CITY, STATE\_OR\_PROVINCE, COUNTRY, NATIONALITY, RELIGION,
 (job) TITLE, IDEOLOGY, CRIMINAL\_CHARGE, CAUSE\_OF\_DEATH, (Twitter,
 etc.) HANDLE (12 classes)
@@ -287,9 +287,9 @@ java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,
 ```
 
 ```bash
-# shut off numeric classifiers
+# shut off numeric classifiers and fine grained NER
 # note that in this case ner no longer requires pos or lemma
-java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,ner -ner.applyNumericClassifiers false -file example.txt -outputFormat text
+java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,ner -ner.applyNumericClassifiers false -ner.applyFineGrained false -file example.txt -outputFormat text
 ```
 
 ```bash
@@ -406,15 +406,14 @@ annotator can extract the reference date for a given XML document, so
 relative dates, e.g., "yesterday", are transparently normalized with
 no configuration necessary.
 
-SUTime supports the same annotations as before, i.e.,
-NamedEntityTagAnnotation is set with the label of the numeric entity (DATE,
-TIME, DURATION, MONEY, PERCENT, or NUMBER) and
+For times, NamedEntityTagAnnotation is set to the label of the temporal entity (DATE,
+TIME, DURATION, or SET) and
 NormalizedNamedEntityTagAnnotation is set to the value of the normalized
 temporal expression.
 
 Also, SUTime sets the TimexAnnotation key to an
 edu.stanford.nlp.time.Timex object, which contains the complete list of
-TIMEX3 fields for the corresponding expressions, such as "val", "alt_val",
+TIMEX3 fields for the corresponding expressions, such as "value", "alt_value",
 "type", "tid". This might be useful to developers interested in recovering
 complete TIMEX3 expressions.
 
