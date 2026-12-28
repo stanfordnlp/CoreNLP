@@ -119,10 +119,10 @@ LAST UPDATE: 2011-11-21
 LAST UPDATE BY: John Bauer
 
 -----------------------------------------------------------------------
-commons-lang3-3.19.0.jar
-ORIGINAL JAR NAME: commons-lang3-3.19.0.jar
-VERSION: 3.19.0
-RELEASE DATE: 2025-09-19
+commons-lang3-3.22.0.jar
+ORIGINAL JAR NAME: commons-lang3-3.22.0.jar
+VERSION: 3.22.0
+RELEASE DATE: 2026-11-08
 SOURCE AVAILABLE: yes
 DESCRIPTION: has XML escaping & unescaping methods, amongst other stuff; changes from 2.5 - no escapeHtml function.
 URL: https://commons.apache.org/proper/commons-lang/
@@ -131,8 +131,8 @@ USED BY: Only by a few web servlets in (NER, SUTime, CoreNLP) for string escapin
 Not needed by CoreNLP distributions.  In core, used only by web apps (jsp pages and NERServlet).
 We should probably either use it more for (un)escaping or dump it.
 
-LAST UPDATE: 2025-11-11
-LAST UPDATE BY: Christopher Manning
+LAST UPDATE: 2026-12-27
+LAST UPDATE BY: John Bauer
 
 -----------------------------------------------------------------------
 commons-logging.jar
