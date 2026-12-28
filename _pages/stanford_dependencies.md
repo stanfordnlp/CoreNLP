@@ -152,9 +152,9 @@ The table below, from 2010, summarizes some methods for generating the Stanford 
 | | [Bikel](http://www.cis.upenn.edu/~dbikel/software.html#stat-parser) | 85.3 | 29:57 | [model data](http://www.cis.upenn.edu/~dbikel/download/dbparser/wsj-02-21.observed.gz) |
 | | [Stanford](tools_lex_parser.md) (englishPCFG) | 84.2 | 11:05 | |
 | Dependency | [Ensemble Malt](http://www.surdeanu.name/mihai/ensemble/index.php) ([paper](https://aclanthology.org/N10-1091/)) | 82.4 | 1:56 | [model](http://www.surdeanu.name/mihai/ensemble/models.tar.gz) |
-| | [MaltParser](https://maltparser.org/), Nivre Eager, SVM poly deg:2 | 81.1 | 3:23 | [ours](http://nlp.stanford.edu/software/stanford-dependencies/nivre_eager_simkernel.mco), [MaltParser](http://maltparser.org/mco/english_parser/engmalt.poly.mco) |
+| | [MaltParser](https://maltparser.org/), Nivre Eager, SVM poly deg:2 | 81.1 | 3:23 | [ours](https://downloads.cs.stanford.edu/nlp/software/stanford-dependencies/nivre_eager_simkernel.mco), [MaltParser](http://maltparser.org/mco/english_parser/engmalt.poly.mco) |
 | | [MaltParser](https://maltparser.org/), Nivre Eager, LibLinear | 76.2 | 0:16 | [ours](https://downloads.cs.stanford.edu/nlp/software/stanford-dependencies/nivre_eager.mco), [MaltParser](http://maltparser.org/mco/english_parser/engmalt.linear.mco) |
-| | [MSTParser](https://sourceforge.net/projects/mstparser/) (Eisner) | 78.8 | 6:01 | [ours](http://nlp.stanford.edu/software/stanford-dependencies/mst-eisner.mod.gz) |
+| | [MSTParser](https://sourceforge.net/projects/mstparser/) (Eisner) | 78.8 | 6:01 | [ours](https://downloads.cs.stanford.edu/nlp/software/stanford-dependencies/mst-eisner.mod.gz) |
 | | [RelEx](https://github.com/opencog/relex) | 48.1 | 31:38 | |
 | | [Easy-First Parser](http://www.cs.bgu.ac.il/~yoavg/software/sdparser/) | | | |
 
