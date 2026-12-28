@@ -653,28 +653,29 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
   private static void shell(StanfordCoreNLPClient pipeline) throws IOException {
     log.info("Entering interactive shell. Type q RETURN or EOF to quit.");
     final StanfordCoreNLP.OutputFormat outputFormat = StanfordCoreNLP.OutputFormat.valueOf(pipeline.properties.getProperty("outputFormat", "text").toUpperCase(Locale.ROOT));
+    final AnnotationOutputter.Options options = AnnotationOutputter.getOptions(pipeline.properties);
     IOUtils.console("NLP> ", line -> {
       if ( ! line.isEmpty()) {
         Annotation anno = pipeline.process(line);
         try {
           switch (outputFormat) {
             case XML:
-              new XMLOutputter().print(anno, System.out);
+              new XMLOutputter().print(anno, System.out, options);
               break;
             case JSON:
-              new JSONOutputter().print(anno, System.out);
+              new JSONOutputter().print(anno, System.out, options);
               System.out.println();
               break;
             case CONLL:
-              new CoNLLOutputter().print(anno, System.out);
+              new CoNLLOutputter().print(anno, System.out, options);
               System.out.println();
               break;
             case TEXT:
-              new TextOutputter().print(anno, System.out);
+              new TextOutputter().print(anno, System.out, options);
               break;
             case SERIALIZED:
               warn("You probably cannot read the serialized output, so printing in text instead");
-              new TextOutputter().print(anno, System.out);
+              new TextOutputter().print(anno, System.out, options);
               break;
             default:
               throw new IllegalArgumentException("Cannot output in format " + outputFormat + " from the interactive shell");
@@ -705,7 +706,7 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
       }
       Collection<File> files = new FileSequentialCollection(new File(fileName), properties.getProperty("extension"), true);
       StanfordCoreNLP.processFiles(null, files, 1, properties, this::annotate,
-          StanfordCoreNLP.createOutputter(properties, new AnnotationOutputter.Options()), outputFormat, false);
+          StanfordCoreNLP.createOutputter(properties, AnnotationOutputter.getOptions(properties)), outputFormat, false);
     }
 
     //
@@ -723,7 +724,7 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
         }
       }
       StanfordCoreNLP.processFiles(null, files, 1, properties, this::annotate,
-          StanfordCoreNLP.createOutputter(properties, new AnnotationOutputter.Options()), outputFormat, false);
+          StanfordCoreNLP.createOutputter(properties, AnnotationOutputter.getOptions(properties)), outputFormat, false);
     }
 
     //
