@@ -11,6 +11,7 @@ import edu.stanford.nlp.util.logging.StanfordRedwoodConfiguration;
 
 import java.io.*;
 import java.net.*;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -501,8 +502,45 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
   static final int MAX_TRIES=3;
 
   /**
+   * Thrown if the server says there is something wrong with the request, such as a property
+   * it does not accept.  Sending the same request again would not help.
+   */
+  private static class BadRequestException extends IOException {
+    private static final long serialVersionUID = 1L;
+
+    BadRequestException(String message) {
+      super(message);
+    }
+  }
+
+  /**
+   * Throws an exception with the server's explanation if the response is an error.
+   *
+   * @param connection A connection which has sent its request
+   * @throws BadRequestException If the problem is with the request (a 4xx response)
+   * @throws IOException If there was some other error
+   */
+  private static void checkResponse(HttpURLConnection connection) throws IOException {
+    int code = connection.getResponseCode();
+    if (code < 400) {
+      return;
+    }
+    String explanation = "";
+    try (InputStream error = connection.getErrorStream()) {
+      if (error != null) {
+        explanation = ": " + new String(error.readAllBytes(), StandardCharsets.UTF_8).trim();
+      }
+    }
+    String message = "Server returned HTTP response code " + code + explanation;
+    if (code < 500) {
+      throw new BadRequestException(message);
+    }
+    throw new IOException(message);
+  }
+
+  /**
    * Actually try to perform the annotation on the server side.
-   * Tries up to 3 times if the first couple don't succeed.
+   * Tries up to 3 times if the first couple don't succeed, unless the server refuses the request.
    *
    * @param annotation The annotation we need to fill.
    * @param backend The backend we are querying against.
@@ -549,6 +587,7 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
         connection.getOutputStream().flush();
         // 2.2 Await a response
         // -- It might be possible to send more than one message, but we are not going to do that.
+        checkResponse((HttpURLConnection) connection);
         Annotation response = serializer.read(connection.getInputStream()).first;
         // 2.3. Copy response over to original annotation
         for (Class key : response.keySet()) {
@@ -558,8 +597,8 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
         //Succeeded!  Can break out of the loop now
         return;
       } catch (Throwable t) {
-        // 3. We encountered an error -- retry
-        if (tries == MAX_TRIES - 1) {
+        // 3. We encountered an error -- retry, if that might help
+        if (tries == MAX_TRIES - 1 || t instanceof BadRequestException) {
           throw new RuntimeException(t);
         }
 
