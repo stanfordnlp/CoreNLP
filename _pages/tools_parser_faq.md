@@ -841,9 +841,16 @@ The `englishFactored` and `englishPCFG` models are currently trained on:
 * Genia (biomedical English). Originally we used the treebank beta version reformatted by Andrew Clegg, his training split, but more recently (1.6.5+?) we've used the official Treebank, and [David McClosky's splits](http://nlp.stanford.edu/~mcclosky/biomedical.html)
 * 2 English Chinese Translation Treebank and 3 English Arabic Translation Treebank files backported to the original treebank annotation standards (by us)
 * [209 sentences parsed by us](https://downloads.cs.stanford.edu/nlp/software/stanford-english-trees.txt) (mainly questions and imperatives; a few from recent newswire)
-* [100 imperative sentences parsed by us](https://nlp.stanford.edu/software/stanford-english-imperative-trees.txt)
+* [100 imperative sentences parsed by us](https://github.com/stanfordnlp/handparsed-treebank/blob/master/english-handparsed/wsj_9034.mrg)
 * 3924 questions from QuestionBank, with some [hand-correction done at Stanford](questionbank.md).
 * [50 Tagged but not parsed sentences](https://downloads.cs.stanford.edu/nlp/software/train-tech-english.txt) with tech vocabulary not seen in the WSJ
+
+The sentences parsed by us are now kept in the
+[handparsed treebank](https://github.com/stanfordnlp/handparsed-treebank/tree/master/english-handparsed),
+and the tagged sentences are in
+[the same repository](https://github.com/stanfordnlp/handparsed-treebank/tree/master/english-tagged).
+More sentences have been added since the models were last trained, so the
+current models use only part of what is there.
 
 The Stanford-written trees are licensed under [Creative Commons Attribution
 4.0 International](https://creativecommons.org/licenses/by/4.0/).
