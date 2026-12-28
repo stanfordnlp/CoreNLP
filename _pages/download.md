@@ -11,7 +11,7 @@ parent: Usage
 
 Stanford CoreNLP can be downloaded via the link below. This will download a large (482 MB) zip file containing (1) the CoreNLP code jar, (2) the CoreNLP models jar (required in your classpath for most tasks) (3) the libraries required to run CoreNLP, and (4) documentation / source code for the project. This is everything for getting going on English!  Unzip this file, open the folder that results and you're ready to use it.
 
-[<i class="fab fa-java"></i> Download CoreNLP 4.6.0](https://nlp.stanford.edu/software/stanford-corenlp-4.6.0.zip){: .btn .fs-5 .mr-2 .mb-md-0 }
+[<i class="fab fa-java"></i> Download CoreNLP 4.6.0](https://huggingface.co/stanfordnlp/CoreNLP/resolve/main/stanford-corenlp-latest.zip){: .btn .fs-5 .mr-2 .mb-md-0 }
 [CoreNLP on 🤗](https://huggingface.co/stanfordnlp/CoreNLP/tree/main){: .btn .fs-5 .mr-2 .mb-md-0 }
 
 **Other languages:** For working with another (human) language, you need additional model files. We have model files for several other languages. And we have more
@@ -105,11 +105,11 @@ This example goes over how to set up CoreNLP from the latest official release. T
 
 1. Download the CoreNLP zip file at: http://stanfordnlp.github.io/CoreNLP/index.html#download:
 ```
-wget http://nlp.stanford.edu/software/stanford-corenlp-latest.zip
+wget https://huggingface.co/stanfordnlp/CoreNLP/resolve/main/stanford-corenlp-latest.zip
 ```
 Or using curl (what you get by default on macOS):
 ```
-curl -O -L http://nlp.stanford.edu/software/stanford-corenlp-latest.zip
+curl -O -L https://huggingface.co/stanfordnlp/CoreNLP/resolve/main/stanford-corenlp-latest.zip
 ```
 1. Unzip the release:
 ```
