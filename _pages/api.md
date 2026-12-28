@@ -10,7 +10,7 @@ parent: Usage
 ## Quickstart (with convenience wrappers)
 
 Below is a quick snippet of code that demonstrates running a full pipeline on some sample text.
-It requires the english and english-kbp models jars which contain essential resources.
+It requires the english and english-kbp models jars, which contain essential resources.
 
 It uses new wrapper classes that have been developed for Stanford CoreNLP 3.9.0 to make it
 easier to work with annotations.
@@ -146,7 +146,7 @@ public class BasicPipelineExample {
 
 ## Generating annotations
 
-The backbone of the CoreNLP package is formed by two classes: Annotation and Annotator. Annotations are the data structure which hold the results of annotators. Annotations are basically maps, from keys to bits of the annotation, such as the parse, the part-of-speech tags, or named entity tags. Annotators are a lot like functions, except that they operate over Annotations instead of Objects. They do things like tokenize, parse, or NER tag sentences. Annotators and Annotations are integrated by AnnotationPipelines, which create sequences of generic Annotators. Stanford CoreNLP inherits from the AnnotationPipeline class, and is customized with NLP Annotators.
+The backbone of the CoreNLP package is formed by two classes: Annotation and Annotator. Annotations are the data structures which hold the results of annotators. Annotations are basically maps, from keys to bits of the annotation, such as the parse, the part-of-speech tags, or named entity tags. Annotators are a lot like functions, except that they operate over Annotations instead of Objects. They do things like tokenize, parse, or NER tag sentences. Annotators and Annotations are integrated by AnnotationPipelines, which create sequences of generic Annotators. Stanford CoreNLP inherits from the AnnotationPipeline class, and is customized with NLP Annotators.
 
 The Annotators currently supported and the Annotations they generate are summarized [here](annotators.html).
 

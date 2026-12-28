@@ -119,7 +119,7 @@ This is a neural-network-based mention-ranking model. Some relevant options:
 
 ### Deterministic System
 
-If you'd like to benchmark our deterministic system of the CoNLL 2011/2012 shared tasks, see [how to replicate the shared task results](dcoref.html#replicating-the-conll-shared-task-2011-results).
+If you'd like to benchmark our deterministic system on the CoNLL 2011/2012 shared tasks, see [how to replicate the shared task results](dcoref.html#replicating-the-conll-shared-task-2011-results).
 
 #### Usage Example
 
@@ -143,7 +143,7 @@ java -cp "*" edu.stanford.nlp.coref.CorefSystem -props edu/stanford/nlp/coref/pr
 
 The CoNLL 2012 coreference data differs from the normal coreference use case in a few ways:
 
-* There is provided POS, NER, Parsing, etc. instead of the annotations produced by CoreNLP.
+* POS tags, NER tags, parses, etc. are provided, instead of the annotations produced by CoreNLP.
 
 * There are speaker annotations indicating who is saying which quote.
 
@@ -172,7 +172,7 @@ See [here](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp
 * **coref.statistical.maxTrainExamplesPerDocument**:  Use this to downsample examples from larger documents. A value larger than 1000 is recommended.
 
 ### Neural System
-The code for training the neural coreference system is implemented in python. It is available on github [here](https://github.com/clarkkev/deep-coref).
+The code for training the neural coreference system is implemented in Python. It is available on GitHub [here](https://github.com/clarkkev/deep-coref).
 
 
 ## Citing Stanford Coreference

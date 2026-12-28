@@ -34,7 +34,7 @@ This interface offers a number of advantages (and a few disadvantages -- see bel
 
   * __No `NullPointerException`s__ Lazy computation allows us to ensure that no function will ever return null. Items which may not exist are wrapped inside of an `Optional` to clearly mark that they may be empty.
 
-  * __Fast, Robust Serialization__ All objects are backed by [protocol buffers](https://developers.google.com/protocol-buffers/?hl=en), meaning that serialization and deserialization is both very easy and very fast. In addition to being easily readable from other languages, our experiments show this to be over an order of magnitude faster than the default Java serialization.
+  * __Fast, Robust Serialization__ All objects are backed by [protocol buffers](https://developers.google.com/protocol-buffers/?hl=en), meaning that serialization and deserialization are both very easy and very fast. In addition to being easily readable from other languages, our experiments show this to be over an order of magnitude faster than the default Java serialization.
 
   * __Maintains Thread Safety__ Like the CoreNLP pipeline, this wrapper is threadsafe.
 
@@ -72,7 +72,7 @@ public class SimpleCoreNLPDemo {
 
 ### Supported Annotators
 
-The interface is not guaranteed to support all of the annotators in the CoreNLP pipeline. However, most common annotators are supported. A list of these, and their invocation, is given below. Functionality is the plain-english description of the task to be performed. The second column lists the analogous CoreNLP annotator for that task. The implementing class and function describe the class and function used in this wrapper to perform the same tasks.
+The interface is not guaranteed to support all of the annotators in the CoreNLP pipeline. However, most common annotators are supported. A list of these, and their invocation, is given below. Functionality is the plain-English description of the task to be performed. The second column lists the analogous CoreNLP annotator for that task. The implementing class and function describe the class and function used in this wrapper to perform the same tasks.
 
 | Functionality               | Annotator in CoreNLP | Implementing Class      | Function                         |
 | --------------------------- | :------------------: | ----------------------- | -------------------------------- |
@@ -98,9 +98,9 @@ Sentence sent = new Sentence("your text should go here");
 sent.algorithms().headOfSpan(new Span(0, 2));  // Should return 1
 ```
 
-A selection of useful algorithms are:
+A selection of useful algorithms is:
 
   * __`headOfSpan(Span)`__ Finds the index of the head word of the given span. So, for example, _United States president Barack Obama_ would return _Obama_.
 
-  * __`dependencyPathBetween(int, int)`__ Returns the dependency path between the words at the given two indices. This is returned as a list of `String` objects, meant primarily as an input to a featurizer.
+  * __`dependencyPathBetween(int, int)`__ Returns the dependency path between the words at the two given indices. This is returned as a list of `String` objects, meant primarily as an input to a featurizer.
 

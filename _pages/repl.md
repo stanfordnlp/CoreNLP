@@ -15,9 +15,9 @@ You can type or paste sentences or paragraphs into CoreNLP interactively and see
 how it analyzes them.
 This gives a kind of read-eval-print loop (REPL).
 
-You can use interactive mode with  either `StanfordCoreNLP` or the combination
+You can use interactive mode with either `StanfordCoreNLP` or the combination
 of running `StanfordCoreNLPServer` and `StanfordCoreNLPClient`.
-You can specify whatever annotators and other properties that 
+You can specify whatever annotators and other properties
 you want. 
 
 If you do not specify any flag that directs CoreNLP 

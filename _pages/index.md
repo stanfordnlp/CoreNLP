@@ -21,7 +21,7 @@ homepage: true
 
 {: .no_toc }
 
-> [**What's new:**](history.md) The v4.6.1 release has security fixes, Ssurgeon operations on enhanced dependencies, new Semgrex and SemgrexStats features, and upgrades to the UD converter.  The v4.5.3 release adds an Ssurgeon interface.  4.5.10 removes the patterns package to remove the Lucene dependency, as the latest Java 8 version of Lucene has an unpatched security issue.  If you want the patterns package restored for a later Java 11 release, please [file an issue on github](https://github.com/stanfordnlp/CoreNLP).  The v4.6.0 release fixes a couple security problems, adds a Stats interface for Semgrex, and fixes some SUTime issues.  As of 4.6.0, Java 11 is now required.
+> [**What's new:**](history.md) The v4.6.1 release has security fixes, Ssurgeon operations on enhanced dependencies, new Semgrex and SemgrexStats features, and upgrades to the UD converter.  The v4.6.0 release fixes a couple of security problems, adds a Stats interface for Semgrex, and fixes some SUTime issues.  As of 4.6.0, Java 11 is required.  The v4.5.10 release removes the patterns package in order to remove the Lucene dependency, as the latest Java 8 version of Lucene has an unpatched security issue.  If you want the patterns package restored for a later Java 11 release, please [file an issue on GitHub](https://github.com/stanfordnlp/CoreNLP).
 
 ## About
 
@@ -82,7 +82,7 @@ CoreNLP generates a variety of linguistic annotations, including:
 * Download model jars for the language you want to work on and move the jars to the distribution directory. Jars are available directly from us, from Maven, and from Hugging Face.
 
 | Language | Model Jar | Version |
-| :------- | :-------- | | :----- |
+| :------- | :-------- | :----- |
 | Arabic | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-arabic.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-arabic.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-arabic/tree/v4.6.1) | 4.6.1 |
 | Chinese | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-chinese.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-chinese.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese/tree/v4.6.1) | 4.6.1 |
 | Chinese (extra) | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-chinese-extra.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-chinese-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese-extra/tree/v4.6.1) | 4.6.1 |
@@ -94,7 +94,7 @@ CoreNLP generates a variety of linguistic annotations, including:
 | Italian | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-italian.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-italian.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-italian/tree/v4.6.1) | 4.6.1 |
 | Spanish | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-spanish.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-spanish.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-spanish/tree/v4.6.1) | 4.6.1 |
 
-Thank you to [HuggingFace](https://huggingface.co/) for helping with our hosting!
+Thank you to [Hugging Face](https://huggingface.co/) for helping with our hosting!
 
 ```bash
 mv /path/to/stanford-corenlp-4.6.1-models-french.jar /path/to/stanford-corenlp-4.6.1
@@ -112,13 +112,14 @@ The output will be available in a file called `input.txt.out`.
 ```bash
 java edu.stanford.nlp.pipeline.StanfordCoreNLP -file input.txt
 ```
+
 ## Programming languages and operating systems
 
 Stanford CoreNLP is written in **Java**; recent releases require
 **Java 11+**. You need to have Java installed to run
 CoreNLP. However, you can interact with CoreNLP via the command-line
 or its web service;
-many people use CoreNLP while writing their own code in Javascript,
+many people use CoreNLP while writing their own code in JavaScript,
 Python, or some other language.
 
 You can use Stanford CoreNLP from the [command-line](cmdline.html),

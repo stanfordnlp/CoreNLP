@@ -70,7 +70,7 @@ your new annotator.
 
 ## What is the format of the XML output for coref?
 
-Here is a sample block of coref xml output:
+Here is a sample block of coref XML output:
 ```
 <coreference>
   <coreference>
@@ -90,15 +90,15 @@ Here is a sample block of coref xml output:
 </coreference>
 ```
 
-The entire coref section is demarked by
+The entire coref section is demarcated by
 a `<coreference>` section.  Each individual chain is
-then demarked by another `<coreference>`.  (This is
+then demarcated by another `<coreference>`.  (This is
 perhaps an unfortunate naming, but at this point there are no plans to
 change it.)
 Inside the `<coreference>` section for each chain is
 a block describing each of the mentions.  One mention will be labeled
 the `representative` mention.  There are fields
-for `sentence`, indexed from 1 the range of words,
+for `sentence`, indexed from 1, the range of words,
 from `start` (inclusive) to `end` (not
 inclusive), also indexed from 1, and `head`, the index in
 the sentence of the head word of this mention.
@@ -115,7 +115,7 @@ length or document size increases, processing time
 and space increase without bound.  
 
 On recent versions of Java, it should not be necessary to specify a
-memory flag.  On older versions, when Java running from the command
+memory flag.  On older versions, when running Java from the command
 line, you need to supply a flag like `-Xmx2g`.
 
 If running CoreNLP from within Eclipse, follow 
@@ -148,7 +148,7 @@ Include this .jar in your classpath, and use the StanfordCoreNLP-chinese.propert
 
 ## How do I fix CoreNLP giving a NoSuchMethodError or NoSuchFieldError?
 
-If you see an Exception stacktrace  message like:
+If you see an Exception stack trace like:
 ```
 Exception in thread "main" java.lang.NoSuchFieldError: featureFactoryArgs
     at edu.stanford.nlp.ie.AbstractSequenceClassifier.<init>(AbstractSequenceClassifier.java:127)
@@ -181,7 +181,7 @@ The tricky case of this is when people distribute jar files that hide
 other people's classes inside them. People think this will make it easy
 for users, since they can distribute one jar that has everything you
 need, but, in practice, as soon as people are building applications
-using multiple components, this results in a particular bad form
+using multiple components, this results in a particularly bad form
 of *jar hell*. People just shouldn't do this.
 The only way to check that other jar files do not
 contain conflicting versions of Stanford tools is to look at what is inside
@@ -189,7 +189,7 @@ them (for example, with the `jar -tf` command).
 
 In practice, if you're having problems, the most common cause (in
 2013-2014) is that you have
-`ark-tweet-nlp` on your classpath. The jar file in their github
+`ark-tweet-nlp` on your classpath. The jar file in their GitHub
 download hides *old* versions of *many* other people's jar files, including Apache
 commons-codec (v1.4), commons-lang, commons-math, commons-io, Lucene; Twitter
 commons; Google Guava (v10); Jackson; Berkeley NLP code; Percy Liang's fig;
@@ -227,7 +227,7 @@ use `.*` for the matching pattern.
 If you want CoreNLP to output the original Stanford Dependencies instead of the new Universal Dependencies, simply add the option
 `-parse.originalDependencies` or the property `parse.originalDependencies = true` to your command or code, respectively.
 
-Note, however,  that some annotators that use dependencies such as natlog might not function properly if you use this option.
+Note, however, that some annotators that use dependencies such as natlog might not function properly if you use this option.
 In case you are using the [Neural Network Dependency Parser](tools_nndep.md), use the following model to get Stanford Dependencies: 
 ```
 -depparse.model "edu/stanford/nlp/models/parser/nndep/english_SD.gz"

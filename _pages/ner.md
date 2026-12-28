@@ -50,9 +50,9 @@ system.
 | ner.rulesOnly | boolean | false | Whether or not to only run rules based NER. |
 | ner.statisticalOnly | boolean | false | Whether or not to only run statistical NER. |
 | ner.applyNumericClassifiers | boolean | true | Whether or not to use numeric classifiers, for money, percent, numbers, including [SUTime](sutime.md).  These are hardcoded for English, so if using a different language, this should be set to false. |
-| ner.applyFineGrained | boolean | true | whether or not to apply fine-grained NER tags (e.g. LOCATION --> CITY) ; this will slow down performance |
-| ner.buildEntityMentions | boolean | true | whether or not to build entity mentions from token NER tags |
-| ner.combinationMode | String | NORMAL | when set to NORMAL each tag can only be applied by the first CRF classifier that applies that tag ; when set to HIGH_RECALL all CRF classifiers can apply all of their tags |
+| ner.applyFineGrained | boolean | true | Whether or not to apply fine-grained NER tags (e.g. LOCATION --> CITY). This will slow down performance. |
+| ner.buildEntityMentions | boolean | true | Whether or not to build entity mentions from token NER tags. |
+| ner.combinationMode | String | NORMAL | When set to NORMAL, each tag can only be applied by the first CRF classifier that applies that tag. When set to HIGH_RECALL, all CRF classifiers can apply all of their tags. |
 | ner.useNERSpecificTokenization | boolean | true | Whether or not to use NER-specific tokenization which merges tokens separated by hyphens. Models released with Stanford CoreNLP 4.0.0 expect a tokenization standard that does NOT split on hyphens. |
 | ner.useSUTime | boolean | true | Whether or not to use SUTime. SUTime at present only supports English and Spanish; if processing another language, make sure to set this to false. |
 | sutime.markTimeRanges | boolean | false | Tells SUTime whether to mark phrases such as “From January to March” as a range, instead of marking "January" and "March" separately. |
@@ -73,8 +73,8 @@ The main class that runs this process is `edu.stanford.nlp.pipeline.NERCombinerA
 
 ### Statistical Models
 
-During this phase a series of trained CRF's will be run on each sentence.  These
-CRF's are trained on large tagged data sets.  They evaluate the entire sequence
+During this phase a series of trained CRFs will be run on each sentence.  These
+CRFs are trained on large tagged data sets.  They evaluate the entire sequence
 and pick the optimal tag sequence.
 
 These are the default models that are run:
@@ -203,8 +203,8 @@ You can find more details on the page for the `TokensRegexNERAnnotator` located 
 
 | Option name | Type | Default | Description |
 | --- | --- | --- | --- |
-| ignorecase | boolean | false | make patterns case-insensitive or not? |
-| validpospattern | regex | null | part of speech tag pattern that has to be matched |
+| ignorecase | boolean | false | Whether to make patterns case-insensitive. |
+| validpospattern | regex | null | Part of speech tag pattern that has to be matched. |
 
 If you want to set global settings that will apply for all rules files, remember to use `ner.fine.regexner.ignorecase` 
 and `ner.fine.regexner.validpospattern`.  If you are setting options for a specific rules file with the
@@ -520,7 +520,7 @@ Oregon    LOCATION
 In this example, each line is a token, followed by a tab, followed by the NER tag.  A blank line represents a sentence break.
 The model that we release is trained on over a million tokens.  The more training data you have, the more accurate your model should be.
 
-The standard training data sets used for PERSON/LOCATION/ORGANIZATION/MISC must be purchased from the LDC, we do not distribute them.
+The standard training data sets used for PERSON/LOCATION/ORGANIZATION/MISC must be purchased from the LDC; we do not distribute them.
 
 Here is the command for starting the training process (make sure your CLASSPATH is set up to include all of the Stanford CoreNLP jars):
 
@@ -528,7 +528,7 @@ Here is the command for starting the training process (make sure your CLASSPATH 
 java -cp "*" edu.stanford.nlp.ie.crf.CRFClassifier -prop ner.model.props
 ```
 
-The training process can be customized using a properties file.  Here is an example properties file for training an English model(ner.model.props):
+The training process can be customized using a properties file.  Here is an example properties file for training an English model (`ner.model.props`):
 
 ```
 # location of training data

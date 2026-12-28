@@ -13,8 +13,8 @@ Recognizes the “true” case of tokens (how it would be capitalized in
 well-edited text) where this information was
 lost, e.g., all upper case text. This is implemented with a
 discriminative model using the CRF sequence tagger. A true
-case category label, e.g., INIT_UPPER for each word is saved in `TrueCaseAnnotation`. The token
-text adjusted to match its true case is saved under the 
+case category label, e.g., INIT_UPPER, for each word is saved in `TrueCaseAnnotation`. The token
+text, adjusted to match its true case, is saved under the 
 `TrueCaseTextAnnotation`. There is an option to also overwrite the
 TextAnnotation of the token, which will change the behavior of later
 annotators (they will use the truecased text): `truecase.overwriteText`. The original text

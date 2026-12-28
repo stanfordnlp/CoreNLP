@@ -36,13 +36,13 @@ java -cp "/Users/me/corenlp/*" edu.stanford.nlp.pipeline.StanfordCoreNLP -file i
 Alternatively, you can [add this path to your CLASSPATH environment variable](https://en.wikipedia.org/wiki/Classpath_%28Java%29), so these libraries are always available.
 
 The "*" (which must be enclosed in quotes) says to add all JAR files in the given directory to the classpath. 
-You can also individually specify the needed jar files. Use the following sort of command line, adjusting the JAR file date extensions `VV` to your downloaded release.
+You can also individually specify the needed jar files. Use the following sort of command line, adjusting the version numbers `VV` to match your downloaded release.
 
 ```sh
 java -cp stanford-corenlp-VV.jar:stanford-corenlp-VV-models.jar:xom.jar:joda-time.jar:jollyday.jar:ejml-core-VV.jar:ejml-ddense-VV.jar:ejml-simple-VV.jar:protobuf-java-VV.jar:slf4j-api.jar:slf4j-simple.jar edu.stanford.nlp.pipeline.StanfordCoreNLP -file inputFile
 ```
 
-The command above works for Mac OS X or Linux. For Windows, the colons (:) separating the jar files need to be semi-colons (;). If you are not sitting in the distribution directory, you'll also need to include a path to the files before each.
+The command above works for macOS or Linux. For Windows, the colons (:) separating the jar files need to be semi-colons (;). If you are not sitting in the distribution directory, you'll also need to include a path to the files before each.
 
 ## Configuring CoreNLP: Properties
 
@@ -66,7 +66,7 @@ java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize -fil
 
 The `-props` parameter is optional. By default, Stanford CoreNLP will search for StanfordCoreNLP.properties in your classpath and use the defaults included in the distribution.
 
-The `-annotators` argument is also optional. If you leave it out, the code uses a built in properties file, which enables the following annotators: tokenization and sentence splitting, POS tagging, lemmatization, NER, dependency parsing, statistical coreference resolution, and KBP relations: `annotators = tokenize, ssplit, pos, lemma, ner, depparse, coref, kbp`.
+The `-annotators` argument is also optional. If you leave it out, the code uses a built-in properties file, which enables the following annotators: tokenization and sentence splitting, POS tagging, lemmatization, NER, dependency parsing, statistical coreference resolution, and KBP relations: `annotators = tokenize, ssplit, pos, lemma, ner, depparse, coref, kbp`.
 
 If you have a lot of text but all you want to do is to, say, get part-of-speech (POS) tags, then you should **definitely** specify an annotators list, as above, since you can then omit later annotators which invoke much more expensive processing that you don't need. For example, you might give the command:
 
@@ -74,7 +74,7 @@ If you have a lot of text but all you want to do is to, say, get part-of-speech 
 java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos -file wikipedia.txt -outputFormat conll
 ```
 
-We provide a small shell script `corenlp.sh`. On Linux or OS X, this may be useful in allowing you to type shorter command lines to invoke CoreNLP. For example, you can instead say:
+We provide a small shell script `corenlp.sh`. On Linux or macOS, this may be useful in allowing you to type shorter command lines to invoke CoreNLP. For example, you can instead say:
 
 ```sh
 ./corenlp.sh -annotators tokenize,pos -file wikipedia.txt -outputFormat conll
@@ -125,7 +125,7 @@ If you do not specify an option that loads input files and you redirect either i
 
 ### Common input options
 
-If your input files have XML tags in them, you may wish to add the `cleanxml` annotator to preprocess it. Place it immediately after `tokenize`.
+If your input files have XML tags in them, you may wish to add the `cleanxml` annotator to remove them. Place it immediately after `tokenize`.
 
 If your input is already tokenized and one sentence per line, then you should use the flags: `-tokenize.whitespace -ssplit.eolonly`.
 
@@ -150,7 +150,7 @@ Note that this XML output can use the `CoreNLP-to-HTML.xsl` stylesheet file, whi
 
 ### Output options
 
-The following properties are associated with output :
+The following properties are associated with output:
 
 * `-outputDirectory` : By default, output files are written to the current directory. You may specify an alternate output directory with the flag `-outputDirectory`. 
 * `-outputExtension` : Output filenames are the same as input filenames but with `-outputExtension` added to them (the default depends on the `outputFormat`). 
@@ -172,7 +172,7 @@ Other more obscure output options are:
 * `output.prettyPrint` : Boolean. Whether to pretty print certain annotations (more friendly to humans; less space efficient).
 * `output.constituencyTree` : String. Style of constituency tree printing to be used. One known to `TreePrint`.
 * `output.dependencyTree` : String. Style of dependency tree printing to be used. One known to `TreePrint`.
-* `output.coreferenceContextSize` : int. Whether to print some context around a coreference mention.
+* `output.coreferenceContextSize` : int. How many tokens of context to print around a coreference mention.
 * `output.printSingletonEntities` : Boolean. Whether to print singleton entity mentions in coreference output.
 * `output.relation.beam` : double. Whether to filter relations extracted by goodness score.
 * `output.columns` : String. Which columns to print in `conll` output. A list of names like: `idx,word,pos,ner`.
@@ -184,7 +184,7 @@ Other more obscure output options are:
 The value of the `outputSerializer` property is the name of a class which extends `edu.stanford.nlp.pipeline.AnnotationSerializer`. Valid choices include:
 `edu.stanford.nlp.pipeline.GenericAnnotationSerializer`,
 `edu.stanford.nlp.pipeline.CustomAnnotationSerializer`, and
-`edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer`. If unspecified the value of the `serializer` property will be tried instead. If it is also not defined, the default is to use `edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer`.
+`edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer`. If unspecified, the value of the `serializer` property will be tried instead. If it is also not defined, the default is to use `edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer`.
 
 The `ProtobufAnnotationSerializer` is a non-lossy annotation serialization. It uses the Java methods writeDelimitedTo() and parseDelimitedFrom(), which allow sending several length-prefixed messages in one stream. Unfortunately, Google has declined to implement these methods for Python or C++. You can get information from Stack Overflow and other places on how to roll your own version for C++ or Python. Probably the best place is [here](http://stackoverflow.com/questions/2340730/are-there-c-equivalents-for-the-protocol-buffers-delimited-i-o-functions-in-ja/) but there are many other sources of information including: [here](http://stackoverflow.com/questions/8269452/google-protocol-buffers-parsedelimitedfrom-and-writedelimitedto-for-c), [here](https://github.com/google/protobuf/pull/710),  [here](http://stackoverflow.com/questions/11484700/python-example-for-reading-multiple-protobuf-messages-from-a-stream), and [here](http://eli.thegreenplace.net/2011/08/02/length-prefix-framing-for-protocol-buffers).
 [This Stack Overflow question](http://stackoverflow.com/questions/39433279/read-protobuf-serialization-of-stanfordnlp-output-in-python/40964310) explicitly addresses the issue for CoreNLP.

@@ -60,7 +60,7 @@ text = 'The quick brown fox jumped over the lazy dog.'
 print(requests.post('http://localhost:9000/?properties={"annotators":"tokenize,pos","outputFormat":"json"}', data=text.encode('utf-8')).text)
 ```
 
-The rest of this document: describes the API in more detail, describes a Java client to the API as a drop-in replacement for the `StanfordCoreNLP` annotator pipeline, and talks about administering the server. If you're using Python or another programming language, we don't suggest that you start with the minimal example above, but rather first look through [available other language APIs](other-languages.html) that use the CoreNLP server.
+The rest of this document describes the API in more detail, describes a Java client to the API as a drop-in replacement for the `StanfordCoreNLP` annotator pipeline, and talks about administering the server. If you're using Python or another programming language, we don't suggest that you start with the minimal example above, but rather first look through [available other language APIs](other-languages.html) that use the CoreNLP server.
 
 
 ## API Documentation
@@ -69,7 +69,7 @@ The greatest strength of the server is the ability to make API calls against it.
 
 > **NOTE**: Please do **not** make API calls against [corenlp.run](http://corenlp.run). It is not set up to handle a large volume of requests. Instructions for setting up your own server can be found in the [Dedicated Server](#dedicated-server) section.
 
-The server provides these endpoints. The first three are described in more detail below. Each of them takes as input a series of url parameters, as well as `POST` data consisting of the serialized document or raw text to be annotated. The endpoints are:
+The server provides these endpoints. The first three are described in more detail below. Each of them takes as input a series of URL parameters, as well as `POST` data consisting of the serialized document or raw text to be annotated. The endpoints are:
 
 *  `/` Provides an interface to annotate documents with CoreNLP.
 * `/tokensregex` Provides an interface for querying text for TokensRegex patterns, once it has been annotated with CoreNLP (using the endpoint above).
@@ -110,7 +110,7 @@ A common property to set is the output format of the API. The server supports al
   -  `edu.stanford.nlp.pipeline.GenericAnnotationSerializer` Writes the output to a Java serialized object. This is only suitable for transferring data between Java programs. This also produces relatively large serialized objects.
   - `edu.stanford.nlp.pipeline.CustomAnnotationSerializer` Writes the output to a (lossy!) textual representation, which is much smaller than the `GenericAnnotationSerializer` but does not include all the relevant information.
 
-The server also accepts input in a variety of formats. By default, it takes input as raw text sent as `POST` data to the server. However, it can also be configured to read the `POST` data using one of the CoreNLP serializers. This can be set up by setting the properties `inputFormat` and `inputSerializer`. For example, to read the data as a protocol buffer (useful if, e.g., it is already partially annotated), simply include the following in your url parameter `properties={...}`:
+The server also accepts input in a variety of formats. By default, it takes input as raw text sent as `POST` data to the server. However, it can also be configured to read the `POST` data using one of the CoreNLP serializers. This can be set up by setting the properties `inputFormat` and `inputSerializer`. For example, to read the data as a protocol buffer (useful if, e.g., it is already partially annotated), simply include the following in your URL parameter `properties={...}`:
 
 ```json
 {"inputFormat": "serialized",
@@ -125,7 +125,7 @@ wget --post-file /path/to/file.proto 'localhost:9000/?properties={"inputFormat":
 
 ### Query TokensRegex: `/tokensregex`
 
-Similar to the CoreNLP target, `/tokensregex` takes a block of data (e.g., text) as `POST` data, and a series of url parameters. Currently, only plain-text `POST` data is supported. The two relevant url parameters are:
+Similar to the CoreNLP target, `/tokensregex` takes a block of data (e.g., text) as `POST` data, and a series of URL parameters. Currently, only plain-text `POST` data is supported. The two relevant URL parameters are:
 
 * `pattern`: The TokensRegex pattern to annotate.
 * `filter`: If true, entire sentences must match the pattern, rather than the API finding matching sections.
@@ -155,12 +155,12 @@ If `filter` is true, then each item is just `true` or `false`.
 
 ### Query Semgrex: `/semgrex`
 
-Similar to the CoreNLP target, and nearly identical to TokensRegex, `/semgrex` takes a block of data (e.g., text) as `POST` data, and a series of url parameters. Currently, only plain-text `POST` data is supported. The two relevant url parameters are:
+Similar to the CoreNLP target, and nearly identical to TokensRegex, `/semgrex` takes a block of data (e.g., text) as `POST` data, and a series of URL parameters. Currently, only plain-text `POST` data is supported. The two relevant URL parameters are:
 
 * `pattern`: The Semgrex pattern to annotate.
 * `filter`: If true, entire sentences must match the pattern, rather than the API finding matching sections.
 
-The response is always in JSON, formatted identically to the tokensregex output, with the exception that all spans are single words (only the root of the match is returned):
+The response is always in JSON, formatted identically to the TokensRegex output, with the exception that all spans are single words (only the root of the match is returned):
 
 ```json
 {"sentences": [
@@ -249,7 +249,7 @@ Check out what is available on the
 
 ## Server Administration
 
-This section describes how to administer the server, including starting and stopping the server, as well as setting it up as a startup task 
+This section describes how to administer the server, including starting and stopping the server, as well as setting it up as a startup task.
 
 ### Starting the Server
 
@@ -259,7 +259,7 @@ The server is started directly through calling it with `java`. For example, the 
 nohup java -mx4g edu.stanford.nlp.pipeline.StanfordCoreNLPServer -port 1337 &
 ```
 
-The classpath must include all of the CoreNLP dependencies. The memory requirements of the server are the same as that of CoreNLP, though it will grow as you load more models (e.g., memory increases if you load both the PCFG and Shift-Reduce constituency parser models). A safe minimum is 4gb; 8gb is recommended if you can spare it.
+The classpath must include all of the CoreNLP dependencies. The memory requirements of the server are the same as that of CoreNLP, though it will grow as you load more models (e.g., memory increases if you load both the PCFG and Shift-Reduce constituency parser models). A safe minimum is 4GB; 8GB is recommended if you can spare it.
 
 ### Using the Server under Docker
 
@@ -267,7 +267,7 @@ The classpath must include all of the CoreNLP dependencies. The memory requireme
 Docker repository: https://hub.docker.com/r/nlpbox/corenlp
 docker pull nlpbox/corenlp
 ```
-If running the server under docker, the container’s port 9000 has to be published to the host. Give a command like:
+If running the server under Docker, the container’s port 9000 has to be published to the host. Give a command like:
 `docker run -p 9000:9000 -itd --name coreNLP nlpbox/corenlp`. If, when going to `localhost:9000/`, you see the error
 `This site can’t be reached. localhost refused to connect`, then this is what you failed to do!
 
@@ -400,7 +400,7 @@ handle strings which may need quotes escaping if the properties are
 sent in a map, a second round of escaping and unescaping occurs.
 
 For historic reasons, both rounds use URL encoding and decoding, even
-though it may be more intuitive to use json encoding for the map
+though it may be more intuitive to use JSON encoding for the map
 itself.  In particular, this means that `+` in a property map needs to
 be escaped as `%252B` as opposed to `%2B`.  This is most relevant for
 the Arabic pipeline, where the model name has `+` in it, and thus
@@ -424,7 +424,7 @@ Well, I guess they're documented now:
 
 ### Server readiness
 
-When booting up an instance of the server for a shell script, make sure you wait for the server to be available before interacting with it. An example using the `netcat` tool on linux:
+When booting up an instance of the server for a shell script, make sure you wait for the server to be available before interacting with it. An example using the `netcat` tool on Linux:
 
 ```bash
 #!/bin/bash

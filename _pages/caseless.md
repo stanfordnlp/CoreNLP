@@ -8,7 +8,7 @@ parent: Usage
 ---
 
 If your text is all lowercase, all uppercase, or badly and
-inconsistently capitalized (many web forums, texts, twitter, etc.)
+inconsistently capitalized (many web forums, texts, Twitter, etc.)
 then this will negatively affect the performance of most of our
 annotators. Most of our annotators were trained on data that is
 standardly edited and capitalized full sentences.
@@ -26,7 +26,7 @@ java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,truecase,pos
 
 The other strategy is to use models more suited to ill-capitalized text.
 
-The GATE folk made an English POS tagger model trained on twitter
+The GATE folk made an English POS tagger model trained on Twitter
 text. You can get it from [the extensions page](extensions.html).
 
 We have made slightly different Stanford CoreNLP models for the tagger, parser, and NER
@@ -37,7 +37,7 @@ To use these models, you need to download a jar file with caseless
 models. Prior to version 3.6, caseless models were packaged separately as
 their own jar file (approximately treating "caseless English" like a
 separate language). Starting with version 3.6, caseless models for
-English are included in the new comprehensive english jar file. You
+English are included in the new comprehensive English jar file. You
 can find these jar files on the [Release history](history.html) page.
 
 Be sure to include the path to the case-insensitive models jar in the

@@ -33,11 +33,11 @@ Okay, Docker isn't a language, but you know what we mean….
 * [stanford-corenlp-docker](https://hub.docker.com/r/nlpbox/corenlp) A dockerfile by Arne Neumann. Updated Apr 2021. The NLPBox project provides dockerfiles for many NLP tools. Source on [GitHub](https://github.com/NLPbox/stanford-corenlp-docker/).
 * [CoreNLP Complete dockerfile](https://hub.docker.com/r/graham3333/corenlp-complete) A Dockerfile for Stanford CoreNLP server by Graham MacDonald. Comes with good examples of use. Updated in Dec 2018. [GitHub](https://github.com/grahamimac/corenlp-complete-docker).
 
-And there are about 200 others – it’s not so hard to build a dockerfile! Here's a list, which includes a number of dockerfiles setup to run CoreNLP with different human languages:
+And there are about 200 others – it’s not so hard to build a dockerfile! Here's a list, which includes a number of dockerfiles set up to run CoreNLP with different human languages:
 
 * [Search for CoreNLP on dockerhub](https://hub.docker.com/search?q=corenlp)
 
-Note on running the CoreNLP server under docker: The container’s port 9000 has to be published to the host. For example, give a command like: `docker run -p 9000:9000 -itd --name CoreNLP graham3333/corenlp-complete`. If, when going to `localhost:9000/`, you see the error `This site can’t be reached. localhost refused to connect`, then this is what you failed to do!
+Note on running the CoreNLP server under Docker: The container’s port 9000 has to be published to the host. For example, give a command like: `docker run -p 9000:9000 -itd --name CoreNLP graham3333/corenlp-complete`. If, when going to `localhost:9000/`, you see the error `This site can’t be reached. localhost refused to connect`, then this is what you failed to do!
 
 
 ### Elixir
@@ -71,14 +71,14 @@ You can [run this package in your browser, using RunKit](https://npm.runkit.com/
 * [corenlp-sentiment](https://www.npmjs.com/package/corenlp-sentiment) ([github site](https://github.com/garrickmcmickell/corenlp-sentiment)) adds support for sentiment analysis to the above corenlp package. By Garrick James McMickell.
 * [CoreNLP-client](https://www.npmjs.com/package/corenlp-client) ([GitHub site](https://github.com/rom1504/node-corenlp-client)) is a simple corenlp client to the corenlp http server using request-promise by Romain Beaumont. Extended by Christophe B. for multilingual use as [corenlp-client-multilang](https://www.npmjs.com/package/corenlp-client-multilang)
 ([github site](https://github.com/christophe77/node-corenlp-client)). The latter has multilingual support.
-* [corenlp-request-wrapper ](https://www.npmjs.com/package/corenlp-request-wrapper)
+* [corenlp-request-wrapper](https://www.npmjs.com/package/corenlp-request-wrapper)
 ([github site](https://github.com/nash403/corenlp-request-wrapper)) is a wrapper for a Stanford CoreNLP server by nash403.
 
 #### Caution: Disrecommended
 
 * [stanford-corenlp](https://www.npmjs.org/package/stanford-corenlp) ([github site](https://github.com/hiteshjoshi/node-stanford-corenlp)) is a simple node.js wrapper by hiteshjoshi.
 * [stanford-corenlp-node](https://github.com/mhewett/stanford-corenlp-node) ([github site](https://github.com/mhewett/stanford-corenlp-node)) is a webservice interface to CoreNLP in node.js by Mike Hewett. No recent development.
-* [stanford-simple-nlp](https://npmjs.org/package/stanford-simple-nlp) ([github site](https://github.com/xissy/node-stanford-simple-nlp)) is a node.js CoreNLP wrapper by Taeho Kim (xissy). This doesn't seem to have been updated lately. You're better off with something else
+* [stanford-simple-nlp](https://npmjs.org/package/stanford-simple-nlp) ([github site](https://github.com/xissy/node-stanford-simple-nlp)) is a node.js CoreNLP wrapper by Taeho Kim (xissy). This doesn't seem to have been updated lately. You're better off with something else.
 * [corenlp-js-interface](https://www.npmjs.com/package/corenlp-js-interface) was a (too) simple interface to a CoreNLP server in node.js. It is deprecated, suffers from a [command injection vulnerability](https://nvd.nist.gov/vuln/detail/CVE-2020-28439) and the GitHub site is no longer available.
 <!-- ([github site](https://github.com/noahDess/corenlp-js-interface)) -->
 * [corenlp-js-prefab](https://www.npmjs.com/package/corenlp-js-prefab) was a simple interface to the CoreNLP server with a prefab function so you only have to send text and no extra parameters with each call by Noah Dessauer. It is deprecated and the GitHub site is no longer available.
@@ -104,13 +104,13 @@ You can [run this package in your browser, using RunKit](https://npm.runkit.com/
 
 #### Official Stanza Package by the Stanford NLP Group
 
-We are actively developing a Python package called Stanza, with state-of-the-art NLP performance enabled by deep learning. Besides, this package also includes an API for starting and making requests to a Stanford CoreNLP server.  It is the recommended way to use Stanford CoreNLP in Python.
+We are actively developing a Python package called Stanza, with state-of-the-art NLP performance enabled by deep learning. This package also includes an API for starting and making requests to a Stanford CoreNLP server.  It is the recommended way to use Stanford CoreNLP in Python.
 
 * [Stanza](https://stanfordnlp.github.io/stanza/): Official Stanford NLP Python package, covering 70+ human languages, as well as biomedical English text.
 
 #### Packages using the Stanford CoreNLP server
 
-These packages use the Stanford CoreNLP server that we've developed over the last couple of years.
+These packages use the Stanford CoreNLP server.
 
 * [stanfordcorenlp](https://github.com/Lynten/stanford-corenlp) by Lynten Guo. A Python wrapper to Stanford CoreNLP server, version 3.9.1. [PyPI page](https://pypi.python.org/pypi/stanfordcorenlp/): `pip install stanfordcorenlp`
 * [pycorenlp, A Python wrapper for Stanford CoreNLP](https://github.com/smilli/py-corenlp) by Smitha Milli that uses the new CoreNLP v3.6+ server. Available on [PyPI](https://pypi.python.org/pypi/pycorenlp/).
@@ -126,12 +126,12 @@ These packages use the Stanford CoreNLP server that we've developed over the las
 
 These packages are miscellaneous utilities or other frameworks that use Stanford CoreNLP.
 
-* [python-corenlp-protobuf](https://github.com/stanfordnlp/python-corenlp-protobuf): Stanford CoreNLP Python Bindings by Arun Chaganty. This package contains python bindings for Stanford CoreNLP's protobuf specifications, as generated by protoc. These bindings can used to parse binary data produced by, e.g., the Stanford CoreNLP server.
+* [python-corenlp-protobuf](https://github.com/stanfordnlp/python-corenlp-protobuf): Stanford CoreNLP Python Bindings by Arun Chaganty. This package contains Python bindings for Stanford CoreNLP's protobuf specifications, as generated by protoc. These bindings can be used to parse binary data produced by, e.g., the Stanford CoreNLP server.
 [PyPI page](https://pypi.python.org/pypi/corenlp-protobuf).
 * [PyStanfordDependencies](https://github.com/dmcc/PyStanfordDependencies), a Python interface for converting Penn Treebank trees to Stanford Dependencies by David McClosky (see also: [PyPI page](https://pypi.python.org/pypi/PyStanfordDependencies)). Last we checked, it is at Stanford CoreNLP v3.5.2 and can do Universal and Stanford dependencies (though it's currently missing Universal POS tags and features).
 * [corenlp-xml](https://github.com/relwell/corenlp-xml-lib), a library for handling interactions with CoreNLP's XML output by Robert Elwell. Available on [PyPI](https://pypi.python.org/pypi/corenlp-xml). [Documentation](http://corenlp-xml-library.readthedocs.io/en/latest/#).
 * [corpkit](https://www.github.com/interrogator/corpkit), a sophisticated corpus linguistics toolkit with GUI by Daniel McDonald. Interfaces with CoreNLP v3.6.0 to parse documents, and uses Tregex/[CoreNLP XML](https://github.com/relwell/corenlp-xml-lib) to find patterns in corpora. Available on [PyPI](https://pypi.python.org/pypi/corpkit). A [graphical interface](http://interrogator.github.io/corpkit/) is also available.
-* [corenlp-xml-reader](https://github.com/enewe101/corenlp-xml-reader) by Edward Newell on GitHub and there it's a [PyPI package](https://pypi.python.org/pypi/corenlp-xml-reader/0.0.7). He also has [corenlpy](https://pypi.org/project/corenlpy/), which runs Java in a subprocess; see [GitHub repository](https://github.com/enewe101/corenlpy).
+* [corenlp-xml-reader](https://github.com/enewe101/corenlp-xml-reader) by Edward Newell on GitHub. There is also a [PyPI package](https://pypi.python.org/pypi/corenlp-xml-reader/0.0.7). He also has [corenlpy](https://pypi.org/project/corenlpy/), which runs Java in a subprocess; see [GitHub repository](https://github.com/enewe101/corenlpy).
 
 #### Older Python packages
 
@@ -139,9 +139,9 @@ These are previous generation Python interfaces to Stanford CoreNLP, using a sub
 
 * [The "Wordseer fork" of stanford-corenlp-python, a Python wrapper for Stanford CoreNLP](https://github.com/Wordseer/stanford-corenlp-python) (see also: [PyPI page](https://pypi.python.org/pypi/stanford-corenlp-python)).  The "Wordseer fork" seems to merge the work of a number of people building on the original Dustin Smith wrapper, namely: Hiroyoshi Komatsu, Johannes Castner, Robert Elwell, Tristan Chong, Aditi Muralidharan. At Stanford CoreNLP v3.5.2, last we checked.  See also [Robert Elwell's version](https://github.com/relwell/stanford-corenlp-python) (at CoreNLP v3.2.0, last we checked).
 * [stanford-corepywrapper Python wrapper](https://github.com/brendano/stanford-corepywrapper) by Brendan O'Connor or maybe [John Beieler's fork](https://github.com/johnb30/stanford-corepywrapper). At CoreNLP v3.5.0, last we checked.
-* [corenlp-python , an up-to-date fork of Smith (below) by Hiroyoshi Komatsu and Johannes Castner](https://bitbucket.org/torotoki/corenlp-python) (see also: [PyPI page](https://pypi.python.org/pypi/corenlp-python)). At CoreNLP v3.4.1, last we checked.
-* [stanford-corenlp-python , the original Python wrapper including JSON-RPC server](https://github.com/dasmith/stanford-corenlp-python) by Dustin Smith. At CoreNLP v3.4.1, last we checked.
-* [corenlp , a Python wrapper for Stanford CoreNLP](https://github.com/kedz/corenlp) by Chris Kedzie (see also: [PyPI page](https://pypi.python.org/pypi/corenlp)). At Stanford CoreNLP v3.2.0, last we checked. 
+* [corenlp-python, an up-to-date fork of Smith (below) by Hiroyoshi Komatsu and Johannes Castner](https://bitbucket.org/torotoki/corenlp-python) (see also: [PyPI page](https://pypi.python.org/pypi/corenlp-python)). At CoreNLP v3.4.1, last we checked.
+* [stanford-corenlp-python, the original Python wrapper including JSON-RPC server](https://github.com/dasmith/stanford-corenlp-python) by Dustin Smith. At CoreNLP v3.4.1, last we checked.
+* [corenlp, a Python wrapper for Stanford CoreNLP](https://github.com/kedz/corenlp) by Chris Kedzie (see also: [PyPI page](https://pypi.python.org/pypi/corenlp)). At Stanford CoreNLP v3.2.0, last we checked. 
 
 ### R (CRAN)
 
@@ -175,6 +175,6 @@ These are previous generation Python interfaces to Stanford CoreNLP, using a sub
 
 * [stanford-0mq](https://github.com/dmnapolitano/stanford-0mq) by Diane Napolitano. An implementation of a server for Stanford's CoreNLP suite using Ømq and a basic client/server/JSON requests configuration. Last commit: Oct 2015.
 * [stanford-corenlp-zeromq](https://github.com/URXtech/stanford-corenlp-zeromq) by URXtech. Basic JSON wrapper around CoreNLP.
-* [corenlp-zmq](https://github.com/twneale/corenlp-zmq) by Thom Neale. A Dockerfile and Ansible provisioning script to build and run a Stanford CoreNLP server process with a single ZMQ broker font-end that proxies incoming requests to one or more back-end Scala workers. Last commit: 2015.
+* [corenlp-zmq](https://github.com/twneale/corenlp-zmq) by Thom Neale. A Dockerfile and Ansible provisioning script to build and run a Stanford CoreNLP server process with a single ZMQ broker front-end that proxies incoming requests to one or more back-end Scala workers. Last commit: 2015.
 * [corenlp-server](https://github.com/kowey/corenlp-server) by Eric Kow. Simple Java server communicating with clients via XML through ZeroMQ. Example Python client included. Last commit: 2014.
  

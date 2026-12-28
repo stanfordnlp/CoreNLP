@@ -9,13 +9,13 @@ parent: Pipeline
 
 ## Description
 
-Deterministically picks out quotes from a text. All top-level quotes are supplied by the QuotationsAnnotation of the top level annotation for a text. If a quote contains embedded quotes, these quotes can be accessed from the QuotationsAnnotation of the quote that they are embedded in. The QuoteAnnotator can handle multi-line and cross-paragraph quotes, but any embedded quotes must be delimited by a different kind of quotation mark than its parents.
+Deterministically picks out quotes from a text. All top-level quotes are supplied by the QuotationsAnnotation of the top level annotation for a text. If a quote contains embedded quotes, these quotes can be accessed from the QuotationsAnnotation of the quote that they are embedded in. The QuoteAnnotator can handle multi-line and cross-paragraph quotes, but any embedded quotes must be delimited by a different kind of quotation mark than their parents.
 
-Allows for embedded quotations so long as they are either directed unicode quotes or are of a different type of quote than the outer quotations (e.g. "'Gadzooks' is what he said to me" is legal whereas "They called me "Danger" when I was..." is illegal). Uses regular-expression-like rules to find quotes and does not depend on the tokenizer, which allows quotes like ''Tis true!' to be correctly identified.
+Allows for embedded quotations so long as they are either directed Unicode quotes or are of a different type of quote than the outer quotations (e.g. "'Gadzooks' is what he said to me" is legal whereas "They called me "Danger" when I was..." is illegal). Uses regular-expression-like rules to find quotes and does not depend on the tokenizer, which allows quotes like ''Tis true!' to be correctly identified.
 
-Considers regular ascii ("", '', \`\`'', and \`') as well as "smart" and international quotation marks as follows: “”,‘’, «», ‹›, 「」, 『』, „”, and ‚’.
+Considers regular ASCII (<code>&#34;&#34;</code>, <code>&#39;&#39;</code>, <code>&#96;&#96;&#39;&#39;</code>, and <code>&#96;&#39;</code>) as well as "smart" and international quotation marks as follows: “”,‘’, «», ‹›, 「」, 『』, „”, and ‚’.
  
-Note: extracts everything within these pairs as a whole quote segment, which may or may not be the desired behavior for texts that use different formatting styles than standard english ones.
+Note: extracts everything within these pairs as a whole quote segment, which may or may not be the desired behavior for texts that use different formatting styles than standard English ones.
  
 
 | Property name | Annotator class name | Generated Annotation |

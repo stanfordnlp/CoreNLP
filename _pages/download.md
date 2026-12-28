@@ -9,7 +9,7 @@ parent: Usage
 
 ## Getting a copy
 
-Stanford CoreNLP can be downloaded via the link below. This will download a large (482 MB) zip file containing (1) the CoreNLP code jar, (2) the CoreNLP models jar (required in your classpath for most tasks) (3) the libraries required to run CoreNLP, and (4) documentation / source code for the project. This is everything for getting going on English!  Unzip this file, open the folder that results and you're ready to use it.
+Stanford CoreNLP can be downloaded via the link below. This will download a large (482 MB) zip file containing (1) the CoreNLP code jar, (2) the CoreNLP models jar (required in your classpath for most tasks), (3) the libraries required to run CoreNLP, and (4) documentation / source code for the project. This is everything for getting going on English!  Unzip this file, open the folder that results and you're ready to use it.
 
 [<i class="fab fa-java"></i> Download CoreNLP 4.6.1](https://huggingface.co/stanfordnlp/CoreNLP/resolve/main/stanford-corenlp-latest.zip){: .btn .fs-5 .mr-2 .mb-md-0 }
 [CoreNLP on 🤗](https://huggingface.co/stanfordnlp/CoreNLP/tree/main){: .btn .fs-5 .mr-2 .mb-md-0 }
@@ -19,7 +19,7 @@ model files for English, including for dealing with uncased English (that is, En
 You can find the latest models in the table below.  Versions for earlier releases are available on [the release history page](history.html).
 
 | Language | Model Jar | Version |
-| :------- | :-------- | | :----- |
+| :------- | :-------- | :----- |
 | Arabic | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-arabic.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-arabic.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-arabic/tree/v4.6.1) | 4.6.1 |
 | Chinese | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-chinese.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-chinese.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese/tree/v4.6.1) | 4.6.1 |
 | Chinese (extra) | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-chinese-extra.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-chinese-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese-extra/tree/v4.6.1) | 4.6.1 |
@@ -91,9 +91,9 @@ mvn exec:java -Dexec.mainClass="edu.stanford.nlp.StanfordCoreNLPEnglishTestApp"
 ```
 
 
-## Steps to setup from the official release
+## Steps to set up from the official release {#steps-to-setup-from-the-official-release}
 
-This example goes over how to set up CoreNLP from the latest official release. This example will take you through downloading the package, and running a simple command-line invocation of CoreNLP.
+This example goes over how to set up CoreNLP from the latest official release. This example will take you through downloading the package and running a simple command-line invocation of CoreNLP.
 
 ### Prerequisites
 
@@ -139,7 +139,7 @@ This example goes over how to set up CoreNLP from the latest official release. T
    java -mx3g edu.stanford.nlp.pipeline.StanfordCoreNLP -outputFormat json -file input.txt
    ```
 
-## Steps to setup from the GitHub HEAD version
+## Steps to set up from the GitHub HEAD version {#steps-to-setup-from-the-github-head-version}
 
 ### Prerequisites
 
@@ -178,7 +178,7 @@ This example goes over how to set up CoreNLP from the latest official release. T
    export CLASSPATH="$CLASSPATH:javanlp-core.jar:stanford-corenlp-models-current.jar";
    for file in `find lib -name "*.jar"`; do export CLASSPATH="$CLASSPATH:`realpath $file`"; done
    ```
-   If you'll be using CoreNLP frequently, the below lines are useful to have in your `~/.bashrc` (or equivalent) file, replacing the directory `/path/to/corenlp/` with the appropriate path to where you unzipped CoreNLP (3 replacements):
+   If you'll be using CoreNLP frequently, the below lines are useful to have in your `~/.bashrc` (or equivalent) file, replacing the directory `/path/to/corenlp/` with the appropriate path to where you cloned CoreNLP (3 replacements):
    ```
    export CLASSPATH="$CLASSPATH:/path/to/corenlp/javanlp-core.jar:/path/to/corenlp/stanford-corenlp-models-current.jar";
    for file in `find /path/to/corenlp/lib -name "*.jar"`; do export CLASSPATH="$CLASSPATH:`realpath $file`"; done

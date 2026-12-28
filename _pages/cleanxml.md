@@ -155,7 +155,7 @@ clean.tokenAnnotations = link=a[href],speaker=post[author],speaker=quote[orig_au
 clean.ssplitDiscardTokens = \\n|\\*NL\\*
 ```
 
-Here is sample java code to access information from this document:
+Here is sample Java code to access information from this document:
 
 ```java
 package edu.stanford.nlp.examples;

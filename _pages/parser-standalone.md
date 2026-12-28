@@ -10,7 +10,7 @@ parent: Standalone Distributions
 
 ## About
 
-The Stanford Parser can be used to generate constituency and dependency parses of sentences for a variety of languages. The package includes PCFG, Shift Reduce, and Neural Dependency parsers. To fully utilize the parser, also make sure to download the models jar for the specific language you are interested in. Links to models jars provided below in History section or [here](download.html). 
+The Stanford Parser can be used to generate constituency and dependency parses of sentences for a variety of languages. The package includes PCFG, Shift Reduce, and Neural Dependency parsers. To fully utilize the parser, also make sure to download the models jar for the specific language you are interested in. Links to models jars are provided below in the History section or [here](download.html). 
 
 [<i class="fab fa-java"></i> Download Stanford Parser 4.2.1](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-4.2.1.zip){: .btn .fs-5 .mr-2 .mb-md-0 }
 
@@ -28,7 +28,7 @@ Parsing requires tokenization and in some cases part-of-speech tagging. The Stan
 
 ## License
 
-The parser code is dual licensed (in a similar manner to MySQL, etc.). Open source licensing is under the full GPL, which allows many free uses. For distributors of proprietary software, commercial licensing is available. (Fine print: The traditional (dynamic programmed) Stanford Parser does part-of-speech tagging as it works, but the newer constituency and neural network dependency shift-reduce parsers require pre-tagged input. For convenience, we include the part-of-speech tagger code, but not models with the parser download. However, if you want to use these parsers under a commercial license, then you need a license to both the Stanford Parser and the Stanford POS tagger. Or you can get the whole bundle of Stanford CoreNLP.) If you don't need a commercial license, but would like to support maintenance of these tools, we welcome gift funding: use [this form](https://makeagift.stanford.edu/get/page/makeagift?mop=CC&gfty=G&pgnTPC=399&stp=270&cturl=close&olc=21029) and write "Stanford NLP Group open source software" in the Special Instructions.
+The parser code is dual licensed (in a similar manner to MySQL, etc.). Open source licensing is under the full GPL, which allows many free uses. For distributors of proprietary software, commercial licensing is available. (Fine print: The traditional (dynamic programmed) Stanford Parser does part-of-speech tagging as it works, but the newer constituency and neural network dependency shift-reduce parsers require pre-tagged input. For convenience, we include the part-of-speech tagger code, but not its models, with the parser download. However, if you want to use these parsers under a commercial license, then you need a license to both the Stanford Parser and the Stanford POS tagger. Or you can get the whole bundle of Stanford CoreNLP.) If you don't need a commercial license, but would like to support maintenance of these tools, we welcome gift funding: use [this form](https://makeagift.stanford.edu/get/page/makeagift?mop=CC&gfty=G&pgnTPC=399&stp=270&cturl=close&olc=21029) and write "Stanford NLP Group open source software" in the Special Instructions.
 
 ## History
 
@@ -64,7 +64,7 @@ The parser code is dual licensed (in a similar manner to MySQL, etc.). Open sour
 | [1.6.3](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2010-07-09.tgz) | 2010-07-09 | Improvements to English Stanford Dependencies and question parsing, minor bug fixes | |
 | [1.6.2](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2010-02-26.tgz) | 2010-02-26 | Improvements to Arabic parser models, and to English and Chinese Stanford Dependencies | |
 | [1.6.1](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2008-10-26.tgz) | 2008-10-26 | Slightly improved Arabic and German parsing, and Stanford Dependencies | |
-| [1.6](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2007-08-19.tar.gz) | 2007-08-19 | Added Arabic, k-best PCCFG parsing; improved English grammatical relations | |
+| [1.6](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2007-08-19.tar.gz) | 2007-08-19 | Added Arabic, k-best PCFG parsing; improved English grammatical relations | |
 | [1.5.1](https://downloads.cs.stanford.edu/nlp/software/StanfordParser-2006-06-11.tar.gz) | 2006-06-11 | Improved English and Chinese grammatical relations; fixed UTF-8 handling | |
 | [1.5](https://downloads.cs.stanford.edu/nlp/software/StanfordParser-2005-07-21.tar.gz) | 2005-07-21 | Added grammatical relations output; fixed bugs introduced in 1.4 | |
 | [1.4](https://downloads.cs.stanford.edu/nlp/software/StanfordParser-1.4.tar.gz) | 2004-03-24 | Made PCFG faster again (by FSA minimization); added German support | |

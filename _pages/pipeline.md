@@ -9,7 +9,7 @@ has_children: true
 
 # Pipeline
 
-The centerpiece of CoreNLP is the pipeline. Pipelines take in text or xml and generate full annotation objects.
+The centerpiece of CoreNLP is the pipeline. Pipelines take in text or XML and generate full annotation objects.
 
 <p align="center">
    <img src="assets/images/pipeline.png">

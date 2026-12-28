@@ -98,8 +98,8 @@ and the annotation speed is about 6500 tokens per second – another 5 times fas
 There are three big places that memory goes:
 
 1. The annotated document that is stored in memory.
-2. Large machine learning models (mainly arrays and maps of Strings for features and floats or doubles for parameters) which are stored in memory
-3. Very large data structures in memory that are used by some NLP algorithms
+2. Large machine learning models (mainly arrays and maps of Strings for features and floats or doubles for parameters) which are stored in memory.
+3. Very large data structures in memory that are used by some NLP algorithms.
 
 
 For 1., you should avoid having documents that are too large. Don’t try to parse a whole novel as one CoreNLP document. Parse each chapter as a separate document. This has already been covered above.
@@ -147,7 +147,7 @@ Nevertheless, in general, very long sentences blow out processing time and memor
 
 ## Where does all the time go?
 
-The slowest annotators are coreference and parsing. Many coreference methods are especially sensitive to the total document length, since they are quadratic or cubic in the number of mentions in the document. The parsing annotators, particularly dynamic-programming constituency parsing, is especially sensitive to maximum sentence length. Your processing will be much faster if you either leave out these annotators or choose options that make them as fast as possible. In v.3.7.0, the fastest, most memory-efficient models are the default: neural network dependency parsing followed by statistical coreference. In earlier versions, you should choose non-default options to maximize speed and memory efficiency. Again, the most time and memory efficient options are neural network dependency parsing followed by statistical coreference if you only need dependency parses, or shift-reduce constituency parsing followed by deterministic coreference if you do need constituency parses.
+The slowest annotators are coreference and parsing. Many coreference methods are especially sensitive to the total document length, since they are quadratic or cubic in the number of mentions in the document. The parsing annotators, particularly dynamic-programming constituency parsing, are especially sensitive to maximum sentence length. Your processing will be much faster if you either leave out these annotators or choose options that make them as fast as possible. In v.3.7.0, the fastest, most memory-efficient models are the default: neural network dependency parsing followed by statistical coreference. In earlier versions, you should choose non-default options to maximize speed and memory efficiency. Again, the most time and memory efficient options are neural network dependency parsing followed by statistical coreference if you only need dependency parses, or shift-reduce constituency parsing followed by deterministic coreference if you do need constituency parses.
 
 The graph below is for an older version of CoreNLP (v.3.5.0) on an aging computer, but is maybe nevertheless of interest to give some idea of how the speed of the system varies by orders of magnitude depending on the annotations run. Note the log scale on the y axis.
 
@@ -161,7 +161,7 @@ The POS tagger does support a `pos.maxlen` flag, but this should rarely be neede
 
 ### ner
 
-The rule-based SUTime and tokensregex NER is actually considerably slower than the statistical CRF NER. If you don’t need the rule-based NER, you can turn it off with `-ner.useSUTime false -ner.applyNumericClassifiers false -ner.applyFineGrained false`.
+The rule-based SUTime and TokensRegex NER is actually considerably slower than the statistical CRF NER. If you don’t need the rule-based NER, you can turn it off with `-ner.useSUTime false -ner.applyNumericClassifiers false -ner.applyFineGrained false`.
 
 ### parse
 

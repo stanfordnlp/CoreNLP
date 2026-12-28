@@ -9,7 +9,7 @@ parent: Usage
 
 ¡Hola! − 您好！
 
-Out-of-the-box, Stanford CoreNLP expects and processes English language text. But, Stanford CoreNLP was designed from the start to work with multiple human languages and it is careful about things like different character encodings. We have developed components for several major languages, and make language packs (jar files) available for some of them. The table below summarizes our current first party foreign language support. Other people have developed [models for other languages](#models-for-other-languages).
+Out-of-the-box, Stanford CoreNLP expects and processes English language text. However, Stanford CoreNLP was designed from the start to work with multiple human languages and it is careful about things like different character encodings. We have developed components for several major languages, and make language packs (jar files) available for some of them. The table below summarizes our current first party foreign language support. Other people have developed [models for other languages](#models-for-other-languages).
 
 | Annotator            | ar | zh | en | fr | de | hu | it | es |
 | ---------------      |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -34,7 +34,7 @@ To run Stanford CoreNLP on a supported language, you have to include the models 
 The jars for each language can be found here:
 
 | Language | model jar | version |
-| :------- | :-------- | | :----- |
+| :------- | :-------- | :----- |
 | Arabic          | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-arabic.jar) | 4.6.1 |
 | Chinese         | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-chinese.jar) | 4.6.1 |
 | Chinese (extra) | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-chinese-extra.jar) | 4.6.1 |
