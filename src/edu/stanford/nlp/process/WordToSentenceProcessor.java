@@ -614,8 +614,8 @@ public class WordToSentenceProcessor<IN> implements ListProcessor<IN, List<IN>> 
    * @param isOneSentence Whether to treat whole of input as one sentence regardless.
    *                      Overrides anything else.
    * @param allowEmptySentences Whether to allow empty sentences to be output.
-   *                            Often suppressed, but don't want that in things like
-   *                            strict one-sentence-per-line mode.
+   *                            Empty sentences are usually suppressed, but don't want that
+   *                            in things like strict one-sentence-per-line mode.
    */
   public WordToSentenceProcessor(String boundaryTokenRegex, String boundaryFollowersRegex,
                                  Set<String> boundariesToDiscard, Set<String> xmlBreakElementsToDiscard,
