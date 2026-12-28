@@ -22,6 +22,10 @@ Stanford Pattern-based Information Extraction and Diagnostics (SPIED) is softwar
 
 ![Entities are used to label the data, then patterns are created, scored, selected, and applied, and the best new entities are added before the next iteration](assets/images/bootstrapped-learning.png){: width="500" }
 
+For example, starting from a few diseases and treatments, it can learn more of them from posts on a medical forum:
+
+![Seed diseases and treatments, plus unlabeled text, give more diseases and treatments](assets/images/bootstrapped-learning-example.png){: width="700" }
+
 The pattern learning system is described in:
 
 > Sonal Gupta and Christopher D. Manning. 2014. [Improved Pattern Learning for Bootstrapped Entity Extraction](https://aclanthology.org/W14-1611/). In *Proceedings of the Eighteenth Conference on Computational Natural Language Learning (CoNLL)*. \[[Supplementary](http://nlp.stanford.edu/pubs/gupta14evalpatterns-supplemental.pdf)\]
