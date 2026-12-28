@@ -204,7 +204,7 @@ version of the parser being used!
 > _For the Spanish parser:_  
 >  Most of the work on Spanish was by Jon Gauthier. There is no published
 > paper, but you can thank him and/or cite this webpage:
-> <https://nlp.stanford.edu/software/spanish-faq.html>
+> <https://stanfordnlp.github.io/CoreNLP/tools_parser_spanish_faq.html>
 
 ### Questions about the parser?
 

@@ -656,6 +656,10 @@ Parsed 10 words in 1 sentences (7.10 wds/sec; 0.71 sents/sec).
 
 Sure! See the [Stanford Arabic Parser FAQ](tools_parser_arabic_faq.md).
 
+### Can you give me some help in getting started parsing Spanish?
+
+Yes, see the [Spanish FAQ](tools_parser_spanish_faq.md).
+
 ### Can I just use the parser as a vanilla PCFG parser?
 
 There are many kinds of 'vanilla', but, providing your treebank is in Penn

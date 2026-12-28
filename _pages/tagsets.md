@@ -223,7 +223,7 @@ Coordinated phrases have their own categories: CAC (adpositions), CAP, CAVP, CCP
 
 **Tags:** [universal tags](#universal-dependencies-tags). Before CoreNLP 4.0, the Spanish tagger used a reduced version of the AnCora tags instead.
 
-**Phrases:** the categories of the AnCora corpus, along with several of our own (grup.cc, grup.cs, grup.prep, grup.pron, grup.w, and grup.z) for words which were part of a multi-word expression in the original corpus. The [Spanish FAQ](https://nlp.stanford.edu/software/spanish-faq.html) has more details.
+**Phrases:** the categories of the AnCora corpus, along with several of our own (grup.cc, grup.cs, grup.prep, grup.pron, grup.w, and grup.z) for words which were part of a multi-word expression in the original corpus. The [Spanish FAQ](tools_parser_spanish_faq.md) has more details.
 
 ## Listing the tags of a model
 

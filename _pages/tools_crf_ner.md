@@ -312,7 +312,7 @@ java -cp "*" edu.stanford.nlp.ie.crf.CRFClassifier -loadClassifier edu/stanford/
 #### Spanish
 
 From version 3.4.1 forward, we have a Spanish model available for NER. It is
-included in the Spanish corenlp models jar.
+included in the Spanish corenlp models jar. See the [Spanish FAQ](tools_parser_spanish_faq.md) for how to use it.
 
 #### Chinese
 
