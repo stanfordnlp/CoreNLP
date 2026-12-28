@@ -11,6 +11,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 
 import edu.stanford.nlp.util.PropertiesUtils;
 
@@ -54,6 +55,89 @@ public class WordsToSentencesAnnotatorTest {
       //throw new RuntimeException(position);
     }
     */
+  }
+
+  /**
+   * Checks that the before and after text of each token is exactly the
+   * text between that token and its neighbors, including any newlines
+   * which were tokens until the sentences were split.
+   */
+  private static void checkBeforeAfter(String text, int numSentences, String... properties) {
+    Properties props = PropertiesUtils.asProperties(properties);
+    props.setProperty("annotators", "tokenize,ssplit");
+    Annotation doc = new Annotation(text);
+    new StanfordCoreNLP(props).annotate(doc);
+
+    String message = "|" + text + "| using " + props;
+    assertEquals("Wrong number of sentences for " + message,
+                 numSentences, doc.get(CoreAnnotations.SentencesAnnotation.class).size());
+    List<CoreLabel> tokens = doc.get(CoreAnnotations.TokensAnnotation.class);
+    for (int i = 0; i < tokens.size(); ++i) {
+      CoreLabel token = tokens.get(i);
+      int previousEnd = (i == 0) ? 0 : tokens.get(i - 1).endPosition();
+      int nextBegin = (i == tokens.size() - 1) ? text.length() : tokens.get(i + 1).beginPosition();
+      assertEquals("Wrong before for token " + i + " of " + message,
+                   text.substring(previousEnd, token.beginPosition()),
+                   token.get(CoreAnnotations.BeforeAnnotation.class));
+      assertEquals("Wrong after for token " + i + " of " + message,
+                   text.substring(token.endPosition(), nextBegin),
+                   token.get(CoreAnnotations.AfterAnnotation.class));
+    }
+  }
+
+  /**
+   * The before and after text should include all of the whitespace around the
+   * newlines, regardless of whether or not newlines were used to split sentences.
+   */
+  @Test
+  public void testNewlinesBeforeAfter() {
+    // the text, followed by the number of sentences for never, two, and always
+    Object[][] tests = {
+      { "one\ntwo",                      1, 1, 2 },
+      { "one\n\ntwo",                    1, 2, 2 },
+      { "one  \n  two",                  1, 1, 2 },
+      { "one\n \n\ttwo\n\n\nthree four", 1, 3, 3 },
+      { "one\r\n\r\ntwo",                1, 2, 2 },
+      { "\n\none",                       1, 1, 1 },
+      { "one\n\n",                       1, 1, 1 },
+      { " \n one two \n \n",            1, 1, 1 },
+      { "One.\n\nTwo.",                  2, 2, 2 },
+      { "\n\n",                          0, 0, 0 },
+    };
+    for (Object[] test : tests) {
+      String text = (String) test[0];
+      for (String language : new String[]{"en", "es", "fr", "de"}) {
+        checkBeforeAfter(text, (Integer) test[1], "tokenize.language", language, "ssplit.newlineIsSentenceBreak", "never");
+        checkBeforeAfter(text, (Integer) test[2], "tokenize.language", language, "ssplit.newlineIsSentenceBreak", "two");
+        checkBeforeAfter(text, (Integer) test[3], "tokenize.language", language, "ssplit.newlineIsSentenceBreak", "always");
+        checkBeforeAfter(text, (Integer) test[3], "tokenize.language", language, "ssplit.eolonly", "true");
+      }
+    }
+  }
+
+  /** Both the newlines and the tags should be in the before and after text */
+  @Test
+  public void testNewlinesAndTagsBeforeAfter() {
+    checkBeforeAfter("one\n<p>\ntwo\n</p>\n\nthree", 3,
+                     "tokenize.cleanxml", "true", "ssplit.newlineIsSentenceBreak", "two");
+    checkBeforeAfter("<p>\n\none\n\n</p>\n\n", 1,
+                     "tokenize.cleanxml", "true", "ssplit.newlineIsSentenceBreak", "two");
+  }
+
+  /** If the tokenizer does not keep the before and after text, removing newlines should not add any */
+  @Test
+  public void testNewlinesNotInvertible() {
+    Annotation doc = new Annotation("one\n\ntwo\n");
+    Properties props = PropertiesUtils.asProperties("annotators", "tokenize,ssplit",
+                                                    "tokenize.options", "invertible=false",
+                                                    "ssplit.newlineIsSentenceBreak", "two");
+    new StanfordCoreNLP(props).annotate(doc);
+    List<CoreLabel> tokens = doc.get(CoreAnnotations.TokensAnnotation.class);
+    assertEquals(2, tokens.size());
+    for (CoreLabel token : tokens) {
+      assertNull(token.get(CoreAnnotations.BeforeAnnotation.class));
+      assertNull(token.get(CoreAnnotations.AfterAnnotation.class));
+    }
   }
 
   @Test
