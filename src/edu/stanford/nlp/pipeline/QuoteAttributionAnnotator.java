@@ -40,10 +40,13 @@ import java.util.*;
  *
  * The annotator has the following options:
  * <ul>
- *   <li>quote.attribution.charactersPath (required): path to file containing the character names, aliases,
- *   and gender information.</li>
- *   <li>quote.attribution.booknlpCoref (required): path to tokens file generated from
- *   <a href="https://github.com/dbamman/book-nlp">book-nlp</a> containing coref information.</li>
+ *   <li>quote.attribution.charactersPath: path to file containing the character names, gender information,
+ *   and aliases.  There is one character per line, in the format {@code name;gender;alias;alias...},
+ *   where gender is M, F, or blank if unknown.  Only the characters in the file can be speakers.
+ *   If this is not set, the characters are the people found by the ner annotator in each document.</li>
+ *   <li>quote.attribution.booknlpCoref: path to tokens file generated from
+ *   <a href="https://github.com/dbamman/book-nlp">book-nlp</a> containing coref information.
+ *   If this is not set, the coref annotations of the document are used.</li>
  *   <li>quote.attribution.QMSieves: list of sieves to use in the quote to mention linking phase
  *   (default=tri,dep,onename,voc,paraend,conv,sup,loose). More information about the sieves can be found at our
  *   <a href="stanfordnlp.github.io/CoreNLP/quoteattribution.html">website</a>. </li>
@@ -181,7 +184,7 @@ public class QuoteAttributionAnnotator implements Annotator {
     familyRelations = QuoteAttributionUtils.readFamilyRelations(FAMILY_WORD_LIST);
     genderMap = QuoteAttributionUtils.readGenderedNounList(GENDER_WORD_LIST);
     animacyList = QuoteAttributionUtils.readAnimacyList(ANIMACY_WORD_LIST);
-    if (characterMap != null) { // todo [cdm 2020]: Shouldn't this be testing against CHARACTERS_FILE?
+    if (CHARACTERS_FILE != null) {
       characterMap = QuoteAttributionUtils.readPersonMap(CHARACTERS_FILE);
     } else {
       buildCharacterMapPerAnnotation = true;
