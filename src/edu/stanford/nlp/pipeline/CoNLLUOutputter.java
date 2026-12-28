@@ -91,7 +91,7 @@ public class CoNLLUOutputter extends AnnotationOutputter {
    * - enhanced
    * - enhancedPlusPlus
    *
-   * basic is the default
+   * If null, the type in the Options passed to print is used, with basic as the default
    */
   private final SemanticGraphCoreAnnotations.DependenciesType dependenciesType;
 
@@ -106,27 +106,32 @@ public class CoNLLUOutputter extends AnnotationOutputter {
   }
 
   public CoNLLUOutputter(Properties props) {
-    dependenciesType = SemanticGraphCoreAnnotations.DependenciesType.valueOf(props.getProperty("output.dependenciesType", "basic").toUpperCase(Locale.ROOT));
+    dependenciesType = Options.getDependenciesType(props);
   }
 
   @Override
   public void print(Annotation doc, OutputStream target, Options options) throws IOException {
     PrintWriter writer = new PrintWriter(IOUtils.encodedOutputStreamWriter(target, options.encoding));
 
+    SemanticGraphCoreAnnotations.DependenciesType type = dependenciesType;
+    if (type == null) {
+      type = options.dependenciesType == null ? SemanticGraphCoreAnnotations.DependenciesType.BASIC : options.dependenciesType;
+    }
+
     List<CoreMap> sentences = doc.get(CoreAnnotations.SentencesAnnotation.class);
     for (CoreMap sentence : sentences) {
       SemanticGraph sg = sentence.get(SemanticGraphCoreAnnotations.BasicDependenciesAnnotation.class);
       if (sg != null) {
-        switch (dependenciesType) {
+        switch (type) {
         case ENHANCED:
         case ENHANCEDPLUSPLUS:
-          writer.print(conllUWriter.printSemanticGraph(sg, sentence.get(dependenciesType.annotation())));
+          writer.print(conllUWriter.printSemanticGraph(sg, sentence.get(type.annotation())));
           break;
         case BASIC:
           writer.print(conllUWriter.printSemanticGraph(sg));
           break;
         default:
-          throw new IllegalArgumentException("CoNLLUOutputter: unknown dependencies type " + dependenciesType);
+          throw new IllegalArgumentException("CoNLLUOutputter: cannot output dependencies of type " + type);
         }
       } else {
         writer.print(conllUWriter.printPOSAnnotations(sentence, options.printFakeDeps));
