@@ -66,7 +66,32 @@ French, German, Hungarian, Italian, and Spanish use the 17 [universal part-of-sp
 | POS | possessive ending | WP$ | possessive wh-pronoun |
 | PRP | personal pronoun | WRB | wh-adverb |
 
-There are also tags for punctuation, and newer treebanks have a few more, such as HYPH for hyphens. This [expanded list](https://gucorpling.org/ptb_tags.html) has all of them, with examples.
+These are the tags for punctuation and currency:
+
+| Tag | Description | Examples |
+| :-- | :---------- | :------- |
+| `.` | end of a sentence | `.` `?` `!` |
+| `,` | comma | `,` |
+| `:` | colon, semicolon, dash, or ellipsis | `:` `;` `--` `...` |
+| ``` `` ``` | opening quote, single or double | `“` `‘` `"` `'` ``` `` ``` `` ` `` |
+| `''` | closing quote, single or double | `”` `’` `"` `'` `''` |
+| `-LRB-` | opening bracket of any kind | `(` `[` `{` |
+| `-RRB-` | closing bracket of any kind | `)` `]` `}` |
+| `$` | currency symbol | `$` `US$` `£` |
+
+The quote tags come from the way the original treebank wrote quotes, with `` ` `` and ``` `` ``` for opening quotes and `'` and `''` for closing quotes. This is why a backtick by itself is tagged ``` `` ```, even where it is not a quote. For the straight quotes `"` and `'`, the tag depends on which side of the quoted text they are on.
+
+The tagger also uses a few tags from newer treebanks, as described in these [supplementary guidelines](https://catalog.ldc.upenn.edu/docs/LDC2011T03/treebank/english-translation-treebank-guidelines.pdf):
+
+| Tag | Description | Examples |
+| :-- | :---------- | :------- |
+| HYPH | hyphen inside a word which was split | `-` in "well - known" |
+| NFP | extra or decorative punctuation, and emoticons | `***` `:)` |
+| ADD | web or email address | `www.example.com` |
+| AFX | prefix or suffix written as a separate word | "over" in "over priced" |
+| GW | part of a word which was split by mistake | "may" in "may be", meaning "maybe" |
+
+These three tables have all of the tags which the default English tagger uses. Two others which you may see in treebanks are `#`, for the pound sign in the original Penn Treebank, and XX, for unfinished words and other unknown material in some of the newer ones.
 
 **Phrases:** the Penn Treebank categories, as described in the [bracketing guidelines](https://repository.upenn.edu/cis_reports/1021/), along with NML for the parts of a noun phrase, as described in [this addendum](https://www.cis.upenn.edu/~bies/bioie/TBguidelines-addendum.pdf). For an overview, see [the article on the Penn Treebank](https://aclanthology.org/J93-2004/).
 
