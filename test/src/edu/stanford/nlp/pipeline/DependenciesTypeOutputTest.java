@@ -122,6 +122,15 @@ public class DependenciesTypeOutputTest {
     assertFalse(enhanced, enhanced.contains("\"enhancedPlusPlusDependencies\""));
   }
 
+  /** XML has every type of dependencies in the annotation unless a specific type is requested */
+  @Test
+  public void testXML() throws IOException {
+    checkTypes(new XMLOutputter().print(annotation, options()), EnumSet.allOf(DependenciesType.class));
+    for (DependenciesType type : DependenciesType.values()) {
+      checkTypes(new XMLOutputter().print(annotation, options("output.dependenciesType", type.name())), EnumSet.of(type));
+    }
+  }
+
   /** CoNLL-U always has the basic dependencies, and puts the type requested in the DEPS column */
   @Test
   public void testCoNLLU() throws IOException {
