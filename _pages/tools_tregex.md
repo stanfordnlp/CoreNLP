@@ -93,7 +93,7 @@ line invocation and a Java API.
 ### Questions
 
 There is a [tregex FAQ list](tools_tregex_faq.md) (with answers!). Please send any
-other questions or feedback, or extensions and bugfixes [to our Github](https://github.com/stanfordnlp/CoreNLP)
+other questions or feedback, or extensions and bugfixes [to our GitHub](https://github.com/stanfordnlp/CoreNLP)
   
 ### Extensions: Packages by others using Tregex/Semgrex
 

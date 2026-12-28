@@ -248,7 +248,7 @@ Older versions are linked below.
 
 **.NET / F# / C#**
 
-  * Sergey Tihon has [ported the Stanford Parser to F# (or any .NET language, including C#)](https://github.com/sergey-tihon/fsharp-stanford-nlp-samples/), using IKVM. See [his blog post](http://sergeytihon.wordpress.com/2013/02/05/nlp-stanford-parser-with-f-net/), [his Github site](https://github.com/sergey-tihon/fsharp-stanford-nlp-samples), or [the listing on NuGet](https://nuget.org/packages/Stanford.NLP.Parser/). 
+  * Sergey Tihon has [ported the Stanford Parser to F# (or any .NET language, including C#)](https://github.com/sergey-tihon/fsharp-stanford-nlp-samples/), using IKVM. See [his blog post](http://sergeytihon.wordpress.com/2013/02/05/nlp-stanford-parser-with-f-net/), [his GitHub site](https://github.com/sergey-tihon/fsharp-stanford-nlp-samples), or [the listing on NuGet](https://nuget.org/packages/Stanford.NLP.Parser/). 
 
 **OS X**
 

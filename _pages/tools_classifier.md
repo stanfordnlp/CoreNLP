@@ -57,7 +57,7 @@ also look at the [javadoc for ColumnDataClassifier](https://javadoc.io/doc/edu.s
 
 ### Extensions: Packages by others using the Stanford Classifier
 
-- **JavaScript/npm:** Milos Bejda has written [stanford-classifier](https://www.npmjs.com/package/stanford-classifier) Nodejs wrapper. [Source](https://github.com/mbejda/Nodejs-Stanford-Classifier) on github. 
+- **JavaScript/npm:** Milos Bejda has written the [stanford-classifier](https://www.npmjs.com/package/stanford-classifier) Node.js wrapper. [Source](https://github.com/mbejda/Nodejs-Stanford-Classifier) on GitHub.
 
 ### Availability
 
@@ -65,7 +65,7 @@ The Stanford Classifier is included in the most recent versions of CoreNLP.
 
 ### Questions
 
-Have a support question, PR, or bug report?  Please post an issue [on our Github](https://github.com/stanfordnlp/CoreNLP)
+Have a support question, PR, or bug report?  Please post an issue [on our GitHub](https://github.com/stanfordnlp/CoreNLP)
 
 Feedback and licensing issues can also be
 sent to our mailing lists (see immediately below).
@@ -76,7 +76,7 @@ We have 3 mailing lists for the Stanford Classifier all of which are shared
 with other JavaNLP tools (with the exclusion of the parser). Each address is
 at `@lists.stanford.edu`:
 
-  1. `java-nlp-user` This is the best list to post to in order to send feature requests, make announcements, or for discussion among JavaNLP users. (Please ask support questions on [Github](https://github.com/stanfordnlp/CoreNLP).)
+  1. `java-nlp-user` This is the best list to post to in order to send feature requests, make announcements, or for discussion among JavaNLP users. (Please ask support questions on [GitHub](https://github.com/stanfordnlp/CoreNLP).)
 You have to subscribe to be able to use this list. Join the list via [this
 webpage](https://mailman.stanford.edu/mailman/listinfo/java-nlp-user) or by
 emailing `java-nlp-user-join@lists.stanford.edu`. (Leave the subject and
@@ -84,7 +84,7 @@ message body empty.) You can also [look at the list archives](https://mailman.st
 
   2. `java-nlp-announce` This list will be used only to announce new versions of Stanford JavaNLP tools. So it will be very low volume (expect 2-4 messages a year). Join the list via [this webpage](https://mailman.stanford.edu/mailman/listinfo/java-nlp-announce) or by emailing `java-nlp-announce-join@lists.stanford.edu`. (Leave the subject and message body empty.)
 
-  3. `java-nlp-support` This list goes only to the software maintainers. It's a good address for licensing questions, etc. **For general use and support questions, you're better off using Github or joining and using `java-nlp-user`.** You cannot join `java-nlp-support`, but you can mail questions to `java-nlp-support@lists.stanford.edu`.
+  3. `java-nlp-support` This list goes only to the software maintainers. It's a good address for licensing questions, etc. **For general use and support questions, you're better off using GitHub or joining and using `java-nlp-user`.** You cannot join `java-nlp-support`, but you can mail questions to `java-nlp-support@lists.stanford.edu`.
 
   
 ### Release history

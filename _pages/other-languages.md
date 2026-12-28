@@ -131,7 +131,7 @@ These packages are miscellaneous utilities or other frameworks that use Stanford
 * [PyStanfordDependencies](https://github.com/dmcc/PyStanfordDependencies), a Python interface for converting Penn Treebank trees to Stanford Dependencies by David McClosky (see also: [PyPI page](https://pypi.python.org/pypi/PyStanfordDependencies)). Last we checked, it is at Stanford CoreNLP v3.5.2 and can do Universal and Stanford dependencies (though it's currently missing Universal POS tags and features).
 * [corenlp-xml](https://github.com/relwell/corenlp-xml-lib), a library for handling interactions with CoreNLP's XML output by Robert Elwell. Available on [PyPI](https://pypi.python.org/pypi/corenlp-xml). [Documentation](http://corenlp-xml-library.readthedocs.io/en/latest/#).
 * [corpkit](https://www.github.com/interrogator/corpkit), a sophisticated corpus linguistics toolkit with GUI by Daniel McDonald. Interfaces with CoreNLP v3.6.0 to parse documents, and uses Tregex/[CoreNLP XML](https://github.com/relwell/corenlp-xml-lib) to find patterns in corpora. Available on [PyPI](https://pypi.python.org/pypi/corpkit). A [graphical interface](http://interrogator.github.io/corpkit/) is also available.
-* [corenlp-xml-reader](https://github.com/enewe101/corenlp-xml-reader) by Edward Newell on GitHub and there it's a [PyPI package](https://pypi.python.org/pypi/corenlp-xml-reader/0.0.7). He also has [corenlpy](https://pypi.org/project/corenlpy/), which runs Java in a subprocess; see [Github repository](https://github.com/enewe101/corenlpy).
+* [corenlp-xml-reader](https://github.com/enewe101/corenlp-xml-reader) by Edward Newell on GitHub and there it's a [PyPI package](https://pypi.python.org/pypi/corenlp-xml-reader/0.0.7). He also has [corenlpy](https://pypi.org/project/corenlpy/), which runs Java in a subprocess; see [GitHub repository](https://github.com/enewe101/corenlpy).
 
 #### Older Python packages
 
@@ -146,7 +146,7 @@ These are previous generation Python interfaces to Stanford CoreNLP, using a sub
 ### R (CRAN)
 
 * [cleanNLP: A Tidy Data Model for Natural Language Processing](https://cran.r-project.org/web/packages/cleanNLP/) by Taylor Arnold. [GitHub](https://github.com/statsmaths/cleanNLP). Paper: [pdf](https://arxiv.org/pdf/1703.09570.pdf).
-* [coreNLP: Wrappers Around Stanford CoreNLP Tools](https://cran.r-project.org/web/packages/coreNLP/) by Taylor Arnold and Lauren Tilton.  [Github](https://github.com/statsmaths/coreNLP). Supports CoreNLP version &ge; 3.5.2.
+* [coreNLP: Wrappers Around Stanford CoreNLP Tools](https://cran.r-project.org/web/packages/coreNLP/) by Taylor Arnold and Lauren Tilton.  [GitHub](https://github.com/statsmaths/coreNLP). Supports CoreNLP version &ge; 3.5.2.
 * [NLP: Natural Language Processing Infrastructure](https://cran.r-project.org/web/packages/NLP/) by Kurt Hornik. Code and models available [here](http://datacube.wu.ac.at/src/contrib/).
 
 ### Ruby
