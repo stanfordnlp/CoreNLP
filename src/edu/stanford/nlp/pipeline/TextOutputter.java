@@ -176,7 +176,11 @@ public class TextOutputter extends AnnotationOutputter {
         if (graph != null) {
           pw.println();
           pw.println("Dependency Parse (" + graphName + "):");
-          pw.print(graph.toList());
+          String dependencies = graph.toString(options.dependencyTreeFormat);
+          pw.print(dependencies);
+          if ( ! dependencies.isEmpty() && ! dependencies.endsWith("\n")) {
+            pw.println();
+          }
         }
 
         // display the entity mentions
