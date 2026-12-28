@@ -482,6 +482,30 @@ public class CleanXmlAnnotator implements Annotator {
     return foundAnnotations;
   }
 
+  /**
+   * Adds the text covered by a removed token to the text removed so far.
+   * <br>
+   * The after text is only used for the last token.  Otherwise, it is
+   * the same as the before text of the next token.
+   *
+   * @param removedText the text removed since the last token we kept
+   * @param token the token being removed
+   * @param isLastToken whether this is the last token of the document
+   */
+  private static void appendRemovedToken(StringBuilder removedText, CoreLabel token, boolean isLastToken) {
+    String currentRemoval = token.get(CoreAnnotations.BeforeAnnotation.class);
+    if (currentRemoval != null)
+      removedText.append(currentRemoval);
+    currentRemoval = token.get(CoreAnnotations.OriginalTextAnnotation.class);
+    if (currentRemoval != null)
+      removedText.append(currentRemoval);
+    if (isLastToken) {
+      currentRemoval = token.get(CoreAnnotations.AfterAnnotation.class);
+      if (currentRemoval != null)
+        removedText.append(currentRemoval);
+    }
+  }
+
   private List<CoreLabel> process(Annotation annotation, List<CoreLabel> tokens) {
     // As we are processing, this stack keeps track of which tags we
     // are currently inside
@@ -564,27 +588,31 @@ public class CleanXmlAnnotator implements Annotator {
           if (tokenAnnotations != null) {
             ChunkAnnotationUtils.copyUnsetAnnotations(tokenAnnotations, token);
           }
-        } else if (DEBUG) {
-          log.info("CleanXML: ignoring tokens because matchDepth=" + matchDepth + "; xmlTagMatcher=" + xmlTagMatcher);
-        }
-        // if we removed any text, and the tokens are "invertible" and
-        // therefore keep track of their before/after text, append
-        // what we removed to the appropriate tokens
-        if (removedText.length() > 0) {
-          boolean added = false;
-          String before = token.get(CoreAnnotations.BeforeAnnotation.class);
-          if (before != null) {
-            token.set(CoreAnnotations.BeforeAnnotation.class, removedText + before);
-            added = true;
+          // if we removed any text, and the tokens are "invertible" and
+          // therefore keep track of their before/after text, append
+          // what we removed to the appropriate tokens
+          if (removedText.length() > 0) {
+            boolean added = false;
+            String before = token.get(CoreAnnotations.BeforeAnnotation.class);
+            if (before != null) {
+              token.set(CoreAnnotations.BeforeAnnotation.class, removedText + before);
+              added = true;
+            }
+            if (added && newTokens.size() > 1) {
+              CoreLabel previous = newTokens.get(newTokens.size() - 2);
+              // Note that the original AfterAnnotation is not needed.
+              // The BeforeAnnotation of the removed tokens already covers that.
+              // However, the `before` text of the next token needs to be included.
+              previous.set(CoreAnnotations.AfterAnnotation.class, removedText + before);
+            }
+            removedText = new StringBuilder();
           }
-          if (added && newTokens.size() > 1) {
-            CoreLabel previous = newTokens.get(newTokens.size() - 2);
-            // Note that the original AfterAnnotation is not needed.
-            // The BeforeAnnotation of the removed tokens already covers that.
-            // However, the `before` text of the next token needs to be included.
-            previous.set(CoreAnnotations.AfterAnnotation.class, removedText + before);
+        } else {
+          if (DEBUG) {
+            log.info("CleanXML: ignoring tokens because matchDepth=" + matchDepth + "; xmlTagMatcher=" + xmlTagMatcher);
           }
-          removedText = new StringBuilder();
+          // text outside the elements we are keeping is removed, same as the tags are
+          appendRemovedToken(removedText, token, token == tokens.get(tokens.size() - 1));
         }
         if (currentTagSet == null) {
           // We wrap the list in an unmodifiable list because we reuse
@@ -642,18 +670,7 @@ public class CleanXmlAnnotator implements Annotator {
 
       // we are removing a token and its associated text...
       // keep track of that
-      String currentRemoval = token.get(CoreAnnotations.BeforeAnnotation.class);
-      if (currentRemoval != null)
-        removedText.append(currentRemoval);
-      currentRemoval = token.get(CoreAnnotations.OriginalTextAnnotation.class);
-      if (currentRemoval != null)
-        removedText.append(currentRemoval);
-      // We only process the after text if it's the last token
-      if (token == tokens.get(tokens.size() - 1)) {
-        currentRemoval = token.get(CoreAnnotations.AfterAnnotation.class);
-        if (currentRemoval != null)
-          removedText.append(currentRemoval);
-      }
+      appendRemovedToken(removedText, token, token == tokens.get(tokens.size() - 1));
 
       // Process tag
 
@@ -901,13 +918,14 @@ public class CleanXmlAnnotator implements Annotator {
       }
     }
 
-    // If we ended with a string of xml tokens, that text needs to be
+    // If we ended with a string of removed tokens, that text needs to be
     // appended to the "AfterAnnotation" of one of the tokens...
-    // Note that we clear removedText when we see a real token, so
+    // Note that we clear removedText when we keep a token, so
     // if removedText is not empty, that must be because we just
-    // dropped an xml tag.  Therefore we ignore that old After
-    // annotation, since that text was already absorbed in the Before
-    // annotation of the xml tag we threw away
+    // dropped an xml tag or some text outside the elements we are
+    // keeping.  Therefore we ignore that old After annotation, since
+    // that text was already absorbed in the Before annotation of the
+    // token we threw away
     if ( ! newTokens.isEmpty() && removedText.length() > 0) {
       CoreLabel lastToken = newTokens.get(newTokens.size() - 1);
       // sometimes AfterAnnotation seems to be null even when we are
