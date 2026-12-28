@@ -168,23 +168,21 @@ the input to get the last sentence parsed, or use another option like
 From the commandline, if you give the option `-tokenized`, then the parser
 will assume white-space separated tokens, and use your tokenization as is. Of
 course, parsing will suffer unless your tokenization accurately matches the
-tokenization of the underlying treebank, for instance Penn Treebank
-tokenization. A common occurrence is that your text is already correctly
-tokenized but does not escape characters the way the Penn Treebank does (e.g.,
-turning parentheses into `-LRB-` and `-RRB-`). In this case, you can use the
+tokenization the model was trained with. Since version 4.0.0, for English, this
+is close to the tokenization of the Universal Dependencies treebanks, where
+parentheses and quotes are left as they are and most hyphenated words are split.
+
+Models from before version 4.0.0 expect the escaping used in the Penn Treebank
+(e.g., turning parentheses into `-LRB-` and `-RRB-`). If you are using one of
+those, and your text is already correctly tokenized but not escaped, you can use the
 `-tokenized` option but also add the flag:
 
 ```
 -escaper edu.stanford.nlp.process.PTBEscapingProcessor
 ```
 
-(Note: the original Penn Treebank through the 1999 release also put a
-backslash in front of forward slashes and asterisks - presumably a holdover
-from Lisp. This escaping is not used by the Stanford tools and is not
-necessary.)
-
 If calling the parser within your own program, the main `parse` methods take a
-List of words which should already be correctly tokenized and escaped before
+List of words which should already be correctly tokenized before
 calling the parser. You don't need to and cannot give the `-tokenized` option.
 If you have untokenized text, it needs to be tokenized before parsing. You may
 use the `parse` method that takes a String argument to have this done for you
@@ -267,7 +265,9 @@ See the existing Javadoc for more information on this.
 
 ### Is it possible to pre-annotate the corpus with phrasal boundaries and labels which the parser has to use?
 
-Not yet, but in the future, very possibly.
+You can give the parser phrasal boundaries from code. See the [previous question](#what-other-constraints-on-the-chosen-parse-are-possible)
+or, for CoreNLP, [this answer](faq.html#how-do-i-add-constraints-to-the-parser-in-corenlp). Constraints on the labels of the phrases do
+not work reliably.
 
 ### Can I obtain multiple parse trees for a single input sentence?
 
@@ -421,8 +421,7 @@ the best thing to do for several reasons:
 Yes, you can. Various tokenizers are included. The one used for English is
 called `PTBTokenizer`. It is a hand-written rule-based (FSM) tokenizer, but is
 quite accurate over newswire-style text. Because it is rule-based it is quite
-fast (about 100,000 tokens per second on an Intel box in 2007). You can use it
-as follows:
+fast. You can use it as follows:
 
 ```
 java edu.stanford.nlp.process.PTBTokenizer inputFile > outputFile
@@ -494,9 +493,9 @@ parser also comes with 3 Chinese example sentences, in files whose names all
 begin with `chinese`.
 
 **Character encoding:** The first thing to get straight is the character
-encoding of the text you wish to parse. By default, our Chinese parser uses
+encoding of the text you wish to parse. Older versions of our Chinese parser use
 GB18030 (the native character encoding of the Penn Chinese Treebank and the
-national encoding of China) for input and output. However, it is very easy to
+national encoding of China) for input and output by default, and newer versions use UTF-8. It is very easy to
 parse text in another character encoding: you simply give the flag `-encoding <encoding>`
 to the parser, where `<encoding>` is a [character set encoding
 name recognized within
@@ -545,7 +544,7 @@ Parsed 14 words in 2 sentences (6.55 wds/sec; 0.94 sents/sec).
 ```
 
 ```
-$ java -mx500m -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser chineseFactored.ser.gz chinese-onesent |& iconv -f gb18030 -t utf-8
+$ java -mx500m -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser -encoding GB18030 chineseFactored.ser.gz chinese-onesent |& iconv -f gb18030 -t utf-8
 Loading parser from serialized file chineseFactored.ser.gz ... done [13.3 sec].
 Parsing file: chinese-onesent with 1 sentences.
 Parsing [sent. 1 len. 10]: 他 和 我 在 学校 里 常 打 桌球 。
@@ -580,7 +579,7 @@ mapping for you on input. You can invoke it with the `-escaper` flag, by using
 a command like the following (which also shows output being sent to a file):
 
 ```
-$ java -mx500m -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser -escaper edu.stanford.nlp.trees.international.pennchinese.ChineseEscaper -sentences newline chineseFactored.ser.gz chinese-onesent > chinese-onesent.stp
+$ java -mx500m -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser -encoding GB18030 -escaper edu.stanford.nlp.trees.international.pennchinese.ChineseEscaper -sentences newline chineseFactored.ser.gz chinese-onesent > chinese-onesent.stp
 ```
 
 **Word segmentation:** Chinese is not normally written with spaces between
@@ -608,7 +607,7 @@ with this option. For example:
 ```
 $ iconv -f gb18030 -t utf8 < chinese-onesent-unseg.txt
  他在学校学习。
-$ java -mx500m -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser xinhuaFactoredSegmenting.ser.gz chinese-onesent-unseg.txt | & iconv -f gb18030 -t utf-8
+$ java -mx500m -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser -encoding GB18030 xinhuaFactoredSegmenting.ser.gz chinese-onesent-unseg.txt | & iconv -f gb18030 -t utf-8
 Loading parser from serialized file xinhuaFactoredSegmenting.ser.gz ... done [6.8 sec].
 Parsing file: chinese-onesent-unseg.txt with 1 sentences.
 Parsing [sent. 1 len. 5]: 他 在 学校 学习 。
@@ -632,7 +631,7 @@ Parsed 5 words in 1 sentences (6.08 wds/sec; 1.22 sents/sec).
 relations (typed dependencies) output. For instance:
 
 ```
-$ java -mx500m -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser -outputFormat typedDependencies xinhuaFactored.ser.gz chinese-onesent | & iconv -f gb18030 -t utf-8
+$ java -mx500m -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser -encoding GB18030 -outputFormat typedDependencies xinhuaFactored.ser.gz chinese-onesent | & iconv -f gb18030 -t utf-8
 Loading parser from serialized file xinhuaFactored.ser.gz ... done [4.9 sec].
 Parsing file: chinese-onesent with 1 sentences.
 Parsing [sent. 1 len. 10]: 他 和 我 在 学校 里 常 打 桌球 。
@@ -860,15 +859,16 @@ question isn't always fully up to date....
 
 ### How can I adjust the tokenization of words, such as turning off the Americanization of spelling?
 
-By default, the tokenizer used by the English parser (`PTBTokenizer`) performs
-various normalizations so as to make the input closer to the normalized form
-of English found in the Penn Treebank. One of these normalizations is the
+Before version 4.0.0, the tokenizer used by the English parser (`PTBTokenizer`) performed
+various normalizations by default, so as to make the input closer to the normalized form
+of English found in the Penn Treebank. One of these normalizations was the
 Americanization of spelling variants (such as changing _colour_ to _color_ ).
-Others include things like changing round parentheses to `-LRB-` and `-RRB-`.
+Others included things like changing round parentheses to `-LRB-` and `-RRB-`.
+Since version 4.0.0, these are turned off by default.
 
 Starting with version 1.6.2 of the parser, there is a fairly flexible scheme
 for options in tokenization style. You can give options such as this one to
-turn off Americanization of spelling:
+turn off Americanization of spelling in a version where it is the default:
 
 ```
 -tokenizerOptions "americanize=false"
@@ -880,7 +880,7 @@ Or this one to change several options:
 -tokenizerOptions "americanize=false,normalizeCurrency=false,ellipses=unicode"
 ```
 
-See the documentation of `PTBTokenizer` for details. Programmatically, you can
+See [the list of options](tokenize.md#options) for details. Programmatically, you can
 do the same things by creating a TokenizerFactory with the appropriate
 options, such as:
 
@@ -888,10 +888,9 @@ options, such as:
 parse(new DocumentPreprocessor(PTBTokenizerFactory.newWordTokenizerFactory("americanize=false")).getWordsFromString(str));
 ```
 
-There is nevertheless a potential cost of making tokenization changes. This
-normalization was added in the first place because the parser is trained on
-American English, normalized according to Penn Treebank conventions. There is
-no special handling of alternate spellings, etc., so in general changing the
+There is nevertheless a potential cost of making tokenization changes. The
+parser is trained on text with a particular tokenization and normalization, and
+there is no special handling of alternate spellings, etc., so in general changing the
 tokenization will mean that variant token forms will be treated via the
 general unknown word handling. Often, that works out okay, but, overall,
 results won't be quite as good.
@@ -909,17 +908,19 @@ never default to your platform default character encoding. The current
 defaults are:
 
 * Arabic: UTF-8
-* Chinese: GB18030
+* Chinese: UTF-8 (GB18030 in older versions)
 * English: UTF-8
-* French: ISO_8859-1
-* German: ISO_8859-1
+* French: UTF-8 (ISO-8859-1 in older versions)
+* German: ISO-8859-1
 * Hebrew: UTF-8
 
-However, the parser is able to parse text in any encoding, providing you pass
+A model may still use the default of the version it was trained with, so it is best to give the encoding explicitly.
+
+The parser is able to parse text in any encoding, providing you pass
 the correct encoding option on the command line, for example:
 
 ```
--encoding ISO_8859-15
+-encoding ISO-8859-15
 ```
 
 (Or, when used within a program, it is your job to open files with the right

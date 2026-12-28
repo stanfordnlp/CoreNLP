@@ -16,11 +16,11 @@ require more extensive token pre-processing, which is usually called
 _segmentation_.
 
 The Stanford Word Segmenter currently supports Arabic and Chinese. (The
-[Stanford Tokenizer](tokenize.md) can be
-used for English, French, and Spanish.) The provided segmentation schemes have
+[Stanford Tokenizer](tools_tokenizer.md) can be
+used for English, French, German, and Spanish.) The provided segmentation schemes have
 been found to work well for a variety of applications.
 
-The system requires Java 1.8+ to be installed. We recommend at least 1G of
+The system requires Java 11 or later to be installed (Java 8 before CoreNLP 4.6.0, including for the standalone version below). We recommend at least 1G of
 memory for documents that contain long sentences. For files with shorter
 sentences (e.g., 20 tokens), you can decrease the memory requirement by
 changing the option `java -mx1g` in the run scripts.
@@ -96,7 +96,7 @@ is available. If you don't need a commercial license, but would like to support
 maintenance of these tools, we welcome gift funding.
 
 The download is a zipped file consisting of model files, compiled code, and
-source files. If you unpack the tar file, you should have everything needed.
+source files. If you unpack the zip file, you should have everything needed.
 Simple scripts are included to invoke the segmenter.
 
 [Download Stanford Word Segmenter version 4.2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-4.2.0.zip)

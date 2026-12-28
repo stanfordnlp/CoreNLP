@@ -33,7 +33,7 @@ Klein, Christopher Manning, William Morgan, Anna Rafferty, Michel Galley, and
 John Bauer have improved its speed, performance, usability, and support for
 other languages.
 
-The system requires Java 8+ to be installed. Depending on whether you're
+The system requires Java 11 or later to be installed (Java 8 before CoreNLP 4.6.0, including for the standalone version below). Depending on whether you're
 running 32 or 64 bit Java and the complexity of the tagger model, you'll need
 somewhere between 60 and 200 MB of memory to run a trained tagger (i.e., you
 may need to give Java an option like `java -mx200m`). Plenty of memory is
@@ -122,7 +122,7 @@ at `@lists.stanford.edu`:
   
 
 The full download is a 75 MB zipped file including models for English, Arabic,
-Chinese, French, Spanish, and German. If you unpack the tar file, you should
+Chinese, French, Spanish, and German. If you unpack the zip file, you should
 have everything needed. This software provides a GUI demo, a command-line
 interface, and an API. Simple scripts are included to invoke the tagger. For
 more information on use, see the included README.txt.

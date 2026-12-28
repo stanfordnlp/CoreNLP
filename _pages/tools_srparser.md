@@ -76,11 +76,14 @@ list of models currently distributed is:
 
 ```
 edu/stanford/nlp/models/srparser/arabicSR.ser.gz
+edu/stanford/nlp/models/srparser/chineseSR.ser.gz
 edu/stanford/nlp/models/srparser/englishSR.beam.ser.gz
 edu/stanford/nlp/models/srparser/englishSR.ser.gz
-edu/stanford/nlp/models/srparser/germanSR.ser.gz
-edu/stanford/nlp/models/srparser/chineseSR.ser.gz
 edu/stanford/nlp/models/srparser/frenchSR.beam.ser.gz
+edu/stanford/nlp/models/srparser/germanSR.beam.ser.gz
+edu/stanford/nlp/models/srparser/hungarianSR.beam.ser.gz
+edu/stanford/nlp/models/srparser/italianSR.beam.ser.gz
+edu/stanford/nlp/models/srparser/spanishSR.beam.ser.gz
 ```
 
 ### Calling Parsing from Java

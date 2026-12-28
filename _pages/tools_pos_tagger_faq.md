@@ -244,7 +244,7 @@ between our left3words and bidirectional-distsim models. The
 [LTAG-spinal](http://www.cis.upenn.edu/~xtag/spinal/) POS tagger, another recent
 Java POS tagger, is minutely more accurate than our best model (97.33%
 accuracy) but it is over 3 times slower than our best model (and hence over 30
-times slower than the `wsj-0-18-bidirectional-distsim.tagger` model).
+times slower than the `wsj-0-18-left3words-distsim.tagger` model).
 
 However, if speed is your paramount concern, you might want something still
 faster. This can be done by using a cheaper conditioning model class (you can

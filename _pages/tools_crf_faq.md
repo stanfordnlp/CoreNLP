@@ -244,8 +244,8 @@ See the example [`NERDemo.java`](https://github.com/stanfordnlp/CoreNLP/blob/mai
 the Stanford NER download. The two most flexible classification methods to
 call are called `classify()`. These return a `List<CoreLabel>`, or a list of
 those, and take the same type or a String, respectively. A `CoreLabel` has
-everything you could need: the original token, its (Americanized, Penn
-Treebank) normalized form used in the system, its begin and end character
+everything you could need: the original token, its
+normalized form used in the system, its begin and end character
 offsets, a record of the whitespace around it, and the class assigned to the
 token. Print some out and have a look (`NERDemo.java` will print some for a
 sample sentence, if run with no arguments). There are also a number of other
@@ -409,11 +409,9 @@ unlike the IO classifiers which we distribute with the software.
 This is almost always a character encoding issue. You need to know how your
 German text files are encoded (normally either one of the traditional 8-bit
 encodings ISO-8859-1 or ISO-8859-15, or Unicode utf-8). Then you either need
-to know the default platform character encoding of your computer or to
-override it (these days the default encoding is normally utf-8, unless you're
-on Mac OS X, where Mac OS X Java _still_ uses the 8-bit MacRoman encoding as
-its default, despite most of the rest of the OS using utf-8). You can override
-the encoding of read and written files with the `-inputEncoding` and
+to convert them to utf-8, which is what the NER system uses by default, or to
+give it the encoding of your files with the `-encoding` flag. You can also give the
+encoding of the read and written files separately with the `-inputEncoding` and
 `-outputEncoding` flags.
 
 ### What is the asymptotic memory growth of the classifier?

@@ -30,11 +30,10 @@ neural network which accepts word embedding inputs, as described in the paper:
 > Networks](https://aclanthology.org/D14-1082.pdf). In
 > _Proceedings of EMNLP 2014_.
 
-This parser supports English (with [Universal
+There are models for English (with [Universal
 Dependencies](https://universaldependencies.org/), [Stanford
-Dependencies](stanford-dependencies.html) and CoNLL Dependencies) and Chinese
-(with CoNLL Dependencies). Future versions of the software will support other
-languages.
+Dependencies](stanford-dependencies.html) and CoNLL Dependencies), and for Chinese,
+French, German, Italian, and Spanish (with Universal Dependencies).
 
 ### How transition-based parsing works
 
@@ -85,18 +84,23 @@ You may download either of the following packages:
 
 ### Models
 
-Trained models for use with this parser are included in either of the
-packages. The list of models currently distributed is:
+Trained models for use with this parser are in the models jars for each language, which are on the [download page](download.md):
 
-- edu/stanford/nlp/models/parser/nndep/english_UD.gz ( **default**, English, [Universal Dependencies](https://universaldependencies.org/))  
-- edu/stanford/nlp/models/parser/nndep/english_SD.gz (English, [Stanford Dependencies](stanford_dependencies.md))
-- edu/stanford/nlp/models/parser/nndep/PTB_CoNLL_params.txt.gz (English, [CoNLL Dependencies](http://nlp.cs.lth.se/software/treebank_converter/))  
-- edu/stanford/nlp/models/parser/nndep/CTB_CoNLL_params.txt.gz (Chinese, [CoNLL Dependencies](http://stp.lingfil.uu.se/~nivre/research/Penn2Malt.html))
+| Language | Model | Dependencies |
+| :--- | :--- | :--- |
+| English (**default**) | edu/stanford/nlp/models/parser/nndep/english_UD.gz | [Universal Dependencies](https://universaldependencies.org/) |
+| English | edu/stanford/nlp/models/parser/nndep/english_SD.gz | [Stanford Dependencies](stanford_dependencies.md) |
+| Chinese | edu/stanford/nlp/models/parser/nndep/UD_Chinese.gz | Universal Dependencies |
+| French | edu/stanford/nlp/models/parser/nndep/UD_French.gz | Universal Dependencies |
+| German | edu/stanford/nlp/models/parser/nndep/UD_German.gz | Universal Dependencies |
+| Italian | edu/stanford/nlp/models/parser/nndep/UD_Italian.gz | Universal Dependencies |
+| Spanish | edu/stanford/nlp/models/parser/nndep/UD_Spanish.gz | Universal Dependencies |
 
-(TODO: this list is probably out of date)
+There are also two older models, `PTB_CoNLL_params.txt.gz` for English and `CTB_CoNLL_params.txt.gz` for Chinese, which use
+CoNLL Dependencies ([English](http://nlp.cs.lth.se/software/treebank_converter/) and [Chinese](http://stp.lingfil.uu.se/~nivre/research/Penn2Malt.html)).
 
-Note that these models were trained with an earlier Matlab version of the
-code, and your results training with the Java code may be slightly worse.
+Note that models are now trained with [the PyTorch version](pytorch-depparse.md) of the
+code, and your results training with the Java code may be different.
 
 ## Usage
 
@@ -123,9 +127,9 @@ java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,depparse
 
 It is also possible to access the parser directly in the Stanford Parser or
 Stanford CoreNLP packages. With direct access to the parser, you can train new
-models, evaluate models with test treebanks, or parse raw sentences. Note that
-this package currently still reads and writes CoNLL-X files, _not_ CoNLL-U
-files.
+models, evaluate models with test treebanks, or parse raw sentences. It reads
+both CoNLL-X and CoNLL-U files, but does not keep the features, comments, and multi-word tokens of a
+CoNLL-U file when writing the output.
 
 The main program to use is the class
 [`edu.stanford.nlp.parser.nndep.DependencyParser`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/parser/nndep/DependencyParser.html).

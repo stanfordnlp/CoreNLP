@@ -202,7 +202,7 @@ The download is a 151M zipped file (mainly consisting of classifier data
 objects). If you unpack that file, you should have everything needed for
 English NER (or use as a general CRF). It includes batch files for running
 under Windows or Unix/Linux/MacOSX, a simple GUI, and the ability to run as a
-server. Stanford NER requires Java v1.8+. If you want to use Stanford NER for
+server. This standalone version requires Java 8 or later. If you want to use Stanford NER for
 other languages, you'll also need to download model files for those languages;
 see further below.
 

@@ -92,8 +92,6 @@ License](http://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later). Source is
 included. The package includes components for command-line invocation, a Java
 parsing GUI, and a Java API.
 
-The download is a 261 MB zipped file (mainly consisting of included grammar
-data files). If you unpack the zip file, you should have everything needed.
 Simple scripts are included to invoke the parser on a Unix or Windows system.
 For another system, you merely need to similarly configure the classpath.
 
@@ -217,10 +215,8 @@ version of the parser being used!
 
 [The standard CoreNLP download](index.md) includes the code for the lexicalized parser and all of its siblings described above.
 
-This standard download includes models for Arabic, Chinese, English, French,
-German, and Spanish. There are additional models we do not release with the
-standalone parser, including shift-reduce models, that can be found in the
-models jars for each language.
+It includes models for English. The models for the other languages, and the shift-reduce models for English, are in the
+models jars for each language, which are on the [download page](download.md).
 
 Older versions are linked below.
 
