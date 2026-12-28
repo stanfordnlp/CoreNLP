@@ -158,4 +158,4 @@ Version| Date| Description
 [1.6.1](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2011-06-19.tar.gz) | 2011-06-19 | Fixed empty document bug when training new models  
 [1.6](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2011-05-15.tar.gz) | 2011-05-15 | Models updated to be slightly more accurate; code correctly released so it now builds; updated for compatibility with other Stanford releases |
 [1.5](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2008-05-21.tar.gz) | 2008-05-21 | (with external lexicon features; able to output k-best segmentations)  
-[1.0](StanfordChineseSegmenter-2006-05-11.tar.gz) | 2006-05-11 | Initial release  
+[1.0](https://nlp.stanford.edu/software/StanfordChineseSegmenter-2006-05-11.tar.gz) | 2006-05-11 | Initial release  

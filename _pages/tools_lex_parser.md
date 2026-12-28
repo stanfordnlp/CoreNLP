@@ -52,7 +52,7 @@ The parser provides [Universal Dependencies (v1) and Stanford
 Dependencies](https://nlp.stanford.edu/software/stanford-dependencies.html) output as well as phrase structure
 trees. Typed dependencies are otherwise known **grammatical relations**. This
 style of output is available only for English and Chinese. For more details,
-please refer to the [Stanford Dependencies webpage](stanford-dependencies.html) and the [Universal Dependencies v1
+please refer to the [Stanford Dependencies webpage](https://nlp.stanford.edu/software/stanford-dependencies.html) and the [Universal Dependencies v1
 documentation](http://universaldependencies.org/docsv1/). (See also [the
 current Universal Dependencies
 documentation](http://universaldependencies.github.com/docs/), but we are yet
@@ -176,7 +176,7 @@ version of the parser being used!
 
 > _For the German parser:_  
 >  Anna Rafferty and Christopher D. Manning. 2008. [Parsing Three German
-> Treebanks: Lexicalized and Unlexicalized Baselines](/pubs/german-acl08.pdf).
+> Treebanks: Lexicalized and Unlexicalized Baselines](https://nlp.stanford.edu/pubs/german-acl08.pdf).
 > In _ACL Workshop on Parsing German_.
 
 > _For the Chinese Parser:_  
@@ -211,7 +211,7 @@ version of the parser being used!
   1. If you're new to parsing, you can start by running the GUI to try out the parser. Scripts are included for linux (lexparser-gui.sh) and Windows (lexparser-gui.bat). 
   2. Take a look at the Javadoc `lexparser` package documentation and `LexicalizedParser` class documentation. (Point your web browser at the `index.html` file in the included `javadoc` directory and navigate to those items.)
   3. Look at the [parser FAQ](tools_parser_faq.md) for answers to common questions.
-  4. If none of that helps, please see [our email guidelines](email.html) for instructions on how to reach us for further assistance.
+  4. If none of that helps, please see [our email guidelines](https://nlp.stanford.edu/software/email.html) for instructions on how to reach us for further assistance.
 
   
 

@@ -114,7 +114,7 @@ parsing, but we do provide an escaper which does this.]
 
 Two of the 3 grammars (`arabicFactored.ser.gz` and
 `arabicFactoredBuckwalter.ser.gz`) are trained on the training data of the
-["Mona Diab" (a.k.a. "Johns Hopkins 2005 Workshop") data splits](parser-arabic-data-splits.html) of parts 1-3 of the Penn Arabic Treebank. The other
+["Mona Diab" (a.k.a. "Johns Hopkins 2005 Workshop") data splits](https://nlp.stanford.edu/software/parser-arabic-data-splits.html) of parts 1-3 of the Penn Arabic Treebank. The other
 grammar (`atbP3FactoredBuckwalter.ser.gz` or `atb3FactoredBuckwalter.ser.gz`)
 is trained on a _decimation_ of the ATBp3 treebank data. (That is, heading
 sentence-by-sentence through the trees, you put 8 sentences in training, 1 in

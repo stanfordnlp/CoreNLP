@@ -600,7 +600,7 @@ more information about CTB word segmentation from the
 Segmentation Bakeoff. In particular, you can now download a version of our
 CRF-based word segmenter (similar to [the system we used in the Second Sighan
 Bakeoff](http://nlp.stanford.edu/~manning/papers/sighan_seg.pdf)) from our
-[software page](/software/). However, for convenience, we also provide an
+[software page](https://nlp.stanford.edu/software/). However, for convenience, we also provide an
 ability for the parser to do word segmentation. Essentially, it misuses the
 parser as a first-order HMM Chinese word segmentation system. This gives a
 reasonable, but not excellent, Chinese word segmentation system. (It's
@@ -833,10 +833,10 @@ english{Factored|PCFG} is currently trained on:
 * WSJ sections 1-21
 * Genia (biomedical English). Originally we used the treebank beta version reformatted by Andrew Clegg, his training split, but more recently (1.6.5+?) we've used the official Treebank, and [David McClosky's splits](http://nlp.stanford.edu/~mcclosky/biomedical.html)
 * 2 English Chinese Translation Treebank and 3 English Arabic Translation Treebank files backported to the original treebank annotation standards (by us)
-* [209 sentences parsed by us](stanford-english-trees.txt) (mainly questions and imperatives; a few from recent newswire)
-* [100 imperative sentences parsed by us](stanford-english-imperative-trees.txt)
-* 3924 questions from QuestionBank, with some [hand-correction done at Stanford](/data/QuestionBank-Stanford.html).
-* [50 Tagged but not parsed sentences](train-tech-english.txt) with tech vocabulary not seen in the WSJ
+* [209 sentences parsed by us](https://nlp.stanford.edu/software/stanford-english-trees.txt) (mainly questions and imperatives; a few from recent newswire)
+* [100 imperative sentences parsed by us](https://nlp.stanford.edu/software/stanford-english-imperative-trees.txt)
+* 3924 questions from QuestionBank, with some [hand-correction done at Stanford](https://nlp.stanford.edu/data/QuestionBank-Stanford.html).
+* [50 Tagged but not parsed sentences](https://nlp.stanford.edu/software/train-tech-english.txt) with tech vocabulary not seen in the WSJ
 
 The Stanford-written trees are licensed under [Creative Commons Attribution
 4.0 International](https://creativecommons.org/licenses/by/4.0/).

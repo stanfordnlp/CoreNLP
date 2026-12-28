@@ -37,13 +37,13 @@ as the Scene Graph Parser jar in your classpath.
 ### Older versions
 
 This version is updated to work with [CoreNLP 4.2.0](http://nlp.stanford.edu/software/stanford-corenlp-4.2.0.zip):
-[Download the Scene Graph Parser](/projects/scenegraph/scenegraph-2.0.jar)
+[Download the Scene Graph Parser](https://nlp.stanford.edu/projects/scenegraph/scenegraph-2.0.jar)
 [0.2 MB]  
 
 
 
 This is the original version, which works with [CoreNLP 3.6.0](http://nlp.stanford.edu/software/stanford-corenlp-full-2015-12-09.zip) [404 MB]  
-[Download the Scene Graph Parser](/projects/scenegraph/scenegraph-1.0.jar)
+[Download the Scene Graph Parser](https://nlp.stanford.edu/projects/scenegraph/scenegraph-1.0.jar)
 [0.2 MB]  
 The source code for the Scene Graph Parser is included in the jar file.  
   
@@ -162,5 +162,5 @@ archives](https://mailman.stanford.edu/pipermail/java-nlp-user/).
   
 | Version| Date| Description| Resources  |
 |:---:|:---:|---|---  |
-| 3.6.0 | 2015-12-09 | First release |  [code](/projects/naturalli/stanford-openie-3.6.0.jar) / [models](/projects/naturalli/stanford-openie-models-3.6.0.jar) / [source](/projects/naturalli/stanford-openie-src-3.6.0.jar) |
+| 3.6.0 | 2015-12-09 | First release |  [code](https://nlp.stanford.edu/projects/naturalli/stanford-openie-3.6.0.jar) / [models](https://nlp.stanford.edu/projects/naturalli/stanford-openie-models-3.6.0.jar) / [source](https://nlp.stanford.edu/projects/naturalli/stanford-openie-src-3.6.0.jar) |
 
