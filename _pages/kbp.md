@@ -98,6 +98,6 @@ java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,lemma,ne
 
 ## More information 
 
-There are descriptions of the sentence level statistical model, semgrex rules, and tokensregex rules in the write up for our [2016 TAC-KBP submission](https://nlp.stanford.edu/pubs/zhang2016stanford.pdf), though this paper also includes details about our overall KBP system which is not included in Stanford CoreNLP.
+There are descriptions of the sentence level statistical model, semgrex rules, and tokensregex rules in the write up for our [2016 TAC-KBP submission](https://www.cs.princeton.edu/~danqic/papers/tac2016.pdf), though this paper also includes details about our overall KBP system which is not included in Stanford CoreNLP.
 
 

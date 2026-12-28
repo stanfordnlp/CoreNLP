@@ -41,4 +41,4 @@ java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,lemma,ne
 
 ## More information 
 
-The dictionary construction process is described in more detail in the paper [A Cross-Lingual Dictionary for English Wikipedia Concepts](https://nlp.stanford.edu/pubs/crosswikis.pdf)
+The dictionary construction process is described in more detail in the paper [A Cross-Lingual Dictionary for English Wikipedia Concepts](https://aclanthology.org/L12-1109.pdf)

@@ -38,7 +38,7 @@ in:
 
 > Will Monroe, Spence Green, and Christopher D. Manning. 2014. [_Word
 > Segmentation of Informal Arabic with Domain
-> Adaptation_](http://nlp.stanford.edu/pubs/monroe-green-manning-acls2014.pdf). In ACL.
+> Adaptation_](https://aclanthology.org/P14-2034.pdf). In ACL.
 
 ### Chinese
 
@@ -49,7 +49,7 @@ implementation of the CRF-based Chinese Word Segmenter described in:
 
 > Huihsin Tseng, Pichuan Chang, Galen Andrew, Daniel Jurafsky and Christopher
 > Manning. 2005. [_A Conditional Random Field Word
-> Segmenter_](http://nlp.stanford.edu/pubs/sighan2005.pdf). In Fourth SIGHAN
+> Segmenter_](https://aclanthology.org/I05-3027.pdf). In Fourth SIGHAN
 > Workshop on Chinese Language Processing.
 
 Two models with two different segmentation standards are included: [Chinese
@@ -63,7 +63,7 @@ This version is close to the CRF-Lex segmenter described in:
 
 > Pi-Chuan Chang, Michel Galley and Chris Manning. 2008. [_Optimizing Chinese
 > Word Segmentation for Machine Translation
-> Performance_](http://nlp.stanford.edu/pubs/acl-wmt08-cws.pdf). In WMT.
+> Performance_](https://aclanthology.org/W08-0336.pdf). In WMT.
 
 The older version (2006-05-11) without external lexicon features is still
 available for download, but we recommend using the latest version.

@@ -62,7 +62,7 @@ published paper, but the correct paper to cite for the model and software is:
 > Incorporating Non-local Information into Information Extraction Systems by
 > Gibbs Sampling. _Proceedings of the 43nd Annual Meeting of the Association
 > for Computational Linguistics (ACL 2005),_ pp. 363-370.
-> [`http://nlp.stanford.edu/~manning/papers/gibbscrf3.pdf`](http://nlp.stanford.edu/~manning/papers/gibbscrf3.pdf)
+> [`https://aclanthology.org/P05-1045.pdf`](https://aclanthology.org/P05-1045.pdf)
 
 The software provided here is similar to the baseline local+Viterbi model in
 that paper, but adds new distributional similarity based features (in the

@@ -61,7 +61,7 @@ There is a paper describing Tregex and Tsurgeon. You're encouraged to cite it
 if you use Tregex or Tsurgeon.
 
 > Roger Levy and Galen Andrew. 2006. [Tregex and Tsurgeon: tools for querying
-> and manipulating tree data structures](https://nlp.stanford.edu/pubs/levy_andrew_lrec2006.pdf). _5th
+> and manipulating tree data structures](https://aclanthology.org/L06-1311.pdf). _5th
 > International Conference on Language Resources and Evaluation (LREC 2006)_.
 
 Semgrex is very briefly described in this paper:

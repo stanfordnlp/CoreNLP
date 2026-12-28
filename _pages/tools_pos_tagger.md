@@ -19,13 +19,13 @@ papers (if citing just one paper, cite the 2003 one):
 
 > Kristina Toutanova and Christopher D. Manning. 2000. [Enriching the
 > Knowledge Sources Used in a Maximum Entropy Part-of-Speech
-> Tagger](http://nlp.stanford.edu/~manning/papers/emnlp2000.pdf). In
+> Tagger](https://aclanthology.org/W00-1308.pdf). In
 > _Proceedings of the Joint SIGDAT Conference on Empirical Methods in Natural
 > Language Processing and Very Large Corpora (EMNLP/VLC-2000)_ , pp. 63-70.
 
 > Kristina Toutanova, Dan Klein, Christopher Manning, and Yoram Singer. 2003.
 > [Feature-Rich Part-of-Speech Tagging with a Cyclic Dependency
-> Network](http://nlp.stanford.edu/~manning/papers/tagging.pdf). In
+> Network](https://aclanthology.org/N03-1033.pdf). In
 > _Proceedings of HLT-NAACL 2003_ , pp. 252-259.
 
 The tagger was originally written by Kristina Toutanova. Since that time, Dan

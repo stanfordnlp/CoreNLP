@@ -131,7 +131,7 @@ version of the parser being used!
 > _For the Compositional Vector Grammar parser (starting at version 3.2):_  
 >  Richard Socher, John Bauer, Christopher D. Manning and Andrew Y. Ng. 2013.
 > [Parsing With Compositional Vector
-> Grammars](http://nlp.stanford.edu/pubs/SocherBauerManningNg_ACL2013.pdf).
+> Grammars](https://aclanthology.org/P13-1045.pdf).
 > _Proceedings of ACL 2013_
 
 > _For the Shift-Reduce Constituency parser (starting at version 3.2):_  
@@ -141,14 +141,14 @@ version of the parser being used!
 
 > _For the PCFG parser (which also does POS tagging):_  
 >  Dan Klein and Christopher D. Manning. 2003. [Accurate Unlexicalized
-> Parsing](http://nlp.stanford.edu/~manning/papers/unlexicalized-parsing.pdf).
+> Parsing](https://aclanthology.org/P03-1054.pdf).
 > _Proceedings of the 41st Meeting of the Association for Computational
 > Linguistics_ , pp. 423-430.
 
 > _For the factored parser (which also does POS tagging):_  
 >  Dan Klein and Christopher D. Manning. 2003. [Fast Exact Inference with a
 > Factored Model for Natural Language
-> Parsing](http://nlp.stanford.edu/~manning/papers/lex-parser.pdf). In
+> Parsing](https://papers.neurips.cc/paper/2002/hash/6c97cd07663b099253bc569fe8d342bb-Abstract.html). In
 > _Advances in Neural Information Processing Systems 15 (NIPS 2002)_ ,
 > Cambridge, MA: MIT Press, pp. 3-10.
 
@@ -157,46 +157,46 @@ version of the parser being used!
 > Hajič, Christopher D. Manning, Ryan McDonald, Slav Petrov, Sampo Pyysalo,
 > Natalia Silveira, Reut Tsarfaty, and Daniel Zeman. 2016. [Universal
 > Dependencies v1: A Multilingual Treebank
-> Collection](http://nlp.stanford.edu/pubs/nivre2016ud.pdf). In _LREC 2016_.
+> Collection](https://aclanthology.org/L16-1262.pdf). In _LREC 2016_.
 
 > _For the English Universal Dependencies converter and the enhanced English
 > Universal Dependencies representation:_  
 >  Sebastian Schuster and Christopher D. Manning. 2016. [Enhanced English
 > Universal Dependencies: An Improved Representation for Natural Language
-> Understanding Tasks.](http://nlp.stanford.edu/~sebschu/pubs/schuster-manning-lrec2016.pdf) In _LREC 2016_.
+> Understanding Tasks.](https://aclanthology.org/L16-1376.pdf) In _LREC 2016_.
 
 > _For the (English) Stanford Dependencies representation:_  
 >  Marie-Catherine de Marneffe, Bill MacCartney and Christopher D. Manning.
 > 2006. [Generating Typed Dependency Parses from Phrase Structure
-> Parses](http://nlp.stanford.edu/pubs/LREC06_dependencies.pdf). In _LREC
+> Parses](https://aclanthology.org/L06-1260.pdf). In _LREC
 > 2006_.
 
 > _For the German parser:_  
 >  Anna Rafferty and Christopher D. Manning. 2008. [Parsing Three German
-> Treebanks: Lexicalized and Unlexicalized Baselines](https://nlp.stanford.edu/pubs/german-acl08.pdf).
+> Treebanks: Lexicalized and Unlexicalized Baselines](https://aclanthology.org/W08-1006.pdf).
 > In _ACL Workshop on Parsing German_.
 
 > _For the Chinese Parser:_  
 >  Roger Levy and Christopher D. Manning. 2003\. [Is it harder to parse
-> Chinese, or the Chinese Treebank?](http://nlp.stanford.edu/pubs/acl2003-chinese.pdf) _ACL 2003_ ,
+> Chinese, or the Chinese Treebank?](https://aclanthology.org/P03-1056.pdf) _ACL 2003_ ,
 > pp. 439-446.
 
 > _For the Chinese Stanford Dependencies:_  
 >  Pi-Chuan Chang, Huihsin Tseng, Dan Jurafsky, and Christopher D. Manning.
 > 2009\. [Discriminative Reordering with Chinese Grammatical Relations
-> Features](http://nlp.stanford.edu/pubs/ssst09-chang.pdf). In _Proceedings of the Third Workshop on
+> Features](https://aclanthology.org/W09-2307.pdf). In _Proceedings of the Third Workshop on
 > Syntax and Structure in Statistical Translation_.
 
 > _For the Arabic parser:_  
 >  Spence Green and Christopher D. Manning. 2010\. [Better Arabic Parsing:
-> Baselines, Evaluations, and Analysis](http://nlp.stanford.edu/pubs/coling2010-arabic.pdf). In
+> Baselines, Evaluations, and Analysis](https://aclanthology.org/C10-1045.pdf). In
 > _COLING 2010_.
 
 > _For the French parser:_  
 >  Spence Green, Marie-Catherine de Marneffe, John Bauer, and Christopher D.
 > Manning. 2010\. [Multiword Expression Identification with Tree Substitution
 > Grammars: A Parsing _tour de force_ with
-> French.](http://nlp.stanford.edu/pubs/green+demarneffe+bauer+manning.emnlp11.pdf). In _EMNLP 2011_.
+> French.](https://aclanthology.org/D11-1067.pdf). In _EMNLP 2011_.
 
 > _For the Spanish parser:_  
 >  Most of the work on Spanish was by Jon Gauthier. There is no published

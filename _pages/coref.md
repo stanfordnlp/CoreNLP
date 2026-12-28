@@ -179,12 +179,12 @@ The code for training the neural coreference system is implemented in python. It
 
 The deterministic coreference system for English
 
-> Marta Recasens, Marie-Catherine de Marneffe, and Christopher Potts. 2013. The Life and Death of Discourse Entities: Identifying Singleton Mentions. In *Proceedings of the NAACL*. \[[pdf](http://nlp.stanford.edu/pubs/discourse-referent-lifespans.pdf)\] \[[bib](http://nlp.stanford.edu/pubs/discourse-referent-lifespans.bib)\]
+> Marta Recasens, Marie-Catherine de Marneffe, and Christopher Potts. 2013. The Life and Death of Discourse Entities: Identifying Singleton Mentions. In *Proceedings of the NAACL*. \[[pdf](https://aclanthology.org/N13-1071.pdf)\] \[[bib](https://aclanthology.org/N13-1071.bib)\]
 
-> Heeyoung Lee, Yves Peirsman, Angel Chang, Nathanael Chambers, Mihai Surdeanu, Dan Jurafsky. 2011. Stanford's Multi-Pass Sieve Coreference Resolution System at the CoNLL-2011 Shared Task. In *Proceedings of the CoNLL-2011 Shared Task.* \[[pdf](http://nlp.stanford.edu/pubs/conllst2011-coref.pdf)\] \[[bib](http://nlp.stanford.edu/pubs/conllst2011-coref.bib)\]
+> Heeyoung Lee, Yves Peirsman, Angel Chang, Nathanael Chambers, Mihai Surdeanu, Dan Jurafsky. 2011. Stanford's Multi-Pass Sieve Coreference Resolution System at the CoNLL-2011 Shared Task. In *Proceedings of the CoNLL-2011 Shared Task.* \[[pdf](https://aclanthology.org/W11-1902.pdf)\] \[[bib](https://aclanthology.org/W11-1902.bib)\]
 
 > Karthik Raghunathan, Heeyoung Lee, Sudarshan Rangarajan, Nathanael Chambers, Mihai Surdeanu, Dan Jurafsky and Christopher Manning. 2010. A Multi-Pass Sieve for Coreference Resolution.
-*Empirical Methods in Natural Language Processing (EMNLP).* \[[pdf](https://nlp.stanford.edu/pubs/coreference-emnlp10.pdf)\] \[[bib](https://nlp.stanford.edu/pubs/coreference-emnlp10.bib)\]
+*Empirical Methods in Natural Language Processing (EMNLP).* \[[pdf](https://aclanthology.org/D10-1048.pdf)\] \[[bib](https://aclanthology.org/D10-1048.bib)\]
 
 The deterministic coreference system for Chinese and English
 
@@ -192,12 +192,12 @@ The deterministic coreference system for Chinese and English
 
 The statistical coreference system
 
-> Kevin Clark and Christopher D. Manning.  2015. Entity-Centric Coreference Resolution with Model Stacking. In *Proceedings of the ACL*. \[[pdf](http://nlp.stanford.edu/pubs/clark-manning-acl15-entity.pdf)\] \[[bib](http://nlp.stanford.edu/pubs/clark-manning-acl15-entity.bib)\]
+> Kevin Clark and Christopher D. Manning.  2015. Entity-Centric Coreference Resolution with Model Stacking. In *Proceedings of the ACL*. \[[pdf](https://aclanthology.org/P15-1136.pdf)\] \[[bib](https://aclanthology.org/P15-1136.bib)\]
 
 The neural coreference system
 
-> Kevin Clark and Christopher D. Manning. 2016. Deep Reinforcement Learning for Mention-Ranking Coreference Models. In *Proceedings of EMNLP*. \[[pdf](http://nlp.stanford.edu/pubs/clark2016deep.pdf)\] \[[bib](http://nlp.stanford.edu/pubs/clark2016deep.bib)\]
+> Kevin Clark and Christopher D. Manning. 2016. Deep Reinforcement Learning for Mention-Ranking Coreference Models. In *Proceedings of EMNLP*. \[[pdf](https://aclanthology.org/D16-1245.pdf)\] \[[bib](https://aclanthology.org/D16-1245.bib)\]
 
-> Kevin Clark and Christopher D. Manning. 2016. Improving Coreference Resolution by Learning Entity-Level Distributed Representations. In *Proceedings of the ACL*. \[[pdf](http://nlp.stanford.edu/pubs/clark2016improving.pdf)\] \[[bib](http://nlp.stanford.edu/pubs/clark2016improvingp.bib)\]
+> Kevin Clark and Christopher D. Manning. 2016. Improving Coreference Resolution by Learning Entity-Level Distributed Representations. In *Proceedings of the ACL*. \[[pdf](https://aclanthology.org/P16-1061.pdf)\] \[[bib](https://aclanthology.org/P16-1061.bib)\]
 
 

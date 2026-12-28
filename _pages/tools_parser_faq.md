@@ -598,7 +598,7 @@ more information about CTB word segmentation from the
 [Third](https://aclanthology.org/W06-0115/) International Chinese Word
 Segmentation Bakeoff. In particular, you can now download a version of our
 CRF-based word segmenter (similar to [the system we used in the Second Sighan
-Bakeoff](http://nlp.stanford.edu/~manning/papers/sighan_seg.pdf)) from our
+Bakeoff](https://aclanthology.org/I05-3027.pdf)) from our
 [word segmenter page](tools_segmenter.md). However, for convenience, we also provide an
 ability for the parser to do word segmentation. Essentially, it misuses the
 parser as a first-order HMM Chinese word segmentation system. This gives a
@@ -697,7 +697,7 @@ unknown words in it.
 ### What about other versions of weaker models?
 
 The [2003 unlexicalized parsing
-paper](http://nlp.stanford.edu/~manning/papers/unlexicalized-parsing.pdf)
+paper](https://aclanthology.org/P03-1054.pdf)
 lists several modifications that gradually improve the performance of the
 Stanford parser for English. The last three in particular each make very small
 improvements to accuracy but increase the state space quite a bit. To turn
