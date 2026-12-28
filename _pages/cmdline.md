@@ -173,6 +173,12 @@ Other more obscure output options are:
 * `output.constituencyTree` : String. Style of constituency tree printing to be used. One known to `TreePrint`.
 * `output.dependencyTree` : String. Style of dependency tree printing to be used. One known to `TreePrint`.
 * `output.coreferenceContextSize` : int. How many tokens of context to print around a coreference mention.
+* `output.dependenciesType` : String. Which type of dependencies to output: `basic`, `enhanced`, or `enhancedPlusPlus`. If you are using the original Stanford Dependencies, `text`, `json`, and `xml` output can also use `collapsed` or `ccprocessed`. For instance, `-outputFormat json -output.dependenciesType enhanced` only outputs the enhanced dependencies. The effect depends on the `outputFormat`:
+  * "json" and "xml": Only the requested type is output. By default, "json" has the basic, enhanced, and enhanced++ dependencies, and "xml" has every type which is available.
+  * "text": The requested type is output. The default is `enhancedPlusPlus`.
+  * "conllu": The basic dependencies are always in the HEAD and DEPREL columns. If `enhanced` or `enhancedPlusPlus` is requested, those dependencies are in the DEPS column. By default, the DEPS column is empty.
+  * Up through version 4.6.1, "json" and "xml" ignore this option, and "text" uses the name `output.dependencyType` instead, with `enhanced_plus_plus` for the enhanced++ dependencies.
+* `output.coreferenceContextSize` : int. Whether to print some context around a coreference mention.
 * `output.printSingletonEntities` : Boolean. Whether to print singleton entity mentions in coreference output.
 * `output.relation.beam` : double. Whether to filter relations extracted by goodness score.
 * `output.columns` : String. Which columns to print in `conll` output. A list of names like: `idx,word,pos,ner`.
