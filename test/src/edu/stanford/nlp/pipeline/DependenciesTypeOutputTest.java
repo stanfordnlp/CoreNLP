@@ -27,7 +27,8 @@ import edu.stanford.nlp.util.PropertiesUtils;
 
 /**
  * Tests that the output.dependenciesType option chooses which
- * dependencies are printed in each of the output formats which use it.
+ * dependencies are printed in each of the output formats which use it,
+ * and that output.dependencyTree chooses how the text output prints them.
  */
 public class DependenciesTypeOutputTest {
 
@@ -104,6 +105,34 @@ public class DependenciesTypeOutputTest {
     checkTypes(new TextOutputter().print(annotation, options()), EnumSet.of(DependenciesType.ENHANCEDPLUSPLUS));
     for (DependenciesType type : DependenciesType.values()) {
       checkTypes(new TextOutputter().print(annotation, options("output.dependenciesType", type.name())), EnumSet.of(type));
+    }
+  }
+
+  /** output.dependencyTree chooses how to print the dependencies in the text output */
+  @Test
+  public void testTextDependencyTree() throws IOException {
+    String header = "Dependency Parse (basic dependencies):\n";
+    String list = header + "root(ROOT-0, Unban-1)\nrel_0(Unban-1, opal-2)\n";
+    String[][] tests = {
+      { "list", list },
+      { "typedDependencies", list },
+      { "typedDependenciesCollapsed", list },
+      { "oneline", header + "root(ROOT-0, Unban-1) rel_0(Unban-1, opal-2)\n" },
+      { "recursive", header + "-> Unban (root)\n  -> opal (rel_0)\n" },
+    };
+    String output = new TextOutputter().print(annotation, options("output.dependenciesType", "basic"));
+    assertTrue(output, output.contains(list));
+    for (String[] test : tests) {
+      output = new TextOutputter().print(annotation, options("output.dependenciesType", "basic", "output.dependencyTree", test[0]));
+      assertTrue(test[0] + " in\n" + output, output.contains(test[1]));
+      assertTrue(output, output.endsWith("\n"));
+    }
+    try {
+      options("output.dependencyTree", "foo");
+      fail("Expected an IllegalArgumentException");
+    } catch (IllegalArgumentException e) {
+      assertTrue(e.getMessage(), e.getMessage().contains("foo"));
+      assertTrue(e.getMessage(), e.getMessage().contains("oneline"));
     }
   }
 
