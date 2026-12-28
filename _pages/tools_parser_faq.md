@@ -74,7 +74,7 @@ treebank.
 
 We defined or were involved in defining the typed dependency (grammatical
 relations) output available for English and Chinese. For English, the parser
-by default now produces [Universal Dependencies](http://universaldependencies.github.io/docs/), which are
+by default now produces [Universal Dependencies](https://universaldependencies.org/), which are
 extensively documented on that page. You can also have it produce the prior
 Stanford Dependencies representation. For this, and for the Chinese
 dependencies, you can find links to documentation on the [Stanford
@@ -472,7 +472,7 @@ training data, you could train other versions). You can find them _inside_ the
 supplied `stanford-parser-YYYY-MM-DD-models.jar` file (in the GUI, select
 this file and then navigate inside it; at the command line, use `jar -tf` to
 see its contents). All of these grammars are trained on data from the [Penn
-Chinese Treebank](http://www.cis.upenn.edu/~chinese/), and you should consult
+Chinese Treebank](https://verbs.colorado.edu/chinese/ctb.html), and you should consult
 their site for details of the syntactic representation of Chinese which they
 use. They are:
 
@@ -502,7 +502,7 @@ national encoding of China) for input and output. However, it is very easy to
 parse text in another character encoding: you simply give the flag `-encoding <encoding>`
 to the parser, where `<encoding>` is a [character set encoding
 name recognized within
-Java](http://java.sun.com/j2se/1.5.0/docs/guide/intl/encoding.doc.html), such
+Java](https://docs.oracle.com/en/java/javase/11/intl/supported-encodings.html), such
 as: `UTF-8`, `Big5-HKSCS`, or `GB18030`. This changes the input and output
 encoding. If you want to display the output in a command window, you
 separately also need to work out what character set your computer supports for
@@ -595,11 +595,11 @@ different conventions for Chinese word segmentation...). You can find out much
 more information about CTB word segmentation from the
 [First](http://www.sighan.org/bakeoff2003/),
 [Second](http://www.sighan.org/bakeoff2005/), or
-[Third](http://www.sighan.org/bakeoff2006/) International Chinese Word
+[Third](https://aclanthology.org/W06-0115/) International Chinese Word
 Segmentation Bakeoff. In particular, you can now download a version of our
 CRF-based word segmenter (similar to [the system we used in the Second Sighan
 Bakeoff](http://nlp.stanford.edu/~manning/papers/sighan_seg.pdf)) from our
-[software page](https://nlp.stanford.edu/software/). However, for convenience, we also provide an
+[word segmenter page](tools_segmenter.md). However, for convenience, we also provide an
 ability for the parser to do word segmentation. Essentially, it misuses the
 parser as a first-order HMM Chinese word segmentation system. This gives a
 reasonable, but not excellent, Chinese word segmentation system. (It's
@@ -929,8 +929,7 @@ for texts, tweets, and similar things. It's named:
 
 `edu/stanford/nlp/models/lexparser/englishPCFG.caseless.ser.gz`
 
-The current caseless models can be found on the [CoreNLP home
-page](index.html).
+See [Caseless models](caseless.md) for more information.
 
 So try something like this:
 
@@ -980,7 +979,7 @@ on an already POS-tagged sentence, it considers the POS tags as being fixed
 and ignores the words in the sentence.
 
 If you want to obtain the same results, you can either POS-tag your corpus
-before tagging it (see #12) or you can disable the POS tagger in CoreNLP by
+before tagging it (see [above](#can-i-give-the-parser-part-of-speech-pos-tagged-input-and-force-the-parser-to-use-those-tags)) or you can disable the POS tagger in CoreNLP by
 updating the list of annotators:
 
 ```

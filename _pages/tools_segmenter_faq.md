@@ -18,8 +18,8 @@ generators.
 The most important thing you need is a data file with text segmented according
 to the standard you want to use. For example, for the CTB model we
 distribution, which follows the [Penn Chinese
-Treebank](http://www.cis.upenn.edu/~chinese/) segmentation standard, we use
-the [Chinese Treebank 7.0](http://catalog.ldc.upenn.edu/LDC2010T07) data set.
+Treebank](https://verbs.colorado.edu/chinese/ctb.html) segmentation standard, we use
+the [Chinese Treebank 7.0](https://catalog.ldc.upenn.edu/LDC2010T07) data set.
 
 You will need to convert your data set to text in the following format:  
 
@@ -89,8 +89,7 @@ command line such as
 java -mx15g edu.stanford.nlp.ie.crf.CRFClassifier -prop ctb.prop -serDictionary dict-chris6.ser.gz -sighanCorporaDict data -trainFile train.txt -serializeTo newmodel.ser.gz > newmodel.log 2> newmodel.err
 ```
 
-It really does take a lot of memory to train a new classifier. The [NER
-FAQ](http://nlp.stanford.edu/software/crf-faq.html#d) presents some tips for
+It really does take a lot of memory to train a new classifier. The [NER FAQ](tools_crf_faq.md#how-can-i-train-an-ner-model-using-less-memory) presents some tips for
 using less memory, if needed.
 
 ### How can I add words to the dictionary?

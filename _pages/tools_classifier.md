@@ -40,7 +40,7 @@ to MySQL, etc.). Open source licensing is under the _full_ GPL, which allows
 many free uses. For distributors of [proprietary
 software](http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem),
 [commercial
-licensing](http://otlportal.stanford.edu/techfinder/technology/ID=27277) is
+licensing](https://techfinder.stanford.edu/technology/stanford-classifier) is
 available. If you don't need a commercial license, but would like to support
 maintenance of these tools, we welcome gift funding.
 

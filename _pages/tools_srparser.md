@@ -28,10 +28,10 @@ version other than the RNN parser.
 Stanford's Shift-Reduce Parser was written by John Bauer. It is based on the
 prior work of several other researchers:
 
-  * [Fast and Accurate Shift-Reduce Constituent Parsing](http://www.aclweb.org/anthology/P13-1043.pdf) by Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang and Jingbo Zhu 
-  * [Transition-Based Parsing of the Chinese Treebank using a Global Discriminative Model](http://aclweb.org/anthology//W/W09/W09-3825.pdf) by Yue Zhang and Stephen Clark 
-  * [A Classifier-Based Parser with Linear Run-Time Complexity](http://people.ict.usc.edu/~sagae/docs/sagae-iwpt05.pdf) by Kenji Sagae and Alon Lavie 
-  * [A Dynamic Oracle for Arc-Eager Dependency Parsing](http://aclweb.org/anthology//C/C12/C12-1059.pdf) by Yoav Goldberg and Joakim Nivre 
+  * [Fast and Accurate Shift-Reduce Constituent Parsing](https://aclanthology.org/P13-1043.pdf) by Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang and Jingbo Zhu 
+  * [Transition-Based Parsing of the Chinese Treebank using a Global Discriminative Model](https://aclanthology.org/W09-3825.pdf) by Yue Zhang and Stephen Clark 
+  * [A Classifier-Based Parser with Linear Run-Time Complexity](https://aclanthology.org/W05-1513.pdf) by Kenji Sagae and Alon Lavie 
+  * [A Dynamic Oracle for Arc-Eager Dependency Parsing](https://aclanthology.org/C12-1059.pdf) by Yoav Goldberg and Joakim Nivre 
   * [Learning Sparser Perceptron Models](http://www.cs.bgu.ac.il/~yoavg/publications/acl2011sparse.pdf) by Yoav Goldberg and Michael Elhadad 
 
 ### Obtaining the software
@@ -39,9 +39,9 @@ prior work of several other researchers:
 You must download the following packages:
 
   1. Either download 
-    * only the [latest Stanford parser](https://nlp.stanford.edu/software/stanford-parser-full-2014-10-31.zip) ([more details](tools_lex_parser.md)) and [latest Stanford tagger](https://nlp.stanford.edu/software/stanford-postagger-2014-10-31.zip) ([more details](tools_pos_tagger.html)); or 
+    * only the [latest Stanford parser](https://nlp.stanford.edu/software/stanford-parser-4.2.1.zip) ([more details](tools_lex_parser.md)) and [latest Stanford tagger](https://nlp.stanford.edu/software/stanford-tagger-4.2.0.zip) ([more details](tools_pos_tagger.html)); or 
     * all of [Stanford CoreNLP](index.md), which contains the parser, the tagger, and other things which you may or may not need. 
-  2. The [shift-reduce parser models](index.md), part of the English Extra package (these are distributed separately because they are quite large). 
+  2. The [shift-reduce parser models](download.md), part of the English Extra package (these are distributed separately because they are quite large). 
 
 ### Using the Shift-Reduce Parser using Stanford CoreNLP
 

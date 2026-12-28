@@ -55,7 +55,7 @@ style of output is available only for English and Chinese. For more details,
 please refer to the [Stanford Dependencies webpage](https://nlp.stanford.edu/software/stanford-dependencies.html) and the [Universal Dependencies v1
 documentation](http://universaldependencies.org/docsv1/). (See also [the
 current Universal Dependencies
-documentation](http://universaldependencies.github.com/docs/), but we are yet
+documentation](https://universaldependencies.org/), but we are yet
 to update to it.).
 
 #### Shift-reduce constituency parser
@@ -104,7 +104,7 @@ For another system, you merely need to similarly configure the classpath.
 The parser code is dual licensed (in a similar manner to MySQL, etc.). Open
 source licensing is under the _full_ GPL, which allows many free uses. For
 distributors of [proprietary software](http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem), [commercial
-licensing](http://otlportal.stanford.edu/techfinder/technology/ID=24472) is
+licensing](https://techfinder.stanford.edu/technology/stanford-statistical-natural-language-parser) is
 available. (Fine print: The traditional (dynamic programmed) Stanford Parser
 does part-of-speech tagging as it works, but the newer constituency and neural
 network dependency shift-reduce parsers require pre-tagged input. For

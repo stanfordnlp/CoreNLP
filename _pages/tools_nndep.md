@@ -27,11 +27,11 @@ neural network which accepts word embedding inputs, as described in the paper:
 
 > Danqi Chen and Christopher Manning. 2014. [A Fast and Accurate Dependency
 > Parser Using Neural
-> Networks](http://cs.stanford.edu/~danqi/papers/emnlp2014.pdf). In
+> Networks](https://aclanthology.org/D14-1082.pdf). In
 > _Proceedings of EMNLP 2014_.
 
 This parser supports English (with [Universal
-Dependencies](http://universaldependencies.github.com/docs/), [Stanford
+Dependencies](https://universaldependencies.org/), [Stanford
 Dependencies](https://nlp.stanford.edu/software/stanford-dependencies.html) and CoNLL Dependencies) and Chinese
 (with CoNLL Dependencies). Future versions of the software will support other
 languages.
@@ -88,7 +88,7 @@ You may download either of the following packages:
 Trained models for use with this parser are included in either of the
 packages. The list of models currently distributed is:
 
-- edu/stanford/nlp/models/parser/nndep/english_UD.gz ( **default**, English, [Universal Dependencies](http://universaldependencies.github.com/docs/))  
+- edu/stanford/nlp/models/parser/nndep/english_UD.gz ( **default**, English, [Universal Dependencies](https://universaldependencies.org/))  
 - edu/stanford/nlp/models/parser/nndep/english_SD.gz (English, [Stanford Dependencies](https://nlp.stanford.edu/software/stanford-dependencies.html))
 - edu/stanford/nlp/models/parser/nndep/PTB_CoNLL_params.txt.gz (English, [CoNLL Dependencies](http://nlp.cs.lth.se/software/treebank_converter/))  
 - edu/stanford/nlp/models/parser/nndep/CTB_CoNLL_params.txt.gz (Chinese, [CoNLL Dependencies](http://stp.lingfil.uu.se/~nivre/research/Penn2Malt.html))
@@ -155,12 +155,12 @@ The options for specifying files to the parser at training and test time are:
 
 Option | Required for training | Required for testing / parsing | Description  
 ---|---|---|---  
-`-devFile` | Optional | No | Path to a development-set treebank in [CoNLL-X format](http://ilk.uvt.nl/conll/#dataformat). If provided, the dev set performance is monitored during training.  
+`-devFile` | Optional | No | Path to a development-set treebank in [CoNLL-X format](https://aclanthology.org/W06-2920/). If provided, the dev set performance is monitored during training.  
 `-embedFile` | Optional (recommended!) | No | A word embedding file, containing distributed representations of English words. Each line of the provided file should contain a single word followed by the elements of the corresponding word embedding (space-delimited). It is not absolutely necessary that all words in the treebank be covered by this embedding file, though the parser's performance will generally improve if you are able to provide better embeddings for more words.  
 `-model` | Yes | Yes | Path to a model file. If the path ends in `.gz`, the model will be read as a Gzipped model file. During training, we write to this path; at test time we read a pre-trained model from this path.  
 `-textFile` | No | Yes (or `testFile`) | Path to a plaintext file containing sentences to be parsed.  
-`-testFile` | No | Yes (or `textFile`) | Path to a test-set treebank in [CoNLL-X format](http://ilk.uvt.nl/conll/#dataformat) for final evaluation of the parser.  
-`-trainFile` | Yes | No | Path to a training treebank in [CoNLL-X format.](http://ilk.uvt.nl/conll/#dataformat)  
+`-testFile` | No | Yes (or `textFile`) | Path to a test-set treebank in [CoNLL-X format](https://aclanthology.org/W06-2920/) for final evaluation of the parser.  
+`-trainFile` | Yes | No | Path to a training treebank in [CoNLL-X format.](https://aclanthology.org/W06-2920/)  
   
 ### Programmatic access
 
@@ -178,7 +178,7 @@ information in [our Javadoc](https://nlp.stanford.edu/nlp/javadoc/javanlp/edu/st
 
 ### Training your own parser
 
-You can train a new dependency parser using your own data in the [CoNLL-X](http://ilk.uvt.nl/conll/#dataformat) data format. (Many dependency
+You can train a new dependency parser using your own data in the [CoNLL-X](https://aclanthology.org/W06-2920/) data format. (Many dependency
 treebanks are provided in this format by default; even if not, conversion is
 often trivial.)
 

@@ -16,7 +16,7 @@ require more extensive token pre-processing, which is usually called
 _segmentation_.
 
 The Stanford Word Segmenter currently supports Arabic and Chinese. (The
-[Stanford Tokenizer](https://nlp.stanford.edu/software/tokenizer.html) can be
+[Stanford Tokenizer](tokenize.md) can be
 used for English, French, and Spanish.) The provided segmentation schemes have
 been found to work well for a variety of applications.
 
@@ -52,8 +52,8 @@ implementation of the CRF-based Chinese Word Segmenter described in:
 > Segmenter_](http://nlp.stanford.edu/pubs/sighan2005.pdf). In Fourth SIGHAN
 > Workshop on Chinese Language Processing.
 
-Two models with two different segmentation standards are included: [ Chinese
-Penn Treebank standard](http://www.cis.upenn.edu/~chinese/segguide.3rd.ch.pdf)
+Two models with two different segmentation standards are included: [Chinese
+Penn Treebank standard](https://repository.upenn.edu/handle/20.500.14332/37641)
 and [ Peking University standard](http://sighan.cs.uchicago.edu/bakeoff2005/data/pku_spec.pdf).
 
 On May 21, 2008, we released a version that makes use of lexicon features.
@@ -75,7 +75,7 @@ now also available.
 
 ### Tutorials
 
-  * Michelle Fullwood wrote [a nice tutorial on segmenting and parsing Chinese](http://michelleful.github.io/code-blog/2015/09/10/parsing-chinese-with-stanford/) with the Stanford NLP tools.
+  * Michelle Fullwood wrote [a nice tutorial on segmenting and parsing Chinese](https://michellefullwood.com/code-blog/2015/09/10/parsing-chinese-with-stanford/) with the Stanford NLP tools.
   * [This page](https://www.linguisticsweb.org/doku.php?id=linguisticsweb:tutorials:automaticannotation:stanford_word_segmenter) from linguisticsweb has a few Windows examples (but text is a bit sparse). 
 
 ### Download
@@ -91,7 +91,7 @@ invocation and a Java API. The segmenter code is dual licensed (in a similar
 manner to MySQL, etc.). Open source licensing is under the _full_ GPL, which
 allows many free uses. For distributors of [proprietary
 software](http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem),
-[commercial licensing](http://otlportal.stanford.edu/techfinder/technology/ID=27276)
+[commercial licensing](https://techfinder.stanford.edu/technology/stanford-chinese-word-segmenter)
 is available. If you don't need a commercial license, but would like to support
 maintenance of these tools, we welcome gift funding.
 
@@ -123,8 +123,8 @@ archives](https://mailman.stanford.edu/pipermail/java-nlp-user/).
 
 ### Extensions: Packages by others using Stanford Word Segmenter
 
-  * **F#/C#/.NET:** Sergey Tihon has [ported Stanford NER to F# (and other .NET languages, such as C#)](http://sergeytihon.wordpress.com/2013/09/09/stanford-word-segmenter-is-available-on-nuget/), using IKVM. It's available on NuGet. 
-  * **Python:** The Stanford Word Segmenter is incorporated into [nltk's tokenize package](http://www.nltk.org/api/nltk.tokenize.html#module-nltk.tokenize.stanford_segmenter). 
+  * **F#/C#/.NET:** Sergey Tihon has [ported Stanford NER to F# (and other .NET languages, such as C#)](https://sergeytihon.com/2013/09/09/stanford-word-segmenter-is-available-on-nuget/), using IKVM. It's available on NuGet. 
+  * **Python:** The Stanford Word Segmenter is incorporated into [nltk's tokenize package](https://www.nltk.org/api/nltk.tokenize.stanford_segmenter.html). 
 
   
 

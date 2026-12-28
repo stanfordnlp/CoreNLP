@@ -230,7 +230,7 @@ maximize tagger accuracy. Speed consequently suffers due to choices like using
 In applications, we nearly always use the `english-left3words-distsim.tagger`
 model, and we suggest you do too. It's nearly as accurate (96.97% accuracy vs.
 97.32% on [the standard WSJ22-24 test
-set](http://aclweb.org/aclwiki/index.php?title=POS_Tagging_\(State_of_the_art\)))
+set](https://aclweb.org/aclwiki/POS_Tagging_\(State_of_the_art\)))
 and is an order of magnitude faster. Comparing apples-to-apples, the Stanford
 POS tagger isn't slow. For example, the `wsj-0-18-left3words-distsim.tagger`
 model is directly comparable to the quite well known MXPOST tagger by Adwait
@@ -443,7 +443,7 @@ commons-lang, commons-math, commons-io, Lucene; Twitter commons; Google Guava
 outdated version of the Stanford POS tagger (from 2011). You should complain
 to them for creating you and us grief. But you can then fix the problem by
 using [their jar file from Maven
-Central](http://search.maven.org/#browse%7C964929444). It doesn't have all
+Central](https://central.sonatype.com/artifact/edu.cmu.cs/ark-tweet-nlp). It doesn't have all
 those other libraries stuffed inside.
 
 Alternatively, if your having it fail to load files with the `.tagger.dict`,
