@@ -28,6 +28,12 @@ Each clause is then maximally shortened, producing a set of entailed
 shorter sentence fragments.
 These fragments are then segmented into OpenIE triples, and output
 by the system.
+For example:
+
+![A sentence is split into two clauses, each clause is shortened into fragments, and the fragments become relation triples](assets/images/openie.png)
+
+The dependencies in the picture have their older Stanford Dependencies names, such as `prep_in`.
+Current versions use Universal Dependencies.
 
 In addition to extracting relation triples, the annotator produces 
 a number of sentence fragments corresponding to entailed fragments 
