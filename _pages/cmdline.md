@@ -33,7 +33,7 @@ Your command line has to load the code, libraries, and model jars that CoreNLP u
 java -cp "/Users/me/corenlp/*" edu.stanford.nlp.pipeline.StanfordCoreNLP -file inputFile
 ```
 
-Alternatively, you can [add this path to your CLASSPATH environment variable](https://en.wikipedia.org/wiki/Classpath_(Java%29), so these libraries are always available.
+Alternatively, you can [add this path to your CLASSPATH environment variable](https://en.wikipedia.org/wiki/Classpath_%28Java%29), so these libraries are always available.
 
 The "*" (which must be enclosed in quotes) says to add all JAR files in the given directory to the classpath. 
 You can also individually specify the needed jar files. Use the following sort of command line, adjusting the JAR file date extensions `VV` to your downloaded release.
@@ -167,7 +167,7 @@ The following properties are associated with output :
 Other more obscure output options are:
 
 * `output.includeText` : Boolean. Whether to include text of document in document annotations.
-* `output.prettyPrint` : Boolean. Whether to pretty print certain annotations (more friendly to humans; less space efficient.
+* `output.prettyPrint` : Boolean. Whether to pretty print certain annotations (more friendly to humans; less space efficient).
 * `output.constituencyTree` : String. Style of constituency tree printing to be used. One known to `TreePrint`.
 * `output.dependencyTree` : String. Style of dependency tree printing to be used. One known to `TreePrint`.
 * `output.coreferenceContextSize` : int. Whether to print some conext around a coreference mention.
@@ -189,8 +189,8 @@ The `ProtobufAnnotationSerializer` is a non-lossy annotation serialization. It u
 
 ### A note on numbering
 
-In all output formats (and in our code), we number sentences and character offsets from 0 and we number tokens from 1. We realize that this is inconsistent! However, it seemed to be the best thing to do. Numbering character offsets from 0 is the only good choice, given how the Java String class and most modern programming languages work, following <a href="https://www.cs.utexas.edu/users/EWD/ewd08xx/EWD831.PDF">Dijkstra's arguments</a> for indexing from 0 (which were influential at the time if not necessarily so water-tight). Numbering tokens from 1 not only corresponds to the human-natural convention (“the first word of the sentence”) but most importantly is consistent with common NLP standards, such as the CoNLL formats used from <a href="http://www.aclweb.org/anthology/W06-2920">CoNLL-X</a> through
-<a href="">CoNLL 2009</a>, etc., and  in
+In all output formats (and in our code), we number sentences and character offsets from 0 and we number tokens from 1. We realize that this is inconsistent! However, it seemed to be the best thing to do. Numbering character offsets from 0 is the only good choice, given how the Java String class and most modern programming languages work, following <a href="https://www.cs.utexas.edu/users/EWD/ewd08xx/EWD831.PDF">Dijkstra's arguments</a> for indexing from 0 (which were influential at the time if not necessarily so water-tight). Numbering tokens from 1 not only corresponds to the human-natural convention (“the first word of the sentence”) but most importantly is consistent with common NLP standards, such as the CoNLL formats used from [CoNLL-X](https://aclanthology.org/W06-2920/) through
+[CoNLL 2009](https://aclanthology.org/W09-1201/), etc., and  in
 [CoNLL-U](http://universaldependencies.org/format.html), which number tokens starting from 1.
 For sentences, we could then choose to be consistent with either but not both of the above. We went with 0-indexing.
 

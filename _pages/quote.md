@@ -26,7 +26,7 @@ Note: extracts everything within these pairs as a whole quote segment, which may
 
 As of version 3.9.1 of Stanford CoreNLP, the QuoteAnnotator will also try to attribute the quotes by default.
 
-This can be deactivated by setting the `quote.attributeQuotes` property to `false.`
+This can be deactivated by setting the `quote.attributeQuotes` property to `false`.
 
 ## Sample Command Line
 

@@ -36,7 +36,7 @@ For English, we distribute CoreNLP with two files containing a default list of r
 ## Options
 
 | Option name | Type | Default | Description |
-| --- | --- |
+| --- | --- | --- | --- |
 | `regexner.ignorecase` | boolean | `false` |  If `true`, case is ignored for all patterns in all files. |
 | `regexner.mapping` | String | `see below` | Comma separated list of mapping files to use.  Each mapping file is a <b>tab</b>-delimited file. |
 | `regexner.mapping.header` | String |`pattern,ner,overwrite,priority,group` | Comma separated list of header fields (or `true` if header is specified in the mapping file). |
@@ -76,7 +76,7 @@ Note that the `pattern` field can be either
 
 or
 
-* a [TokensRegex expression](tokensregex.md#tokens-rules-patterns) (marked by starting with "( " and ending with " )".
+* a [TokensRegex expression](tokensregex.md#tokens-rules-patterns) (marked by starting with "( " and ending with " )").
    <br/><em>Example</em>: `( /University/ /of/ [ {ner:LOCATION} ] )\tSCHOOL`
   
   Using TokensRegex patterns allows for matching on other annotated fields such as POS or NER.

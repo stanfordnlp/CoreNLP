@@ -57,7 +57,7 @@ system.
 | ner.useSUTime | boolean | true | Whether or not to use SUTime. SUTime at present only supports English and Spanish; if processing another language, make sure to set this to false. |
 | sutime.markTimeRanges | boolean | false | Tells SUTime whether to mark phrases such as “From January to March” as a range, instead of marking "January" and "March" separately. |
 | sutime.includeRange | boolean | false | If marking time ranges, set the time range in the TIMEX output from SUTime. |
-| maxAdditionalKnownLCWords | int | - | Limit the size of the known lower case words set.  Set this to 0 to prevent ordering issues (i.e. when this is nonzero running on document1 then document2 can have different results than running on document2 then document1 |  
+| maxAdditionalKnownLCWords | int | - | Limit the size of the known lower case words set.  Set this to 0 to prevent ordering issues (i.e. when this is nonzero running on document1 then document2 can have different results than running on document2 then document1). |
 
 ## NER Pipeline Overview
 
@@ -170,6 +170,7 @@ called `ner.fine.regexner` which is an instance of a `TokensRegexNERAnnotator`.
 The `ner.fine.regexner.mapping` property allows one to specify a set of rules files and additional properties for each rules file.
 
 The format is as follows:
+
 1. For each rules file there is a comma delimited list of options, ending in the path of the rules file
 2. Each entry for a rules file is separated by a `;`
 
@@ -217,7 +218,7 @@ For instance, suppose you want to match sports teams after the previous NER step
 
 Your rules file might look like this `/path/to/sports_teams.rules`
 
-```java
+```
 Boston Red Sox       SPORTS_TEAM     ORGANIZATION,MISC       1
 Denver Broncos       SPORTS_TEAM     ORGANIZATION,MISC       1
 Detroit Red Wings    SPORTS_TEAM     ORGANIZATION,MISC       1
@@ -349,7 +350,7 @@ public class NERPipelineDemo {
     // set up pipeline properties
     Properties props = new Properties();
     props.setProperty("annotators", "tokenize,pos,lemma,ner");
-    // example customizations (these are commented out but you can uncomment them to see the results
+    // example customizations (these are commented out but you can uncomment them to see the results)
 
     // disable fine grained ner
     // props.setProperty("ner.applyFineGrained", "false");
@@ -456,7 +457,7 @@ the entity `Los Angeles` would be assigned the `LOCATION` tag with a confidence 
 
 Below is code for accessing these confidences.
 
-```
+```java
 package edu.stanford.nlp.examples;
 
 import edu.stanford.nlp.ling.*;

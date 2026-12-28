@@ -104,42 +104,40 @@ This example goes over how to set up CoreNLP from the latest official release. T
 
 ### Steps
 
-1. Download the CoreNLP zip file at: http://stanfordnlp.github.io/CoreNLP/index.html#download:
-```
-wget https://huggingface.co/stanfordnlp/CoreNLP/resolve/main/stanford-corenlp-latest.zip
-```
-Or using curl (what you get by default on macOS):
-```
-curl -O -L https://huggingface.co/stanfordnlp/CoreNLP/resolve/main/stanford-corenlp-latest.zip
-```
+1. Download the CoreNLP zip file from [Hugging Face](https://huggingface.co/stanfordnlp/CoreNLP/tree/main):
+   ```
+   wget https://huggingface.co/stanfordnlp/CoreNLP/resolve/main/stanford-corenlp-latest.zip
+   ```
+   Or using curl (what you get by default on macOS):
+   ```
+   curl -O -L https://huggingface.co/stanfordnlp/CoreNLP/resolve/main/stanford-corenlp-latest.zip
+   ```
 1. Unzip the release:
-```
-unzip stanford-corenlp-latest.zip
-```
+   ```
+   unzip stanford-corenlp-latest.zip
+   ```
 1. Enter the newly unzipped directory:
-```
-cd stanford-corenlp-4.6.1
-```
+   ```
+   cd stanford-corenlp-4.6.1
+   ```
 1. Set up your classpath. If you're using an IDE, you should set the
    classpath in your IDE. If you are using bash or a bash-like shell,
    the following will work.
    ```
-   for file in `find . -name "*.jar"`; do export
-   CLASSPATH="$CLASSPATH:`realpath $file`"; done
+   for file in `find . -name "*.jar"`; do export CLASSPATH="$CLASSPATH:`realpath $file`"; done
    ```
-If you'll be using CoreNLP frequently, the below line is a useful line to have in your `~/.bashrc` (or equivalent) file, replacing the directory `/path/to/corenlp/` with the appropriate path to where you unzipped CoreNLP:
-```
-for file in `find /path/to/corenlp/ -name "*.jar"`; do export
-CLASSPATH="$CLASSPATH:`realpath $file`"; done
-```
+   If you'll be using CoreNLP frequently, the below line is a useful line to have in your `~/.bashrc` (or equivalent) file, replacing the directory `/path/to/corenlp/` with the appropriate path to where you unzipped CoreNLP:
+   ```
+   for file in `find /path/to/corenlp/ -name "*.jar"`; do export CLASSPATH="$CLASSPATH:`realpath $file`"; done
+   ```
 1. Try it out! For example, the following will make a simple text file
-to annotate, and run CoreNLP over this file. The output will be saved
-to `input.txt.out` as a JSON file. Note that running all the CoreNLP
-annotators in the default annotation pipeline requires quite a bit of memory. You should give it at least 3GB (`-mx3g`) in most cases.
-```
-echo "the quick brown fox jumped over the lazy dog" > input.txt
-java -mx3g edu.stanford.nlp.pipeline.StanfordCoreNLP -outputFormat json -file input.txt
-```
+   to annotate, and run CoreNLP over this file. The output will be saved
+   to `input.txt.json`. Note that running all the CoreNLP
+   annotators in the default annotation pipeline requires quite a bit of memory. You should give it at least 3GB (`-mx3g`) in most cases.
+   ```
+   echo "the quick brown fox jumped over the lazy dog" > input.txt
+   java -mx3g edu.stanford.nlp.pipeline.StanfordCoreNLP -outputFormat json -file input.txt
+   ```
 
 ## Steps to setup from the GitHub HEAD version
 
@@ -154,41 +152,41 @@ java -mx3g edu.stanford.nlp.pipeline.StanfordCoreNLP -outputFormat json -file in
 ### Steps
 
 1. Clone the CoreNLP Git repository:
-```
-git clone git@github.com:stanfordnlp/CoreNLP.git
-```
+   ```
+   git clone https://github.com/stanfordnlp/CoreNLP.git
+   ```
 1. Enter the CoreNLP directory:
-```
-cd CoreNLP
-```
+   ```
+   cd CoreNLP
+   ```
 1. Build the project into a self-contained jar file. The easiest way to do this is with:
-```
-ant jar
-```
+   ```
+   ant jar
+   ```
 1. Download the latest models.
-```
-wget https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-models-current.jar
-```
-Or using curl (what you get by default on macOS):
-```
-curl -O -L https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-models-current.jar
-```
+   ```
+   wget https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-models-current.jar
+   ```
+   Or using curl (what you get by default on macOS):
+   ```
+   curl -O -L https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-models-current.jar
+   ```
 1. Set up your classpath. If you're using an IDE, you should set the
    classpath in your IDE. For bash or a bash-like shell, the following
    should work.
-```
-export CLASSPATH="$CLASSPATH:javanlp-core.jar:stanford-corenlp-models-current.jar";
-for file in `find lib -name "*.jar"`; do export CLASSPATH="$CLASSPATH:`realpath $file`"; done
-```
-If you'll be using CoreNLP frequently, the below lines are useful to have in your `~/.bashrc` (or equivalent) file, replacing the directory `/path/to/corenlp/` with the appropriate path to where you unzipped CoreNLP (3 replacements):
-```
-export CLASSPATH="$CLASSPATH:/path/to/corenlp/javanlp-core.jar:/path/to/corenlp/stanford-corenlp-models-current.jar";
-for file in `find /path/to/corenlp/lib -name "*.jar"`; do export CLASSPATH="$CLASSPATH:`realpath $file`"; done
-```
-1. Try it out! For example, the following will make a simple text file to annotate, and run CoreNLP over this file. The output will be saved to `input.txt.out` as a JSON file. Note that running all the CoreNLP
-annotators in the default annotation pipeline requires quite a bit of memory. You should give it at least 3GB (`-mx3g`) in most cases.
-```
-echo "the quick brown fox jumped over the lazy dog" > input.txt
-java -mx3g edu.stanford.nlp.pipeline.StanfordCoreNLP -outputFormat json -file input.txt
-```
+   ```
+   export CLASSPATH="$CLASSPATH:javanlp-core.jar:stanford-corenlp-models-current.jar";
+   for file in `find lib -name "*.jar"`; do export CLASSPATH="$CLASSPATH:`realpath $file`"; done
+   ```
+   If you'll be using CoreNLP frequently, the below lines are useful to have in your `~/.bashrc` (or equivalent) file, replacing the directory `/path/to/corenlp/` with the appropriate path to where you unzipped CoreNLP (3 replacements):
+   ```
+   export CLASSPATH="$CLASSPATH:/path/to/corenlp/javanlp-core.jar:/path/to/corenlp/stanford-corenlp-models-current.jar";
+   for file in `find /path/to/corenlp/lib -name "*.jar"`; do export CLASSPATH="$CLASSPATH:`realpath $file`"; done
+   ```
+1. Try it out! For example, the following will make a simple text file to annotate, and run CoreNLP over this file. The output will be saved to `input.txt.json`. Note that running all the CoreNLP
+   annotators in the default annotation pipeline requires quite a bit of memory. You should give it at least 3GB (`-mx3g`) in most cases.
+   ```
+   echo "the quick brown fox jumped over the lazy dog" > input.txt
+   java -mx3g edu.stanford.nlp.pipeline.StanfordCoreNLP -outputFormat json -file input.txt
+   ```
 

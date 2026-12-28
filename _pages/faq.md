@@ -46,20 +46,20 @@ corresponding property in a properties file that you are using).
 
 Here are the steps:
 
-- Implement the interface `edu.stanford.nlp.pipeline.Annotator`
+- Implement the interface `edu.stanford.nlp.pipeline.Annotator`.
 I assume you're writing your own code to do the processing.  Whatever
 code you write, you want to call it from a class that implements
 Annotator.  Look at any of the existing Annotator classes, such as
 POSTaggerAnnotator, and try to emulate what it does.
-- Have a constructor with the signature (String, Properties)
+- Have a constructor with the signature `(String, Properties)`.
 If your new annotator is FilterAnnotator, for example, it must have a
 constructor FilterAnnotator(String name, Properties props) in order to
 work.
-- Add the property `customAnnotatorClass.FOO=BAR`
+- Add the property `customAnnotatorClass.FOO=BAR`.
 Using the same example, suppose your full class name is
 com.foo.FilterAnnotator, and you want the new annotator to have the
 name "filter".  When creating the CoreNLP properties, you need to add
-the flag `customAnnotatorClass.filter=com.foo.FilterAnnotator`
+the flag `customAnnotatorClass.filter=com.foo.FilterAnnotator`.
 You can then add "filter" to the list of annotators in the annotators
 property.  When you do that, the constructor FilterAnnotator(String,
 Properties) will be called with the name "filter" and the properties
@@ -201,9 +201,9 @@ Maven Central](http://search.maven.org/#browse%7C964929444). It doesn't have all
 ## How do I fix CoreNLP giving an "IllegalArgumentException: Unknown option: -retainTmpSubcategories", when trying to use it with a language other than English?
 
 You need to add the flag `-parse.flags ""` (or the
-corresponding property `parse.flags: &nbsp; `). It's sort of a misfeature/bug
-that the default properties of CoreNLP turn this option on by default, because it is useful for
-English, but it isn't defined for other languages, and so you get an error.) 
+corresponding property `parse.flags =`). It's sort of a misfeature/bug
+that older versions of CoreNLP turn this option on by default, because it is useful for
+English, but it isn't defined for other languages, and so you get an error.
 
 ## How do I add constraints to the parser in CoreNLP?
 
@@ -225,7 +225,7 @@ use `.*` for the matching pattern.
 ## How can I get original Stanford Dependencies instead of Universal Dependencies?
 
 If you want CoreNLP to output the original Stanford Dependencies instead of the new Universal Dependencies, simply add the option
-`-parse.originalDependencies` or the property `("parse.originalDependencies", true)` to your command or code, respectively.
+`-parse.originalDependencies` or the property `parse.originalDependencies = true` to your command or code, respectively.
 
 Note, however,  that some annotators that use dependencies such as natlog might not function properly if you use this option.
 In case you are using the [Neural Network Dependency Parser](tools_nndep.md), use the following model to get Stanford Dependencies: 

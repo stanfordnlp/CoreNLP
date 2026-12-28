@@ -38,6 +38,7 @@ annotators = tokenize, cleanxml, ssplit, pos, lemma, ner, parse, coref
 ```
 
 and given the text
+
 > `<xml>Stanford University is located in California. It is a great university.</xml>`
 
 Stanford CoreNLP deletes the XML tags and generates output that is basically the same as for the default

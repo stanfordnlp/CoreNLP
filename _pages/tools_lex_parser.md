@@ -87,7 +87,7 @@ sentences up to 40 words in length; typically around 500MB of memory to be
 able to parse similarly long typical-of-newswire sentences using the factored
 model).
 
-The parser is available for download, **licensed under the[GNU General Public
+The parser is available for download, **licensed under the [GNU General Public
 License](http://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later). Source is
 included. The package includes components for command-line invocation, a Java
 parsing GUI, and a Java API.

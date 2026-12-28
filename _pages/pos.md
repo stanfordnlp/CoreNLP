@@ -50,7 +50,7 @@ java edu.stanford.nlp.pipeline.StanfordCoreNLP -props french -annotators tokeniz
 
 ## Part Of Speech Tagging From Java
 
-```
+```java
 package edu.stanford.nlp.examples;
 
 import edu.stanford.nlp.ling.*;

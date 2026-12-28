@@ -14,8 +14,8 @@ parent: Additional Tools
 relationships and regular expression matches on nodes (the name is short for
 "tree regular expressions"). Tregex comes with **Tsurgeon** , a tree
 transformation language. Also included from version 2.0 on is a similar
-package which operates on dependency graphs (class `SemanticGraph`, called
-**semgrex**.  Recent versions of CoreNLP include a dependency graph editor
+package which operates on dependency graphs (class `SemanticGraph`), called
+**Semgrex**.  Recent versions of CoreNLP include a dependency graph editor
 based on Semgrex called **Ssurgeon**.
 
 **Tregex:** The best introduction to Tregex is the brief powerpoint tutorial

@@ -28,7 +28,7 @@ Other output formats include `conllu`, `conll`, `json`, and `serialized`.
 
 ## Lemmatization From Java
 
-```
+```java
 package edu.stanford.nlp.examples;
 
 import edu.stanford.nlp.ling.*;

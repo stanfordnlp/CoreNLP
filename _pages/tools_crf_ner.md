@@ -41,7 +41,7 @@ Public License](http://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later).
 Source is included. The package includes components for command-line
 invocation (look at the shell scripts and batch files included in the
 download), running as a server (look at `NERServer` in the sources jar file),
-and a Java API (look at the simple examples in the `[NERDemo.java](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java)` file included in the download, and then at the
+and a Java API (look at the simple examples in the [`NERDemo.java`](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java) file included in the download, and then at the
 [javadocs](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/index.html)). Stanford NER code is dual licensed (in a similar manner to MySQL,
 etc.). Open source licensing is under the _full_ GPL, which allows many free
 uses. For distributors of [proprietary
@@ -186,7 +186,7 @@ message body empty.) You can also [look at the list
 archives](https://mailman.stanford.edu/pipermail/java-nlp-user/).
 
   2. `java-nlp-announce` This list will be used only to announce new versions of Stanford JavaNLP tools. So it will be very low volume (expect 1-3 messages a year). Join the list via [this webpage](https://mailman.stanford.edu/mailman/listinfo/java-nlp-announce) or by emailing `java-nlp-announce-join@lists.stanford.edu`. (Leave the subject and message body empty.) 
-  3. `java-nlp-support` This list goes only to the software maintainers. It's a good address for licensing questions, etc. **For general use and support questions, you're better off joining and using`java-nlp-user`.** You cannot join `java-nlp-support`, but you can mail questions to `java-nlp-support@lists.stanford.edu`. 
+  3. `java-nlp-support` This list goes only to the software maintainers. It's a good address for licensing questions, etc. **For general use and support questions, you're better off joining and using `java-nlp-user`.** You cannot join `java-nlp-support`, but you can mail questions to `java-nlp-support@lists.stanford.edu`. 
 
   
 
@@ -270,7 +270,7 @@ model. See [this page](http://stanfordnlp.github.io/CoreNLP/caseless.html).
 #### German
 
 A German NER model is available, based on work by Manaal Faruqui and Sebastian
-PadÃ³. You can find it in the CoreNLP German models jar. For citation and other
+Padó. You can find it in the CoreNLP German models jar. For citation and other
 information relating to the German classifiers, please see [Sebastian Pado's
 German NER page](http://www.nlpado.de/~sebastian/software/ner_german.html)
 (but the models there are now many years old; you should use the better models

@@ -19,8 +19,8 @@ The training data should be in tab-separated columns, with minimally the word
 tokens in one column and the class labels in another column. (You need
 "supervised training data" of continuous text with the class labeled for each
 word.) You give the data file, the meaning of the columns, and what features
-to generate via a properties file. Or at least that's the normal and best way
-- you can also put all the information as command-line arguments. The "map"
+to generate via a properties file. Or at least that's the normal and best way;
+you can also put all the information as command-line arguments. The "map"
 property is used to define the meaning of the columns. Columns are numbered
 from 0. One column should be called "answer" and has the NER class, while
 another should be called "word" and has the tokens. Existing feature
@@ -227,7 +227,7 @@ Here are some tips on memory usage for CRFClassifier:
 4. Decrease the order of the CRF. We usually use just first order CRFs (`maxLeft=1` and no features that refer to the `answer` class more than one away - it's okay to refer to word features any distance away). While the code supports arbitrary order CRFs, building second, third, or fourth order CRFs will greatly increase memory usage and normally isn't necessary. Remember: `maxLeft` refers to the size of the class contexts that your features use (that is, it is one smaller than the clique size). A first order CRF can still look arbitrarily far to the left or right to get information about the observed data context.
 5. Decrease the number of features generated. To see all the features generated, you can set the property `printFeatures` to `true`. CRFClassifier will then write (potentially huge) files in the current directory listing the features generated for each token position. Options that generate huge numbers of features include `useWordPairs` and `useNGrams` when `maxNGramLeng` is a large number.
 6. Decrease the number of classes in your model. This may or may not be possible, depending on what your modeling requirements are. But time complexity is proportional to the number of classes raised to the clique size.
-7. Use the `flag useObservedSequencesOnly=true`. This makes it so that you can only label adjacent words with label sequences that were seen next to each other in the training data. For some kinds of data this actually gives better accuracy, for other kinds it is worse. But unless the label sequence patterns are dense, it will reduce your memory usage.
+7. Use the flag `useObservedSequencesOnly=true`. This makes it so that you can only label adjacent words with label sequences that were seen next to each other in the training data. For some kinds of data this actually gives better accuracy, for other kinds it is worse. But unless the label sequence patterns are dense, it will reduce your memory usage.
 8. Of course, shrinking the amount of training data will also reduce the memory needed, but isn't very desirable if you're trying to train the best classifier. You might consider throwing out sentences with no entities in them, though.
 9. If you're concerned about runtime memory usage, some of the above items still apply (number of features and classes, useObservedSequencesOnly, and order of the CRF), but in addition, you can use the flag `featureDiffThresh`, for example `featureDiffThresh=0.05`. In training, CRFClassifier will train one model, drop all the features with weight (absolute value) beneath the given threshold, and then train a second model. Training thus takes longer, but the resulting model is smaller and faster at runtime, and usually has very similar performance for a reasonable threshold such as 0.05.
 
@@ -240,7 +240,7 @@ property or flag. Use a comma separated list of files.
 
 Typically you would load a classifier from disk with the
 `CRFClassifier.getClassifier()` method and then use it to classify some text.
-See the example `[NERDemo.java](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java)` file included in
+See the example [`NERDemo.java`](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java) file included in
 the Stanford NER download. The two most flexible classification methods to
 call are called `classify()`. These return a `List<CoreLabel>`, or a list of
 those, and take the same type or a String, respectively. A `CoreLabel` has
@@ -256,7 +256,7 @@ offsets. The method `classifyToString(String, String, boolean)` will return
 you a String with NER-classified text in one of several formats (plain text or
 XML) with or without token normalization and the preservation of spacing
 versus tokenized. One of the versions of it may well do what you would like to
-see. Again, see `[NERDemo.java](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java)` for examples of the
+see. Again, see [`NERDemo.java`](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java) for examples of the
 use of several (but not all) of these methods.
 
 ### Can I set up the Stanford NER system up to allow single-jar deployment rather than it having to load NER models from separate files?
@@ -288,8 +288,8 @@ $ java -cp stanford-ner-with-classifier.jar edu.stanford.nlp.ie.NERServer -port 
   President Barack Obama met Fidel Castro at the United Nations in New York.  
   President/O Barack/PERSON Obama/PERSON met/O Fidel/PERSON Castro/PERSON
  at/O the/O United/ORGANIZATION Nations/ORGANIZATION in/O New/LOCATION
- York/LOCATION ./O `
- ```
+ York/LOCATION ./O
+```
 
 With a bit of work, we're sure you can adapt that example to work in a REST,
 SOAP, AJAX, or whatever system. If not, pay us a lot of money, and we'll work
@@ -318,7 +318,7 @@ them out however your heart desires! Another popular choice is the method
 `classifyToCharacterOffsets(String)` which returns a List of just the entities
 found, together with their character offset spans. You can also get out k-best
 entity labeling output and the probabilities assigned to different labels. See
-the examples in `[NERDemo.java](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java)`.
+the examples in [`NERDemo.java`](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java).
 
 
     $ cat PatrickYe.txt

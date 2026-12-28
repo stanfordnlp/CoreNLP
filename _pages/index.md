@@ -144,7 +144,7 @@ which is distributed to others.
 For distributors of
 [proprietary software](http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem),
 CoreNLP is also available from Stanford under a
-[commercial licensing](http://techfinder.stanford.edu/technology_detail.php?ID=29724)
+[commercial licensing](http://techfinder.stanford.edu/technology_detail.php?ID=29724) agreement.
 You can contact us at
 [java-nlp-support@lists.stanford.edu](mailto:java-nlp-support@lists.stanford.edu).
 If you don't need a commercial license, but would like to support
