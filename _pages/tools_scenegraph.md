@@ -34,22 +34,6 @@ Java API.
 To run the code, you need the CoreNLP jar and the CoreNLP models jar in your
 classpath. Both are included in the [CoreNLP download](download.md).
 
-### Older versions
-
-These older versions are separate jars, which need to be in your classpath along with the CoreNLP jars.
-
-This version is updated to work with [CoreNLP 4.2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.2.0.zip):
-[Download the Scene Graph Parser](https://nlp.stanford.edu/projects/scenegraph/scenegraph-2.0.jar)
-[0.2 MB]  
-
-
-
-This is the original version, which works with [CoreNLP 3.6.0](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-full-2015-12-09.zip) [404 MB]  
-[Download the Scene Graph Parser](https://nlp.stanford.edu/projects/scenegraph/scenegraph-1.0.jar)
-[0.2 MB]  
-The source code for the Scene Graph Parser is included in the jar file.  
-  
-
 ### Usage
 
 You can either run the parser programmatically or in interactive mode through
