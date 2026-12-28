@@ -167,5 +167,5 @@ components:
 [constituency parsing](tools_lex_parser.md),
 [dependency parsing](tools_nndep.md),
 [coreference resolution](coref.md),
-[sentiment](https://aclanthology.org/D13-1170/) \[[site](http://nlp.stanford.edu/sentiment/)\], or [Open IE](https://aclanthology.org/P15-1034/) \[[site](http://nlp.stanford.edu/software/openie.html)\].
+[sentiment](https://aclanthology.org/D13-1170/) \[[site](http://nlp.stanford.edu/sentiment/)\], or [Open IE](https://aclanthology.org/P15-1034/) \[[site](openie.md)\].
 You can find more information on the pages for the [annotators](annotators.md) and the [additional tools](additional.md).
