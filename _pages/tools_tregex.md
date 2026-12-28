@@ -49,7 +49,7 @@ page](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanfo
 **Semgrex:** An included set of [powerpoint slides](https://downloads.cs.stanford.edu/nlp/software/tregex/Semgrex.ppt) and the [javadoc for `SemgrexPattern`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/semgraph/semgrex/SemgrexPattern.html)
 provide an overview of this package.
 
-**Ssurgeon:** The [Javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/semgraph/semgrex/ssurgeon/Ssurgeon.html) page describes the basic opterations available for Ssurgeon.
+**Ssurgeon:** The [Javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/semgraph/semgrex/ssurgeon/Ssurgeon.html) page describes the basic operations available for Ssurgeon.
 
 Tregex was written by Galen Andrew and Roger Levy. Tsurgeon was written by
 Roger Levy. The graphical interface for both was written by Anna Rafferty. A
@@ -66,8 +66,8 @@ if you use Tregex or Tsurgeon.
 
 Semgrex is very briefly described in this paper:
 
-> Nathanael Chambers, Daniel Cer, Trond Grenager, David Hall, Chloé Kiddon
-> Bill MacCartney, Marie-Catherine de Marneffe, Daniel Ramage Eric Yeh, and
+> Nathanael Chambers, Daniel Cer, Trond Grenager, David Hall, Chloé Kiddon,
+> Bill MacCartney, Marie-Catherine de Marneffe, Daniel Ramage, Eric Yeh, and
 > Christopher D. Manning. 2007. [Learning Alignments and Leveraging Natural
 > Logic](https://aclanthology.org/W07-1427/). _Proceedings of the
 > Workshop on Textual Entailment and Paraphrasing_ , pages 165–170.
@@ -81,7 +81,7 @@ We published a more complete description of Semgrex and Ssurgeon at GURT 2023:
 > Linguistic Theories (TLT, GURT/SyntaxFest 2023)_
 
 
-Tregex, Tsurgeon, Semgrex, and Ssurgoen are **licensed under the [GNU General Public License](http://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later). Note that
+Tregex, Tsurgeon, Semgrex, and Ssurgeon are **licensed under the [GNU General Public License](http://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later). Note that
 this is the _full_ GPL, which allows many free uses. For distributors of
 [proprietary software](http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem), [commercial
 licensing](https://techfinder.stanford.edu/technology/stanford-statistical-natural-language-parser) is

@@ -55,7 +55,7 @@ The parser code is dual licensed (in a similar manner to MySQL, etc.). Open sour
 | [2.0.2](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2012-05-22.tgz) | 2012-05-22 | Some models now support training with extra tagged, non-tree data | |
 | [2.0.1](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2012-03-09.tgz) | 2012-03-09 | Caseless English model included, bugfix for enforced tags | |
 | [2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2012-02-03.tgz) | 2012-02-03 | Threadsafe! | |
-| [1.6.9](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-09-14.tgz) | 2011-09-14 | Improved recognition of imperatives, dependencies now explicitely include a root, parser knows osprey is a noun | |
+| [1.6.9](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-09-14.tgz) | 2011-09-14 | Improved recognition of imperatives, dependencies now explicitly include a root, parser knows osprey is a noun | |
 | [1.6.8](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-08-04.tgz) | 2011-08-04 | New French model, improved foreign language models, bug fixes | |
 | [1.6.7](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-05-18.tgz) | 2011-05-18 | Minor bug fixes. | |
 | [1.6.6](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-04-20.tgz) | 2011-04-20 | Internal code and API changes (ArrayLists rather than Sentence; use of CoreLabel objects) to match tagger and CoreNLP. | |

@@ -17,4 +17,4 @@ Stanford relation extractor is a Java implementation to find relations between t
 
 ## More information 
 
-For more details of how to use and train your own model, see [this page](http://nlp.stanford.edu/software/relationExtractor.html)
+For more details of how to use and train your own model, see [this page](http://nlp.stanford.edu/software/relationExtractor.html).

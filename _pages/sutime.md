@@ -68,7 +68,7 @@ import java.util.Properties;
 public class SUTimeBasicExample {
 
     public static String[] examples = {
-            "The concert will be on February 4th at the ampitheater.",
+            "The concert will be on February 4th at the amphitheater.",
             "The meeting will be held at 4:00pm in the library",
             "The conflict has lasted for over 15 years and shows no signs of abating."
     };
@@ -178,7 +178,7 @@ The remainder of this example will focus on making additions to `english.sutime.
 First, a few maps and regexes need to be defined.
 
 ```
-  # Finanical Quarters
+  # Financial Quarters
   FISCAL_YEAR_QUARTER_MAP = {
     "Q1": FYQ1,
     "Q2": FYQ2,
@@ -220,7 +220,7 @@ The TokensRegex rule specifies a pattern over tokens, and then specifies the tem
 As a reminder, TokensRegex rules specify regular expression which match tokens.  Each space separated
 regular expression matches a single token or sequence of tokens.
 
-It is helpful to look at the first rule.  In the `pattern` part of the rule, 3 potential tokens are specifed. 
+It is helpful to look at the first rule.  In the `pattern` part of the rule, 3 potential tokens are specified. 
 
 The `(/$FiscalYearQuarterTerm/)` token would represent `Q1, Q2, Q3, Q4`.
 The `(FY)?` represents an optional `FY` token.  This is so both `Q1 2019` can be recognized as well as `Q1 FY 2019`.

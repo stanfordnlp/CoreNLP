@@ -34,7 +34,7 @@ If you only need dependency parses, then you can get only dependency parses more
 | parse.buildgraphs | boolean | true | Generate dependency representations of the sentence, stored under the three Dependencies annotations mentioned in the introduction. |
 | parse.nthreads | int | 1 | Number of threads to use for parsing. |
 | parse.nosquash | boolean | false | If true, don't re-annotate sentences that already have a tree annotation. |
-| parse.keepPunct | boolean | true | A boolean option on whether to keep punctuation depenencies in the dependency parse output of the parser. Starting from 2015, the default is `true`. |
+| parse.keepPunct | boolean | true | A boolean option on whether to keep punctuation dependencies in the dependency parse output of the parser. Starting from 2015, the default is `true`. |
 | parse.extradependencies | { NONE, REF\_ONLY\_UNCOLLAPSED, REF\_ONLY\_COLLAPSED, SUBJ\_ONLY, REF\_UNCOLLAPSED\_AND\_SUBJ, REF\_COLLAPSED\_AND\_SUBJ, MAXIMAL } | NONE | A specification for the types of extra edges to add to the dependency tree for Stanford Dependencies. |
 | parse.binaryTrees  | boolean | false | Whether to also store a binary version of the parse tree under `BinarizedTreeAnnotation`. |
 

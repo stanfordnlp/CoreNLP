@@ -219,7 +219,7 @@ And here is command-line use of these properties and producing JSON output:
 java -mx1g -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -props cleanxml.properties -annotators tokenize,cleanxml,ssplit -file DF-sample.xml -outputFormat json
 ```
 
-Here is the part of the JSON file output by that command, showing the section information. Information about quotes is not (yet) in out JSON output.
+Here is the part of the JSON file output by that command, showing the section information. Information about quotes is not (yet) in our JSON output.
 
 ```json
   "sections": [

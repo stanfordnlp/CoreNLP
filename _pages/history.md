@@ -8,7 +8,7 @@ toc: false
 parent: Resources
 ---
 
-The earliest release of open-source software now comprising CoreNLP was the Stanford Parser on 5 December 2002. The first public release of a unified package tying together our varies NLP tools was on 1 November 2010.
+The earliest release of open-source software now comprising CoreNLP was the Stanford Parser on 5 December 2002. The first public release of a unified package tying together our various NLP tools was on 1 November 2010.
 
 | Version | Date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Changes | Models |
 | :--- | :----------------------------------- | :--- | :--- |

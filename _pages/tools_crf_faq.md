@@ -247,7 +247,7 @@ those, and take the same type or a String, respectively. A `CoreLabel` has
 everything you could need: the original token, its (Americanized, Penn
 Treebank) normalized form used in the system, its begin and end character
 offsets, a record of the whitespace around it, and the class assigned to the
-token. Print some out and have a look (`NERDEMO.java` will print some for a
+token. Print some out and have a look (`NERDemo.java` will print some for a
 sample sentence, if run with no arguments). There are also a number of other
 classification methods that take a String of text as input, and provide
 various forms of user-friendly output. The method `classifyToCharacterOffsets`
@@ -259,7 +259,7 @@ versus tokenized. One of the versions of it may well do what you would like to
 see. Again, see [`NERDemo.java`](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java) for examples of the
 use of several (but not all) of these methods.
 
-### Can I set up the Stanford NER system up to allow single-jar deployment rather than it having to load NER models from separate files?
+### Can I set up the Stanford NER system to allow single-jar deployment rather than it having to load NER models from separate files?
 
 Yes! But you'll need to make your own custom jar file. If you insert into the
 jar file an NER model with name _myModel_ and you put it inside the jar file,
@@ -307,11 +307,11 @@ which suppresses message printing, so you can see just the output).
 
 Even more options are available if you are using the API. The
 `classifier.classifyToString(String text, String outputFormat, boolean
-preserveSpaces)` method support an additional boolean flag as to whether to
+preserveSpaces)` method supports an additional boolean flag as to whether to
 preserve whitespace in the output. This gives in total 10 output styles, some
 of which make more sense than others. The 5 command-line options are chosen
 from these 10, with the two XML output options preserving spaces, while the
-other three do not). Other output formats can be chosen or created by using
+other three do not. Other output formats can be chosen or created by using
 other `classify.*` methods in the API. One choice is just to get a list of
 Java objects that are classified versions of the input. You can then print
 them out however your heart desires! Another popular choice is the method

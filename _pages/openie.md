@@ -17,7 +17,7 @@ data, and it is easy to extract the information required from such open domain t
 and, 
   (2) when speed is essential. The system can process around 100 sentences per second
   per CPU core.
-The Collection of extracted relation triples are stored under the `RelationTriplesAnnotation` key of a `CoreMap`
+The extracted relation triples are stored under the `RelationTriplesAnnotation` key of a `CoreMap`
 (i.e., sentence). The OpenIE annotator (`openie`) requires the natural
 logic annotation (`natlog`).
 

@@ -116,7 +116,7 @@ by setting `ner.useSUTime` to `false`.
 At this point, a series of rules used for the KBP 2017 competition will be run to create more fine-grained
 NER tags.  These rules are applied using a TokensRegexNERAnnotator sub-annotator.  That is the main
 `NERCombinerAnnotator` builds a `TokensRegexNERAnnotator` as a sub-annotator and runs it on all sentences
-as part of it's entire tagging process.  The purpose of these rules is give tokens more specific tags.
+as part of its entire tagging process.  The purpose of these rules is to give tokens more specific tags.
 So for instance `California` would be tagged as a `STATE_OR_PROVINCE` rather than just a `LOCATION`.
 
 The `TokensRegexNERAnnotator` runs TokensRegex rules.  You can review all of the settings for a TokensRegexNERAnnotator
@@ -269,7 +269,7 @@ At this point the NER process will be finished, having tagged tokens with NER ta
 
 ## Command Line Examples
 
-There a variety of ways to customize an NER pipeline.  Below are some example commands.
+There are a variety of ways to customize an NER pipeline.  Below are some example commands.
 
 ```bash
 # run default NER

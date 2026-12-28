@@ -15,7 +15,7 @@ Sentence splitting is the process of dividing text into sentences. For instance 
 As of 4.5.0, the `ssplit` annotator is automatically included as part
 of the `tokenize` annotator.  It is no longer necessary to specify
 `ssplit` as part of the annotators list.  If using an older version,
-it would still be necessary to incude `ssplit` in the annotators list.
+it would still be necessary to include `ssplit` in the annotators list.
 
 | Name | Annotator class name | Requirement | Generated Annotation | Description |
 | --- | --- | --- | --- | --- |

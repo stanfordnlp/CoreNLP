@@ -60,7 +60,7 @@ published paper, but the correct paper to cite for the model and software is:
 
 > Jenny Rose Finkel, Trond Grenager, and Christopher Manning. 2005.
 > Incorporating Non-local Information into Information Extraction Systems by
-> Gibbs Sampling. _Proceedings of the 43nd Annual Meeting of the Association
+> Gibbs Sampling. _Proceedings of the 43rd Annual Meeting of the Association
 > for Computational Linguistics (ACL 2005),_ pp. 363-370.
 > [`https://aclanthology.org/P05-1045.pdf`](https://aclanthology.org/P05-1045.pdf)
 
@@ -155,8 +155,8 @@ recognized as a DATE.
 
 You can call Stanford NER from your own code. The file `NERDemo.java` included
 in the distribution illustrates several ways of calling the system
-programatically. We suggest that you start from there, and then look at the
-javado, etc. as needed.
+programmatically. We suggest that you start from there, and then look at the
+javadoc, etc. as needed.
 
 #### Programmatic use via a service
 
@@ -289,7 +289,7 @@ Here are a couple of commands using these models, two sample files, and a
 couple of notes. Running on TSV files: the models were saved with options for
 testing on German CoNLL NER files. While the models use just the surface word
 form, the input reader expects the word in the first column and the class in
-the fifth colum (1-indexed colums). You can either make the input like that or
+the fifth column (1-indexed columns). You can either make the input like that or
 else change the expectations with, say, the option `-map "word=0,answer=1"`
 (0-indexed columns). These models were also trained on data with straight
 ASCII quotes and BIO entity tags. Also, be careful of the text encoding: The

@@ -21,7 +21,7 @@ The code repo can be found [here](https://github.com/stanfordnlp/nn-depparser).
 
 First train a model. Make sure to have a recent PyTorch and [Stanza](https://stanfordnlp.github.io/stanza/) installed.
 
-Here is an example training command for training and Italian model (run from the `code` directory):
+Here is an example training command for training an Italian model (run from the `code` directory):
 
 ```bash
 python train.py -l universal -d /path/to/data --train_file it-train.conllu --dev_file it-dev.conllu --embedding_file /path/to/it-embeddings.txt --embedding_size 100 --random_seed 21 --learning_rate .005 --l2_reg .01 --epsilon .001 --optimizer adamw --save_path /path/to/experiment-dir --job_id experiment-name --corenlp_tags --corenlp_tag_lang italian --n_epoches 2000
@@ -43,7 +43,7 @@ After the model is trained, it can be converted to a format usable by CoreNLP:
 python gen_model.py -o /path/to/italian-corenlp-parser.txt /path/to/experiment-dir/experiment-name
 ```
 
-This will save a CoreNLP useable model at `/path/to/italian-corenlp-parser.txt`.
+This will save a CoreNLP usable model at `/path/to/italian-corenlp-parser.txt`.
 
 ## Where To Get Data
 

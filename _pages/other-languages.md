@@ -11,7 +11,7 @@ Below are interfaces and packages for running Stanford CoreNLP from other langua
 
 ### C#/F#/.NET
 
-* [Stanford.NLP for .NET](https://sergey-tihon.github.io/Stanford.NLP.NET/) by [Sergey Tihon](https://sergeytihon.com/) uses standard CoreNLP JARs with [IKVM.Maven.Sdk](https://github.com/ikvmnet/ikvm-maven). This makes .NET DLLs. It is now aging with support only up through Java 8. But that works for CoreNLP through the lates version 4.x.y release.
+* [Stanford.NLP for .NET](https://sergey-tihon.github.io/Stanford.NLP.NET/) by [Sergey Tihon](https://sergeytihon.com/) uses standard CoreNLP JARs with [IKVM.Maven.Sdk](https://github.com/ikvmnet/ikvm-maven). This makes .NET DLLs. It is now aging with support only up through Java 8. But that works for CoreNLP through the latest version 4.x.y release.
 * [CoreNLPClient.Net](https://github.com/AMArostegui/CoreNLPClient.Net)  .NET reimplementation of the Stanza client by [Antonio Miras](https://github.com/AMArostegui)
 
 #### Previously
@@ -56,7 +56,7 @@ Note on running the CoreNLP server under docker: The container’s port 9000 has
 It includes the Stanford CoreNLP components, and there is a [tutorial](https://dkpro.github.io/dkpro-core/java/recipes/stanfordnlp/) on how to use them in the [DKPro Core documentation](https://dkpro.github.io/dkpro-core/documentation/).
 DKPro Core is part of the [DKPro community](https://dkpro.github.io). It is well-maintained and our recommended way of using Stanford CoreNLP within UIMA. DKPro Core is principally developed by Richard Eckart de Castilho at the Ubiquitous Processing Lab (UKP) at the Technische Universität Darmstadt.
 * [cleartk-stanford-corenlp](https://github.com/ClearTK/cleartk/tree/master/cleartk-stanford-corenlp) is a **UIMA** wrapper for Stanford CoreNLP built by Steven Bethard in the context of the [ClearTK](http://cleartk.github.io/cleartk/) toolkit.
-* A [**Vert.x** module for acccessing Stanford CoreNLP](https://github.com/jonnywray/mod-stanford-corenlp) by Jonny Wray.
+* A [**Vert.x** module for accessing Stanford CoreNLP](https://github.com/jonnywray/mod-stanford-corenlp) by Jonny Wray.
 * [Wrapper for each of Stanford's Chinese tools](https://github.com/guokr/stan-cn-nlp) by Mingli Yuan.
 * [RESTful API for integrating between Stanford CoreNLP](https://github.com/westei/stanbol-stanfordnlp) and [Apache Stanbol](https://stanbol.apache.org/) by Rupert Westenthaler and Cristian Petroaca.
 

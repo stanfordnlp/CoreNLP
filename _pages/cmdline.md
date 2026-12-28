@@ -127,7 +127,7 @@ If you do not specify an option that loads input files and you redirect either i
 
 If your input files have XML tags in them, you may wish to add the `cleanxml` annotator to preprocess it. Place it immediately after `tokenize`.
 
-If your input is already tokenzed and one sentence per line, then you should use the flags: `-tokenize.whitespace -ssplit.eolonly`.
+If your input is already tokenized and one sentence per line, then you should use the flags: `-tokenize.whitespace -ssplit.eolonly`.
 
 Fine point: Stanford CoreNLP treats [Unicode end of line markers](https://www.unicode.org/standard/reports/tr13/tr13-5.html) (LS U+2028 and PS U+2029) as line ends, whereas conventional Unix utilities do not. If these characters are present and you are using CoreNLP in a Unix line-oriented processing pipeline, you may need to remap these characters to '\n' or ' ' at the start of your processing pipeline.
 
@@ -170,7 +170,7 @@ Other more obscure output options are:
 * `output.prettyPrint` : Boolean. Whether to pretty print certain annotations (more friendly to humans; less space efficient).
 * `output.constituencyTree` : String. Style of constituency tree printing to be used. One known to `TreePrint`.
 * `output.dependencyTree` : String. Style of dependency tree printing to be used. One known to `TreePrint`.
-* `output.coreferenceContextSize` : int. Whether to print some conext around a coreference mention.
+* `output.coreferenceContextSize` : int. Whether to print some context around a coreference mention.
 * `output.printSingletonEntities` : Boolean. Whether to print singleton entity mentions in coreference output.
 * `output.relationsBeam` : double. Whether to filter relations extracted by goodness score.
 * `output.columns` : String. Which columns to print in `conll` output. A list of names like: `idx,word,pos,ner`.

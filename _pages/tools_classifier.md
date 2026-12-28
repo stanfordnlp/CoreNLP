@@ -17,7 +17,7 @@ essentially equivalent to multiclass logistic regression models (though
 parameterized slightly differently, in a way that is advantageous with sparse
 explanatory feature vectors). In other words, this is the same basic
 technology that you're usually getting in various of the cloud-based machine
-learning APIs (Amazon, Google, ...) The classification method is described in:
+learning APIs (Amazon, Google, ...). The classification method is described in:
 
 > Christopher Manning and Dan Klein. 2003. Optimization, Maxent Models, and
 > Conditional Estimation without Magic. Tutorial at HLT-NAACL 2003 and ACL 2003.

@@ -36,7 +36,7 @@ TokensRegexDemo which contains the necessary code for running a TokensRegex pipe
 In this code, some util classes and a StanfordCoreNLP pipeline are used to load the text and
 split it into sentences.  
 
-Then the TokensRegex pipeline is built (not be confused with a general StanfordCoreNLP pipeline).
+Then the TokensRegex pipeline is built (not to be confused with a general StanfordCoreNLP pipeline).
 The TokensRegex pipeline is specified by a list of rules files, and an Env object.  The next section
 will contain a thorough example of a rules file which specifies a TokensRegex pipeline.  In the example 
 code you can see how the environment is built, and an example of specifying that you want all patterns 
@@ -154,7 +154,7 @@ public class TokensRegexDemo {
 ### Running TokensRegex As An Annotator In A StanfordCoreNLP Pipeline
 
 Another way to run TokensRegex rules is to use the TokensRegexAnnotator.  For instance
-you might want to run a full StanfordCoreNLP pipeline, but run named entity recogntion
+you might want to run a full StanfordCoreNLP pipeline, but run named entity recognition
 with TokensRegex rules.  This can be achieved with the `tokensregex` annotator.
 
 Here is an example command (see `basic_ner.rules` file below):
@@ -254,7 +254,7 @@ Here is a simple example (Note: it is assumed that tokenize, pos, and lemma have
 
 ```
 
-Let's walk through this rule.  The "ruleType" field specify that this is a "tokens" rule which will try to find patterns in a list of tokens.
+Let's walk through this rule.  The "ruleType" field specifies that this is a "tokens" rule which will try to find patterns in a list of tokens.
 
 The "pattern" field specifies the pattern to search for in the list of tokens.  Here is a description of the pattern in this example:
 
@@ -264,7 +264,7 @@ The "pattern" field specifies the pattern to search for in the list of tokens.  
 
 This pattern will match "I like pizza" or "I love pizza" (assuming like and love have the proper part of speech tag).
 
-Note there are parenthesis around the pizza token.  This specifies a group.  In this example, the whole match is group $0, and the
+Note there are parentheses around the pizza token.  This specifies a group.  In this example, the whole match is group $0, and the
 match on "pizza" is group $1.  We can use the group numbers to specify lists of tokens to alter in the action part of the rule.
 
 The "action" field specifies an action to take.  The [Expressions Javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/types/Expressions.html)
@@ -335,7 +335,7 @@ bind “ner” and “tokens” to the corresponding annotation keys.
 
 In the third section we bind some variables to larger regexes.  This would be especially useful if
 the regexes were especially large, though they are small in our simple example.  Note that these
-are regexes that match the full text of a token.  So $COMPANY_BEGINING will match all 
+are regexes that match the full text of a token.  So $COMPANY_BEGINNING will match all 
 tokens that start with a capital letter and only contain letters (e.g. “Apple”).  $COMPANY_ENDING will
 match the tokens “Corp”, “Inc”, “Corp.”, and “Inc.”  By setting these variables to regexes, we don’t
 have to write out the full regex again every time we want to use it.
@@ -347,7 +347,7 @@ The “pattern” of the rule defines the actual pattern we want to see in the t
 see a number of $COMPANY_BEGINNING’s that have the “NNP” part of speech tag.  Then we want
 to end with one token that matches the $COMPANY_ENDING pattern.  
 
-If the pattern is matched,the “action” part of the rule will be executed.  In the most typical case, this means we want to annotate all of the tokens in the matched pattern in some manner.  This is done with the Annotate() function.
+If the pattern is matched, the “action” part of the rule will be executed.  In the most typical case, this means we want to annotate all of the tokens in the matched pattern in some manner.  This is done with the Annotate() function.
 In this rule, we state we want to annotate all of the matched tokens in the pattern (indicated by the group $0 in 
 the token pattern), and that we want to set their “CoreAnnotation.NamedEntityTagAnnotation.class” value 
 (indicated by “ner”), to the value “COMPANY”.  This is where the actual CoreLabel’s are being altered by
@@ -703,7 +703,7 @@ it has a value tuple containing the core relation info.
 This example demonstrates the composite rule type, it will run on a math equation and calculate the value of it.
 The rule should match (among other things) two numbers separated by an operator, and assign that expression
 the value of executing the operation on the operands.  "(", expression, ")" will be matched to be the same
-expression and have the same value as the enclosed expression (this is to process parenthesis).  Every time
+expression and have the same value as the enclosed expression (this is to process parentheses).  Every time
 a pattern is matched, all of the tokens in the pattern match will be replaced with an "aggregate token" 
 representing the whole matched pattern.
 
@@ -721,7 +721,7 @@ with aggregate_token[string, value]
 (5 + 5) + 5
 # first run of composite rules, after first rule 
 # "5 + 5" is matched and replaced with aggregate_token["5 + 5", 10]
-# (5 tokens) ["(", aggregrate_token["5 + 5", 10], ")", "+", "5"]
+# (5 tokens) ["(", aggregate_token["5 + 5", 10], ")", "+", "5"]
 (aggregate_token["5 + 5", 10]) + 5
 # first run of composite rules, after second rule
 # "(aggregate_token["5 + 5", 10])" is matched, given value of 10 which is same as internal expression

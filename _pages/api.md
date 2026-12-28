@@ -48,7 +48,7 @@ public class BasicPipelineExample {
     StanfordCoreNLP pipeline = new StanfordCoreNLP(props);
     // create a document object
     CoreDocument document = new CoreDocument(text);
-    // annnotate the document
+    // annotate the document
     pipeline.annotate(document);
     // examples
 
@@ -189,7 +189,7 @@ or "List(String)". This means that the String value will be
 interpreted as objects of this type by using String parsing
 methods. The value itself in the Properties object is always a String.
 If you want to set several properties, you might find it
-conventient to use our `PropertiesUtils.asProperties(String ...)`
+convenient to use our `PropertiesUtils.asProperties(String ...)`
 method which will take a list of Strings that are alternately keys and
 values and build a Properties object:
 

@@ -18,7 +18,7 @@ Stanford CoreNLP ships with a built-in server, which requires only the CoreNLP d
 java -mx4g -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLPServer -port 9000 -timeout 15000
 ```
 
-Note the the timeout is in milliseconds.
+Note that the timeout is in milliseconds.
 
 If you want to process non-English languages, use this command with the appropriate language properties:
 
@@ -27,7 +27,7 @@ If you want to process non-English languages, use this command with the appropri
 java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLPServer -serverProperties StanfordCoreNLP-chinese.properties -port 9000 -timeout 15000
 ``` 
 
-Each language has a models jar which must also be on the CLASSPATH.  The most recently models jars for each language can be found [here](download.html).  
+Each language has a models jar which must also be on the CLASSPATH.  The most recent models jars for each language can be found [here](download.html).  
 
 If no value for `port` is provided, port 9000 will be used by default. You can then test your server by visiting
 
@@ -72,7 +72,7 @@ The greatest strength of the server is the ability to make API calls against it.
 The server provides these endpoints. The first three are described in more detail below. Each of them takes as input a series of url parameters, as well as `POST` data consisting of the serialized document or raw text to be annotated. The endpoints are:
 
 *  `/` Provides an interface to annotate documents with CoreNLP.
-* `/tokensregex` Provides an interface for querying text for TokensRegex patterns, once it has been annotated with CoreNLP (using the enpoint above).
+* `/tokensregex` Provides an interface for querying text for TokensRegex patterns, once it has been annotated with CoreNLP (using the endpoint above).
 * `/semgrex` Similar to `/tokensregex` above, this endpoint matches text against semgrex patterns.
 * `/tregex` Matches the constituency trees of the text against the [Tregex](tools_tregex.md) pattern given in `pattern`. The `parse` annotator needs to be one of the annotators.
 * `/scenegraph` Turns the text into a [scene graph](tools_scenegraph.md).
@@ -80,11 +80,11 @@ The server provides these endpoints. The first three are described in more detai
 ### Annotate with CoreNLP: `/`
 
 This endpoint takes as input a JSON-formatted properties string under
-the key `properties=<properties>`, and as `POST`data text to
+the key `properties=<properties>`, and as `POST` data text to
 annotate. The properties should mirror the properties file passed into
 the CoreNLP command line, except formatted as a JSON object. The
 `POST` data should be [percent-encoded](https://en.wikipedia.org/wiki/Percent-encoding) (otherwise known as *URL
-encoded*). In particular, you shoud esapce a % sign as
+encoded*). In particular, you should escape a % sign as
 `%25`. (Interfaces calling CoreNLP via the web service should do this
 escaping for their users.)
 
@@ -251,7 +251,7 @@ This section describes how to administer the server, including starting and stop
 
 ### Starting the Server
 
-The server is started directly though calling it with `java`. For example, the following will start the server in the background on port 1337, assuming your classpath is set properly:
+The server is started directly through calling it with `java`. For example, the following will start the server in the background on port 1337, assuming your classpath is set properly:
 
 ```bash
 nohup java -mx4g edu.stanford.nlp.pipeline.StanfordCoreNLPServer -port 1337 &
@@ -395,7 +395,7 @@ When passing in properties as part of a request using wget or
 something similar, it is necessary to escape special characters in the
 request.  The properties in the URL must be escaped, and then to
 handle strings which may need quotes escaping if the properties are
-sent in an map, a second round of escaping and unescaping occurs.
+sent in a map, a second round of escaping and unescaping occurs.
 
 For historic reasons, both rounds use URL encoding and decoding, even
 though it may be more intuitive to use json encoding for the map
@@ -418,7 +418,7 @@ wget --post-file foo.txt "http://localhost:9000?annotators=tokenize,ssplit&token
 
 Well, I guess they're documented now:
 
-  * Hitting `Shift+Enter` on any input field in the web demo (e.g., the main text input) is equivalent to clicking the `Submit` (or `Match`) button. Furthermore, if the input is empty, it will fill itself with a default input. Useful if – to take a purely hypothetical example – you're developing the web server and don't want to re-type the same sentence everytime you re-load the website.
+  * Hitting `Shift+Enter` on any input field in the web demo (e.g., the main text input) is equivalent to clicking the `Submit` (or `Match`) button. Furthermore, if the input is empty, it will fill itself with a default input. Useful if – to take a purely hypothetical example – you're developing the web server and don't want to re-type the same sentence every time you re-load the website.
 
 ### Server readiness
 
@@ -429,7 +429,7 @@ When booting up an instance of the server for a shell script, make sure you wait
 java -mx4g edu.stanford.nlp.pipeline.StanfordCoreNLPServer &
 # Wait until server starts
 while ! nc -z localhost 9000; do
-    sleep 0.1 # wait for 1/10 of the second before check again
+    sleep 0.1 # wait for 1/10 of a second before checking again
 done
 # Rest of script
 # ...

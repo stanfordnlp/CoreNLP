@@ -114,7 +114,7 @@ java edu.stanford.nlp.pipeline.StanfordCoreNLP -file input.txt
 ```
 ## Programming languages and operating systems
 
-Stanford CoreNLP is written in **Java**; recent releases  require
+Stanford CoreNLP is written in **Java**; recent releases require
 **Java 11+**. You need to have Java installed to run
 CoreNLP. However, you can interact with CoreNLP via the command-line
 or its web service;
@@ -133,7 +133,7 @@ It works on Linux, macOS, and Windows.
 The full Stanford CoreNLP is licensed under the [GNU General Public License](http://www.gnu.org/licenses/gpl.html)
 v3 or later. More precisely, all the Stanford NLP
 code is GPL v2+, but CoreNLP uses some Apache-licensed libraries,
-and so our understanding is that the the composite is correctly
+and so our understanding is that the composite is correctly
 licensed as v3+. You can run almost all of CoreNLP under GPL v2; you
 simply need to omit the time-related libraries, and then you lose the
 functionality of SUTime.

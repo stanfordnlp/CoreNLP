@@ -9,7 +9,7 @@ parent: Usage
 
 If your text is all lowercase, all uppercase, or badly and
 inconsistently capitalized (many web forums, texts, twitter, etc.)
-then this will negatively effect the performance of most of our
+then this will negatively affect the performance of most of our
 annotators. Most of our annotators were trained on data that is
 standardly edited and capitalized full sentences.
 

@@ -67,7 +67,7 @@ found:
     10	game	game	NN	O	_	_
     11	.	.	.	O	_	_
 
-However, Instead, if we  run truecasing prior to POS tagging and NER,
+However, if we instead run truecasing prior to POS tagging and NER,
 then we get:
 
     % java edu.stanford.nlp.pipeline.StanfordCoreNLP -outputFormat conll -annotators tokenize,truecase,pos,lemma,ner -file lakers.txt -truecase.overwriteText

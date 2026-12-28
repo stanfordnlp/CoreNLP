@@ -50,7 +50,7 @@ Portuguese.
 
 The parser provides [Universal Dependencies and Stanford Dependencies](stanford_dependencies.md)
 output as well as phrase structure
-trees. Typed dependencies are otherwise known **grammatical relations**. This
+trees. Typed dependencies are otherwise known as **grammatical relations**. This
 style of output is available only for English and Chinese. For more details,
 please refer to the [Stanford Dependencies page](stanford_dependencies.md) and the
 [Universal Dependencies documentation](https://universaldependencies.org/).
@@ -282,7 +282,7 @@ Older versions are linked below.
 | <a href="https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2012-05-22.tgz">2.0.2</a> | 2012&#8209;05&#8209;22 | Some models now support training with extra tagged, non-tree data |
 | <a href="https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2012-03-09.tgz">2.0.1</a> | 2012&#8209;03&#8209;09 | Caseless English model included, bugfix for enforced tags |
 | <a href="https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2012-02-03.tgz">2.0</a> | 2012&#8209;02&#8209;03 | Threadsafe! |
-| <a href="https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-09-14.tgz">1.6.9</a> | 2011&#8209;09&#8209;14 | Improved recognition of imperatives, dependencies now explicitely include a root, parser knows osprey is a noun |
+| <a href="https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-09-14.tgz">1.6.9</a> | 2011&#8209;09&#8209;14 | Improved recognition of imperatives, dependencies now explicitly include a root, parser knows osprey is a noun |
 | <a href="https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-08-04.tgz">1.6.8</a> | 2011&#8209;06&#8209;19 | New French model, improved foreign language models, bug fixes |
 | <a href="https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-05-18.tgz">1.6.7</a> | 2011&#8209;05&#8209;18 | Minor bug fixes. |
 | <a href="https://downloads.cs.stanford.edu/nlp/software/stanford-parser-2011-04-20.tgz">1.6.6</a> | 2011&#8209;04&#8209;20 | Internal code and API changes (ArrayLists rather than Sentence; use of CoreLabel objects) to match tagger and CoreNLP. |
