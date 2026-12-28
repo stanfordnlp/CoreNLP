@@ -17,7 +17,7 @@ homepage: true
 [<i class="fab fa-github"></i> CoreNLP on GitHub](https://github.com/stanfordnlp/CoreNLP){: .btn .fs-5 .mr-2 .mb-md-0 }
 [CoreNLP on 🤗](https://huggingface.co/stanfordnlp/CoreNLP/tree/main){: .btn .fs-5 .mr-2 .mb-md-0 }
 
-[<i class="fab fa-sonatype"></i> CoreNLP on Maven](https://search.maven.org/artifact/edu.stanford.nlp/stanford-corenlp/4.4.0/jar){: .btn .fs-5 .mr-2 .mb-md-0 }
+[<i class="fab fa-sonatype"></i> CoreNLP on Maven](https://central.sonatype.com/artifact/edu.stanford.nlp/stanford-corenlp){: .btn .fs-5 .mr-2 .mb-md-0 }
 
 {: .no_toc }
 
@@ -85,7 +85,7 @@ CoreNLP generates a variety of linguistic annotations, including:
 | :------- | :-------- | | :----- |
 | Arabic | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-arabic.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-arabic.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-arabic/tree/v4.6.1) | 4.6.1 |
 | Chinese | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-chinese.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-chinese.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese/tree/v4.6.1) | 4.6.1 |
-| Chinese (extra) | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-chinese-extra.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-chinese-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese/tree/v4.6.1) | 4.6.1 |
+| Chinese (extra) | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-chinese-extra.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-chinese-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese-extra/tree/v4.6.1) | 4.6.1 |
 | English (extra) | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-english.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-english.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-extra/tree/v4.6.1) | 4.6.1 |
 | English (KBP) | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-english-kbp.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-english-kbp.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-kbp/tree/v4.6.1) | 4.6.1 |
 | French | [download](https://search.maven.org/remotecontent?filepath=edu/stanford/nlp/stanford-corenlp/4.6.1/stanford-corenlp-4.6.1-models-french.jar) [(mirror)](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.1-models-french.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-french/tree/v4.6.1) | 4.6.1 |
