@@ -127,3 +127,11 @@ $link-color: #BF4848;
 //lg: $content-width + $nav-width,
 //xl: 1400px
 //);
+
+////
+//// Keep the options in the first column of a table from breaking after the dash
+////
+
+td:first-child code {
+  white-space: nowrap;
+}
