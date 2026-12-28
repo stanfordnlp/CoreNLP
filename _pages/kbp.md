@@ -20,7 +20,7 @@ Joe Smith was born in Oregon.
 The annotator will find the following `("subject", "relation", "object")` triple:
 
 ```
-("Joe Smith", "per:stateorprovince_of_birth", "Oregon" }
+("Joe Smith", "per:stateorprovince_of_birth", "Oregon")
 ```
 
 | Property name | Annotator class name | Generated Annotation |

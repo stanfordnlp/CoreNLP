@@ -56,7 +56,8 @@ endpoint using the `requests` library:
 
 ```python
 import requests
-print(requests.post('http://[::]:9000/?properties={"annotators":"tokenize,pos","outputFormat":"json"}', data = {'data':'The quick brown fox jumped over the lazy dog.'}).text)
+text = 'The quick brown fox jumped over the lazy dog.'
+print(requests.post('http://localhost:9000/?properties={"annotators":"tokenize,pos","outputFormat":"json"}', data=text.encode('utf-8')).text)
 ```
 
 The rest of this document: describes the API in more detail, describes a Java client to the API as a drop-in replacement for the `StanfordCoreNLP` annotator pipeline, and talks about administering the server. If you're using Python or another programming language, we don't suggest that you start with the minimal example above, but rather first look through [available other language APIs](other-languages.html) that use the CoreNLP server.
@@ -114,10 +115,10 @@ The server also accepts input in a variety of formats. By default, it takes inpu
  "inputSerializer": "edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer"}
 ```
 
-A complete call to the server, taking as input a protobuf serialized document at path `/path/to/file.proto` and returning as a response a protobuf for the document annotated for part of speech and named entity tags (to the file `/path/to/annotated_file.proto` could be:
+A complete call to the server, taking as input a protobuf serialized document at path `/path/to/file.proto` and returning as a response a protobuf for the document annotated for part of speech and named entity tags (to the file `/path/to/annotated_file.proto`), could be:
 
 ```bash
-wget --post-file /path/to/file.proto 'localhost:9000/?properties={"inputFormat": "serialized", "inputSerializer", "edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer", "annotators": "tokenize,pos,lemma,ner", "outputFormat": "serialized", "serializer", "edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer"}' -O /path/to/annotated_file.proto
+wget --post-file /path/to/file.proto 'localhost:9000/?properties={"inputFormat": "serialized", "inputSerializer": "edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer", "annotators": "tokenize,pos,lemma,ner", "outputFormat": "serialized", "serializer": "edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer"}' -O /path/to/annotated_file.proto
 ```
 
 ### Query TokensRegex: `/tokensregex`
@@ -130,20 +131,25 @@ Similar to the CoreNLP target, `/tokensregex` takes a block of data (e.g., text)
 The response is always in JSON, formatted as follows:
 
 ```json
-{"sentences": {
-	"0": {
-	  "text": "the matched text",
-	  "begin": 2,
-	  "end": 5,
-	  "$captureGroupKey": {
-		  "text": "the matched text",
-		  "begin": 2,
-		  "end": 5,
-            }
-        }
-    }
-}
+{"sentences": [
+  {
+    "0": {
+      "text": "the matched text",
+      "begin": 2,
+      "end": 5,
+      "$captureGroupKey": {
+        "text": "matched text",
+        "begin": 3,
+        "end": 5
+      }
+    },
+    "length": 1
+  }
+]}
 ```
+
+There is one item in `sentences` for each sentence, with the matches numbered from 0, and `length` is the number of matches.
+If `filter` is true, then each item is just `true` or `false`.
 
 ### Query Semgrex: `/semgrex`
 
@@ -155,19 +161,21 @@ Similar to the CoreNLP target, and nearly identical to TokensRegex, `/semgrex` t
 The response is always in JSON, formatted identically to the tokensregex output, with the exception that all spans are single words (only the root of the match is returned):
 
 ```json
-{"sentences": {
-	"0": {
-	  "text": "text",
-	  "begin": 4,
-	  "end": 5,
-	  "$captureGroupKey": {
-		  "text": "text",
-		  "begin": 4,
-		  "end": 5,
-            }
-        }
-    }
-}
+{"sentences": [
+  {
+    "0": {
+      "text": "text",
+      "begin": 4,
+      "end": 5,
+      "$captureGroupKey": {
+        "text": "text",
+        "begin": 4,
+        "end": 5
+      }
+    },
+    "length": 1
+  }
+]}
 ```
 
 
@@ -211,7 +219,7 @@ java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLPClient -annotators tokeniz
 Once you have your own server(s) set up, you can run against them with a command like this:
 
 ```bash
-java edu.stanford.nlp.pipeline.StanfordCoreNLPClient -cp "*" -annotators tokenize,pos,lemma,ner,parse,dcoref -file input.txt  -backends http://localhost:9000
+java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLPClient -annotators tokenize,pos,lemma,ner,parse,dcoref -file input.txt  -backends http://localhost:9000
 ```
 
 You specify one or more back-end servers in a comma-separated list as the arguments of the `-backends` option. Each is specified as `host:port`.
@@ -222,7 +230,7 @@ If you have the French properties file and a file called `french.txt`
 in your current directory, then you should be able to successfully give a command like this:
 
 ```bash
-java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLPClient -props StanfordCoreNLP-french.properties -annotators tokenize,pos,depparse ile french.txt -outputFormat conllu -backends localhost:9000
+java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLPClient -props StanfordCoreNLP-french.properties -annotators tokenize,mwt,pos,depparse -file french.txt -outputFormat conllu -backends localhost:9000
 ```
 
 ## Usage via other programming languages
@@ -244,7 +252,7 @@ This section describes how to administer the server, including starting and stop
 The server is started directly though calling it with `java`. For example, the following will start the server in the background on port 1337, assuming your classpath is set properly:
 
 ```bash
-nohup java -mx4g edu.stanford.nlp.pipeline.StanfordCoreNLPServer 1337 &
+nohup java -mx4g edu.stanford.nlp.pipeline.StanfordCoreNLPServer -port 1337 &
 ```
 
 The classpath must include all of the CoreNLP dependencies. The memory requirements of the server are the same as that of CoreNLP, though it will grow as you load more models (e.g., memory increases if you load both the PCFG and Shift-Reduce constituency parser models). A safe minimum is 4gb; 8gb is recommended if you can spare it.
@@ -332,7 +340,7 @@ As always, make sure you understand the commands being run below, as they largel
 4. Copy the startup script from the source jar at path `edu/stanford/nlp/pipeline/demo/corenlp` to `/etc/init.d/corenlp`. An easy way to get this is:
 
     ```bash
-    sudo wget https://raw.githubusercontent.com/stanfordnlp/CoreNLP/master/src/edu/stanford/nlp/pipeline/demo/corenlp -O /etc/init.d/corenlp
+    sudo wget https://raw.githubusercontent.com/stanfordnlp/CoreNLP/main/src/edu/stanford/nlp/pipeline/demo/corenlp -O /etc/init.d/corenlp
     ```
 
 5. Give executable permissions to the startup script:  ```sudo chmod a+x /etc/init.d/corenlp```
@@ -347,7 +355,7 @@ The above steps work using traditional SysVinit scripts. The other
    alternative on Ubuntu is to use Upstart instead. We haven't tried
    that but believe that the corresponding thing to do is:
    ```bash
-   sudo wget https://raw.githubusercontent.com/stanfordnlp/CoreNLP/master/src/edu/stanford/nlp/pipeline/demo/corenlp -O /etc/init/corenlp
+   sudo wget https://raw.githubusercontent.com/stanfordnlp/CoreNLP/main/src/edu/stanford/nlp/pipeline/demo/corenlp -O /etc/init/corenlp
    initctl reload-configuration
    ```
 

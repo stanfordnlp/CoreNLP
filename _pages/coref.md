@@ -42,13 +42,13 @@ The following table gives an overview of the system performances.
 There are example properties files for using the coreference systems in [edu/stanford/nlp/coref/properties](https://github.com/stanfordnlp/CoreNLP/tree/master/src/edu/stanford/nlp/coref/properties). The properties are named `[system]-[language].properties`. For example, to run the deterministic system on Chinese:
 
 ```bash
-java -cp stanford-corenlp-4.0.0.jar:stanford-chinese-corenlp-models-4.0.0.jar:* edu.stanford.nlp.pipeline.StanfordCoreNLP -props edu/stanford/nlp/coref/properties/deterministic-chinese.properties -file example_file.txt
+java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -props edu/stanford/nlp/coref/properties/deterministic-chinese.properties -file example_file.txt
 ```
 
 Alternatively, the properties can be set manually. For example, to run the neural system on English:
 
 ```bash
-java -cp stanford-corenlp-4.0.0.jar:stanford-corenlp-4.0.0-models.jar:* edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,lemma,ner,parse,coref -coref.algorithm neural -file example_file.txt
+java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,lemma,ner,parse,coref -coref.algorithm neural -file example_file.txt
 ```
 
 See [below](#more-details) for further options.
@@ -106,7 +106,7 @@ This is a mention-ranking model using a large set of features. It operates by it
 
 * **coref.maxMentionDistanceWithStringMatch:** The system will consider linking the current mention to a preceding one further than coref.maxMentionDistance away if they share a noun or proper noun. In this case, it looks coref.maxMentionDistanceWithStringMatch away instead. The default value is 500.
 
-* **coref.statisical.pairwiseScoreThresholds**: A number between 0 and 1 determining how greedy the model is about making coreference decisions. A value of 0 causes the system to add no coreference links and a value of 1 causes the system to link every pair of mentions, combining them all into a single coreference cluster. The default value is 0.35. The value can also be a comma-separated list of 4 numbers, in which case there are separate thresholds for when both mentions are pronouns, only the first mention is a pronoun, only the last mention is a pronoun, and neither mention is a pronoun.
+* **coref.statistical.pairwiseScoreThresholds**: A number between 0 and 1 determining how greedy the model is about making coreference decisions. A value of 0 causes the system to add no coreference links and a value of 1 causes the system to link every pair of mentions, combining them all into a single coreference cluster. The default value is 0.35. The value can also be a comma-separated list of 4 numbers, in which case there are separate thresholds for when both mentions are pronouns, only the first mention is a pronoun, only the last mention is a pronoun, and neither mention is a pronoun.
 
 ### Neural System
 This is a neural-network-based mention-ranking model. Some relevant options:
@@ -123,7 +123,7 @@ If you'd like to benchmark our deterministic system of the CoNLL 2011/2012 share
 
 #### Usage Example
 
-To use the English deterministic system, you need to use the `dcoref` annotator.
+To use the English deterministic system, use the `dcoref` annotator.
 
 ```
 java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,lemma,ner,parse,dcoref -file example.txt
@@ -138,7 +138,7 @@ If you would like to run our statistical or neural systems on the CoNLL 2012 eva
 3. Run the CorefSystem main method. For example, for the English neural system:
 
 ```bash
-java -cp stanford-corenlp-4.0.0.jar:stanford-corenlp-4.0.0-models.jar:* edu.stanford.nlp.coref.CorefSystem -props edu/stanford/nlp/coref/properties/neural-english-conll.properties -coref.data <path-to-conll-data> -coref.conllOutputPath <where-to-save-system-output> -coref.scorer <path-to-scoring-script>
+java -cp "*" edu.stanford.nlp.coref.CorefSystem -props edu/stanford/nlp/coref/properties/neural-english-conll.properties -coref.data <path-to-conll-data> -coref.conllOutputPath <where-to-save-system-output> -coref.scorer <path-to-scoring-script>
 ```
 
 The CoNLL 2012 coreference data differs from the normal coreference use case in a few ways:
@@ -162,14 +162,14 @@ As a rule-based system, there is nothing to train, but there are various data fi
 Training a statistical model on the CoNLL data can be done with the following command:
 
 ```bash
-java -cp stanford-corenlp-4.0.0.jar:stanford-corenlp-4.0.0-models.jar:* edu.stanford.nlp.coref.statistical.StatisticalCorefTrainer -props <properties-file>
+java -cp "*" edu.stanford.nlp.coref.statistical.StatisticalCorefTrainer -props <properties-file>
 ```
 
 See [here](https://github.com/stanfordnlp/CoreNLP/blob/master/src/edu/stanford/nlp/coref/statistical/properties/english-conll-training.properties) for an example properties file. Training over the full CoNLL 2012 training set requires a large amount of memory. To reduce the memory footprint and runtime of training, the following options can be added to the properties file:
 
 * **coref.statistical.minClassImbalance**: Use this to downsample negative examples from each document. A value less than 0.05 is recommended.
 
-* **coref.statisical.maxTrainExamplesPerDocument**:  Use this to downsample examples from larger documents. A value larger than 1000 is recommended.
+* **coref.statistical.maxTrainExamplesPerDocument**:  Use this to downsample examples from larger documents. A value larger than 1000 is recommended.
 
 ### Neural System
 The code for training the neural coreference system is implemented in python. It is available on github [here](https://github.com/clarkkev/deep-coref).

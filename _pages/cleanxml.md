@@ -144,7 +144,7 @@ clean.turntags = TURN|POST|QUOTE
 clean.speakertags = SPEAKER|POSTER
 clean.docIdtags = DOCID
 clean.datetags = DATETIME|DATE|DATELINE
-clean.doctypetags = DOCTYPE
+clean.docTypetags = DOCTYPE
 clean.docAnnotations = docID=doc[id],doctype=doc[type],docsourcetype=doctype[source]
 clean.sectiontags = HEADLINE|DATELINE|POST
 clean.sectionAnnotations = sectionID=post[id],sectionDate=post[date|datetime],sectionDate=postdate,author=post[author],author=poster
@@ -215,7 +215,7 @@ public class ForumPostExample {
 And here is command-line use of these properties and producing JSON output:
 
 ```
-java -mx1g -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -props cleanxml.properties -annotatrs tokenize,cleanxml,ssplit -file DF-sample.xml -outputFormat json
+java -mx1g -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -props cleanxml.properties -annotators tokenize,cleanxml,ssplit -file DF-sample.xml -outputFormat json
 ```
 
 Here is the part of the JSON file output by that command, showing the section information. Information about quotes is not (yet) in out JSON output.

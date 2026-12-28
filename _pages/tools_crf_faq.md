@@ -86,7 +86,7 @@ shouldn't be too large, or you waste a lot of memory and risk numerical
 problems.
 
 You will then also want some test data to see how well the system is doing.
-You can download the text of [chapter 2 of _Emma_](https://downloads.cs.stanford.edu/nlp/software/ner-example/jane-austen-emma-ch1.txt)
+You can download the text of [chapter 2 of _Emma_](https://downloads.cs.stanford.edu/nlp/software/ner-example/jane-austen-emma-ch2.txt)
 and [the gold standard annotated version of chapter 2](https://downloads.cs.stanford.edu/nlp/software/ner-example/jane-austen-emma-ch2.tsv).
 
 Stanford NER CRF allows all properties to be specified on the command line,

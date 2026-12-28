@@ -19,4 +19,4 @@ For example, for the sentence "*all cats have tails*", the annotator would mark 
 
 ## Options
 
-* natlog.dopolarity: True by default. If set to false, the annotator will only annotate quantifiers and quantifier scopes, and not annotate the polarity of each token.
+* natlog.doPolarity: True by default. If set to false, the annotator will only annotate quantifiers and quantifier scopes, and not annotate the polarity of each token.

@@ -23,7 +23,7 @@ in `ner` do not also use the standalone annotator.
 
 ```
 # as a standalone annotator
-java edu.stanford.nlp.pipeline.StanfordCoreNLP edu.stanford.nlp.pipeline.DocDateAnnotator -annotators tokenize,docdate -docdate.useFixedDate 2019-01-01 -file example.txt
+java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,docdate -docdate.useFixedDate 2019-01-01 -file example.txt
 ```
 
 ```

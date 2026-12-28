@@ -27,7 +27,6 @@ Around this basic skeleton, `StanfordCoreNLP` adds a lot of stuff, for processin
     pl.addAnnotator(new POSTaggerAnnotator(false));
     pl.addAnnotator(new MorphaAnnotator(false));
     pl.addAnnotator(new TimeAnnotator("sutime", props));
-    pl.addAnnotator(new PhraseAnnotator(phrasesFile, false));
     return pl;
   }
   ```
@@ -47,8 +46,8 @@ dependencies between analysis steps:
 
 ```java
 public void annotate(Annotation annotation);
-public Set<Requirement> requirementsSatisfied();
-public Set<Requirement> requires();
+public Set<Class<? extends CoreAnnotation>> requirementsSatisfied();
+public Set<Class<? extends CoreAnnotation>> requires();
 ```
 
 With a custom analysis pipeline, only the first method is used. The other two methods are used in `StanfordCoreNLP` to check for dependencies between `Annotator`s.

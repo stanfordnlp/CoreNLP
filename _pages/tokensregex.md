@@ -743,7 +743,7 @@ aggregate_token["aggregate_token["(aggregate_token["5 + 5", 10])", 10] + 5", 15]
 # no change detected after third run of all composite rules, so the composite phase ends
 ```
 
-Here is the rules file that implements this `math_expression.rules`
+Here is the rules file that implements this: `math_expressions.rules`
 
 ```
 orig = { type: "CLASS", value: "edu.stanford.nlp.ling.CoreAnnotations$OriginalTextAnnotation" }
@@ -781,7 +781,7 @@ $EXPR = ( [ type:"EXPR" ] )
 { ruleType: "composite", pattern: ( [orig:"("] ($EXPR) [orig:")"] ), result: ("EXPR", $1[0].value) }
 ```
 
-If you run on this example sentence: `math_expression.txt`
+If you run on this example sentence: `math_expressions.txt`
 
 ```
 (5 + 5) + 5

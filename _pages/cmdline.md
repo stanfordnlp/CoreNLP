@@ -9,12 +9,7 @@ parent: Usage
 
 ## Quick start
 
-Note: Stanford CoreNLP v.3.5+ requires Java 8, but works with Java 9/10/11 as well.  If using Java 9/10/11, you need to
-add this Java flag to avoid errors (a CoreNLP library dependency uses the JAXB module that was deleted from the default libraries for Java 9+):
-
-```
---add-modules java.se.ee
-```
+Note: Stanford CoreNLP requires Java 11 or later, starting with version 4.6.0.  Versions 3.5 through 4.5.10 require Java 8 or later.
 
 The minimal command to run Stanford CoreNLP from the command line is:
 
@@ -27,7 +22,6 @@ If this command is run from the distribution directory, it processes the include
 ###  Notes
 
 * Processing a short text like this is very inefficient. It takes a minute to load everything before processing begins. You should batch your processing.
-* Current releases of Stanford CoreNLP require Java version 8 or higher.
 * Specifying memory: adding, e.g., `-Xmx2g` before the `-cp` flag specifies the amount of RAM that Java will make available for CoreNLP. On a 64-bit machine, Stanford CoreNLP typically requires 2GB to run (and it may need up to 6GB, depending on the annotators used and the size of the document to parse). On a 32 bit machine (in 2016, this is most commonly a 32-bit Windows machine), you cannot allocate 2GB of RAM; probably you should try with `-Xmx1800m` or maybe with just `-Xmx1500m`, but this amount of memory is a bit marginal. You probably can't run some annotators, such as the statistical `coref`. Providing your machine has lots of memory, in most cases Java will now start with a large memory allocation and you shouldn't need to specify this flag manually.
 * Stanford CoreNLP includes an interactive shell for analyzing sentences. If you do not specify any properties that load input files, you will be placed in the interactive shell. Type `q` to exit.
 
@@ -45,7 +39,7 @@ The "*" (which must be enclosed in quotes) says to add all JAR files in the give
 You can also individually specify the needed jar files. Use the following sort of command line, adjusting the JAR file date extensions `VV` to your downloaded release.
 
 ```sh
-java -cp stanford-corenlp-VV.jar:stanford-corenlp-VV-models.jar:xom.jar:joda-time.jar:jollyday.jar:ejml-VV.jar edu.stanford.nlp.pipeline.StanfordCoreNLP -file inputFile
+java -cp stanford-corenlp-VV.jar:stanford-corenlp-VV-models.jar:xom.jar:joda-time.jar:jollyday.jar:ejml-core-VV.jar:ejml-ddense-VV.jar:ejml-simple-VV.jar:protobuf-java-VV.jar:slf4j-api.jar:slf4j-simple.jar edu.stanford.nlp.pipeline.StanfordCoreNLP -file inputFile
 ```
 
 The command above works for Mac OS X or Linux. For Windows, the colons (:) separating the jar files need to be semi-colons (;). If you are not sitting in the distribution directory, you'll also need to include a path to the files before each.
@@ -110,7 +104,7 @@ java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -props StanfordCoreNLP-ch
 You can as usual specify details on the annotators and properties:
 
 ```sh
-java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -props StanfordCoreNLP-french.properties -annotators tokenize,pos,depparse -file french.txt -outputFormat conllu
+java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -props StanfordCoreNLP-french.properties -annotators tokenize,mwt,pos,depparse -file french.txt -outputFormat conllu
 ```
 
 ## Input
@@ -141,7 +135,7 @@ You can find other input processing options in the documentation of the [tokeniz
 
 ### Inputting serialized files
 
-If (and only if) the input filename ends with ".ser.gz" then CoreNLP will interpret the file as the output of a previous annotation run, to which you presumably want to add on further annotations. CoreNLP will read these Annotations using the class specified in the `inputSerializer` property. The options for this are the same as for `outputSerializer` [below](cmdline.html#output-serializer). Note: To successfully load a pipeline for layering on additional annotations, you need to include the property `enforceRequirements = false` to avoid complaints about required earlier annotators not being present in the pipeline.
+If (and only if) the input filename ends with ".ser.gz" then CoreNLP will interpret the file as the output of a previous annotation run, to which you presumably want to add on further annotations. CoreNLP will read these Annotations using the class specified in the `inputSerializer` property. The options for this are the same as for `outputSerializer` [below](cmdline.html#output-serializer), but the default is different: files are written with `ProtobufAnnotationSerializer` and read with `GenericAnnotationSerializer`. To read a file which was written with the default settings, use `-inputSerializer edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer`. Note: To successfully load a pipeline for layering on additional annotations, you need to include the property `enforceRequirements = false` to avoid complaints about required earlier annotators not being present in the pipeline.
 
 
 ## Output
@@ -168,7 +162,7 @@ The following properties are associated with output :
   * "json": JSON. Output file extension is `.json`. ’Nuf said.
   * "conll": A tab-separated values (TSV) format. Output extension is `.conll`. This output format usually only gives a partial view of an `Annotation` and doesn't correspond to any particular CoNLL format. By default, the columns written are: `idx`, `word`, `lemma`, `pos`, `ner`, `headidx`, `deprel`. You can customize which fields are written with the `output.columns` property. Its value is a comma-separated list of output key names, where the names are ones understood by `AnnotationLookup.KeyLookup`. Available names include the seven used in the default output and others such as `shape`, `speaker`. For instance, you can write out just tokenized text, with one token per line and a blank line between sentences by using `-output.columns word`. Alternatively, if you give the property `output.prettyPrint = false` to this outputter, it will print one sentence per line output with the selected fields separated by slash (/) characters. You can hence use this option to write tokenized text, one sentence per line with the options `-outputFormat conll -output.columns word -output.prettyPrint false`.
   * "conllu": [CoNLL-U](https://universaldependencies.github.io/docs/format.html) output format, another tab-separated values (TSV) format, with particular extended features.  Output extension is `.conllu`. This representation may give only a partial view of an `Annotation`.
-  * "serialized": Produces some serialized version of each `Annotation`. May or may not be lossy. What you actually get depends on the `outputSerializer` property, which you should also set. The default is the `GenericAnnotationSerializer`, which uses the built-in Java object serialization and writes a file with extension `.ser.gz`.
+  * "serialized": Produces some serialized version of each `Annotation`. May or may not be lossy. What you actually get depends on the `outputSerializer` property, which you should also set. The default is the `ProtobufAnnotationSerializer`. Output file extension is `.ser.gz`, although the file is not compressed when using this serializer.
 
 Other more obscure output options are:
 
@@ -187,10 +181,8 @@ Other more obscure output options are:
 
 The value of the `outputSerializer` property is the name of a class which extends `edu.stanford.nlp.pipeline.AnnotationSerializer`. Valid choices include:
 `edu.stanford.nlp.pipeline.GenericAnnotationSerializer`,
-`edu.stanford.nlp.pipeline.CustomAnnotationSerializer`,
-`edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer`;
-`edu.stanford.nlp.kbp.common.KBPProtobufAnnotationSerializer`,
-`edu.stanford.nlp.kbp.slotfilling.ir.index.KryoAnnotationSerializer`. If unspecified the value of the `serializer` property will be tried instead. If it is also not defined, the default is to use `edu.stanford.nlp.pipeline.GenericAnnotationSerializer`.
+`edu.stanford.nlp.pipeline.CustomAnnotationSerializer`, and
+`edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer`. If unspecified the value of the `serializer` property will be tried instead. If it is also not defined, the default is to use `edu.stanford.nlp.pipeline.ProtobufAnnotationSerializer`.
 
 The `ProtobufAnnotationSerializer` is a non-lossy annotation serialization. It uses the Java methods writeDelimitedTo() and parseDelimitedFrom(), which allow sending several length-prefixed messages in one stream. Unfortunately, Google has declined to implement these methods for Python or C++. You can get information from Stack Overflow and other places on how to roll your own version for C++ or Python. Probably the best place is [here](http://stackoverflow.com/questions/2340730/are-there-c-equivalents-for-the-protocol-buffers-delimited-i-o-functions-in-ja/) but there are many other sources of information including: [here](http://stackoverflow.com/questions/8269452/google-protocol-buffers-parsedelimitedfrom-and-writedelimitedto-for-c), [here](https://github.com/google/protobuf/pull/710),  [here](http://stackoverflow.com/questions/11484700/python-example-for-reading-multiple-protobuf-messages-from-a-stream), and [here](http://eli.thegreenplace.net/2011/08/02/length-prefix-framing-for-protocol-buffers).
 [This Stack Overflow question](http://stackoverflow.com/questions/39433279/read-protobuf-serialization-of-stanfordnlp-output-in-python/40964310) explicitly addresses the issue for CoreNLP.
