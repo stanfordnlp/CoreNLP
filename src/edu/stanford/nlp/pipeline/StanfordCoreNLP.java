@@ -154,6 +154,8 @@ public class StanfordCoreNLP extends AnnotationPipeline  {
   public static final String DEFAULT_NEWLINE_IS_SENTENCE_BREAK = "never";
 
   public static final String DEFAULT_OUTPUT_FORMAT = "text";
+  /** Used for both reading and writing, so that by default we can read the files we write */
+  static final String DEFAULT_SERIALIZER = ProtobufAnnotationSerializer.class.getName();
 
   /** A logger for this class */
   private static final Redwood.RedwoodChannels logger = Redwood.channels(StanfordCoreNLP.class);
@@ -1001,6 +1003,7 @@ public class StanfordCoreNLP extends AnnotationPipeline  {
     os.println("\t\"outputFormat\" - \"text\"  (default), \"tagged\", \"json\", \"conll\", \"conllu\", \"serialized\", \"xml\" or \"custom\"");
     os.println("\t\"customOutputter\" - specify a class to a custom outputter instead of a pre-defined output format");
     os.println("\t\"serializer\" - Class of annotation serializer to use when outputFormat is \"serialized\".  By default, uses ProtobufAnnotationSerializer.");
+    os.println("\t\"inputSerializer\" - Class of annotation serializer to use to read files which end with \".ser.gz\".  By default, uses the same one as \"serializer\".");
     os.println("\t\"replaceExtension\" - flag to chop off the last extension before adding outputExtension to file");
     os.println("\t\"noClobber\" - don't automatically override (clobber) output files that already exist");
     os.println("\t\"isOneDocument\" - (for piped input only) treat the text till eof as one document rather than one document per line");
@@ -1131,7 +1134,7 @@ public class StanfordCoreNLP extends AnnotationPipeline  {
         new TaggedTextOutputter().print(annotation, fos, outputOptions);
         break;
       case SERIALIZED:
-        final String serializerClass = properties.getProperty("serializer", ProtobufAnnotationSerializer.class.getName());
+        final String serializerClass = properties.getProperty("serializer", DEFAULT_SERIALIZER);
         final String outputSerializerClass = properties.getProperty("outputSerializer", serializerClass);
         final String outputSerializerName = (serializerClass.equals(outputSerializerClass))? "serializer":"outputSerializer";
 
@@ -1237,7 +1240,7 @@ public class StanfordCoreNLP extends AnnotationPipeline  {
     }
 
     //(file info)
-    final String serializerClass = properties.getProperty("serializer", GenericAnnotationSerializer.class.getName());
+    final String serializerClass = properties.getProperty("serializer", DEFAULT_SERIALIZER);
     final String inputSerializerClass = properties.getProperty("inputSerializer", serializerClass);
     final String inputSerializerName = (serializerClass.equals(inputSerializerClass))? "serializer":"inputSerializer";
 
@@ -1334,6 +1337,8 @@ public class StanfordCoreNLP extends AnnotationPipeline  {
             }
           } catch (IOException e) {
             // guess that's not what they wanted
+            logger.warn("Could not read " + file + " as an annotation using " + inputSerializerClass + ": " + e +
+                        "  If it was written with a different serializer, set inputSerializer.  Trying to read it as text...");
             // We hide IOExceptions because ones such as file not
             // found will be thrown again in a moment.  Note that
             // we are intentionally letting class cast exceptions
