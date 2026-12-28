@@ -429,7 +429,7 @@ java edu.stanford.nlp.process.PTBTokenizer inputFile > outputFile
 ```
 
 There are several options, including one for batch-processing lots of files;
-see the Javadoc documentation of the `main` method of `PTBTokenizer`.
+see the [tokenizer page](tools_tokenizer.md).
 
 ### How can I parse my gigabytes of text more quickly?
 

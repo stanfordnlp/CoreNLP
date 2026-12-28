@@ -12,6 +12,8 @@ parent: Pipeline
 Tokenization is the process of turning text into tokens. For instance, the sentence `Marie was born in Paris.` would be tokenized as the list `"Marie", "was", "born", "in", "Paris", "."`.
 CoreNLP splits texts into tokens with an elaborate collection of rules, designed to follow UD 2.0 specifications.
 
+The English tokenizer can also be used [by itself](tools_tokenizer.md), from the command line or from Java code.
+
 | Name | Annotator class name | Requirement | Generated Annotation | Description |
 | --- | --- | --- | --- | --- |
 | tokenize | TokenizerAnnotator | - | TokensAnnotation (list of tokens), and CharacterOffsetBeginAnnotation, CharacterOffsetEndAnnotation, TextAnnotation (for each token) | Tokenizes text |
