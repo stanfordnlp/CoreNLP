@@ -61,3 +61,11 @@ If you didn't want to run quote attribution, you would add `-quote.attributeQuot
 * quote.smartQuotes: "true" or "false", indicating whether or not to try several settings, such as with smart quotes, ascii quotes, and single quotes, and keep the one which finds the most quotes (default=false).
 * quote.extractUnclosedQuotes: "true" or "false", indicating whether or not to also extract quotes which are never closed. They are saved in the UnclosedQuotationsAnnotation of the document (default=false).
 * quote.attributeQuotes: "true" or "false", indicating whether or not to find the speaker of each quote (default=true).
+* quote.attribution.charactersPath: path to a file with the characters who can be the speakers of quotes. If this is not set, the characters are the people found by the `ner` annotator. Only the characters in the file can be speakers, and each speaker is reported using the name in the file rather than the alias found in the text. Up through version 4.6.1, this option is ignored.
+
+The characters file has one character per line, with the name, the gender (`M`, `F`, or blank if unknown), and any number of aliases, separated by semicolons:
+
+```
+Christopher Anderson;M;Chris Anderson;Chris
+Mary Jones;F;Mary
+```
