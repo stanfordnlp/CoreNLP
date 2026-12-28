@@ -35,10 +35,10 @@ These are stored on the `EntailedSentencesAnnotation` key of a `CoreMap`
 
 ## Options
 
-*All option are specified as Properties. The value of a property is
+*All options are specified as Properties. The value of a property is
  always a String. The type referred to here is how the String will be interpreted/parsed.*
 
-The final group of options for specifying models are provided to fine-tune the inner workings of the
+The final group of options, for specifying models, is provided to fine-tune the inner workings of the
 OpenIE system.
 These should be changed only in very rare situations; for example, if you are
 developing extensions to the system itself.
@@ -46,7 +46,7 @@ developing extensions to the system itself.
 
 | Option name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `openie.format` | Enum | default | One of {reverb, ollie, default, qa_srl}. Changes the output format of the program. Default will produce tab-separated columns for confidence, the subject, relation, and the object of a relation. ReVerb will output a TSV in the ReVerb format. Ollie will output relations in the default format returned by Ollie. |
+| `openie.format` | Enum | default | One of {reverb, ollie, default, qa_srl}. Changes the output format of the program. Default will produce tab-separated columns for confidence, the subject, relation, and the object of a relation. ReVerb will output a TSV in the [ReVerb format](https://github.com/knowitall/reverb/blob/master/README.md#command-line-interface). Ollie will output relations in the default format returned by [Ollie](https://github.com/knowitall/ollie/blob/master/README.md). |
 | `openie.filelist` | filepath | null | A path to a file, which contains files to annotate. Each file should be on its own line. If this option is set, only these files are annotated and the files passed via bare arguments are ignored. |
 | `openie.threads` | integer | number of cores | The number of threads to run on. By default, this is the number of cores in the system. |
 | `openie.max_entailments_per_clause` | integer | 1000 | The maximum number of entailments to produce for each clause extracted in the sentence. The larger this value is, the slower the system will run, but the more relations it can potentially extract. Setting this below 100 is not recommended; setting it above 1000 is likewise not recommended. |
@@ -168,6 +168,25 @@ public class OpenIEDemo {
   }
 }
 ```
+
+## Standalone Version
+
+There was also a standalone version of OpenIE, which has not been updated since version 3.6.0.
+Current versions are only part of CoreNLP.
+
+| Version | Date | Description | Resources |
+| --- | --- | --- | --- |
+| 3.6.0 | 2015-12-09 | First release | [code](https://nlp.stanford.edu/projects/naturalli/stanford-openie-3.6.0.jar) / [models](https://nlp.stanford.edu/projects/naturalli/stanford-openie-models-3.6.0.jar) / [source](https://nlp.stanford.edu/projects/naturalli/stanford-openie-src-3.6.0.jar) |
+
+It reads lines from standard input, or from files given as arguments, and writes relation triples
+in a tab separated format: (confidence; subject; relation; object).
+
+```bash
+java -mx1g -cp stanford-openie.jar:stanford-openie-models.jar edu.stanford.nlp.naturalli.OpenIE /path/to/file1 /path/to/file2
+```
+
+The options are the same as in the [table above](#options), without the `openie.` prefix. `-resolve_coref` needs
+annotators which are only in CoreNLP.
 
 ## More Information
 
