@@ -295,8 +295,6 @@ public class CleanXmlAnnotatorTest {
   /**
    * Checks the before and after text against the character offsets for
    * several arrangements of tags and whitespace.
-   * Allows flawed XML, as the pipeline does by default, since a comment
-   * is treated as a tag which is never closed.
    */
   @Test
   public void testBeforeAfterMatchOffsets() {
@@ -311,7 +309,7 @@ public class CleanXmlAnnotatorTest {
                        "a &amp; <b>b &lt; c</b> d",
                        "I <b>can't</b> say <i>don't</i> go" };
     for (String text : texts) {
-      checkBeforeAfterOffsets(annotate(text, ptbInvertible, cleanXmlWithFlaws, wtsSplitter));
+      checkBeforeAfterOffsets(annotate(text, ptbInvertible, cleanXmlAllTags, wtsSplitter));
     }
   }
 
@@ -355,6 +353,62 @@ public class CleanXmlAnnotatorTest {
     for (int i = 3; i < 5; ++i) {
       checkContext(annotationLabels.get(i), "xml", "foo");
     }
+  }
+
+  /**
+   * Checks that the text is cleaned to the expected tokens, that the whitespace and removed
+   * text is all accounted for, and that none of the tokens are inside any element.
+   */
+  private static void checkNoElements(String text, String expected) {
+    // cleanXmlAllTags does not allow any unclosed tags
+    Annotation annotation = annotate(text, ptbInvertible, cleanXmlAllTags, null);
+    checkResult(annotation, expected);
+    checkBeforeAfterOffsets(annotation);
+    for (CoreLabel label : annotation.get(CoreAnnotations.TokensAnnotation.class)) {
+      checkContext(label);
+    }
+  }
+
+  /** Comments, declarations, and processing instructions are removed, but are not elements which need to be closed */
+  @Test
+  public void testNonElements() {
+    checkNoElements("one <!-- a comment --> two", "one two");
+    checkNoElements("one <!--tight--> two", "one two");
+    checkNoElements("one <!----> two", "one two");
+    checkNoElements("<?xml version=\"1.0\" encoding=\"UTF-8\"?> one two", "one two");
+    checkNoElements("<!DOCTYPE html> one two", "one two");
+    checkNoElements("<!DOCTYPE doc SYSTEM \"foo.dtd\"> one two", "one two");
+    checkNoElements("one <?php echo 1; ?> two", "one two");
+  }
+
+  /** All of the text of a comment is removed, even if there are tags, angle brackets, or newlines in the comment */
+  @Test
+  public void testCommentContents() {
+    checkNoElements("one <!-- has <b>tags</b> in it --> two", "one two");
+    checkNoElements("one <!-- has <b>an unclosed tag --> two", "one two");
+    checkNoElements("one <!-- 3 > 2 --> two", "one two");
+    checkNoElements("one <!-- split over\ntwo lines --> two", "one two");
+    checkNoElements("one <!-- first --><!-- second > first --> two <!-- third\n -->", "one two");
+    checkNoElements("<!-- nothing\n but <b> a comment -->", "");
+    // the end of the comment is missing, so there is no way to know how much to remove
+    checkNoElements("one <!-- unclosed > two", "one two");
+  }
+
+  /** Comments should not change the context of the text around them */
+  @Test
+  public void testCommentContext() {
+    String text = "<?xml version=\"1.0\"?><p>one <!-- a <b>comment --> two</p>";
+    Annotation annotation = annotate(text, ptbInvertible, cleanXmlSomeTags, null);
+    checkResult(annotation, "one two");
+    checkBeforeAfterOffsets(annotation);
+    for (CoreLabel label : annotation.get(CoreAnnotations.TokensAnnotation.class)) {
+      checkContext(label, "p");
+    }
+
+    // the date is the text directly inside the date tag
+    CleanXmlAnnotator cleaner = new CleanXmlAnnotator(".*", "", "date", false);
+    annotation = annotate("<date><!-- published --> 2021-10-22</date> one", ptbInvertible, cleaner, null);
+    assertEquals("2021-10-22", annotation.get(CoreAnnotations.DocDateAnnotation.class));
   }
 
   @Test
