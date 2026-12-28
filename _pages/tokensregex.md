@@ -25,7 +25,7 @@ the specific examples below.
 
 TokensRegex was written by Angel Chang. If you use it, please cite:
 
-> Angel X. Chang and Christopher D. Manning. 2014. [TokensRegex: Defining cascaded regular expressions over tokens](https://nlp.stanford.edu/pubs/tokensregex-tr-2014.pdf). *Stanford University Technical Report*, 2014. \[[bib](https://nlp.stanford.edu/pubs/tokensregex-tr-2014.bib)\]
+> Angel X. Chang and Christopher D. Manning. 2014. [TokensRegex: Defining cascaded regular expressions over tokens](https://hci.stanford.edu/cstr/reports/2014-02.pdf). *Technical Report CSTR 2014-02*, Department of Computer Science, Stanford University.
 
 ## Other Resources
 
