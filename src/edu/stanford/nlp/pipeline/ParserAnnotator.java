@@ -73,7 +73,7 @@ public class ParserAnnotator extends SentenceAnnotator  {
   private final GrammaticalStructure.Extras extraDependencies;
 
   // around this height, protobuf might potentially barf
-  private final static int DEFAULT_MAX_HEIGHT = 80;
+  final static int DEFAULT_MAX_HEIGHT = 80;
   private final int maxHeight;
   
   public ParserAnnotator(boolean verbose, int maxSent) {
@@ -309,7 +309,9 @@ public class ParserAnnotator extends SentenceAnnotator  {
     ParserAnnotatorUtils.fillInParseAnnotations(VERBOSE, BUILD_GRAPHS, gsf, sentence, trees, extraDependencies);
 
     if (saveBinaryTrees) {
-      TreeBinarizer binarizer = TreeBinarizer.simpleTreeBinarizer(parser.getTLPParams().headFinder(), parser.treebankLanguagePack());
+      // flattening a tall tree puts all of the words under one node, so binarizing it
+      // around the head would make it even taller than it was
+      TreeBinarizer binarizer = TreeBinarizer.simpleTreeBinarizer(parser.getTLPParams().headFinder(), parser.treebankLanguagePack(), maxHeight);
       Tree binarized = binarizer.transformTree(trees.get(0));
       Trees.convertToCoreLabels(binarized);
       sentence.set(TreeCoreAnnotations.BinarizedTreeAnnotation.class, binarized);
