@@ -480,6 +480,7 @@ public class DocumentPreprocessor implements Iterable<List<HasWord>>  {
     argOptionDefs.put("encoding", 1);
     argOptionDefs.put("printSentenceLengths", 0);
     argOptionDefs.put("noTokenization", 0);
+    argOptionDefs.put("printOriginalText", 0);
     argOptionDefs.put("suppressEscaping", 0);
     argOptionDefs.put("tag", 1);
     argOptionDefs.put("tokenizerOptions", 1);
