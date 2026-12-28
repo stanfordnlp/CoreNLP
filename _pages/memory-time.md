@@ -151,7 +151,7 @@ The slowest annotators are coreference and parsing. Many coreference methods are
 
 The graph below is for an older version of CoreNLP (v.3.5.0) on an aging computer, but is maybe nevertheless of interest to give some idea of how the speed of the system varies by orders of magnitude depending on the annotations run. Not the log scale on the y axis.
 
-![Speed Graph]({{ site.github.url }}/images/StanfordCoreNlpSpeed.png)
+![Speed Graph](assets/images/StanfordCoreNlpSpeed.png)
 
 ## Notes for particular annotators
 
