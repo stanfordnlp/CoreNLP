@@ -45,10 +45,12 @@
       <version>0.5.10</version>
     </dependency>
 
+    <!-- Only used by the webapps, which are not in the CoreNLP release -->
     <dependency>
       <groupId>org.apache.commons</groupId>
       <artifactId>commons-lang3</artifactId>
       <version>3.22.0</version>
+      <optional>true</optional>
     </dependency>
 
     <!-- https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api -->
