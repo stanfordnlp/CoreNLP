@@ -39,8 +39,10 @@ import edu.stanford.nlp.util.logging.Redwood;
  * <li>sentenceBoundaryFollowers are tokens that are left in a sentence, and
  * which can follow a sentenceBoundaryToken while still belonging to
  * the previous sentence.  They cannot begin a sentence (except at the
- * beginning of a document).  A canonical example is a close parenthesis
- * ')'. The default (English) set is in DEFAULT_BOUNDARY_FOLLOWERS_REGEX.
+ * beginning of a document, or after a newline or XML tag which ended the
+ * previous sentence).  A canonical example is a close parenthesis
+ * ')'. The default (English) set is in DEFAULT_BOUNDARY_FOLLOWERS_REGEX,
+ * which has an example of how to add to it.
  * <li>sentenceBoundaryToDiscard are tokens which separate sentences and
  * which should be thrown away.  In web documents, a typical example would
  * be a '{@code <p>}' tag.  If two of these follow each other, they are
@@ -81,6 +83,17 @@ public class WordToSentenceProcessor<IN> implements ListProcessor<IN, List<IN>> 
   /** Pe = Close_Punctuation (close brackets), Pf = Final_Punctuation (close quotes);
    *  add straight quotes, PTB escaped right brackets (-RRB-, etc.), greater than as close angle bracket,
    *  and those forms in full width range.
+   *  <p>
+   *  This is matched against one token at a time.  For example, in {@code (He left.) They stayed.}
+   *  the {@code )} comes after the end of a sentence, but it belongs to that sentence rather than the next one.
+   *  <p>
+   *  Using a different regex replaces this one, so add to this one in order to keep the brackets and quotes.
+   *  For example, this also keeps emoji with the previous sentence, so that {@code I loved it! 😀 We went home.}
+   *  is split after the emoji instead of before it:
+   *  <pre>{@code
+   *  props.setProperty("ssplit.boundaryFollowersRegex",
+   *                    WordToSentenceProcessor.DEFAULT_BOUNDARY_FOLLOWERS_REGEX + "|\\p{So}.*");
+   *  }</pre>
    */
   public static final String DEFAULT_BOUNDARY_FOLLOWERS_REGEX = "[\\p{Pe}\\p{Pf}\"'>＂＇＞)}\\]]|''|’’|-R[CRS]B-";
 
@@ -528,7 +541,7 @@ public class WordToSentenceProcessor<IN> implements ListProcessor<IN, List<IN>> 
    *
    * This one is convenient in allowing any of the first 3 arguments to be null,
    * and then the usual defaults are substituted for it.
-   * The allowed set of boundary followers is the regex: "[\\p{Pe}\\p{Pf}'\"]|''|-R[CRS]B-".
+   * The default set of boundary followers is {@link #DEFAULT_BOUNDARY_FOLLOWERS_REGEX}.
    * The default set of discarded separator tokens includes the
    * newline tokens used by WhitespaceLexer and PTBLexer.
    *
@@ -538,7 +551,10 @@ public class WordToSentenceProcessor<IN> implements ListProcessor<IN, List<IN>> 
    *                               even after something normally sentence ending has been seen. For example,
    *                               typically a close parenthesis or close quotes goes with the current sentence,
    *                               even after a period or question mark have been seen.
-   * @param boundaryToDiscard The set of regex for sentence boundary tokens that should be discarded.
+   *                               This replaces the default rather than adding to it.
+   *                               See {@link #DEFAULT_BOUNDARY_FOLLOWERS_REGEX} for an example.
+   * @param boundaryToDiscard The set of sentence boundary tokens that should be discarded.
+   *                          These are matched with .equals(), not as regex.
    *                          If null, use default.
    * @param xmlBreakElementsToDiscard xml element names like "p", which will be recognized,
    *                                  treated as sentence ends, and discarded.
@@ -561,20 +577,26 @@ public class WordToSentenceProcessor<IN> implements ListProcessor<IN, List<IN>> 
   /**
    * Configure all parameters for converting a list of tokens into sentences.
    * The whole enchilada.
+   * Unlike the constructor with fewer parameters, this does not replace null with the default values.
    *
    * @param boundaryTokenRegex Tokens that match this regex will end a
    *                           sentence, but are retained at the end of
-   *                           the sentence. Substantive value must be supplied.
-   * @param boundaryFollowersRegex This is a Set of String that are matched with
-   *                               .equals() which are allowed to be tacked onto
-   *                               the end of a sentence after a sentence boundary
-   *                               token, for example ")". Substantive value must be supplied.
+   *                           the sentence.
+   *                           Must not be null; the empty string means that no
+   *                           tokens end a sentence in this way.
+   * @param boundaryFollowersRegex Tokens that match this regex are allowed to be
+   *                               tacked onto the end of a sentence after a sentence
+   *                               boundary token, for example ")".
+   *                               See {@link #DEFAULT_BOUNDARY_FOLLOWERS_REGEX} for an example.
+   *                               Must not be null; the empty string means that there
+   *                               are no such tokens.
    * @param boundariesToDiscard This is normally used for newline tokens if
    *                            they are included in the tokenization. They
    *                            may end the sentence (depending on the setting
    *                            of newlineIsSentenceBreak), but at any rate
    *                            are deleted from sentences in the output.
-   *                            Substantive value must be supplied.
+   *                            Must not be null; an empty set means that no
+   *                            tokens are deleted in this way.
    * @param xmlBreakElementsToDiscard These are elements like "p" or "sent",
    *                                  which will be wrapped into regex for
    *                                  approximate XML matching. They will be
@@ -584,15 +606,15 @@ public class WordToSentenceProcessor<IN> implements ListProcessor<IN, List<IN>> 
    * @param regionElementRegex XML element name regex to delimit regions processed.
    *                           Tokens outside one of these elements are discarded.
    *                           May be null; means to not filter by regions
-   * @param newlineIsSentenceBreak How to treat newlines. Must have substantive value.
+   * @param newlineIsSentenceBreak How to treat newlines. Must not be null.
    * @param sentenceBoundaryMultiTokenPattern A TokensRegex multi-token pattern for finding boundaries.
    *                                          May be null; means that there are no such patterns.
    * @param tokenRegexesToDiscard Regex for tokens to discard.
    *                              May be null; means that no tokens are discarded in this way.
    * @param isOneSentence Whether to treat whole of input as one sentence regardless.
-   *                      Must have substantive value. Overrides anything else.
-   * @param allowEmptySentences Whether to allow empty sentences to be output
-   *                            Must have substantive value. Often suppressed, but don't want that in things like
+   *                      Overrides anything else.
+   * @param allowEmptySentences Whether to allow empty sentences to be output.
+   *                            Often suppressed, but don't want that in things like
    *                            strict one-sentence-per-line mode.
    */
   public WordToSentenceProcessor(String boundaryTokenRegex, String boundaryFollowersRegex,
