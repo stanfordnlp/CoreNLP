@@ -24,9 +24,20 @@
     <url-pattern>/favicon.ico</url-pattern>
     </servlet-mapping>
   
+  <!-- the scripts, stylesheet, and fonts used for the visualizations -->
   <servlet-mapping>
     <servlet-name>default</servlet-name>
-    <url-pattern>/brat.js</url-pattern>
+    <url-pattern>*.js</url-pattern>
+  </servlet-mapping>
+
+  <servlet-mapping>
+    <servlet-name>default</servlet-name>
+    <url-pattern>*.css</url-pattern>
+  </servlet-mapping>
+
+  <servlet-mapping>
+    <servlet-name>default</servlet-name>
+    <url-pattern>*.ttf</url-pattern>
   </servlet-mapping>
 
 </web-app>
