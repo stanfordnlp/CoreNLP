@@ -77,9 +77,10 @@ usage message gives a detailed description of how to use the tool.
 
 ### Usage notes
 
-**The current version of the parser requires Java 8 or later.** (You can also
+**The current version of the parser requires Java 11 or later.** (You can also
 download an old version of the parser, version 1.4, which runs under JDK 1.4,
 version 2.0 which runs under JDK 1.5, version 3.4.1 which runs under JDK 1.6,
+version 4.5.10 of CoreNLP which runs under JDK 1.8,
 but those distributions are no longer supported.) The parser also requires a
 reasonable amount of memory (at least 100MB to run as a PCFG parser on
 sentences up to 40 words in length; typically around 500MB of memory to be

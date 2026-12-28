@@ -46,9 +46,9 @@ corresponding property in a properties file that you are using).
 
 Here are the steps:
 
-- Extend the class edu.stanford.nlp.pipeline.Annotator
+- Implement the interface `edu.stanford.nlp.pipeline.Annotator`
 I assume you're writing your own code to do the processing.  Whatever
-code you write, you want to call it from a class that is a subclass of
+code you write, you want to call it from a class that implements
 Annotator.  Look at any of the existing Annotator classes, such as
 POSTaggerAnnotator, and try to emulate what it does.
 - Have a constructor with the signature (String, Properties)
@@ -141,9 +141,10 @@ such an event, but it matches the
 
 ## How do I run CoreNLP on other languages?
 
-Other than English, we currently provide trained CoreNLP models for Chinese. To run CoreNLP on Chinese text, you first have to download the models, which can be found in our [release history](history.md).
-Include this .jar in your classpath, and use the StanfordCoreNLP-chinese.properties file it contains to process Chinese. For example, if you put the .jar in your distribution directory, you could run (adjusting the .jar version file extensions to your current release):
-`java -cp stanford-corenlp-VV.jar:stanford-chinese-corenlp-VV-models.jar edu.stanford.nlp.pipeline.StanfordCoreNLP -props StanfordCoreNLP-chinese.properties -file your-chinese-file.txt`
+Other than English, we currently provide trained CoreNLP models for Arabic, Chinese, French, German, Hungarian, Italian, and Spanish. See the page on [other human languages](human-languages.md) for more details.
+For example, to run CoreNLP on Chinese text, you first have to download the Chinese models from the [download page](download.md).
+Include this .jar in your classpath, and use the StanfordCoreNLP-chinese.properties file it contains to process Chinese. For example, if you put the .jar in your distribution directory, you could run:
+`java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -props StanfordCoreNLP-chinese.properties -file your-chinese-file.txt`
 
 ## How do I fix CoreNLP giving a NoSuchMethodError or NoSuchFieldError?
 

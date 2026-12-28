@@ -85,8 +85,8 @@ unpacking zip files, or by using the `unzip` command. This should create a
 `stanford-corenlp` folder. There is no installation procedure, you should be able
 to run Stanford NER from that folder. Normally, Stanford NER is run from the
 command line (i.e., shell or terminal). Current releases of Stanford NER
-require Java 1.8 or later. Either make sure you have or get [Java 8](http://java.com/) or consider running an earlier version of the software
-(versions through 3.4.1 support Java 6 and 7)..
+require Java 11 or later. Either make sure you have or get [Java](https://adoptium.net/) or consider running an earlier version of the software
+(CoreNLP versions 3.5.0 through 4.5.10 support Java 8, and versions through 3.4.1 support Java 6 and 7).
 
 #### NER GUI
 

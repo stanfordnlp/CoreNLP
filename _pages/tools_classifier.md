@@ -27,7 +27,7 @@ learning APIs (Amazon, Google, ...) The classification method is described in:
 Version 2 of the classifier was developed by Anna Rafferty, Alex Kleeman,
 Jenny Finkel, and Christopher Manning.
 
-The software requires requires Java (now Java 8). As well as API access, the
+The software requires Java (Java 11 for CoreNLP 4.6.0 and later). As well as API access, the
 program includes an easy-to-use command-line interface,
 `ColumnDataClassifier`, for building models. Its features are especially
 suited to building models over text data, but it also supports numeric

@@ -20,7 +20,7 @@ look at the [RegexNER annotator](regexner.html).
 The set of entities recognized is language-dependent, and the
 recognized set of entities is frequently more limited for other
 languages than what is
-described below for English. As the name “NERClassifierCombiner”
+described below for English. As the name “NERCombinerAnnotator”
 implies, commonly this annotator will run several named entity
 recognizers and then combine their results but it can run just a
 single annotator or only rule-based quantity NER.
@@ -40,7 +40,7 @@ system.
 
 | Property name | Annotator class name | Generated Annotation |
 | --- | --- | --- |
-| ner | NERClassifierCombiner | NamedEntityTagAnnotation and NormalizedNamedEntityTagAnnotation |
+| ner | NERCombinerAnnotator | NamedEntityTagAnnotation and NormalizedNamedEntityTagAnnotation |
 
 ## Options
 
@@ -54,7 +54,7 @@ system.
 | ner.buildEntityMentions | boolean | true | whether or not to build entity mentions from token NER tags |
 | ner.combinationMode | String | NORMAL | when set to NORMAL each tag can only be applied by the first CRF classifier that applies that tag ; when set to HIGH_RECALL all CRF classifiers can apply all of their tags |
 | ner.useNERSpecificTokenization | boolean | true | Whether or not to use NER-specific tokenization which merges tokens separated by hyphens. Models released with Stanford CoreNLP 4.0.0 expect a tokenization standard that does NOT split on hyphens. |
-| ner.useSUTime | boolean | true | Whether or not to use SUTime. SUTime at present only supports English; if not processing English, make sure to set this to false. |
+| ner.useSUTime | boolean | true | Whether or not to use SUTime. SUTime at present only supports English and Spanish; if processing another language, make sure to set this to false. |
 | sutime.markTimeRanges | boolean | false | Tells SUTime whether to mark phrases such as “From January to March” as a range, instead of marking "January" and "March" separately. |
 | sutime.includeRange | boolean | false | If marking time ranges, set the time range in the TIMEX output from SUTime. |
 | maxAdditionalKnownLCWords | int | - | Limit the size of the known lower case words set.  Set this to 0 to prevent ordering issues (i.e. when this is nonzero running on document1 then document2 can have different results than running on document2 then document1 |  
@@ -176,7 +176,7 @@ The format is as follows:
 As an example, this is the default `ner.fine.regexner.mapping` setting:
 
 ```
-ignorecase=true,validpospattern=^(NN|JJ).*,edu/stanford/nlp/models/kbp/english/gazetteers/regexner_caseless.tab;edu/stanford/nlp/models/kbp/english/gazetteers/regexner_cased.tab
+ignorecase=true,validpospattern=(NN|JJ|ADD).*,edu/stanford/nlp/models/kbp/english/gazetteers/regexner_caseless.tab;edu/stanford/nlp/models/kbp/english/gazetteers/regexner_cased.tab
 ```
 
 The two rules files are:
@@ -188,7 +188,7 @@ edu/stanford/nlp/models/kbp/english/gazetteers/regexner_cased.tab
 
 The options for `edu/stanford/nlp/models/kbp/english/gazetteers/regexner_caseless.tab` are:
 
-`ignorecase=true,validpospattern=^(NN|JJ).*`
+`ignorecase=true,validpospattern=(NN|JJ|ADD).*`
 
 while there are no options set for `edu/stanford/nlp/models/kbp/english/gazetteers/regexner_cased.tab` in this example.
 

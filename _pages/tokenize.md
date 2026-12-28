@@ -18,7 +18,7 @@ CoreNLP splits texts into tokens with an elaborate collection of rules, designed
 
 ## Tokenization For French, German, and Spanish
 
-It is important to note that the full tokenization process for French, German, and Spanish also involves running the [MWTAnnotator](https://stanfordnlp.github.io/CoreNLP/mwt.html) for multi-word token expansion after sentence splitting. Most of the following documentation is focused on English tokenization.
+It is important to note that the full tokenization process for French, German, and Spanish also involves running the [MWTAnnotator](mwt.md) for multi-word token expansion after sentence splitting. Most of the following documentation is focused on English tokenization.
 
 ## Options
 

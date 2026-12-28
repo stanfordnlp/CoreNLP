@@ -17,7 +17,7 @@ The minimal command to run Stanford CoreNLP from the command line is:
 java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -file input.txt
 ```
 
-If this command is run from the distribution directory, it processes the included [sample file](files/input.txt) `input.txt`. We use a wildcard `"*"` after `-cp` to load all jar files in the current directory &ndash; it needs to be in quotes. This command writes the output to an XML [file](files/input.txt.xml.txt) named `input.txt.xml` in the same directory.
+If this command is run from the distribution directory, it processes the included [sample file](files/input.txt) `input.txt`. We use a wildcard `"*"` after `-cp` to load all jar files in the current directory &ndash; it needs to be in quotes. This command writes the output to a text file named `input.txt.out` in the same directory. If you add `-outputFormat xml`, it instead writes an XML [file](files/input.txt.xml.txt) named `input.txt.xml`.
 
 ###  Notes
 
@@ -66,7 +66,7 @@ java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize -fil
 
 The `-props` parameter is optional. By default, Stanford CoreNLP will search for StanfordCoreNLP.properties in your classpath and use the defaults included in the distribution.
 
-The `-annotators` argument is also optional. If you leave it out, the code uses a built in properties file, which enables the following annotators: tokenization and sentence splitting, POS tagging, lemmatization, NER, dependency parsing, and statistical coreference resolution: `annotators = tokenize, ssplit, pos, lemma, ner, depparse, coref`.
+The `-annotators` argument is also optional. If you leave it out, the code uses a built in properties file, which enables the following annotators: tokenization and sentence splitting, POS tagging, lemmatization, NER, dependency parsing, statistical coreference resolution, and KBP relations: `annotators = tokenize, ssplit, pos, lemma, ner, depparse, coref, kbp`.
 
 If you have a lot of text but all you want to do is to, say, get part-of-speech (POS) tags, then you should **definitely** specify an annotators list, as above, since you can then omit later annotators which invoke much more expensive processing that you don't need. For example, you might give the command:
 
@@ -90,7 +90,7 @@ the models file on [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Ca%
 <dependency>
     <groupId>edu.stanford.nlp</groupId>
     <artifactId>stanford-corenlp</artifactId>
-    <version>3.9.1</version>
+    <version>4.6.1</version>
     <classifier>models-chinese</classifier>
 </dependency>
 ```
@@ -144,7 +144,7 @@ For each input file, Stanford CoreNLP generates one output file, with a name tha
 
 > Stanford University is located in California. It is a great university.
 
-Stanford CoreNLP generates [this output](files/input.txt.output).
+Stanford CoreNLP generates [this output](files/input.txt.output) with `-outputFormat xml`.
 
 Note that this XML output can use the `CoreNLP-to-HTML.xsl` stylesheet file, which comes with the CoreNLP download or can be downloaded from [here](files/CoreNLP-to-HTML.xsl). This stylesheet enables human-readable display of the above XML content. For example, this example should display like [this](files/input.txt.xml).
 
@@ -157,8 +157,8 @@ The following properties are associated with output :
 * `-noClobber` : By default, files are overwritten (clobbered). Pass `-noClobber` to avoid this behavior. 
 * `-replaceExtension` : If you'd rather replace the extension with the `-outputExtension`, pass the `-replaceExtension` flag. This will result in filenames like `input.xml` instead of `input.txt.xml` (when given `input.txt` as an input file).
 * `-outputFormat` : Different methods for outputting results.  Can be:
-  * "text": An ad hoc human-readable text format. Tokens, s-expression parse trees, relation(head, dep) dependencies. Output file extension is `.out`. This is the default output format only if the XMLOutputter is unavailable.
-  * "xml": An XML format with accompanying XSLT stylesheet, which allows web browser rendering. Output file extension is `.xml`.  This is the default output format, unless the XMLOutputter is unavailable.
+  * "text": An ad hoc human-readable text format. Tokens, s-expression parse trees, relation(head, dep) dependencies. Output file extension is `.out`. This is the default output format.
+  * "xml": An XML format with accompanying XSLT stylesheet, which allows web browser rendering. Output file extension is `.xml`.
   * "json": JSON. Output file extension is `.json`. ’Nuf said.
   * "conll": A tab-separated values (TSV) format. Output extension is `.conll`. This output format usually only gives a partial view of an `Annotation` and doesn't correspond to any particular CoNLL format. By default, the columns written are: `idx`, `word`, `lemma`, `pos`, `ner`, `headidx`, `deprel`. You can customize which fields are written with the `output.columns` property. Its value is a comma-separated list of output key names, where the names are ones understood by `AnnotationLookup.KeyLookup`. Available names include the seven used in the default output and others such as `shape`, `speaker`. For instance, you can write out just tokenized text, with one token per line and a blank line between sentences by using `-output.columns word`. Alternatively, if you give the property `output.prettyPrint = false` to this outputter, it will print one sentence per line output with the selected fields separated by slash (/) characters. You can hence use this option to write tokenized text, one sentence per line with the options `-outputFormat conll -output.columns word -output.prettyPrint false`.
   * "conllu": [CoNLL-U](https://universaldependencies.github.io/docs/format.html) output format, another tab-separated values (TSV) format, with particular extended features.  Output extension is `.conllu`. This representation may give only a partial view of an `Annotation`.

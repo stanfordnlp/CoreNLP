@@ -60,7 +60,7 @@ parts beyond the tokenizer and sentence splitter) and so you need to specify bot
 ```
 
 If you want to get a language models jar off of Maven for Arabic,
-Chinese, German, or Spanish, also add this inside `dependencies` to your `pom.xml`:
+Chinese, French, German, Hungarian, Italian, or Spanish, also add this inside `dependencies` to your `pom.xml`:
 
 ``` xml
 <dependency>
@@ -71,7 +71,7 @@ Chinese, German, or Spanish, also add this inside `dependencies` to your `pom.xm
 </dependency>
 ```
 
-Replace "models-chinese" with one or more of "models-english", "models-english-kbp", "models-arabic", "models-chinese-extra", "models-french", "models-german" or "models-spanish" for resources for other languages!
+Replace "models-chinese" with one or more of "models-english", "models-english-kbp", "models-arabic", "models-chinese-extra", "models-french", "models-german", "models-hungarian", "models-italian", or "models-spanish" for resources for other languages!
 
 There is an example Maven project using Stanford CoreNLP available with the GitHub release.
 

@@ -21,7 +21,7 @@ homepage: true
 
 {: .no_toc }
 
-> [**What's new:** The v4.5.3 release adds an Ssurgeon interface](https://stanfordnlp.github.io/CoreNLP/history.html).  4.5.10 removes the patterns package to remove the Lucene dependency, as the latest Java 8 version of Lucene has an unpatched security issue.  If you want the patterns package restored for a later Java 11 release, please [file an issue on github](https://github.com/stanfordnlp/CoreNLP).  The v4.6.0 release fixes a couple security problems, adds a Stats interface for Semgrex, and fixes some SUTime issues.  As of 4.6.0, Java 11 is now required.
+> [**What's new:**](history.md) The v4.6.1 release has security fixes, Ssurgeon operations on enhanced dependencies, new Semgrex and SemgrexStats features, and upgrades to the UD converter.  The v4.5.3 release adds an Ssurgeon interface.  4.5.10 removes the patterns package to remove the Lucene dependency, as the latest Java 8 version of Lucene has an unpatched security issue.  If you want the patterns package restored for a later Java 11 release, please [file an issue on github](https://github.com/stanfordnlp/CoreNLP).  The v4.6.0 release fixes a couple security problems, adds a Stats interface for Semgrex, and fixes some SUTime issues.  As of 4.6.0, Java 11 is now required.
 
 ## About
 

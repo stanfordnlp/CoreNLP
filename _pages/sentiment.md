@@ -18,7 +18,7 @@ SentimentAnnotator implements Socher et al's sentiment model.  Attaches a binari
 
 | Property name | Annotator class name | Generated Annotation |
 | --- | --- | --- |
-| sentiment | SentimentAnnotator | entimentCoreAnnotations.AnnotatedTree |
+| sentiment | SentimentAnnotator | SentimentCoreAnnotations.SentimentAnnotatedTree |
 
 ## Options
 

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Sentence Splitting
-keywords: ssplit, WordToSentencesAnnotator 
+keywords: ssplit, WordsToSentencesAnnotator 
 permalink: '/ssplit.html'
 nav_order: 7
 parent: Pipeline
@@ -19,7 +19,7 @@ it would still be necessary to incude `ssplit` in the annotators list.
 
 | Name | Annotator class name | Requirement | Generated Annotation | Description |
 | --- | --- | --- | --- | --- |
-| ssplit | WordToSentencesAnnotator | TokensAnnotation | SentencesAnnotation | Splits text into sentences. |
+| ssplit | WordsToSentencesAnnotator | TokensAnnotation | SentencesAnnotation | Splits text into sentences. |
 
 ## Options
 

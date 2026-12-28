@@ -83,7 +83,7 @@ The interface is not guaranteed to support all of the annotators in the CoreNLP 
 | Named Entity Recognition    | `ner`                | `Sentence`              | `.nerTags()` / `.nerTag(int)`    |
 | Constituency Parsing        | `parse`              | `Sentence`              | `.parse()`                       |
 | Dependency Parsing          | `depparse`           | `Sentence`              | `.governor(int)` / `.incomingDependencyLabel(int)` |
-| Coreference Resolution      | `dcoref`             | `Document`              | `.coref()`                       |
+| Coreference Resolution      | `coref`              | `Document`              | `.coref()`                       |
 | Natural Logic Polarity      | `natlog`             | `Sentence`              | `.natlogPolarities()` / `natlogPolarity(int)` |
 | Open Information Extraction | `openie`             | `Sentence`              | `.openie()` / `.openieTriples()` |
 

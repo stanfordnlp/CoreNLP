@@ -69,11 +69,13 @@ The greatest strength of the server is the ability to make API calls against it.
 
 > **NOTE**: Please do **not** make API calls against [corenlp.run](http://corenlp.run). It is not set up to handle a large volume of requests. Instructions for setting up your own server can be found in the [Dedicated Server](#dedicated-server) section.
 
-There are three endpoints provided by the server, which we'll describe in more detail below. Each of them takes as input a series of url parameters, as well as `POST` data consisting of the serialized document or raw text to be annotated. The endpoints are:
+The server provides these endpoints. The first three are described in more detail below. Each of them takes as input a series of url parameters, as well as `POST` data consisting of the serialized document or raw text to be annotated. The endpoints are:
 
 *  `/` Provides an interface to annotate documents with CoreNLP.
 * `/tokensregex` Provides an interface for querying text for TokensRegex patterns, once it has been annotated with CoreNLP (using the enpoint above).
 * `/semgrex` Similar to `/tokensregex` above, this endpoint matches text against semgrex patterns.
+* `/tregex` Matches the constituency trees of the text against the [Tregex](tools_tregex.md) pattern given in `pattern`. The `parse` annotator needs to be one of the annotators.
+* `/scenegraph` Turns the text into a [scene graph](tools_scenegraph.md).
 
 ### Annotate with CoreNLP: `/`
 
@@ -307,8 +309,12 @@ The server can take a number of command-line flags, documented below:
 | `-key`         | String  | edu/stanford/nlp/pipeline/corenlp.jks   | The classpath or filepath to the *.jks key to use for creating an SSL connection |
 | `-username`    | String  | ""      | Along with `-password`, if set this enables basic auth with the given username. |
 | `-password`    | String  | ""      | Along with `-username`, if set this enables basic auth with the given password. |
-| `-annotators` | String  | all | If no annotators are specified with the annotation request, these annotators are run by default. |
+| `-annotators` | String  | see [Default Properties](#default-properties) | If no annotators are specified with the annotation request, these annotators are run by default. |
 | `-preload` | String  | "" | A set of annotators to warm up in the cache when the server boots up. The `/ready` endpoint won't respond with a success until all of these annotators have been loaded into memory. |
+| `-srparser` | Boolean | false | If true, use the shift-reduce constituency parser by default for languages which have one. |
+| `-maxCharLength` | Integer | 100000 | The longest text, in characters, which the server will annotate. A value of 0 or less means that there is no limit. |
+| `-blockList` | String  | ""      | A file with subnets which are not allowed to use the server, one per line, such as `54.240.225.0/24`. |
+| `-server_id` | String  | ""      | A name for this server, which is added to the name of the file with the [shutdown key](#stopping-the-server). |
 | `-serverProperties` | String  | "" | A file with the default properties the server should use if no properties are set in the actual annotation request. Useful for, e.g., changing the default language of the server. |
 
 
@@ -380,8 +386,8 @@ The server has different default properties than the regular CoreNLP pipeline. T
 
   * The default output format is `json` rather than `text` (`-outputFormat json`). This is more natural for most cases when you would be making API calls against a server.
   * By default, the server will not pretty print the output, opting instead for a minified output. This is the same as setting the property `-prettyPrint false`.
-  * The default annotators do not include the `parse` annotator. This is primarily for efficiency. The annotators enabled by default are: `-annotators tokenize, ssplit, pos, lemma, ner, depparse, coref, natlog, openie`.
-  * As a necessary consequence of not having the `parse` annotator, the default coref mention detector is changed to use dependency parsers: `-coref.md.type dep`.
+
+The default annotators are the same: `tokenize, ssplit, pos, lemma, ner, depparse, coref, kbp`. This does not include the `parse` annotator, primarily for efficiency.
 
 ### Double Escaping
 
