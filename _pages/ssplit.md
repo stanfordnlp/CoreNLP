@@ -33,7 +33,42 @@ it would still be necessary to include `ssplit` in the annotators list.
 | ssplit.boundariesToDiscard | List(String) | null | If non-null value is a String which contains a comma-separated list of String tokens that will be treated as sentence boundaries (when matched with String equality) and then discarded. For example, it might be `ssplit.boundariesToDiscard = <p>,<P>,</p>,</P>`. |
 | ssplit.htmlBoundariesToDiscard | String | null | If non-null, value is a String which contains a comma-separated list of XML element names that will be treated as sentence boundaries (when matched with String equality), and then discarded. For example, it might be: `ssplit.htmlBoundariesToDiscard = p,text,post,postdate,poster,turn,speaker,quote`. Note that this functionality overlaps, but is less flexible than, functionality that is available in the `cleanxml` annotator. |
 | ssplit.tokenPatternsToDiscard | List(Regex) | null | If non-null, value is a comma-separated list of regex for tokens to discard without marking them as sentence boundaries. |
-| ssplit.boundaryFollowersRegex | Regex | null | If non-null, value is a regex for tokens to allow to be part of the preceding sentence following something that matches `ssplit.boundaryTokenRegex` (but not something after a newline or XML sentence break). |
+| ssplit.boundaryFollowersRegex | Regex | closing brackets and quotes | If non-null, value is a regex for tokens to allow to be part of the preceding sentence following something that matches `ssplit.boundaryTokenRegex` (but not something after a newline or XML sentence break); otherwise the default is used. See [the example below](#tokens-after-the-end-of-a-sentence). |
+
+### Tokens After The End Of A Sentence
+
+Some tokens come after the punctuation that ends a sentence, but still belong to that sentence. For example, `(He left.) They stayed.` should be split after the `)`, not after the period. `ssplit.boundaryFollowersRegex` describes which tokens to treat this way. The default covers closing brackets and closing quotes:
+
+```
+[\p{Pe}\p{Pf}"'>＂＇＞)}\]]|''|’’|-R[CRS]B-
+```
+
+One use for changing this is text with emoji, such as reviews or social media posts. By default, an emoji after the end of a sentence becomes the start of the next sentence. To keep it with the previous sentence instead, add `\p{So}.*` to the default. `\p{So}` is the Unicode category which includes most emoji. In a properties file, each `\` needs to be doubled:
+
+```
+annotators = tokenize
+ssplit.boundaryFollowersRegex = [\\p{Pe}\\p{Pf}"'>＂＇＞)}\\]]|''|’’|-R[CRS]B-|\\p{So}.*
+```
+
+In Java:
+
+```java
+props.setProperty("ssplit.boundaryFollowersRegex",
+                  WordToSentenceProcessor.DEFAULT_BOUNDARY_FOLLOWERS_REGEX + "|\\p{So}.*");
+```
+
+The sentences in `I loved it! 😀 Would watch again. 🎉🎉 The end.` are then:
+
+| Default | With `\p{So}.*` added |
+| --- | --- |
+| I loved it! | I loved it! 😀 |
+| 😀 Would watch again. | Would watch again. 🎉🎉 |
+| 🎉🎉 The end. | The end. |
+
+There are two things to watch out for:
+
+- **The value replaces the default.** If it is only `\p{So}.*`, closing brackets and quotes are no longer included, and `(He left.) They stayed.` is split into `(He left.` and `) They stayed.`
+- **The regex needs to match one entire token at a time.** For example, `\[\d+\]` does not work for a footnote such as `[1]`, because the tokenizer splits that into the three tokens `[`, `1`, and `]`.
 
 ## Sentence Splitting From The Command Line
 
