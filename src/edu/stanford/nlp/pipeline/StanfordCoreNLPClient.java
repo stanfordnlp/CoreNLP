@@ -712,8 +712,8 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
     //
     // Process a list of files
     //
-    else if (properties.containsKey("filelist")){
-      String fileName = properties.getProperty("filelist");
+    else if (properties.containsKey("fileList") || properties.containsKey("filelist")) {
+      String fileName = properties.getProperty("fileList", properties.getProperty("filelist"));
       Collection<File> inputFiles = StanfordCoreNLP.readFileList(fileName);
       Collection<File> files = new ArrayList<>(inputFiles.size());
       for (File file : inputFiles) {
