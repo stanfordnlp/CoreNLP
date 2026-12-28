@@ -27,8 +27,8 @@ Some MWT split decisions are made by a deterministic dictionary, while others ar
 | Option name | Type | Default | Description |
 | --- | --- | --- | --- |
 | mwt.mappingFile | String | - | Mapping file containing dictionary for splitting MWT tokens (e.g. "escribirlo -> escribir + lo"). The format of the mapping file must be 2 tab delimited columns. The first column is the original word (e.g. "escribirlo"), and the second column should be a comma separated list of multi word tokens (e.g. "escribir,lo") for the original token. An example of such a file is `edu/stanford/nlp/models/mwt/spanish/spanish-mwt.tsv` located in the Spanish models jar. |
-| mwt.pos.model | String | - | Part of speech tag model to use for MWT expansion. This is a special part of speech tag model exclusively used for MWT expansion, and its tags will not be used after MWT expansion is completed. For example, French uses the special MWT pos model `edu/stanford/nlp/models/mwt/french/french-mwt.tagger` as part of the decision process for splitting the word "des". The model should apply special part of speech tags to words that should be split, while the corresponding statisticalMappingFile will designate what to do in the event of a split decision. For instance, the French tagging model tags instances of the word "des" that should be split with the tag "ADP_DET". The corresponding French statisticalMappingFile designates what to do when that tag is seen with the word "des". This model will provide tags that the statisticalMappingFile will use. |
-| mwt.statisticalMappingFile | String | - | Mapping file for statistical MWT decisions. The format is 2 tab separated columns. The first column is of the form `word-tag` representing word-tag pairs that should be split (e.g. "des-ADP_DET"). The second column should be a comma separated list of MWT tokens (e.g. "de,les"). An example of this file for French is `edu/stanford/nlp/models/mwt/french/french-mwt-statistical.tsv`. |
+| mwt.pos.model | String | - | Part of speech tag model to use for MWT expansion. This is a special part of speech tag model exclusively used for MWT expansion, and its tags will not be used after MWT expansion is completed. For example, French uses `edu/stanford/nlp/models/mwt/french/french-mwt.tagger`. See [below](#statistical-multi-word-expansion) for how it is used. |
+| mwt.statisticalMappingFile | String | - | Mapping file for statistical MWT decisions. See [below](#statistical-multi-word-expansion) for the format. |
 | mwt.preserveCasing | boolean | true | Whether to keep the capitalization of the original token in the words it is split into. |
 
 ## Statistical Multi Word Expansion
@@ -39,7 +39,7 @@ the tag "ADP_DET" to the word "des" in cases where "des" should be split. A corr
 pairs to splits. In the case of French, "des-ADP_DET" is mapped to "de,les". Mapping files should consist of 2 tab separated columns. The first column contains
 the word and tag (e.g. "des-ADP_DET"), and the second column should consist of a comma separated list of multi word tokens (e.g. "de,les").
 
-An example of the statistical model file is `edu/stanford/nlp/models/mwt/french/french-mwt-statistical.tsv` in the French models jar.
+An example of the mapping file is `edu/stanford/nlp/models/mwt/french/french-mwt-statistical.tsv` in the French models jar.
 
 ```
 des-ADP_DET    de,les

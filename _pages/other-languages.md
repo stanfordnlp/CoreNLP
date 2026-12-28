@@ -37,7 +37,7 @@ And there are about 200 others – it’s not so hard to build a dockerfile! Her
 
 * [Search for CoreNLP on dockerhub](https://hub.docker.com/search?q=corenlp)
 
-Note on running the CoreNLP server under Docker: The container’s port 9000 has to be published to the host. For example, give a command like: `docker run -p 9000:9000 -itd --name CoreNLP graham3333/corenlp-complete`. If, when going to `localhost:9000/`, you see the error `This site can’t be reached. localhost refused to connect`, then this is what you failed to do!
+See [the server page](corenlp-server.md#using-the-server-under-docker) for how to run the server under Docker.
 
 
 ### Elixir

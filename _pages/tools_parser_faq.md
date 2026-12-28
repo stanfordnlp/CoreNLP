@@ -157,11 +157,18 @@ line, include the option `-sentences newline` in your invocation of
 
 ### Can the parser work as a filter (read from stdin and parse to stdout)?
 
-Yes. The parser treats a filename as `-` as meaning to read from stdin and by
+Yes. The parser treats a filename of `-` as meaning to read from stdin and by
 default writes to stdout (this can be changed with the `-writeOutputFiles`
-option). Note: the tokenizer uses lookahead, so you will either need to close
+option). For example:
+
+```
+java -cp "*" edu.stanford.nlp.parser.lexparser.LexicalizedParser edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz -
+```
+
+Note: the tokenizer uses lookahead, so you will either need to close
 the input to get the last sentence parsed, or use another option like
-`-sentences newline`.
+`-sentences newline`. For interactive use, you may find it convenient to turn off the stderr output,
+such as by adding `2> /dev/null` in bash.
 
 ### How can I provide the correct tokenization of my sentence to the parser?
 
@@ -771,21 +778,6 @@ looking in the Javadoc of the `TreePrint` class.
 A common option that people want for `-outputFormatOptions` is to get
 punctuation tokens and dependencies when they are not printed by default. You
 do that with `-outputFormatOptions includePunctuationDependencies`.
-
-### Can I have the parser run as a filter (that is, parse stuff typed in)?
-
-Yes, you use a filename of a single dash/minus character: -. E.g.,
-
-```sh
-java -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser englishPCFG.ser.gz -
-```
-
-For interactive use, you may find it convenient to turn off the stderr output.
-For example, in bash you could use the command:
-
-```sh
-java -cp stanford-parser.jar edu.stanford.nlp.parser.lexparser.LexicalizedParser englishPCFG.ser.gz - 2> /dev/null
-```
 
 ### Can you explain the different parsers? How can the PCFG parser produce typed dependency parses? Why if I use the getBestDependencyParse() method do I get `null` or an untyped dependency parse?
 

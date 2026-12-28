@@ -197,7 +197,7 @@ commons; Google Guava (v10); Jackson; Berkeley NLP code; Percy Liang's fig;
 GNU trove; *and* an outdated version of the Stanford POS tagger
 (from 2011). You should complain to them for creating you and us
 grief. But you can then fix the problem by using [their jar file from
-Maven Central](http://search.maven.org/#browse%7C964929444). It doesn't have all those other libraries stuffed inside.
+Maven Central](https://central.sonatype.com/artifact/edu.cmu.cs/ark-tweet-nlp). It doesn't have all those other libraries stuffed inside.
 
 ## How do I fix CoreNLP giving an "IllegalArgumentException: Unknown option: -retainTmpSubcategories", when trying to use it with a language other than English?
 

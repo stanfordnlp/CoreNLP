@@ -23,7 +23,7 @@ If this command is run from the distribution directory, it processes the include
 
 * Processing a short text like this is very inefficient. It takes a minute to load everything before processing begins. You should batch your processing.
 * Specifying memory: adding, e.g., `-Xmx4g` before the `-cp` flag specifies the amount of RAM that Java will make available for CoreNLP. On a 64-bit machine, Stanford CoreNLP with its default annotators typically requires at least 3GB to run (and it may need up to 6GB, depending on the annotators used and the size of the document to parse). See the page on [memory and time usage](memory-time.md) for how to need less. On a 32 bit machine (in 2016, this is most commonly a 32-bit Windows machine), you cannot allocate 2GB of RAM; probably you should try with `-Xmx1800m` or maybe with just `-Xmx1500m`, but this amount of memory is a bit marginal. You probably can't run some annotators, such as the statistical `coref`. Providing your machine has lots of memory, in most cases Java will now start with a large memory allocation and you shouldn't need to specify this flag manually.
-* Stanford CoreNLP includes an interactive shell for analyzing sentences. If you do not specify any properties that load input files, you will be placed in the interactive shell. Type `q` to exit.
+* Stanford CoreNLP includes an [interactive shell](repl.html) for analyzing sentences. See [below](#input) for when it is used.
 
 ## Classpath
 

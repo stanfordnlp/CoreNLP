@@ -382,29 +382,10 @@ Use the shell redirect > filename
 
 ### How do I fix the Stanford POS Tagger giving a `NoSuchMethodError` or `NoSuchFieldError`, or complaining that it cannot find files with extensions like `tagger.dict`, `tagger.tags` or `tagger.ex`?
 
-If you see an Exception stacktrace message like:
+For a `NoSuchMethodError` or `NoSuchFieldError`, see [this answer in the CoreNLP FAQ](faq.html#how-do-i-fix-corenlp-giving-a-nosuchmethoderror-or-nosuchfielderror).
+It is because you also have old versions of one or more Stanford NLP tools on your classpath.
 
-```
-Exception in thread "main" java.lang.NoSuchFieldError: featureFactoryArgs
-    at edu.stanford.nlp.ie.AbstractSequenceClassifier.<init>(AbstractSequenceClassifier.java:127)
-    at edu.stanford.nlp.ie.crf.CRFClassifier.<init>(CRFClassifier.java:173)
-```
-
-or
-
-```
-Exception in thread "main" java.lang.NoSuchMethodError: edu.stanford.nlp.tagger.maxent.TaggerConfig.getTaggerDataInputStream(Ljava/lang/String;)Ljava/io/DataInputStream;
-```
-
-or
-
-```
-Caused by: java.lang.NoSuchMethodError: edu.stanford.nlp.util.Generics.newHashMap()Ljava/util/Map;
-    at edu.stanford.nlp.pipeline.AnnotatorPool.<init>(AnnotatorPool.java:27)
-    at edu.stanford.nlp.pipeline.StanfordCoreNLP.getDefaultAnnotatorPool(StanfordCoreNLP.java:305)
-```
-
-or you have errors in model loading that look like this (the filename may be
+The cause is the same if you have errors in model loading that look like this (the filename may be
 different but note the telltale file extensions):
 
 ```
@@ -414,40 +395,7 @@ english-left3words-distsim.tagger.tags (The system cannot find the file specifie
 english-left3words-distsim.tagger.ex (The system cannot find the file specified)
 ```
 
-then this _isn't_ caused by the shiny new Stanford NLP tools that you've just
-downloaded. It is because you also have _old_ versions of one or more Stanford
-NLP tools on your classpath.
-
-The straightforward case is if you have an older version of a Stanford NLP
-tool. For example, you may still have a version of Stanford NER on your
-classpath that was released in 2009. In this case, you should upgrade, or at
-least use matching versions. For any releases from 2011 on, just use tools
-released at the same time -- such as the most recent version of everything :)
--- and they will all be compatible and play nicely together.
-
-The tricky case of this is when people distribute jar files that hide other
-people's classes inside them. People think this will make it easy for users,
-since they can distribute one jar that has everything you need, but, in
-practice, as soon as people are building applications using multiple
-components, this results in a particularly bad form of _jar hell_. People just
-shouldn't do this. The only way to check that other jar files do not contain
-conflicting versions of Stanford tools is to look at what is inside them (for
-example, with the `jar -tf` command).
-
-In practice, if you're having the `NoSuchMethod` or `NoSuchField` problems,
-the most common cause (in 2013-2014) is that you have `ark-tweet-nlp` on your
-classpath. The jar file in their github download hides _old_ versions of
-_many_ other people's jar files, including Apache commons-codec (v1.4),
-commons-lang, commons-math, commons-io, Lucene; Twitter commons; Google Guava
-(v10); Jackson; Berkeley NLP code; Percy Liang's fig; GNU trove; _and_ an
-outdated version of the Stanford POS tagger (from 2011). You should complain
-to them for creating you and us grief. But you can then fix the problem by
-using [their jar file from Maven
-Central](https://central.sonatype.com/artifact/edu.cmu.cs/ark-tweet-nlp). It doesn't have all
-those other libraries stuffed inside.
-
-Alternatively, if you are having it fail to load files with the `.tagger.dict`,
-`.tagger.tags` or `.tagger.ex` extensions, the most common cause (in
+In this case, the most common cause (in
 2013-2014) is that you have (Drexel's) The Dragon Toolkit (from 2008!) on your
 classpath. This again contains an (even older) version of the Stanford POS
 tagger. You should probably have moved on to something that has been updated
