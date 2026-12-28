@@ -374,22 +374,36 @@ public class QuoteAttributionUtils {
     return readPersonMap(readCharacterList(fileName));
   }
 
+  /**
+   * Reads a list of characters from a file, one per line.
+   * <br>
+   * The format is {@code name;gender;alias;alias...}, where gender is M, F, or blank if unknown.
+   * There do not need to be any aliases.  Blank lines and whitespace around each item are ignored.
+   *
+   * @throws IllegalArgumentException if a line is missing the name or the gender
+   */
   public static ArrayList<Person> readCharacterList(String filename) {
     ArrayList<Person> characterList = new ArrayList<>();
-    //format: name;Gender(M or F); aliases (everything semi-colon delimited)
+    int lineNumber = 0;
     for (String line : IOUtils.readLines(new File(filename))) {
-      String[] terms = line.split(";");
-
-      if (terms.length == 2) {
-        characterList.add(new Person(terms[0], terms[1], null));
-      } else {
-        ArrayList<String> aliases = new ArrayList<>();
-        for (int l = 2; l < terms.length; l++) {
-          aliases.add(terms[l]);
-        }
-        aliases.add(terms[0]);
-        characterList.add(new Person(terms[0], terms[1], aliases));
+      lineNumber++;
+      if (line.trim().isEmpty()) {
+        continue;
       }
+      // -1 keeps blank items at the end of the line, such as a blank gender
+      String[] terms = line.trim().split("\\s*;\\s*", -1);
+      if (terms.length < 2 || terms[0].isEmpty()) {
+        throw new IllegalArgumentException("Expected name;gender;alias;alias... at line " + lineNumber +
+                                           " of " + filename + " but found: " + line);
+      }
+      List<String> aliases = new ArrayList<>();
+      for (int i = 2; i < terms.length; i++) {
+        if ( ! terms[i].isEmpty()) {
+          aliases.add(terms[i]);
+        }
+      }
+      // the name itself is always one of the aliases of a Person
+      characterList.add(new Person(terms[0], terms[1], aliases));
     }
     return characterList;
   }
