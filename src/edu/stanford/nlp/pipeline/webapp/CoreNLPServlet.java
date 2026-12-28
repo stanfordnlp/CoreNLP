@@ -1,8 +1,9 @@
 package edu.stanford.nlp.pipeline.webapp;
 
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.PrintWriter;
+import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -12,11 +13,13 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.xml.transform.Templates;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.stream.StreamResult;
+import javax.xml.transform.stream.StreamSource;
 
-import nu.xom.Builder;
 import nu.xom.Document;
-import nu.xom.Nodes;
-import nu.xom.xslt.XSLTransform;
 
 import org.apache.commons.lang3.StringEscapeUtils;
 
@@ -32,7 +35,8 @@ public class CoreNLPServlet extends HttpServlet {
 
   private StanfordCoreNLP pipeline;
 
-  private XSLTransform corenlpTransformer;
+  /** The compiled stylesheet for the pretty print format.  This can be shared between threads. */
+  private Templates corenlpStylesheet;
 
   private String defaultFormat = "pretty";
 
@@ -42,14 +46,10 @@ public class CoreNLPServlet extends HttpServlet {
   public void init() throws ServletException {
     pipeline = new StanfordCoreNLP();
 
-    String xslPath = getServletContext().
-                       getRealPath("/WEB-INF/data/CoreNLP-to-HTML.xsl");
-
-    try {
-      Builder builder = new Builder();
-      Document stylesheet = builder.build(new File(xslPath));
-      corenlpTransformer = new XSLTransform(stylesheet);
-    } catch (Exception e) {
+    try (InputStream stylesheet = getServletContext().
+                                    getResourceAsStream("/WEB-INF/data/CoreNLP-to-HTML.xsl")) {
+      corenlpStylesheet = TransformerFactory.newInstance().newTemplates(new StreamSource(stylesheet));
+    } catch (IOException | TransformerException e) {
       throw new ServletException(e);
     }
   }
@@ -203,14 +203,9 @@ public class CoreNLPServlet extends HttpServlet {
     throws ServletException {
     try {
       Document input = XMLOutputter.annotationToDoc(annotation, pipeline);
-
-      Nodes output = corenlpTransformer.transform(input);
-      for (int i = 0; i < output.size(); i++) {
-        out.print(output.get(i).toXML());
-      }
-    } catch (RuntimeException e) {
-      throw e;
-    } catch (Exception e) {
+      corenlpStylesheet.newTransformer().transform(new StreamSource(new StringReader(input.toXML())),
+                                                   new StreamResult(out));
+    } catch (TransformerException e) {
       throw new ServletException(e);
     }
   }
