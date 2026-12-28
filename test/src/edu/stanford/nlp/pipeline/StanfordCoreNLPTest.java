@@ -8,7 +8,11 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.Properties;
 import java.util.stream.Collectors;
 
@@ -187,4 +191,47 @@ public class StanfordCoreNLPTest {
     }
     assertEquals("important data", new String(Files.readAllBytes(victim.toPath()), StandardCharsets.UTF_8));
   }
+
+  /** Runs a pipeline on one file, writing to the same directory, and returns the output file */
+  private static File annotateFile(File input, String extension, String... args) throws IOException {
+    Properties props = PropertiesUtils.asProperties(args);
+    props.setProperty("outputDirectory", input.getParent());
+    new StanfordCoreNLP(props).processFiles(Collections.singletonList(input), false, Optional.empty());
+    return new File(input.getPath() + extension);
+  }
+
+  /**
+   * Tokenizes a document, writes it in the serialized format using the output serializer, and reads it
+   * back in using the input serializer.  A serializer of null means to use the default.
+   * The pipeline which reads the file does not have a tokenizer, so the tokens have to come from the file.
+   */
+  private void checkSerializedFile(String outputSerializer, String inputSerializer) throws IOException {
+    File input = tempFolder.newFile("input.txt");
+    Files.write(input.toPath(), "Hello there.".getBytes(StandardCharsets.UTF_8));
+    File serialized = outputSerializer == null ?
+      annotateFile(input, ".ser.gz", "annotators", "tokenize", "outputFormat", "serialized") :
+      annotateFile(input, ".ser.gz", "annotators", "tokenize", "outputFormat", "serialized", "outputSerializer", outputSerializer);
+    File output = inputSerializer == null ?
+      annotateFile(serialized, ".conll", "annotators", "docdate", "outputFormat", "conll") :
+      annotateFile(serialized, ".conll", "annotators", "docdate", "outputFormat", "conll", "inputSerializer", inputSerializer);
+    List<String> words = new ArrayList<>();
+    for (String line : Files.readAllLines(output.toPath(), StandardCharsets.UTF_8)) {
+      if (!line.isEmpty()) {
+        words.add(line.split("\t")[1]);
+      }
+    }
+    assertEquals(Arrays.asList("Hello", "there", "."), words);
+  }
+
+  /** With the default settings, a pipeline should be able to read the serialized files it writes */
+  @Test
+  public void testReadSerializedFile() throws IOException {
+    checkSerializedFile(null, null);
+  }
+
+  @Test
+  public void testReadGenericSerializedFile() throws IOException {
+    checkSerializedFile(GenericAnnotationSerializer.class.getName(), GenericAnnotationSerializer.class.getName());
+  }
+
 }
