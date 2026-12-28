@@ -46,11 +46,9 @@ tagger can be retrained on any language, given POS-annotated training text for
 the language.
 
 **Part-of-speech name abbreviations:** The English taggers use the Penn
-Treebank tag set. Here are some links to documentation of the Penn Treebank
-English POS tag set: [1993 _Computational Linguistics_ article in
-PDF](http://acl.ldc.upenn.edu/J/J93/J93-2004.pdf), [Chameleon Metadata list
-(which includes recent additions to the
-set)](https://chameleonmetadata.com/Education/NLP-3/ref_nlp_nlp4j_pos_tags_list.php).
+Treebank tag set, which is described in [the 1993 _Computational Linguistics_
+article](https://aclanthology.org/J93-2004/). See the page on
+[tag sets](tagsets.md) for a list of the tags, and for the other languages.
 The French, German, and Spanish models all use [the UD (v2)
 tagset](https://universaldependencies.org/u/pos/). See the included README-
 Models.txt in the models directory for more information about the tagset for

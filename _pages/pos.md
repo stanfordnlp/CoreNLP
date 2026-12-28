@@ -12,6 +12,8 @@ parent: Pipeline
 Part of speech tagging assigns part of speech labels to tokens, such as whether they are verbs or nouns. Every token in a sentence is applied
 a tag. For instance, in the sentence `Marie was born in Paris.` the word `Marie` is assigned the tag `NNP`. 
 
+The tags depend on the language. See the page on [tag sets](tagsets.md) for what they mean.
+
 | Name | Annotator class name | Requirement | Generated Annotation | Description |
 | --- | --- | --- | --- | --- |
 | pos | POSTaggerAnnotator | TokensAnnotation, SentencesAnnotation | PartOfSpeechAnnotation | Applies part of speech tags to tokens. |

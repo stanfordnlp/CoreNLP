@@ -129,6 +129,8 @@ The English POS tagger uses the Penn Treebank tags.  An expanded list [is here](
 
 The constituent trees also use the Penn Treebank constituents, along with additional tags like NML, [such as described here](https://www.cis.upenn.edu/~bies/bioie/TBguidelines-addendum.pdf)
 
+See the page on [tag sets](tagsets.md) for lists of these, and for the tags used in other languages.
+
 ## What does SET mean in the NER output?
 
 This is part of SUTime. It applies to repeating events such as

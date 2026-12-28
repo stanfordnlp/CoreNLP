@@ -1,0 +1,253 @@
+---
+layout: page
+title: Tag Sets
+keywords: tag sets, tagset, part of speech, constituency, phrasal categories, treebank
+permalink: '/tagsets.html'
+nav_order: 11
+toc: true
+parent: Usage
+---
+
+The part-of-speech tags and the phrasal categories in constituency trees depend on the language. They come from the treebanks used to train the models, so for the most part they were decided by the producers of the treebanks, not by us.
+
+The tags in a constituency tree are usually the ones assigned by the part-of-speech tagger. For several languages, these are [Universal Dependencies](https://universaldependencies.org/u/pos/) (UD) tags, even though the phrases come from a treebank which originally had its own tags.
+
+| Language | Part-of-speech tags | Phrasal categories |
+| :------- | :------------------ | :----------------- |
+| [Arabic](#arabic) | Augmented Bies | Penn Arabic Treebank |
+| [Chinese](#chinese) | Penn Chinese Treebank | Penn Chinese Treebank |
+| [English](#english) | Penn Treebank | Penn Treebank |
+| [French](#french) | UD (GSD) | French Treebank |
+| [German](#german) | UD (GSD) | NEGRA |
+| [Hungarian](#hungarian) | UD (Szeged) | Szeged Treebank, from SPMRL 2014 |
+| [Italian](#italian) | UD (ISDT and VIT) | Turin University Treebank |
+| [Spanish](#spanish) | UD (AnCora) | AnCora, with additions |
+
+See the pages on [part-of-speech tagging](pos.md), [constituency parsing](parse.md), and [dependency parsing](depparse.md) for how to run each annotator.
+
+## Universal Dependencies tags
+
+French, German, Hungarian, Italian, and Spanish use the 17 [universal part-of-speech tags](https://universaldependencies.org/u/pos/):
+
+| Tag | Description | Tag | Description |
+| :-- | :---------- | :-- | :---------- |
+| ADJ | adjective | PART | particle |
+| ADP | adposition | PRON | pronoun |
+| ADV | adverb | PROPN | proper noun |
+| AUX | auxiliary | PUNCT | punctuation |
+| CCONJ | coordinating conjunction | SCONJ | subordinating conjunction |
+| DET | determiner | SYM | symbol |
+| INTJ | interjection | VERB | verb |
+| NOUN | noun | X | other |
+| NUM | numeral | | |
+
+## English
+
+**Tags:** the Penn Treebank tags, as described in the [tagging guidelines](https://repository.upenn.edu/cis_reports/570/).
+
+| Tag | Description | Tag | Description |
+| :-- | :---------- | :-- | :---------- |
+| CC | coordinating conjunction | PRP$ | possessive pronoun |
+| CD | cardinal number | RB | adverb |
+| DT | determiner | RBR | comparative adverb |
+| EX | existential "there" | RBS | superlative adverb |
+| FW | foreign word | RP | particle |
+| IN | preposition or subordinating conjunction | SYM | symbol |
+| JJ | adjective | TO | to |
+| JJR | comparative adjective | UH | interjection |
+| JJS | superlative adjective | VB | verb, base form |
+| LS | list item marker | VBD | verb, past tense |
+| MD | modal verb | VBG | verb, gerund or present participle |
+| NN | singular or mass noun | VBN | verb, past participle |
+| NNS | plural noun | VBP | verb, present tense, not third person singular |
+| NNP | singular proper noun | VBZ | verb, present tense, third person singular |
+| NNPS | plural proper noun | WDT | wh-determiner |
+| PDT | predeterminer | WP | wh-pronoun |
+| POS | possessive ending | WP$ | possessive wh-pronoun |
+| PRP | personal pronoun | WRB | wh-adverb |
+
+There are also tags for punctuation, and newer treebanks have a few more, such as HYPH for hyphens. This [expanded list](https://gucorpling.org/ptb_tags.html) has all of them, with examples.
+
+**Phrases:** the Penn Treebank categories, as described in the [bracketing guidelines](https://repository.upenn.edu/cis_reports/1021/), along with NML for the parts of a noun phrase, as described in [this addendum](https://www.cis.upenn.edu/~bies/bioie/TBguidelines-addendum.pdf). For an overview, see [the article on the Penn Treebank](https://aclanthology.org/J93-2004/).
+
+| Category | Description |
+| :------- | :---------- |
+| S | declarative clause |
+| SBAR | clause introduced by a subordinating conjunction |
+| SBARQ | direct question introduced by a wh-word or wh-phrase |
+| SINV | declarative sentence with subject-auxiliary inversion |
+| SQ | yes/no question, or the main clause of a wh-question |
+| ADJP | adjective phrase |
+| ADVP | adverb phrase |
+| CONJP | multi-word conjunction |
+| FRAG | fragment |
+| INTJ | interjection |
+| LST | list marker |
+| NAC | not a constituent, used inside some noun phrases |
+| NML | nominal modifier or other part of a noun phrase |
+| NP | noun phrase |
+| NX | head of some complex noun phrases |
+| PP | prepositional phrase |
+| PRN | parenthetical |
+| PRT | particle |
+| QP | quantifier phrase, inside a noun phrase |
+| RRC | reduced relative clause |
+| UCP | coordination of unlike categories |
+| VP | verb phrase |
+| WHADJP | wh-adjective phrase |
+| WHADVP | wh-adverb phrase |
+| WHNP | wh-noun phrase |
+| WHPP | wh-prepositional phrase |
+| X | unknown or uncertain |
+
+## Arabic
+
+**Tags:** an "augmented Bies" tag set, based on the Penn Treebank tags. Tags which start with DT, such as DTNN, are for words with the determiner "Al" (ال). See the [Arabic Parser FAQ](tools_parser_arabic_faq.md#what-pos-tag-set-does-the-parser-use) for more details, and the [annotation guidelines](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/atb-pos-guidelines-v3.8.pdf) for the original morphological tags.
+
+**Phrases:** the categories in the [Penn Arabic Treebank guidelines](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/penn-arabic-tb-guidelines-v4.95.pdf), which mostly have the same meanings as in [English](#english): S, SBAR, SBARQ, SQ, FRAG, NP, VP, PP, ADVP, ADJP, PRT, WHNP, WHADVP, WHPP, CONJP, PRN, NAC, UCP, LST, and X.
+
+## Chinese
+
+**Tags:** the 33 Penn Chinese Treebank tags, as described in the [tagging guidelines](https://repository.upenn.edu/ircs_reports/38).
+
+| Tag | Description | Tag | Description |
+| :-- | :---------- | :-- | :---------- |
+| AD | adverb | M | measure word |
+| AS | aspect marker | MSP | other particle |
+| BA | 把 in a ba-construction | NN | common noun |
+| CC | coordinating conjunction | NR | proper noun |
+| CD | cardinal number | NT | temporal noun |
+| CS | subordinating conjunction | OD | ordinal number |
+| DEC | 的 in a relative clause | ON | onomatopoeia |
+| DEG | associative 的 | P | preposition, other than 把 and 被 |
+| DER | 得 in V-de constructions | PN | pronoun |
+| DEV | 地 before a verb | PU | punctuation |
+| DT | determiner | SB | 被 in a short bei-construction |
+| ETC | 等 or 等等 | SP | sentence-final particle |
+| FW | foreign word | VA | predicative adjective |
+| IJ | interjection | VC | copula |
+| JJ | noun modifier other than a noun | VE | 有 as the main verb |
+| LB | 被 in a long bei-construction | VV | other verb |
+| LC | localizer | | |
+
+**Phrases:** the Penn Chinese Treebank categories, as described in the [bracketing guidelines](https://repository.upenn.edu/ircs_reports/39).
+
+| Category | Description |
+| :------- | :---------- |
+| IP | simple clause |
+| CP | clause headed by a complementizer |
+| ADJP | adjective phrase |
+| ADVP | adverb phrase |
+| CLP | classifier phrase |
+| DNP | phrase formed with 的 (DEG), modifying a noun phrase |
+| DP | determiner phrase |
+| DVP | phrase formed with 地 (DEV), modifying a verb phrase |
+| FRAG | fragment |
+| LCP | localizer phrase |
+| LST | list marker |
+| NP | noun phrase |
+| PP | prepositional phrase |
+| PRN | parenthetical |
+| QP | quantifier phrase |
+| UCP | coordination of unlike categories |
+| VP | verb phrase |
+| VCD | coordinated verb compound |
+| VCP | verb compound of a verb and a copula |
+| VNV | verb compound of the form A-not-A or A-one-A |
+| VPT | potential form, V-de-R or V-bu-R |
+| VRD | verb resultative compound |
+| VSB | verb compound of a modifier and a head |
+
+## French
+
+**Tags:** [universal tags](#universal-dependencies-tags).
+
+**Phrases:** the categories of the [French Treebank](http://www.llf.cnrs.fr/Gens/Abeille/French-Treebank-fr.php). The version we use has the preprocessing described by [Crabbé and Candito (2008)](https://hal.archives-ouvertes.fr/hal-00341093).
+
+| Category | Description |
+| :------- | :---------- |
+| SENT | sentence |
+| Sint | clause inside of a sentence |
+| Srel | relative clause |
+| Ssub | subordinate clause |
+| AP | adjective phrase |
+| AdP | adverb phrase |
+| COORD | coordinated phrase |
+| NP | noun phrase |
+| PP | prepositional phrase |
+| VN | verbal nucleus |
+| VPinf | infinitive phrase |
+| VPpart | participial phrase |
+
+Categories which start with MW, such as MWN or MWADV, are multi-word expressions.
+
+## German
+
+**Tags:** [universal tags](#universal-dependencies-tags). The German taggers in older releases used the [Stuttgart-Tübingen Tag Set](http://www.ims.uni-stuttgart.de/forschung/ressourcen/lexika/TagSets/stts-table.html) (STTS) instead.
+
+**Phrases:** the categories of the [NEGRA corpus](http://www.coli.uni-saarland.de/projects/sfb378/negra-corpus/). There is a [list with examples](https://nats-www.informatik.uni-hamburg.de/bin/view/CDG/NegraCorpusNodes).
+
+| Category | Description |
+| :------- | :---------- |
+| S | sentence |
+| AA | superlative phrase with "am" |
+| AP | adjective phrase |
+| AVP | adverb phrase |
+| CH | chunk |
+| DL | discourse level constituent |
+| ISU | idiosyncratic unit |
+| MPN | multi-word proper noun |
+| MTA | multi-token adjective |
+| NM | multi-token number |
+| NP | noun phrase |
+| PP | adpositional phrase |
+| QL | quasi-language |
+| VP | non-finite verb phrase |
+| VZ | infinitive with "zu" |
+
+Coordinated phrases have their own categories: CAC (adpositions), CAP, CAVP, CCP (complementizers), CNP, CPP, CS, CVP, CVZ, and CO for coordination of unlike categories.
+
+## Hungarian
+
+**Tags:** [universal tags](#universal-dependencies-tags).
+
+**Phrases:** the categories of the [Szeged Treebank](https://rgai.inf.u-szeged.hu/node/113), as used in the [SPMRL 2014 shared task](https://aclanthology.org/W14-6111/). See [below](#listing-the-tags-of-a-model) for how to get a list of them.
+
+## Italian
+
+**Tags:** [universal tags](#universal-dependencies-tags).
+
+**Phrases:** the categories of the Penn Treebank version of the [Turin University Treebank](https://tutreeb.di.unito.it/treebanks.html). See [below](#listing-the-tags-of-a-model) for how to get a list of them.
+
+## Spanish
+
+**Tags:** [universal tags](#universal-dependencies-tags). Before CoreNLP 4.0, the Spanish tagger used a reduced version of the AnCora tags instead.
+
+**Phrases:** the categories of the AnCora corpus, along with several of our own (grup.cc, grup.cs, grup.prep, grup.pron, grup.w, and grup.z) for words which were part of a multi-word expression in the original corpus. The [Spanish FAQ](https://nlp.stanford.edu/software/spanish-faq.html) has more details.
+
+## Listing the tags of a model
+
+The shift-reduce parser models know which tags and phrasal categories they were trained with. This prints them for any of the languages:
+
+```java
+import java.util.TreeSet;
+
+import edu.stanford.nlp.parser.common.ParserGrammar;
+import edu.stanford.nlp.parser.shiftreduce.ShiftReduceParser;
+
+public class TagSets {
+  public static void main(String[] args) {
+    ShiftReduceParser parser = (ShiftReduceParser) ParserGrammar.loadModel(args[0]);
+    System.out.println("Tags: " + new TreeSet<>(parser.tagSet()));
+    System.out.println("Phrases: " + new TreeSet<>(parser.knownStates()));
+  }
+}
+```
+
+For example, with the CoreNLP jars and the Italian models jar in the current directory:
+
+```sh
+java -cp "*" TagSets.java edu/stanford/nlp/models/srparser/italianSR.beam.ser.gz
+```
+
+The tag `.$$.` in the results marks the end of a sentence.

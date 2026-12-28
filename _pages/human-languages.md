@@ -18,12 +18,14 @@ Out-of-the-box, Stanford CoreNLP expects and processes English language text. Bu
 | Part of Speech       | ✔  | ✔  | ✔  | ✔  | ✔  | ✔  | ✔  | ✔  |
 | Lemma                |    |    | ✔  |    |    |    |    |    |
 | Named Entities       |    | ✔  | ✔  | ✔  | ✔  | ✔  | ✔  | ✔  |
-| Constituency Parsing | ✔  | ✔  | ✔  | ✔  |    | ✔  | ✔  |    |
+| Constituency Parsing | ✔  | ✔  | ✔  | ✔  | ✔  | ✔  | ✔  | ✔  |
 | Dependency Parsing   |    | ✔  | ✔  | ✔  | ✔  |    | ✔  | ✔  |
 | Sentiment Analysis   |    |    | ✔  |    |    |    |    |    |
 | Mention Detection    |    | ✔  | ✔  |    |    |    |    |    |
 | Coreference          |    | ✔  | ✔  |    |    |    |    |    |
 | Open IE              |    |    | ✔  |    |    |    |    |    |
+
+The part-of-speech tags and phrasal categories are different for each language. See the page on [tag sets](tagsets.md) for what they mean and where they came from.
 
 #### Models
 

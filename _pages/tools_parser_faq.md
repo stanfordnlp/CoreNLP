@@ -68,18 +68,9 @@ include all of the appropriate jar files in the classpath.
 
 For part-of-speech tags and phrasal categories, this depends on the language
 and treebank on which the parser was trained (and was decided by the treebank
-producers not us). The parser can be used for English, Chinese, Arabic, or
-German (among other languages). For part of speech and phrasal categories,
-here are relevant links:
-
-- English: the [Penn Treebank site](http://www.cis.upenn.edu/~treebank/). There is an [online copy of its documentation](http://catalog.ldc.upenn.edu/docs/LDC99T42/); in particular, see TAGGUID1.PDF (POS tagging guide) and PRSGUID1.PDF (phrase structure bracketing guide) and a (slightly dated) [introductory article](http://aclweb.org/anthology-new/J/J93/J93-2004.pdf). You might find it more convenient to use other simpler listings such as the [AMALGAM project page](http://www.comp.leeds.ac.uk/amalgam/tagsets/upenn.html) or [this page at MIT](http://web.mit.edu/6.863/www/PennTreebankTags.html). 
-- Chinese: the [Penn Chinese Treebank](http://www.cis.upenn.edu/~chinese/)
-- German: the [NEGRA](http://www.coli.uni-saarland.de/projects/sfb378/negra-corpus/) corpus 
-- French: the [French Treebank](http://www.llf.cnrs.fr/Gens/Abeille/French-Treebank-fr.php)
-
-Please read the documentation for each of these corpora to learn about their
-tagsets and phrasal categories. You can often also find additional
-documentation resources by doing web searches.
+producers not us). The page on [tag sets](tagsets.md) has the tags and phrasal
+categories for each language, along with links to the documentation of each
+treebank.
 
 We defined or were involved in defining the typed dependency (grammatical
 relations) output available for English and Chinese. For English, the parser

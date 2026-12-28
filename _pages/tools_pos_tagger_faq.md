@@ -13,17 +13,12 @@ parent: Additional Tools
 You can train models for the Stanford POS Tagger with any tag set. For the
 models we distribute, the tag set depends on the language, reflecting the
 underlying treebanks that models have been built from. That is, the tag set
-was wholly or mainly decided by the treebank producers not us). Here are
-relevant links:
+was wholly or mainly decided by the treebank producers (not us). The English,
+Chinese, and Arabic models use tags from the Penn Treebanks for those
+languages, and the other models use the [Universal
+Dependencies](https://universaldependencies.org/u/pos/) tags.
 
-    * English: the [Penn Treebank site](http://www.cis.upenn.edu/~treebank/). There is an [online copy of its documentation](http://catalog.ldc.upenn.edu/docs/LDC99T42/); in particular, see TAGGUID1.PDF (POS tagging guide). There are also other simpler listings such as the [AMALGAM project page](http://www.comp.leeds.ac.uk/amalgam/tagsets/upenn.html). 
-    * Chinese: the [Penn Chinese Treebank](http://www.cis.upenn.edu/~chinese/).
-    * German: the [TIGER](http://www.ims.uni-stuttgart.de/forschung/ressourcen/korpora/tiger.en.html) and [NEGRA](http://www.coli.uni-saarland.de/projects/sfb378/negra-corpus/) corpora use [the Stuttgart-Tübingen Tag Set (STTS)](http://www.ims.uni-stuttgart.de/forschung/ressourcen/lexika/TagSets/stts-table.html). [[More info](http://www.sfs.uni-tuebingen.de/Elwis/stts/stts.html)]. However, we use the TIGER variant of STTS. For an accurate list of its tags and how it differs from other versions of STTS, see the appendices of [A Brief Introduction to the TIGER Treebank](http://www.ims.uni-stuttgart.de/forschung/ressourcen/korpora/TIGERCorpus/annotation/tiger_introduction.pdf). [This page](https://www.linguistik.hu-berlin.de/de/institut/professuren/korpuslinguistik/mitarbeiter-innen/hagen/STTS_Tagset_Tiger) summarizes the TIGER version, with examples.
-    * French: the [French Treebank](http://www.llf.cnrs.fr/Gens/Abeille/French-Treebank-fr.php)
-
-Please read the documentation for each of these corpora to learn about their
-tagsets. You can often also find additional documentation resources by doing
-web searches.
+See the page on [tag sets](tagsets.md) for more details.
 
 ### How do I use the API?
 
