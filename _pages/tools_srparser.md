@@ -39,7 +39,7 @@ prior work of several other researchers:
 You must download the following packages:
 
   1. Either download:
-       * only the [latest Stanford parser](https://nlp.stanford.edu/software/stanford-parser-4.2.1.zip) ([more details](tools_lex_parser.md)) and [latest Stanford tagger](https://nlp.stanford.edu/software/stanford-tagger-4.2.0.zip) ([more details](tools_pos_tagger.html)); or
+       * only the [latest Stanford parser](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-4.2.1.zip) ([more details](tools_lex_parser.md)) and [latest Stanford tagger](https://downloads.cs.stanford.edu/nlp/software/stanford-tagger-4.2.0.zip) ([more details](tools_pos_tagger.html)); or
        * all of [Stanford CoreNLP](index.md), which contains the parser, the tagger, and other things which you may or may not need.
   2. The [shift-reduce parser models](download.md), part of the English Extra package (these are distributed separately because they are quite large).
 

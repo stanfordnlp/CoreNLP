@@ -150,7 +150,7 @@ The CoNLL 2012 coreference data differs from the normal coreference use case in 
 * There are document genre annotations.
 
 Because of this, we train models with a few extra features for running on this dataset. We configure these models for accuracy over speed (e.g., by not having a maximum mention distance for the mention-ranking models). These models can be run using the `-conll` properties files (e.g., `neural-english-conll.properties`). Note that the CoNLL-specific models for English are in the
-[English models jar](http://nlp.stanford.edu/software/stanford-english-corenlp-2016-01-10-models.jar), not the default CoreNLP models jar.
+[English models jar](https://downloads.cs.stanford.edu/nlp/software/stanford-english-corenlp-2016-01-10-models.jar), not the default CoreNLP models jar.
 
 ## Training New Models
 

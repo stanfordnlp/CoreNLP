@@ -356,7 +356,7 @@ with the exception of instead using WSJ 0-18.
 These clusters are a feature extracted from larger, untagged text which
 clusters the words into similar classes.
 
-[Here are the clusters currently used for English.](https://nlp.stanford.edu/software/egw4-reut.512.clusters)
+[Here are the clusters currently used for English.](https://downloads.cs.stanford.edu/nlp/software/egw4-reut.512.clusters)
 
 ### Why does it crash when I try to optimize with search=owlqn? Is owlqn available anywhere?
 

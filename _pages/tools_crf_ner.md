@@ -165,7 +165,7 @@ Stanford NER can also be set up to run as a server listening on a socket.
 ### Questions
 
 You can look at a Powerpoint Introduction to NER and the Stanford NER package
-[[ppt](https://nlp.stanford.edu/software/jenny-ner-2007.ppt)] [[pdf](https://nlp.stanford.edu/software/jenny-ner-2007.pdf)]. There is also a list
+[[ppt](https://downloads.cs.stanford.edu/nlp/software/jenny-ner-2007.ppt)] [[pdf](https://downloads.cs.stanford.edu/nlp/software/jenny-ner-2007.pdf)]. There is also a list
 of [Frequently Asked Questions](tools_crf_faq.md) (FAQ), with answers! This
 includes some information on training models. Further documentation is
 provided in the included `README.txt` and in the javadocs.
@@ -196,7 +196,7 @@ The Java NER toolkit is now included in recent distributions of CoreNLP.
 
 There are also previous standalone versions of the NER toolkit:
 
-**[Download Stanford Named Entity Recognizer version 4.2.0](https://nlp.stanford.edu/software/stanford-ner-4.2.0.zip)**  
+**[Download Stanford Named Entity Recognizer version 4.2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-4.2.0.zip)**  
 
 The download is a 151M zipped file (mainly consisting of classifier data
 objects). If you unpack that file, you should have everything needed for
@@ -296,8 +296,8 @@ ASCII quotes and BIO entity tags. Also, be careful of the text encoding: The
 default is Unicode; use `-encoding iso-8859-15` if the text is in 8-bit
 encoding.  
 
-TSV mini test file: [`german-ner.tsv`](https://nlp.stanford.edu/software/german-ner.tsv) —
-Text mini test file: [`german-ner.txt`](https://nlp.stanford.edu/software/german-ner.txt)
+TSV mini test file: [`german-ner.tsv`](https://downloads.cs.stanford.edu/nlp/software/german-ner.tsv) —
+Text mini test file: [`german-ner.txt`](https://downloads.cs.stanford.edu/nlp/software/german-ner.txt)
 
   
 
@@ -335,30 +335,30 @@ NER demo.
   
 |Version| Date| Description|
 |:-----:|:---:|---|
-|[4.2.0](https://nlp.stanford.edu/software/stanford-ner-4.2.0.zip)       | 2020&#8209;11&#8209;17 | Update for compatibility|
-|[4.0.0](https://nlp.stanford.edu/software/stanford-ner-4.0.0.zip)       | 2020&#8209;04&#8209;19 | Update to UDv2.0 tokenization | 
-|[3.9.2](https://nlp.stanford.edu/software/stanford-ner-2018-10-16.zip)  | 2018&#8209;10&#8209;16 | Updated for compatibility | 
-|[3.9.1](https://nlp.stanford.edu/software/stanford-ner-2018-02-27.zip)  | 2018&#8209;02&#8209;27 | KBP ner models for Chinese and Spanish  |
-|[3.8.0](https://nlp.stanford.edu/software/stanford-ner-2017-06-09.zip)  | 2017&#8209;06&#8209;09 | Updated for compatibility  |
-|[3.7.0](https://nlp.stanford.edu/software/stanford-ner-2016-10-31.zip)  | 2016&#8209;10&#8209;31 | Improvements to Chinese and German NER  |
-|[3.6.0](https://nlp.stanford.edu/software/stanford-ner-2015-12-09.zip)  | 2015&#8209;12&#8209;09 | Updated for compatibility  |
-|[3.5.2](https://nlp.stanford.edu/software/stanford-ner-2015-04-20.zip)  | 2015&#8209;04&#8209;20 | synch standalone and CoreNLP functionality | 
-|[3.5.1](https://nlp.stanford.edu/software/stanford-ner-2015-01-29.zip)  | 2015&#8209;01&#8209;29 | Substantial accuracy improvements  |
-|[3.5.0](https://nlp.stanford.edu/software/stanford-ner-2014-10-26.zip)  | 2014&#8209;10&#8209;26 | Upgrade to Java 8  |
-|[3.4.1](https://nlp.stanford.edu/software/stanford-ner-2014-08-27.zip)  | 2014&#8209;08&#8209;27 | Added Spanish models  |
-|[3.4](https://nlp.stanford.edu/software/stanford-ner-2014-06-16.zip)    | 2014&#8209;06&#8209;16 | Fix serialization of new models | 
-|[3.3.1](https://nlp.stanford.edu/software/stanford-ner-2014-01-04.zip)  | 2014&#8209;01&#8209;04 | Bugfix release | 
-|[3.3.0](https://nlp.stanford.edu/software/stanford-ner-2013-11-12.zip)  | 2013&#8209;11&#8209;12 | Updated for compatibility  |
-|[3.2.0](https://nlp.stanford.edu/software/stanford-ner-2013-06-20.zip)  | 2013&#8209;06&#8209;20 | Improved line by line handling | 
-|[1.2.8](https://nlp.stanford.edu/software/stanford-ner-2013-04-04.zip)  | 2013&#8209;04&#8209;04 | -nthreads option  |
-|[1.2.7](https://nlp.stanford.edu/software/stanford-ner-2012-11-11.zip)  | 2012&#8209;11&#8209;11 | Add Chinese model, include Wikipedia data in 3-class English model  |
-|[1.2.6](https://nlp.stanford.edu/software/stanford-ner-2012-07-09.tgz)  | 2012&#8209;07&#8209;09 | Minor bug fixes|  
-|[1.2.5](https://nlp.stanford.edu/software/stanford-ner-2012-05-22.tgz)  | 2012&#8209;05&#8209;22 | Fix encoding issue  |
-|[1.2.4](https://nlp.stanford.edu/software/stanford-ner-2012-04-07.tgz)  | 2012&#8209;04&#8209;07 | Caseless versions of models supported|  
-|[1.2.3](https://nlp.stanford.edu/software/stanford-ner-2012-01-06.tgz)  | 2012&#8209;01&#8209;06 | Minor bug fixes  |
-|[1.2.2](https://nlp.stanford.edu/software/stanford-ner-2011-09-14.tgz)  | 2011&#8209;09&#8209;14 | Improved thread safety  |
-|[1.2.1](https://nlp.stanford.edu/software/stanford-ner-2011-06-19.tgz)  | 2011&#8209;06&#8209;19 | Models reduced in size but on average improved in accuracy (improved distsim clusters)  |
-|[1.2](https://nlp.stanford.edu/software/stanford-ner-2011-05-16.tgz)    | 2011&#8209;05&#8209;16 | Normal download includes 3, 4, and 7 class models. Updated for compatibility with other software releases.  |
-|[1.1.1](https://nlp.stanford.edu/software/stanford-ner-2009-01-16.tgz)  | 2009&#8209;01&#8209;16 | Minor bug and usability fixes, and changed API (in particular the methods to classify and output tagged text)  |
-|[1.1](https://nlp.stanford.edu/software/stanford-ner-2008-05-07.tgz)    | 2008&#8209;05&#8209;07 | Additional feature flags, various code updates  |
-|[1.0](https://nlp.stanford.edu/software/stanford-ner-2006-09-18.tar.gz) | 2006&#8209;09&#8209;18 | Initial release | 
+|[4.2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-4.2.0.zip)       | 2020&#8209;11&#8209;17 | Update for compatibility|
+|[4.0.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-4.0.0.zip)       | 2020&#8209;04&#8209;19 | Update to UDv2.0 tokenization | 
+|[3.9.2](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2018-10-16.zip)  | 2018&#8209;10&#8209;16 | Updated for compatibility | 
+|[3.9.1](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2018-02-27.zip)  | 2018&#8209;02&#8209;27 | KBP ner models for Chinese and Spanish  |
+|[3.8.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2017-06-09.zip)  | 2017&#8209;06&#8209;09 | Updated for compatibility  |
+|[3.7.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2016-10-31.zip)  | 2016&#8209;10&#8209;31 | Improvements to Chinese and German NER  |
+|[3.6.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2015-12-09.zip)  | 2015&#8209;12&#8209;09 | Updated for compatibility  |
+|[3.5.2](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2015-04-20.zip)  | 2015&#8209;04&#8209;20 | synch standalone and CoreNLP functionality | 
+|[3.5.1](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2015-01-29.zip)  | 2015&#8209;01&#8209;29 | Substantial accuracy improvements  |
+|[3.5.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2014-10-26.zip)  | 2014&#8209;10&#8209;26 | Upgrade to Java 8  |
+|[3.4.1](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2014-08-27.zip)  | 2014&#8209;08&#8209;27 | Added Spanish models  |
+|[3.4](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2014-06-16.zip)    | 2014&#8209;06&#8209;16 | Fix serialization of new models | 
+|[3.3.1](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2014-01-04.zip)  | 2014&#8209;01&#8209;04 | Bugfix release | 
+|[3.3.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2013-11-12.zip)  | 2013&#8209;11&#8209;12 | Updated for compatibility  |
+|[3.2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2013-06-20.zip)  | 2013&#8209;06&#8209;20 | Improved line by line handling | 
+|[1.2.8](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2013-04-04.zip)  | 2013&#8209;04&#8209;04 | -nthreads option  |
+|[1.2.7](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2012-11-11.zip)  | 2012&#8209;11&#8209;11 | Add Chinese model, include Wikipedia data in 3-class English model  |
+|[1.2.6](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2012-07-09.tgz)  | 2012&#8209;07&#8209;09 | Minor bug fixes|  
+|[1.2.5](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2012-05-22.tgz)  | 2012&#8209;05&#8209;22 | Fix encoding issue  |
+|[1.2.4](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2012-04-07.tgz)  | 2012&#8209;04&#8209;07 | Caseless versions of models supported|  
+|[1.2.3](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2012-01-06.tgz)  | 2012&#8209;01&#8209;06 | Minor bug fixes  |
+|[1.2.2](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2011-09-14.tgz)  | 2011&#8209;09&#8209;14 | Improved thread safety  |
+|[1.2.1](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2011-06-19.tgz)  | 2011&#8209;06&#8209;19 | Models reduced in size but on average improved in accuracy (improved distsim clusters)  |
+|[1.2](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2011-05-16.tgz)    | 2011&#8209;05&#8209;16 | Normal download includes 3, 4, and 7 class models. Updated for compatibility with other software releases.  |
+|[1.1.1](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2009-01-16.tgz)  | 2009&#8209;01&#8209;16 | Minor bug and usability fixes, and changed API (in particular the methods to classify and output tagged text)  |
+|[1.1](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2008-05-07.tgz)    | 2008&#8209;05&#8209;07 | Additional feature flags, various code updates  |
+|[1.0](https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2006-09-18.tar.gz) | 2006&#8209;09&#8209;18 | Initial release | 

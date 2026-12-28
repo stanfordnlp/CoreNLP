@@ -53,9 +53,7 @@ There is considerable Javadoc documentation included in the `javadoc/`
 directory of the distribution. You should start by looking at the javadoc for
 the parser.lexparser package and the LexicalizedParser class.
 
-(The documentation appearing on the `nlp.stanford.edu` website refers to code
-under development and is not necessarily consistent with the released version
-of the parser.) If you're interested in the theory and algorithms behind how
+If you're interested in the theory and algorithms behind how
 the parser works, look at the research papers listed.
 
 ### How do I use the API?
@@ -372,7 +370,7 @@ paths) will convert a Penn Treebank file to uncollapsed typed dependencies:
 java -cp stanford-parser.jar edu.stanford.nlp.trees.EnglishGrammaticalStructure -treeFile wsj/02/wsj_0201.mrg -basic
 ```
 
-Also, here is [a sample Java class](https://nlp.stanford.edu/software/TypedDependenciesDemo.java) that you can
+Also, here is [a sample Java class](https://downloads.cs.stanford.edu/nlp/software/TypedDependenciesDemo.java) that you can
 download that converts from an input file of trees to typed dependencies.
 
 _Fine print:_ There is one subtlety. The conversion code generally expects
@@ -842,10 +840,10 @@ The `englishFactored` and `englishPCFG` models are currently trained on:
 * WSJ sections 1-21
 * Genia (biomedical English). Originally we used the treebank beta version reformatted by Andrew Clegg, his training split, but more recently (1.6.5+?) we've used the official Treebank, and [David McClosky's splits](http://nlp.stanford.edu/~mcclosky/biomedical.html)
 * 2 English Chinese Translation Treebank and 3 English Arabic Translation Treebank files backported to the original treebank annotation standards (by us)
-* [209 sentences parsed by us](https://nlp.stanford.edu/software/stanford-english-trees.txt) (mainly questions and imperatives; a few from recent newswire)
+* [209 sentences parsed by us](https://downloads.cs.stanford.edu/nlp/software/stanford-english-trees.txt) (mainly questions and imperatives; a few from recent newswire)
 * [100 imperative sentences parsed by us](https://nlp.stanford.edu/software/stanford-english-imperative-trees.txt)
 * 3924 questions from QuestionBank, with some [hand-correction done at Stanford](https://nlp.stanford.edu/data/QuestionBank-Stanford.html).
-* [50 Tagged but not parsed sentences](https://nlp.stanford.edu/software/train-tech-english.txt) with tech vocabulary not seen in the WSJ
+* [50 Tagged but not parsed sentences](https://downloads.cs.stanford.edu/nlp/software/train-tech-english.txt) with tech vocabulary not seen in the WSJ
 
 The Stanford-written trees are licensed under [Creative Commons Attribution
 4.0 International](https://creativecommons.org/licenses/by/4.0/).

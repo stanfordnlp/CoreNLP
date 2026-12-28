@@ -70,7 +70,7 @@ available for download, but we recommend using the latest version.
 
 Another new feature of recent releases is that the segmenter can now output
 k-best segmentations. [An example of how to train the
-segmenter](http://nlp.stanford.edu/software/trainSegmenter-20080521.tar.gz) is
+segmenter](https://downloads.cs.stanford.edu/nlp/software/trainSegmenter-20080521.tar.gz) is
 now also available.
 
 ### Tutorials
@@ -99,7 +99,7 @@ The download is a zipped file consisting of model files, compiled code, and
 source files. If you unpack the tar file, you should have everything needed.
 Simple scripts are included to invoke the segmenter.
 
-[Download Stanford Word Segmenter version 4.2.0](https://nlp.stanford.edu/software/stanford-segmenter-4.2.0.zip)
+[Download Stanford Word Segmenter version 4.2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-4.2.0.zip)
 
 ### Mailing Lists
 
@@ -133,29 +133,29 @@ address is at `@lists.stanford.edu`:
   
 Version| Date| Description  
 ---|---|---  
-[4.2.0](https://nlp.stanford.edu/software/stanford-segmenter-4.2.0.zip) | 2020-11-17 | Update for compatibility  
-[4.0.0](https://nlp.stanford.edu/software/stanford-segmenter-4.0.0.zip) | 2020-04-19 | New Chinese segmenter trained off of CTB 9.0  
-[3.9.2](https://nlp.stanford.edu/software/stanford-segmenter-2018-10-16.zip) | 2018-10-16 | Updated for compatibility  
-[3.9.1](https://nlp.stanford.edu/software/stanford-segmenter-2018-02-27.zip) | 2018-02-27 | Updated for compatibility  
-[3.8.0](https://nlp.stanford.edu/software/stanford-segmenter-2017-06-09.zip) | 2017-06-09 | Update for compatibility  
-[3.7.0](https://nlp.stanford.edu/software/stanford-segmenter-2016-10-31.zip) | 2016-10-31 | Update for compatibility  
-[3.6.0](https://nlp.stanford.edu/software/stanford-segmenter-2015-12-09.zip) | 2015-12-09 | Updated for compatibility  
-[3.5.2](https://nlp.stanford.edu/software/stanford-segmenter-2015-04-20.zip) | 2015-04-20 | Updated for compatibility  
-[3.5.1](https://nlp.stanford.edu/software/stanford-segmenter-2015-01-29.zip) | 2015-01-29 | Updated for compatibility  
-[3.5.0](https://nlp.stanford.edu/software/stanford-segmenter-2014-10-26.zip) | 2014-10-26 | Upgrade to Java 8  
-[3.4.1](https://nlp.stanford.edu/software/stanford-segmenter-2014-08-27.zip) | 2014-08-27 | Updated for compatibility  
-[3.4](https://nlp.stanford.edu/software/stanford-segmenter-2014-06-16.zip) | 2014-06-16 | Updated Arabic model  
-[3.3.1](https://nlp.stanford.edu/software/stanford-segmenter-2014-01-04.zip) | 2014-01-04 | Bugfix release  
-[3.3.0](https://nlp.stanford.edu/software/stanford-segmenter-2013-11-12.zip) | 2013-11-12 | Updated for compatibility  
-[3.2.0](https://nlp.stanford.edu/software/stanford-segmenter-2013-06-20.zip) | 2013-06-20 | Improved line by line handling  
-[1.6.8](https://nlp.stanford.edu/software/stanford-segmenter-2013-04-04.zip) | 2013-04-04 | ctb7 model, -nthreads option  
-[1.6.7](https://nlp.stanford.edu/software/stanford-segmenter-2012-11-11.zip) | 2012-11-11 | Bugfixes for both Arabic and Chinese, Chinese segmenter can now load data from a jar file  
-[1.6.6](https://nlp.stanford.edu/software/stanford-segmenter-2012-07-09.tgz) | 2012-07-09 | Improved Arabic model  
-[1.6.5](https://nlp.stanford.edu/software/stanford-segmenter-2012-05-22.tar.gz) | 2012-05-22 | Fixed encoding problems, supports stdin for Chinese segmenter  
-[1.6.4](https://nlp.stanford.edu/software/stanford-segmenter-2012-05-07.tar.gz) | 2012-05-07 | Included Arabic model  
-[1.6.3](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2012-01-08.tar.gz) | 2012-01-08 | Minor bug fixes  
-[1.6.2](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2011-09-14.tar.gz) | 2011-09-14 | Improved thread safety  
-[1.6.1](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2011-06-19.tar.gz) | 2011-06-19 | Fixed empty document bug when training new models  
-[1.6](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2011-05-15.tar.gz) | 2011-05-15 | Models updated to be slightly more accurate; code correctly released so it now builds; updated for compatibility with other Stanford releases |
-[1.5](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2008-05-21.tar.gz) | 2008-05-21 | (with external lexicon features; able to output k-best segmentations)  
-[1.0](https://nlp.stanford.edu/software/StanfordChineseSegmenter-2006-05-11.tar.gz) | 2006-05-11 | Initial release
+[4.2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-4.2.0.zip) | 2020-11-17 | Update for compatibility  
+[4.0.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-4.0.0.zip) | 2020-04-19 | New Chinese segmenter trained off of CTB 9.0  
+[3.9.2](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2018-10-16.zip) | 2018-10-16 | Updated for compatibility  
+[3.9.1](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2018-02-27.zip) | 2018-02-27 | Updated for compatibility  
+[3.8.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2017-06-09.zip) | 2017-06-09 | Update for compatibility  
+[3.7.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2016-10-31.zip) | 2016-10-31 | Update for compatibility  
+[3.6.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2015-12-09.zip) | 2015-12-09 | Updated for compatibility  
+[3.5.2](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2015-04-20.zip) | 2015-04-20 | Updated for compatibility  
+[3.5.1](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2015-01-29.zip) | 2015-01-29 | Updated for compatibility  
+[3.5.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2014-10-26.zip) | 2014-10-26 | Upgrade to Java 8  
+[3.4.1](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2014-08-27.zip) | 2014-08-27 | Updated for compatibility  
+[3.4](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2014-06-16.zip) | 2014-06-16 | Updated Arabic model  
+[3.3.1](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2014-01-04.zip) | 2014-01-04 | Bugfix release  
+[3.3.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2013-11-12.zip) | 2013-11-12 | Updated for compatibility  
+[3.2.0](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2013-06-20.zip) | 2013-06-20 | Improved line by line handling  
+[1.6.8](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2013-04-04.zip) | 2013-04-04 | ctb7 model, -nthreads option  
+[1.6.7](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2012-11-11.zip) | 2012-11-11 | Bugfixes for both Arabic and Chinese, Chinese segmenter can now load data from a jar file  
+[1.6.6](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2012-07-09.tgz) | 2012-07-09 | Improved Arabic model  
+[1.6.5](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2012-05-22.tar.gz) | 2012-05-22 | Fixed encoding problems, supports stdin for Chinese segmenter  
+[1.6.4](https://downloads.cs.stanford.edu/nlp/software/stanford-segmenter-2012-05-07.tar.gz) | 2012-05-07 | Included Arabic model  
+[1.6.3](https://downloads.cs.stanford.edu/nlp/software/stanford-chinese-segmenter-2012-01-08.tar.gz) | 2012-01-08 | Minor bug fixes  
+[1.6.2](https://downloads.cs.stanford.edu/nlp/software/stanford-chinese-segmenter-2011-09-14.tar.gz) | 2011-09-14 | Improved thread safety  
+[1.6.1](https://downloads.cs.stanford.edu/nlp/software/stanford-chinese-segmenter-2011-06-19.tar.gz) | 2011-06-19 | Fixed empty document bug when training new models  
+[1.6](https://downloads.cs.stanford.edu/nlp/software/stanford-chinese-segmenter-2011-05-15.tar.gz) | 2011-05-15 | Models updated to be slightly more accurate; code correctly released so it now builds; updated for compatibility with other Stanford releases |
+[1.5](https://downloads.cs.stanford.edu/nlp/software/stanford-chinese-segmenter-2008-05-21.tar.gz) | 2008-05-21 | (with external lexicon features; able to output k-best segmentations)  
+[1.0](https://downloads.cs.stanford.edu/nlp/software/StanfordChineseSegmenter-2006-05-11.tar.gz) | 2006-05-11 | Initial release

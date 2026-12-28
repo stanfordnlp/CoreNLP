@@ -35,13 +35,13 @@ The jars for each language can be found here:
 
 | Language | model jar | version |
 | :------- | :-------- | | :----- |
-| Arabic  | [download](https://nlp.stanford.edu/software/stanford-corenlp-4.6.0-models-arabic.jar) | 4.6.0 |
-| Chinese | [download](https://nlp.stanford.edu/software/stanford-corenlp-4.6.0-models-chinese.jar) | 4.6.0 |
-| French | [download](https://nlp.stanford.edu/software/stanford-corenlp-4.6.0-models-french.jar) | 4.6.0 |
-| German | [download](https://nlp.stanford.edu/software/stanford-corenlp-4.6.0-models-german.jar) | 4.6.0 |
-| Hungarian | [download](https://nlp.stanford.edu/software/stanford-corenlp-4.6.0-models-hungarian.jar) | 4.6.0 |
-| Italian | [download](https://nlp.stanford.edu/software/stanford-corenlp-4.6.0-models-italian.jar) | 4.6.0 |
-| Spanish | [download](https://nlp.stanford.edu/software/stanford-corenlp-4.6.0-models-spanish.jar) | 4.6.0 |
+| Arabic  | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.0-models-arabic.jar) | 4.6.0 |
+| Chinese | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.0-models-chinese.jar) | 4.6.0 |
+| French | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.0-models-french.jar) | 4.6.0 |
+| German | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.0-models-german.jar) | 4.6.0 |
+| Hungarian | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.0-models-hungarian.jar) | 4.6.0 |
+| Italian | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.0-models-italian.jar) | 4.6.0 |
+| Spanish | [download](https://downloads.cs.stanford.edu/nlp/software/stanford-corenlp-4.6.0-models-spanish.jar) | 4.6.0 |
 
 #### Running pipelines
 

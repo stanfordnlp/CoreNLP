@@ -19,7 +19,7 @@ the specific examples below.
 
 In addition to the info on this page, there are some other great resources to check out with very useful information:
 
-* [Original slides](https://nlp.stanford.edu/software/tokensregex/TokensRegexOverview.pdf/)
+* [Original slides](https://downloads.cs.stanford.edu/nlp/software/tokensregex/TokensRegexOverview.pdf)
 * [Original TokensRegex site](https://nlp.stanford.edu/software/tokensregex.html)
 * [SequenceMatchRules Javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/SequenceMatchRules.html)
 * [Expressions Javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ling/tokensregex/types/Expressions.html)

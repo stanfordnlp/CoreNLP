@@ -55,7 +55,7 @@ useDisjunctive=true
 
 The rest of this answer gives a simple, but complete example of training an
 NER classifier. Suppose we want to build an NER system for Jane Austen novels.
-We might train it on [chapter 1 of _Emma_](https://nlp.stanford.edu/software/ner-example/jane-austen-emma-ch1.txt).
+We might train it on [chapter 1 of _Emma_](https://downloads.cs.stanford.edu/nlp/software/ner-example/jane-austen-emma-ch1.txt).
 Download that file. You can convert it to one token per line with
 our tokenizer (included in the box) with the following command:
 
@@ -75,7 +75,7 @@ perl -ne 'chomp; print "$_\tO\n"' jane-austen-emma-ch1.tok > jane-austen-emma-ch
 ```
 
 and if you don't want to do the second, you can skip to downloading [our input
-file](https://nlp.stanford.edu/software/ner-example/jane-austen-emma-ch1.tsv). We have marked only one entity
+file](https://downloads.cs.stanford.edu/nlp/software/ner-example/jane-austen-emma-ch1.tsv). We have marked only one entity
 type, PERS for person name, but you could easily add a second entity type such
 as LOC for location, to this data. The training file parser isn't very
 forgiving: You should make sure each line consists of solely content fields
@@ -86,8 +86,8 @@ shouldn't be too large, or you waste a lot of memory and risk numerical
 problems.
 
 You will then also want some test data to see how well the system is doing.
-You can download the text of [chapter 2 of _Emma_](https://nlp.stanford.edu/software/ner-example/jane-austen-emma-ch1.txt)
-and [the gold standard annotated version of chapter 2](https://nlp.stanford.edu/software/ner-example/jane-austen-emma-ch2.tsv).
+You can download the text of [chapter 2 of _Emma_](https://downloads.cs.stanford.edu/nlp/software/ner-example/jane-austen-emma-ch1.txt)
+and [the gold standard annotated version of chapter 2](https://downloads.cs.stanford.edu/nlp/software/ner-example/jane-austen-emma-ch2.tsv).
 
 Stanford NER CRF allows all properties to be specified on the command line,
 but it is easier to use a _properties file_. Here is a simple properties file
@@ -133,7 +133,7 @@ useTypeySequences=true
 wordShape=chris2useLC
 ```
 
-Here is that properties file as a downloadable link: [`austen.prop`](https://nlp.stanford.edu/software/ner-example/austen.prop).
+Here is that properties file as a downloadable link: [`austen.prop`](https://downloads.cs.stanford.edu/nlp/software/ner-example/austen.prop).
 
 Once you have such a properties file, you can train a classifier with the
 command:
@@ -393,8 +393,8 @@ able to work out pretty exactly the features that paper used.)
 For our distributed CRF (2009 version), the CoNLL classifier that we
 distribute wasn't very well tuned. Here are two better models:
 
-> <http://nlp.stanford.edu/software/conll.closed.iob2.crf.ser.gz>  
->  <http://nlp.stanford.edu/software/conll.distsim.iob2.crf.ser.gz>
+> <https://downloads.cs.stanford.edu/nlp/software/conll.closed.iob2.crf.ser.gz>  
+>  <https://downloads.cs.stanford.edu/nlp/software/conll.distsim.iob2.crf.ser.gz>
 
 These haven't been tested on the CoNLL English testb data, but based on their
 performance on the testa data (91.3 and 93.0 F1), we'd predict that they'd get
@@ -523,7 +523,7 @@ tokensregex tools included in Stanford CoreNLP. The CRF NER is not guaranteed
 to accept all words in the gazette as part of the expected class, and it may
 also accept words outside the gazette as part of the class.
 
-An example of how to use the gazette is presented in [`austen.gaz.prop`](https://nlp.stanford.edu/software/ner-example/austen.gaz.prop) and [`austen.gaz.txt`](https://nlp.stanford.edu/software/ner-example/austen.gaz.txt).
+An example of how to use the gazette is presented in [`austen.gaz.prop`](https://downloads.cs.stanford.edu/nlp/software/ner-example/austen.gaz.prop) and [`austen.gaz.txt`](https://downloads.cs.stanford.edu/nlp/software/ner-example/austen.gaz.txt).
 Note that both entries in the first and second chapters show up in
 austen.gaz.txt; otherwise, the gazette would not help recognize names that had
 not shown up anywhere in the training data. If you train the NER model with
