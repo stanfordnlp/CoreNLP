@@ -46,7 +46,7 @@ system.
 
 | Option name | Type | Default | Description |
 | --- | --- | --- | --- |
-| ner.model | List(String) | null | A comma-separated list of NER model names (or just a single name is okay). If none are specified, a default list of English models is used (3class, 7class, and MISCclass, in that order). The names will be looked for as classpath resources, filenames, or URLs. |
+| ner.model | List(String) | null | A comma-separated list of NER model names (or just a single name is okay). If none are specified, a default list of English models is used (3class, 7class, and 4class, in that order). The names will be looked for as classpath resources, filenames, or URLs. |
 | ner.rulesOnly | boolean | false | Whether or not to only run rules based NER. |
 | ner.statisticalOnly | boolean | false | Whether or not to only run statistical NER. |
 | ner.applyNumericClassifiers | boolean | true | Whether or not to use numeric classifiers, for money, percent, numbers, including [SUTime](sutime.md).  These are hardcoded for English, so if using a different language, this should be set to false. |

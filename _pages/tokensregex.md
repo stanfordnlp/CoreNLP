@@ -403,7 +403,7 @@ These are the names of the most commonly used annotation keys. You can use other
 | Name | Annotation class |
 | --- | --- |
 | <code>word</code> | <code>CoreAnnotations.TextAnnotation</code> |
-| <code>tag</code> | <code>CoreAnnotations.PartOfSpeechTagAnnotation</code> |
+| <code>tag</code> | <code>CoreAnnotations.PartOfSpeechAnnotation</code> |
 | <code>lemma</code> | <code>CoreAnnotations.LemmaAnnotation</code> |
 | <code>ner</code> | <code>CoreAnnotations.NamedEntityTagAnnotation</code> |
 | <code>normalized</code> | <code>CoreAnnotations.NormalizedNamedEntityTagAnnotation</code> |
