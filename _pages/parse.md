@@ -27,6 +27,7 @@ If you only need dependency parses, then you can get only dependency parses more
 | parse.debug | boolean | false | Whether to print verbose messages while parsing. |
 | parse.flags | String | "" | Flags to use when loading the parser model, such as "-retainTmpSubcategories" for English. The value is a whitespace separated list of flags and any arguments, just as would be passed on the command line. In particular, these are flags not properties, and an initial dash should be included. |
 | parse.maxlen | integer | -1 | If set to a positive number, the annotator parses only sentences of length at most this number (in terms of number of tokens). For longer sentences, the parser creates a flat structure, where every token is assigned to the non-terminal X. This is useful when parsing noisy web text, which may generate arbitrarily long sentences. |
+| parse.maxheight | integer | 80 | Trees which are taller than this are flattened, since very tall trees can cause a stack overflow later on. A value of 0 or less means that there is no limit. |
 | parse.treemap | Class | null | If set to the String name of a Java class that is a Function&lt;Tree,Tree&gt;, then this function will be applied to each tree output by the parser. |
 | parse.maxtime | long | -1 | If greater than 0, the maximum time to spend on a sentence, in milliseconds. If time runs out, the sentence gets the same flat structure as sentences which are too long. |
 | parse.kbest | integer | 1 | If greater than 1, store the k-best parses in `KBestTreesAnnotation`. Note that this option only has an effect if you parse sentences with a PCFG model. |
@@ -36,7 +37,7 @@ If you only need dependency parses, then you can get only dependency parses more
 | parse.nosquash | boolean | false | If true, don't re-annotate sentences that already have a tree annotation. |
 | parse.keepPunct | boolean | true | A boolean option on whether to keep punctuation dependencies in the dependency parse output of the parser. Starting from 2015, the default is `true`. |
 | parse.extradependencies | { NONE, REF\_ONLY\_UNCOLLAPSED, REF\_ONLY\_COLLAPSED, SUBJ\_ONLY, REF\_UNCOLLAPSED\_AND\_SUBJ, REF\_COLLAPSED\_AND\_SUBJ, MAXIMAL } | NONE | A specification for the types of extra edges to add to the dependency tree for Stanford Dependencies. |
-| parse.binaryTrees  | boolean | false | Whether to also store a binary version of the parse tree under `BinarizedTreeAnnotation`. |
+| parse.binaryTrees  | boolean | false | Whether to also store a binary version of the parse tree under `BinarizedTreeAnnotation`. The default is true if the `sentiment` annotator is used, as it needs these trees. |
 
 *Note: The values of all options, in a Properties object or on the command-line, are of type String. The listed type says what kinds of values are appropriate and hence how the String will be parsed.*
 

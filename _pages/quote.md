@@ -58,3 +58,6 @@ If you didn't want to run quote attribution, you would add `-quote.attributeQuot
 * quote.maxLength: maximum character length of quotes to consider (default=-1).
 * quote.asciiQuotes: "true" or "false", indicating whether or not to convert all quotes to ascii quotes before processing (can help when there are errors in quote directionality) (default=false).
 * quote.allowEmbeddedSame: "true" or "false" indicating whether or not to allow smart/directed (everything except " and ') quotes of the same kind to be embedded within one another (default=false).
+* quote.smartQuotes: "true" or "false", indicating whether or not to try several settings, such as with smart quotes, ascii quotes, and single quotes, and keep the one which finds the most quotes (default=false).
+* quote.extractUnclosedQuotes: "true" or "false", indicating whether or not to also extract quotes which are never closed. They are saved in the UnclosedQuotationsAnnotation of the document (default=false).
+* quote.attributeQuotes: "true" or "false", indicating whether or not to find the speaker of each quote (default=true).

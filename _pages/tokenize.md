@@ -20,6 +20,15 @@ CoreNLP splits texts into tokens with an elaborate collection of rules, designed
 
 It is important to note that the full tokenization process for French, German, and Spanish also involves running the [MWTAnnotator](mwt.md) for multi-word token expansion after sentence splitting. Most of the following documentation is focused on English tokenization.
 
+## Tokenization For Hungarian And Italian
+
+The Hungarian and Italian pipelines use a different annotator, `cdc_tokenize`, instead of `tokenize`. It uses a statistical model to find both the tokens and the sentences. The options are set in the properties file for each language, so the easiest way to use it is with `-props hungarian` or `-props italian`.
+
+| Option name | Type | Default | Description |
+| --- | --- | --- | --- |
+| cdc_tokenize.model | file, classpath, or URL | - | The model to use. This is required. |
+| cdc_tokenize.multiWordRules | file, classpath, or URL | - | A file of multi-word tokens and the words to split them into. |
+
 ## Options
 
 | Option name | Type | Default | Description |

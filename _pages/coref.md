@@ -51,7 +51,7 @@ Alternatively, the properties can be set manually. For example, to run the neura
 java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,lemma,ner,parse,coref -coref.algorithm neural -file example_file.txt
 ```
 
-See [below](#more-details) for further options.
+The options for `coref.algorithm` include `statistical`, which is the default for English, and `neural`. See [below](#more-details) for further options.
 
 ## API
 

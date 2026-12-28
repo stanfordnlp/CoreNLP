@@ -24,6 +24,9 @@ The tags depend on the language. See the page on [tag sets](tagsets.md) for what
 | --- | --- | --- | --- |
 | pos.model | String | edu/stanford/nlp/models/pos-tagger/english-left3words-distsim.tagger | Model to use for part of speech tagging. |
 | pos.maxlen | int | Integer.MAX_VALUE | Maximum sentence length to tag. Sentences longer than this will not be tagged. |
+| pos.nthreads | int | 1 | Number of threads to use for tagging. |
+| pos.reuseTags | boolean | false | If true, keep the tags of tokens which already have one, and only tag the others. |
+| pos.verbose | boolean | false | Whether to print more information while loading the model. |
 
 
 ## Part Of Speech Tagging From The Command Line

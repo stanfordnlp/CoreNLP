@@ -24,6 +24,9 @@ parses then you should look at the `parse` annotator.
 | Option name | Type | Default | Description |
 | --- | --- | --- | --- |
 | depparse.model | file, classpath, or URL | edu/stanford/nlp/models/parser/nndep/english\_UD.gz | Dependency parsing model to use. There is no need to explicitly set this option, unless you want to use a different parsing model than the default. By default, this is set to the UD parsing model included in the stanford-corenlp-models JAR file. |
+| depparse.nthreads | int | 1 | Number of threads to use for parsing. |
+| depparse.sentenceTimeout | long | -1 | If greater than 0, the maximum time to spend on a sentence, in milliseconds. |
+| depparse.extradependencies | see [the `parse` annotator](parse.html#options) | NONE | Which types of extra edges to add to the enhanced dependencies. |
 
 
 ## Training a model
