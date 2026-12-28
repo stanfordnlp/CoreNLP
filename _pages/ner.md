@@ -135,7 +135,7 @@ If you do not want to run the fine-grained rules, set `ner.applyFineGrained` to 
 
 ### RegexNER Rules Format
 
-There is a more detailed write up about RegexNER [here](https://nlp.stanford.edu/software/regexner.html)
+There is a more detailed write up about RegexNER [here](regexner.html#a-simple-example)
 
 The format is a series of tab-delimited columns.
 
