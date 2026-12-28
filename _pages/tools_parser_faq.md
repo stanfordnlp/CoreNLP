@@ -83,9 +83,9 @@ page.
 
 Further information (definitions and examples of nearly all the grammatical
 relations) appear in the included Javadoc documentation. Look at the
-[EnglishGrammaticalRelations](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/trees/EnglishGrammaticalRelations.html)
+[EnglishGrammaticalRelations](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/EnglishGrammaticalRelations.html)
 and
-[ChineseGrammaticalRelations](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/trees/international/pennchinese/ChineseGrammaticalRelations.html)
+[ChineseGrammaticalRelations](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/trees/international/pennchinese/ChineseGrammaticalRelations.html)
 classes.
 
 ### Can I train the parser?
@@ -94,7 +94,7 @@ Yes, you can train a parser. You will need a collection of syntactically
 annotated data such as the [Penn Treebank](https://catalog.ldc.upenn.edu/LDC99T42) to train the parser.
 If they are not in the same format as currently supported Treebanks, you may
 need to write classes to read in the trees, etc. Read the Javadocs for the
-[main method of the `LexicalizedParser` class](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/parser/lexparser/LexicalizedParser.html#main-java.lang.String:A-), particularly the `-train` option to find out about the
+[main method of the `LexicalizedParser` class](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/parser/lexparser/LexicalizedParser.html), particularly the `-train` option to find out about the
 command options for training parsers. The supplied file `makeSerialized.csh`
 shows exactly what options we used to train the parsers that are included in
 the distribution. If you want to train the parser on a new language and/or

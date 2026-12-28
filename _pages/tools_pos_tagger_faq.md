@@ -291,7 +291,7 @@ trainFile = tagged-icelandic.tsv
 You can specify input files in a few different formats. This is part of the
 `trainFile` property. To learn more about the formats you can use and what
 other the options mean, look at [the javadoc for
-`MaxentTagger`](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/tagger/maxent/MaxentTagger.html).
+`MaxentTagger`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/tagger/maxent/MaxentTagger.html).
 
 In its most basic format, the training data is sentences of tagged text. The
 words should be tagged by having the word and the tag separated by the
@@ -331,7 +331,7 @@ choices which you can use are the basically equivalent `owlqn2` optimizer or
 `qn`. (If using `qn`, set `sigmaSquared` L2 regularization to a non-zero
 value, such as 1.0.) You can find the commands for training and testing in
 [the `MaxentTagger` class
-javadoc](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/tagger/maxent/MaxentTagger.html).
+javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/tagger/maxent/MaxentTagger.html).
 
 ### What model should I use?
 

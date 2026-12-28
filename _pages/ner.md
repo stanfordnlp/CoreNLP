@@ -581,7 +581,7 @@ featureDiffThresh=0.05
 
 There is more info about training a CRF model [here](tools_crf_faq.md#how-can-i-train-my-own-ner-model).
 
-You can learn more about what the various properties above mean [here](https://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/ie/NERFeatureFactory.html).
+You can learn more about what the various properties above mean [here](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/ie/NERFeatureFactory.html).
 
 SUTime rules can be changed by modifying its included
 TokensRegex rule files. Changing other rule-based components (money,

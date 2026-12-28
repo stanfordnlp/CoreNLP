@@ -53,7 +53,7 @@ the `README.txt` file. Send any questions or feedback to
 
 An introduction to the classifier and some examples of its use are available
 on our [Wiki page](http://nlp.stanford.edu/wiki/Software/Classifier). You can
-also look at the [javadoc for ColumnDataClassifier](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/classify/ColumnDataClassifier.html).
+also look at the [javadoc for ColumnDataClassifier](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/classify/ColumnDataClassifier.html).
 
 ### Extensions: Packages by others using the Stanford Classifier
 

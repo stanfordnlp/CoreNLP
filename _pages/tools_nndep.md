@@ -128,9 +128,9 @@ this package currently still reads and writes CoNLL-X files, _not_ CoNLL-U
 files.
 
 The main program to use is the class
-[`edu.stanford.nlp.parser.nndep.DependencyParser`](https://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/parser/nndep/DependencyParser.html).
+[`edu.stanford.nlp.parser.nndep.DependencyParser`](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/parser/nndep/DependencyParser.html).
 The Javadoc for this class'
-[main method](https://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/parser/nndep/DependencyParser.html#main-java.lang.String:A-)
+[main method](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/parser/nndep/DependencyParser.html)
 describes all possible options in details. Some usage examples follow:
 
   * **Parse raw text from a file:**
@@ -174,7 +174,7 @@ included in the source of the Stanford Parser and the source of CoreNLP.
 #### Java API
 
 The parser exposes an API for both training and testing. You can find more
-information in [our Javadoc](https://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/parser/nndep/DependencyParser.html).
+information in [our Javadoc](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/parser/nndep/DependencyParser.html).
 
 ### Training your own parser
 

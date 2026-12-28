@@ -96,7 +96,7 @@ using less memory, if needed.
 
 You can add new words to the existing segmentation model without retraining
 the entire thing. The tool
-[edu.stanford.nlp.wordseg.ChineseDictionary](https://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/wordseg/ChineseDictionary.html)
+[edu.stanford.nlp.wordseg.ChineseDictionary](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/wordseg/ChineseDictionary.html)
 has the functionality to add a new file to the existing dictionary
 (dict-chris6.ser.gz, for example). Please see the linked javadoc or the source code
 itself for more information.

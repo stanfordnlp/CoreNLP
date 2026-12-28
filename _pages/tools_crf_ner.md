@@ -42,7 +42,7 @@ Source is included. The package includes components for command-line
 invocation (look at the shell scripts and batch files included in the
 download), running as a server (look at `NERServer` in the sources jar file),
 and a Java API (look at the simple examples in the `[NERDemo.java](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/ie/demo/NERDemo.java)` file included in the download, and then at the
-[javadocs](https://nlp.stanford.edu/nlp/javadoc/javanlp/)). Stanford NER code is dual licensed (in a similar manner to MySQL,
+[javadocs](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/index.html)). Stanford NER code is dual licensed (in a similar manner to MySQL,
 etc.). Open source licensing is under the _full_ GPL, which allows many free
 uses. For distributors of [proprietary
 software](http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem),

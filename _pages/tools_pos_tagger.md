@@ -74,7 +74,7 @@ Galal Aly wrote a [tagging
 tutorial](http://www.galalaly.me/index.php/2011/05/tagging-text-with-stanford-pos-tagger-in-java-applications/) focused on usage in Java with Eclipse.
 
 For more details, look at our included javadocs, particularly [the javadoc for
-MaxentTagger](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/tagger/maxent/MaxentTagger.html).
+MaxentTagger](https://javadoc.io/doc/edu.stanford.nlp/stanford-corenlp/latest/edu/stanford/nlp/tagger/maxent/MaxentTagger.html).
 
 There is a [FAQ](tools_pos_tagger_faq.md).
 
