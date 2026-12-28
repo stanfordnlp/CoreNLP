@@ -76,7 +76,7 @@ tutorial](http://www.galalaly.me/index.php/2011/05/tagging-text-with-stanford-po
 For more details, look at our included javadocs, particularly [the javadoc for
 MaxentTagger](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/tagger/maxent/MaxentTagger.html).
 
-There is a [FAQ](http://nlp.stanford.edu/software/pos-tagger-faq.html).
+There is a [FAQ](tools_pos_tagger_faq.md).
 
 Matthew Jockers kindly produced [ an example and tutorial for running the
 tagger](http://www.matthewjockers.net/2008/05/29/pos-tagging-xml-with-xgrid-and-the-stanford-log-linear-part-of-speech-tagger/). This particularly

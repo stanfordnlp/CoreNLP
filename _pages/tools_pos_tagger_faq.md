@@ -260,7 +260,7 @@ tagger), or doing more code optimization (probably more to be done here, but
 the current state is not so bad).
 
 Some people also use [the Stanford
-Parser](http://nlp.stanford.edu/software/lex-parser.html) as just a POS
+Parser](tools_lex_parser.html) as just a POS
 tagger. It's a quite accurate POS tagger, and so this is okay if you don't
 care about speed. But, if you do, it's _not_ a good idea. Use the Stanford POS
 tagger.
@@ -350,8 +350,8 @@ Arabic, etc.
 ### What is the difference between "english" and "wsj"?
 
 The models with "english" in the name are trained on additional text
-corresponding to the same data the ["english" parser
-models](http://nlp.stanford.edu/software/parser-faq.html#z) are trained on,
+corresponding to the same data the
+["english" parser models](tools_parser_faq.md#what-are-the-training-sets-for-the-different-parser-models) are trained on,
 with the exception of instead using WSJ 0-18.
 
 ### What are the distsim clusters used by the tagger?
@@ -457,7 +457,7 @@ classpath. This again contains an (even older) version of the Stanford POS
 tagger. You should probably have moved on to something that has been updated
 this decade.
 
-You can discuss other topics with [Stanford POS Tagger](tagger.html)
+You can discuss other topics with [Stanford POS Tagger](tools_pos_tagger.md)
 developers and users by [joining the `java-nlp-user` mailing
 list](https://mailman.stanford.edu/mailman/listinfo/java-nlp-user) (via a
 webpage). Or you can send other questions and feedback to [`java-nlp-

@@ -41,7 +41,7 @@ the `Treebanks` tool:
     
 
 The `Treebanks` tool is not included in the segmenter download, but it is
-available in the [corenlp](corenlp.html) download.
+available in the [corenlp](index.md) download.
 
 Another useful tool is a dictionary of known words. This should include named
 entities such as people, places, companies, etc. which the model might segment

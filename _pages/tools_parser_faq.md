@@ -91,7 +91,7 @@ classes.
 ### Can I train the parser?
 
 Yes, you can train a parser. You will need a collection of syntactically
-annotated data such as the [Penn Treebank](http://www.cis.upenn.edu/~treebank/home.html) to train the parser.
+annotated data such as the [Penn Treebank](https://catalog.ldc.upenn.edu/LDC99T42) to train the parser.
 If they are not in the same format as currently supported Treebanks, you may
 need to write classes to read in the trees, etc. Read the Javadocs for the
 [main method of the `LexicalizedParser` class](http://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/parser/lexparser/LexicalizedParser.html#main-java.lang.String:A-), particularly the `-train` option to find out about the
@@ -228,7 +228,7 @@ You can use the `DocumentPreprocessor` class, as the `main` method does, to
 produce these lists, or you could use `WhitespaceTokenizer` followed by
 `WordToTaggedWordProcessor`. Another alternative is to feed the sentences
 through the [Stanford POS
-Tagger](https://nlp.stanford.edu/software/tagger.html), which produces either
+Tagger](tools_pos_tagger.html), which produces either
 `List<TaggedWord>` or `List<CoreLabel>` depending on the input. Either form of
 list will pass the tags to the parser. Or you can do this with code that you
 write. Here's an example that very manually makes the `List` in question:
@@ -654,7 +654,7 @@ Parsed 10 words in 1 sentences (7.10 wds/sec; 0.71 sents/sec).
 
 ### Can you give me some help in getting started parsing Arabic?
 
-Sure! See the [Stanford Arabic Parser FAQ](https://nlp.stanford.edu/software/parser-arabic-faq.html).
+Sure! See the [Stanford Arabic Parser FAQ](tools_parser_arabic_faq.md).
 
 ### Can I just use the parser as a vanilla PCFG parser?
 
@@ -914,7 +914,7 @@ for texts, tweets, and similar things. It's named:
 `edu/stanford/nlp/models/lexparser/englishPCFG.caseless.ser.gz`
 
 The current caseless models can be found on the [CoreNLP home
-page](corenlp.html).
+page](index.html).
 
 So try something like this:
 

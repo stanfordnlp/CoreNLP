@@ -14,7 +14,7 @@ The Stanford Parser can be used to generate constituency and dependency parses o
 
 [<i class="fab fa-java"></i> Download Stanford Parser 4.2.1](http://nlp.stanford.edu/software/stanford-parser-4.2.1.zip){: .btn .fs-5 .mr-2 .mb-md-0 }
 
-You can consult this legacy [FAQ](https://nlp.stanford.edu/software/parser-faq.html) for more info.
+You can consult the [FAQ](tools_parser_faq.md) for more info.
 
 ## Demo
 

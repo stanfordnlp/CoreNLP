@@ -66,8 +66,8 @@ competitive accuracy. Models for this parser are linked below.
 
 #### Neural-network dependency parser
 
-In version 3.5.0 (October 2014) we released a [high-performance dependency
-parser](pytorch-depparse.md) powered by a neural network. The parser outputs typed
+In version 3.5.0 (October 2014) we released a
+[high-performance dependency parser](tools_nndep.md) powered by a neural network. The parser outputs typed
 dependency parses for English and Chinese. The models for this parser are
 included in the general Stanford Parser models package.
 
@@ -138,8 +138,8 @@ version of the parser being used!
 > _Proceedings of ACL 2013_
 
 > _For the Shift-Reduce Constituency parser (starting at version 3.2):_  
->  This parser was written by John Bauer. You can thank him and [cite the web
-> page describing it](tools_srparser.md)
+>  This parser was written by John Bauer. You can thank him and
+> [cite the web page describing it](tools_srparser.md)
 > You can also cite the original research papers of others mentioned on that page.
 
 > _For the PCFG parser (which also does POS tagging):_  
@@ -272,7 +272,7 @@ Older versions are linked below.
 | <a href="https://nlp.stanford.edu/software/stanford-parser-full-2015-12-09.zip">3.6.0</a> | 2015&#8209;12&#8209;09 | Updated for compatibility | <a href="https://nlp.stanford.edu/software/stanford-chinese-corenlp-2016-01-19-models.jar">chinese</a> <a href="https://nlp.stanford.edu/software/stanford-english-corenlp-2016-01-10-models.jar">english</a> <a href="https://nlp.stanford.edu/software/stanford-french-corenlp-2016-01-14-models.jar">french</a> <a href="https://nlp.stanford.edu/software/stanford-german-2016-01-19-models.jar">german</a> <a href="https://nlp.stanford.edu/software/stanford-spanish-corenlp-2015-10-14-models.jar">spanish</a> |
 | <a href="https://nlp.stanford.edu/software/stanford-parser-full-2015-04-20.zip">3.5.2</a> | 2015&#8209;04&#8209;20 | Switch to universal dependencies | <a href="https://nlp.stanford.edu/software/stanford-srparser-2014-10-23-models.jar">shift reduce parser models</a> |
 | <a href="https://nlp.stanford.edu/software/stanford-parser-full-2015-01-29.zip">3.5.1</a> | 2015&#8209;01&#8209;29 | Dependency parser fixes and model improvements | <a href="https://nlp.stanford.edu/software/stanford-srparser-2014-10-23-models.jar">shift reduce parser models</a> |
-| <a href="https://nlp.stanford.edu/software/stanford-parser-full-2014-10-31.zip">3.5.0</a> | 2014&#8209;10&#8209;31 | <a href="/software/nndep.html">neural-network dependency parser</a> | <a href="https://nlp.stanford.edu/software/stanford-srparser-2014-10-23-models.jar">shift reduce parser models</a> |
+| <a href="https://nlp.stanford.edu/software/stanford-parser-full-2014-10-31.zip">3.5.0</a> | 2014&#8209;10&#8209;31 | <a href="tools_nndep.html">neural-network dependency parser</a> | <a href="https://nlp.stanford.edu/software/stanford-srparser-2014-10-23-models.jar">shift reduce parser models</a> |
 | <a href="https://nlp.stanford.edu/software/stanford-parser-full-2014-08-27.zip">3.4.1</a> | 2014&#8209;08&#8209;27 | Add Spanish models | <a href="https://nlp.stanford.edu/software/stanford-srparser-2014-08-28-models.jar">shift reduce parser models</a> |
 | <a href="https://nlp.stanford.edu/software/stanford-parser-full-2014-06-16.zip">3.4</a> | 2014&#8209;06&#8209;16 | Shift-reduce parser, dependency improvements, French parser uses CC tagset | <a href="https://nlp.stanford.edu/software/stanford-srparser-2014-06-16-models.jar">shift reduce parser models</a> |
 | <a href="https://nlp.stanford.edu/software/stanford-parser-full-2014-01-04.zip">3.3.1</a> | 2014&#8209;01&#8209;04 | English dependency "infmod" and "partmod" combined into "vmod", other minor dependency improvements |

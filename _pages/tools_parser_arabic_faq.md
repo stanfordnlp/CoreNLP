@@ -19,7 +19,7 @@ tagger, such as discussion of word segmentation and tag sets.
 ### What tokenization of Arabic does the parser assume?
 
 The parser assumes precisely the tokenization of Arabic used in the [Penn
-Arabic Treebank](http://www.ircs.upenn.edu/arabic/) (ATB). _You must provide
+Arabic Treebank](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/penn-arabic-tb-guidelines-v4.95.pdf) (ATB). _You must provide
 input to the parser that is tokenized in this way or the resulting parses will
 be terrible._ We do now have a software component for segmenting Arabic,but
 you have to download and run it first; it isn't included in the parser (see at
@@ -80,12 +80,10 @@ in the LDC Arabic Treebanks to a subset of the POS tags used in the Penn
 English Treebank (but some with different meanings). We augment this set to
 represent which words have the determiner "Al" (ال) cliticized to them. These
 extra tags start with "DT", and appear for all parts of speech that can be
-preceded by "Al", so we have DTNN, DTCD, etc. This is an early definition of
-the [Bies mapping](http://www.ircs.upenn.edu/arabic/Jan03release/arabic-POStags-collapse-to-PennPOStags.txt). For something more up-to-date with
-recent updates of the Arabic Treebank tag taxonomy, it is also be useful to
-look at [the recent documentation and
-articles](http://www.ldc.upenn.edu/Catalog/docs/LDC2010T13/). In particular,
-the Bies mapping is defined in the file
+preceded by "Al", so we have DTNN, DTCD, etc. For the original Arabic Treebank
+tags, see the [annotation
+guidelines](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/atb-pos-guidelines-v3.8.pdf).
+The Bies mapping is defined in the file
 [`http://catalog.ldc.upenn.edu/docs/LDC2010T13/atb1-v4.1-taglist-conversion-
 to-PennPOS-
 forrelease.lisp`](http://catalog.ldc.upenn.edu/docs/LDC2010T13/atb1-v4.1-taglist-conversion-to-PennPOS-forrelease.lisp), included with recent ATB releases.
@@ -94,9 +92,9 @@ PTB tag set (NOUN_QUANT, ADJ_NUM, and VN). We also include them now.
 
 ### What phrasal category set does the parser use?
 
-The set used in the Penn Arabic Treebank. See [the original Penn Arabic
-Treebank Guidelines](http://www.ircs.upenn.edu/arabic/Jan03release/guidelines-TB-1-28-03.htm), or, better, the up-to-date [Penn Arabic Treebank
-Guidelines](http://projects.ldc.upenn.edu/ArabicTreebank/).
+The set used in the Penn Arabic Treebank. See the [Penn Arabic Treebank
+Guidelines](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/penn-arabic-tb-guidelines-v4.95.pdf),
+or the page on [tag sets](tagsets.md#arabic) for a list.
 
 ### What's not in the box?
 
@@ -221,7 +219,7 @@ code and the top level entry to Arabic language resources is found in the
 `edu.stanford.nlp.parser.lexparser` package. There, you find the classes
 `ArabicTreebankParserParams` and `ArabicUnknownWordSignatures`.
 
-For general questions, see also the [Parser FAQ](parser-faq.html). Please send
+For general questions, see also the [Parser FAQ](tools_parser_faq.md). Please send
 any other questions or feedback, or extensions and bugfixes to [`parser-
 user@lists.stanford.edu`](mailto:parser-user@lists.stanford.edu) or [`parser-
 support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).

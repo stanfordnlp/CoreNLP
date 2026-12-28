@@ -107,7 +107,7 @@ run directly (external to the pipeline).
 
 #### Using the Stanford CoreNLP pipeline
 
-This parser is integrated into [Stanford CoreNLP](corenlp.html) as a new
+This parser is integrated into [Stanford CoreNLP](index.md) as a new
 annotator.
 
 If you want to use the transition-based parser from the command line, invoke
