@@ -13,7 +13,7 @@ Some annotators are actually more commonly used as sub-annotators.  That is one 
 
 In the current version of Stanford CoreNLP a `TokensRegexNERAnnotator` is run as a sub-annotator of a comprehensive named entity
 recognition process by the `NERCombinerAnnotator`.  It is advised to review how the overall `ner` annotator works by reviewing
-the documentation for the [NERCombinerAnnotator](https://stanfordnlp.github.io/CoreNLP/ner.html).  In most cases you will probably
+the documentation for the [NERCombinerAnnotator](ner.html).  In most cases you will probably
 just want to modify settings for the `ner` annotator to integrate your own rules into a pipeline rather than build a separate
 `regexner` annotator.  For instance, the `ner` annotator handles building entity mentions from named entity tags, so you would
 want your custom rules to be run by the `ner` annotator.

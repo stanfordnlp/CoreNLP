@@ -9,7 +9,7 @@ parent: Additional Tools
 ---
 
 StanfordCoreNLP includes SUTime, a library for processing temporal expressions
-such as `February 4th, 2019.`  SUTime is built on top of [TokensRegex](https://stanfordnlp.github.io/CoreNLP/tokensregex.html).
+such as `February 4th, 2019.`  SUTime is built on top of [TokensRegex](tokensregex.html).
 
 
 ## Other Resources
@@ -42,7 +42,7 @@ edu/stanford/nlp/models/sutime/english.sutime.txt,
 edu/stanford/nlp/models/sutime/english.holidays.sutime.txt
 ```
 
-These files are available in the default models jar and can also be viewed on [GitHub](https://github.com/stanfordnlp/CoreNLP/tree/master/src/edu/stanford/nlp/time/rules).
+These files are available in the default models jar and can also be viewed on [GitHub](https://github.com/stanfordnlp/CoreNLP/tree/main/src/edu/stanford/nlp/time/rules).
 
 SUTime is generally run as a subcomponent of the `ner` annotator.  After it has run, the tokens of a time phrase will have a `NamedEntityTagAnnotation` for the 
 type (e.g. DATE, TIME, DURATION, SET), and will have a `edu.stanford.nlp.time.Timex` object stored in the `TimexAnnotation` field.

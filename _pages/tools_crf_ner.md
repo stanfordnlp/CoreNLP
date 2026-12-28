@@ -26,7 +26,7 @@ implementation of (arbitrary order) linear chain Conditional Random Field
 (CRF) sequence models. That is, by training your own models on labeled data,
 you can actually use this code to build sequence models for NER or any other
 task. (CRF models were pioneered by [Lafferty, McCallum, and Pereira
-(2001)](http://www.cis.upenn.edu/~pereira/papers/crf.pdf); see [Sutton and
+(2001)](https://repository.upenn.edu/cis_papers/159); see [Sutton and
 McCallum (2006)](http://people.cs.umass.edu/~mccallum/papers/crf-tutorial.pdf)
 or [Sutton and McCallum (2010)](http://arxiv.org/pdf/1011.4088v1) for more
 comprehensible introductions.)
@@ -79,7 +79,7 @@ You can try out [Stanford NER as part of
 Stanford CoreNLP](https://corenlp.run/) on the web, to understand what Stanford
 NER is and whether it will be useful to you.
 
-To use the software on your computer, [download the main CoreNLP package](https://stanfordnlp.github.io/CoreNLP/). You then unzip
+To use the software on your computer, [download the main CoreNLP package](index.html). You then unzip
 the file by either double-clicking on the zip file, using a program for
 unpacking zip files, or by using the `unzip` command. This should create a
 `stanford-corenlp` folder. There is no installation procedure, you should be able
@@ -212,10 +212,10 @@ see further below.
 
 For some (computer) languages, there are more up-to-date interfaces to
 Stanford NER available by using it inside [Stanford
-CoreNLP](http://stanfordnlp.github.io/CoreNLP/other-languages.html), and you
+CoreNLP](other-languages.html), and you
 are better off getting those from the CoreNLP page and using them....
 
-  * **Apache Tika:** [Named Entity Recognition (NER) with Tika](https://wiki.apache.org/tika/TikaAndNER). 
+  * **Apache Tika:** [Named Entity Recognition (NER) with Tika](https://cwiki.apache.org/confluence/spaces/TIKA/pages/148640962/TikaAndNER). 
   * **JavaScript/npm:**
     * Pranav Herur has written [ner-server](https://www.npmjs.com/package/ner-server). [Source](https://github.com/PranavHerur/ner-server) on github. 
     * Nikhil Srivastava has written [ner](https://www.npmjs.com/package/ner). [Source](https://github.com/niksrc/ner) on github. 
@@ -263,7 +263,7 @@ that are mainly lower or upper case, rather than follow the conventions of
 standard English
 
 **Important note:** There was a problem with the v3.6.0 English Caseless NER
-model. See [this page](http://stanfordnlp.github.io/CoreNLP/caseless.html).
+model. See [this page](caseless.html).
 
   
 

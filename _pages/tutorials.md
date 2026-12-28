@@ -19,7 +19,7 @@ However, here are some tutorials by third parties. Note that some of this tutori
 
 ### Sentiment analysis
 
-* [Red Hat OpenShift Day 20: Stanford CoreNLP – Performing Sentiment Analysis of Twitter using Java](https://blog.openshift.com/day-20-stanford-corenlp-performing-sentiment-analysis-of-twitter-using-java/) by Shekhar Gulati.
+* [Red Hat OpenShift Day 20: Stanford CoreNLP – Performing Sentiment Analysis of Twitter using Java](https://www.redhat.com/en/blog/day-20-stanford-corenlp-performing-sentiment-analysis-of-twitter-using-java) by Shekhar Gulati.
 
 ### Python
 

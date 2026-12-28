@@ -168,7 +168,7 @@ Option | Required for training | Required for testing / parsing | Description
 
 It's also possible to use this parser directly in your own Java code. There is
 a `DependencyParserDemo` example class in the package
-[`edu.stanford.nlp.parser.nndep.demo`](https://github.com/stanfordnlp/CoreNLP/blob/master/src/edu/stanford/nlp/parser/nndep/demo/DependencyParserDemo.java),
+[`edu.stanford.nlp.parser.nndep.demo`](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/parser/nndep/demo/DependencyParserDemo.java),
 included in the source of the Stanford Parser and the source of CoreNLP.
 
 #### Java API
@@ -219,7 +219,7 @@ described in the previous section, along with a `TreebankLanguagePack`
 describing the particularities of your treebank and the language it contains.
 (The Stanford Parser package may already contain a TLP for your language of
 choice: check the package
-[`edu.stanford.nlp.trees.international`](https://github.com/stanfordnlp/CoreNLP/tree/master/src/edu/stanford/nlp/trees/international).)
+[`edu.stanford.nlp.trees.international`](https://github.com/stanfordnlp/CoreNLP/tree/main/src/edu/stanford/nlp/trees/international).)
 
 Note that at test time, a language appropriate tagger will also be necessary.
 

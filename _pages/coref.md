@@ -39,7 +39,7 @@ The following table gives an overview of the system performances.
 | Neural | Chinese | 0.42s | 7.02s | 7.44s | 53.9 |
 
 ## Command Line Usage
-There are example properties files for using the coreference systems in [edu/stanford/nlp/coref/properties](https://github.com/stanfordnlp/CoreNLP/tree/master/src/edu/stanford/nlp/coref/properties). The properties are named `[system]-[language].properties`. For example, to run the deterministic system on Chinese:
+There are example properties files for using the coreference systems in [edu/stanford/nlp/coref/properties](https://github.com/stanfordnlp/CoreNLP/tree/main/src/edu/stanford/nlp/coref/properties). The properties are named `[system]-[language].properties`. For example, to run the deterministic system on Chinese:
 
 ```bash
 java -cp "*" edu.stanford.nlp.pipeline.StanfordCoreNLP -props edu/stanford/nlp/coref/properties/deterministic-chinese.properties -file example_file.txt
@@ -165,7 +165,7 @@ Training a statistical model on the CoNLL data can be done with the following co
 java -cp "*" edu.stanford.nlp.coref.statistical.StatisticalCorefTrainer -props <properties-file>
 ```
 
-See [here](https://github.com/stanfordnlp/CoreNLP/blob/master/src/edu/stanford/nlp/coref/statistical/properties/english-conll-training.properties) for an example properties file. Training over the full CoNLL 2012 training set requires a large amount of memory. To reduce the memory footprint and runtime of training, the following options can be added to the properties file:
+See [here](https://github.com/stanfordnlp/CoreNLP/blob/main/src/edu/stanford/nlp/coref/statistical/properties/english-conll-training.properties) for an example properties file. Training over the full CoNLL 2012 training set requires a large amount of memory. To reduce the memory footprint and runtime of training, the following options can be added to the properties file:
 
 * **coref.statistical.minClassImbalance**: Use this to downsample negative examples from each document. A value less than 0.05 is recommended.
 

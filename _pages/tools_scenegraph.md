@@ -22,7 +22,7 @@ into a scene graph as described in the paper:
 > Language (VL15)_. [[bib](https://aclanthology.org/W15-2812.bib)]
 
 
-The system requires Java 11 or later to be installed (Java 8 before CoreNLP 4.6.0).  The current version of SceneGraph is included in [Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/).
+The system requires Java 11 or later to be installed (Java 8 before CoreNLP 4.6.0).  The current version of SceneGraph is included in [Stanford CoreNLP](index.html).
 
 
 The system is **licensed under the [GNU General Public License](https://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later). Source is

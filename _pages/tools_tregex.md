@@ -69,7 +69,7 @@ Semgrex is very briefly described in this paper:
 > Nathanael Chambers, Daniel Cer, Trond Grenager, David Hall, Chloé Kiddon
 > Bill MacCartney, Marie-Catherine de Marneffe, Daniel Ramage Eric Yeh, and
 > Christopher D. Manning. 2007. [Learning Alignments and Leveraging Natural
-> Logic](http://www.aclweb.org/anthology/W07-1427). _Proceedings of the
+> Logic](https://aclanthology.org/W07-1427/). _Proceedings of the
 > Workshop on Textual Entailment and Paraphrasing_ , pages 165–170.
 
 We published a more complete description of Semgrex and Ssurgeon at GURT 2023:

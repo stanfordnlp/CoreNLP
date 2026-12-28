@@ -123,7 +123,7 @@ Python, or some other language.
 
 You can use Stanford CoreNLP from the [command-line](cmdline.html),
 via its original Java
-[programmatic API](api.html), via the object-oriented [simple API](https://stanfordnlp.github.io/CoreNLP/simple.html),
+[programmatic API](api.html), via the object-oriented [simple API](simple.html),
 via [third party APIs](other-languages.html) for most major modern
 programming languages, or via a [web service](corenlp-server.html).
 It works on Linux, macOS, and Windows.
@@ -149,7 +149,7 @@ You can contact us at
 [java-nlp-support@lists.stanford.edu](mailto:java-nlp-support@lists.stanford.edu).
 If you don't need a commercial license, but would like to support
 maintenance of these tools, we welcome gift funding:
-use [this form](http://giving.stanford.edu/goto/writeingift)
+use [this form](https://giving.stanford.edu/)
 and write "Stanford NLP Group open source software" in the Special Instructions.
 
 

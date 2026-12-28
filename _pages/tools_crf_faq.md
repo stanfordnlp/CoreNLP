@@ -214,7 +214,7 @@ these for all details of training options. Note, however, that, for licensing
 reasons, we can't distribute the data that we use to train our NER models
 
 George Brocklehurst wrote about [training a recipe ingredient NER
-system](https://robots.thoughtbot.com/named-entity-recognition) using roughly
+system](https://thoughtbot.com/blog/named-entity-recognition) using roughly
 the recipe discussed here.
 
 ### How can I train an NER model using less memory?

@@ -112,7 +112,7 @@ commercial license, then you need a license to both the Stanford Parser and
 the Stanford POS tagger. Or you can get the whole bundle of Stanford CoreNLP.)
 If you don't need a commercial license, but would like to support maintenance
 of these tools, we welcome gift funding: use [this
-form](http://giving.stanford.edu/) and write "Stanford NLP
+form](https://giving.stanford.edu/) and write "Stanford NLP
 Group open source software" in the Special Instructions.
 
 ### Citing the Stanford Parser
@@ -126,7 +126,7 @@ version of the parser being used!
 > _For the neural-network dependency parser:_  
 >  Danqi Chen and Christopher D Manning. 2014. [A Fast and Accurate Dependency
 > Parser using Neural
-> Networks](http://cs.stanford.edu/~danqi/papers/emnlp2014.pdf). _Proceedings
+> Networks](https://aclanthology.org/D14-1082.pdf). _Proceedings
 > of EMNLP 2014_
 
 > _For the Compositional Vector Grammar parser (starting at version 3.2):_  

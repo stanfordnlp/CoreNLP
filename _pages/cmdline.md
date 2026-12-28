@@ -161,7 +161,7 @@ The following properties are associated with output :
   * "xml": An XML format with accompanying XSLT stylesheet, which allows web browser rendering. Output file extension is `.xml`.
   * "json": JSON. Output file extension is `.json`. ’Nuf said.
   * "conll": A tab-separated values (TSV) format. Output extension is `.conll`. This output format usually only gives a partial view of an `Annotation` and doesn't correspond to any particular CoNLL format. By default, the columns written are: `idx`, `word`, `lemma`, `pos`, `ner`, `headidx`, `deprel`. You can customize which fields are written with the `output.columns` property. Its value is a comma-separated list of output key names, where the names are ones understood by `AnnotationLookup.KeyLookup`. Available names include the seven used in the default output and others such as `shape`, `speaker`. For instance, you can write out just tokenized text, with one token per line and a blank line between sentences by using `-output.columns word`. Alternatively, if you give the property `output.prettyPrint = false` to this outputter, it will print one sentence per line output with the selected fields separated by slash (/) characters. You can hence use this option to write tokenized text, one sentence per line with the options `-outputFormat conll -output.columns word -output.prettyPrint false`.
-  * "conllu": [CoNLL-U](https://universaldependencies.github.io/docs/format.html) output format, another tab-separated values (TSV) format, with particular extended features.  Output extension is `.conllu`. This representation may give only a partial view of an `Annotation`.
+  * "conllu": [CoNLL-U](https://universaldependencies.org/format.html) output format, another tab-separated values (TSV) format, with particular extended features.  Output extension is `.conllu`. This representation may give only a partial view of an `Annotation`.
   * "serialized": Produces some serialized version of each `Annotation`. May or may not be lossy. What you actually get depends on the `outputSerializer` property, which you should also set. The default is the `ProtobufAnnotationSerializer`. Output file extension is `.ser.gz`, although the file is not compressed when using this serializer.
 
 Other more obscure output options are:
@@ -191,7 +191,7 @@ The `ProtobufAnnotationSerializer` is a non-lossy annotation serialization. It u
 
 In all output formats (and in our code), we number sentences and character offsets from 0 and we number tokens from 1. We realize that this is inconsistent! However, it seemed to be the best thing to do. Numbering character offsets from 0 is the only good choice, given how the Java String class and most modern programming languages work, following <a href="https://www.cs.utexas.edu/users/EWD/ewd08xx/EWD831.PDF">Dijkstra's arguments</a> for indexing from 0 (which were influential at the time if not necessarily so water-tight). Numbering tokens from 1 not only corresponds to the human-natural convention (“the first word of the sentence”) but most importantly is consistent with common NLP standards, such as the CoNLL formats used from [CoNLL-X](https://aclanthology.org/W06-2920/) through
 [CoNLL 2009](https://aclanthology.org/W09-1201/), etc., and  in
-[CoNLL-U](http://universaldependencies.org/format.html), which number tokens starting from 1.
+[CoNLL-U](https://universaldependencies.org/format.html), which number tokens starting from 1.
 For sentences, we could then choose to be consistent with either but not both of the above. We went with 0-indexing.
 
 

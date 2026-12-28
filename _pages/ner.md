@@ -120,7 +120,7 @@ as part of it's entire tagging process.  The purpose of these rules is give toke
 So for instance `California` would be tagged as a `STATE_OR_PROVINCE` rather than just a `LOCATION`.
 
 The `TokensRegexNERAnnotator` runs TokensRegex rules.  You can review all of the settings for a TokensRegexNERAnnotator
-[here](https://stanfordnlp.github.io/CoreNLP/regexner.html).
+[here](regexner.html).
 
 *NOTE:* applying these rules will significantly slow down the tagging process.
 
@@ -195,7 +195,7 @@ while there are no options set for `edu/stanford/nlp/models/kbp/english/gazettee
 
 Here is a description of some common options for the `TokensRegexNERAnnotator` sub-annotator used by `ner`
 
-You can find more details on the page for the `TokensRegexNERAnnotator` located [here](https://stanfordnlp.github.io/CoreNLP/regexner.html)
+You can find more details on the page for the `TokensRegexNERAnnotator` located [here](regexner.html)
 
 | Option name | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -242,7 +242,7 @@ Example command:
 java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,pos,lemma,ner -ner.additional.tokensregex.rules example.rules -file example.txt -outputFormat text
 ```
 
-You can learn more about TokensRegex rules [here](https://stanfordnlp.github.io/CoreNLP/tokensregex.html)
+You can learn more about TokensRegex rules [here](tokensregex.html)
 
 ### Entity Mention Detection
 
@@ -250,7 +250,7 @@ After all of the previous steps have been run, entity detection will be run to c
 The entity mention detection will be based off of the tagging scheme.  This is accomplished with an `EntityMentionsAnnotator`
 sub-annotator.
 
-You can find a more detailed description of this annotator [here](https://stanfordnlp.github.io/CoreNLP/entitymentions.html)
+You can find a more detailed description of this annotator [here](entitymentions.html)
 
 If a basic IO tagging scheme (example: PERSON, ORGANIZATION, LOCATION) is used, all contiguous sequences of tokens with the same tag will be marked as an entity.
 

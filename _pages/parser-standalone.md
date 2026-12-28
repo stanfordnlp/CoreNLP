@@ -10,7 +10,7 @@ parent: Standalone Distributions
 
 ## About
 
-The Stanford Parser can be used to generate constituency and dependency parses of sentences for a variety of languages. The package includes PCFG, Shift Reduce, and Neural Dependency parsers. To fully utilize the parser, also make sure to download the models jar for the specific language you are interested in. Links to models jars provided below in History section or [here](https://stanfordnlp.github.io/CoreNLP/download.html). 
+The Stanford Parser can be used to generate constituency and dependency parses of sentences for a variety of languages. The package includes PCFG, Shift Reduce, and Neural Dependency parsers. To fully utilize the parser, also make sure to download the models jar for the specific language you are interested in. Links to models jars provided below in History section or [here](download.html). 
 
 [<i class="fab fa-java"></i> Download Stanford Parser 4.2.1](https://downloads.cs.stanford.edu/nlp/software/stanford-parser-4.2.1.zip){: .btn .fs-5 .mr-2 .mb-md-0 }
 
