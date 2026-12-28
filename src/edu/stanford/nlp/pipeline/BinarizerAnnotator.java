@@ -38,7 +38,7 @@ public class BinarizerAnnotator implements Annotator {
   public BinarizerAnnotator(String annotatorName, Properties props) {
     this.tlppClass = props.getProperty(annotatorName + ".tlppClass", DEFAULT_TLPP_CLASS);
     TreebankLangParserParams tlpp = ReflectionLoading.loadByReflection(tlppClass);
-    this.binarizer = TreeBinarizer.simpleTreeBinarizer(tlpp.headFinder(), tlpp.treebankLanguagePack());
+    this.binarizer = TreeBinarizer.simpleTreeBinarizer(tlpp.headFinder(), tlpp.treebankLanguagePack(), ParserAnnotator.DEFAULT_MAX_HEIGHT);
   }
 
   public String signature(String annotatorName, Properties props) {

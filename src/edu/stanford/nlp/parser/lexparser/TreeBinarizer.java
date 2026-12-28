@@ -41,6 +41,8 @@ public class TreeBinarizer implements TreeTransformer  {
   private ClassicCounter<String> stateCounter = new ClassicCounter<>();
   private final boolean simpleLabels;
   private final boolean noRebinarization;
+  /** Nodes with more children than this are split evenly instead of around the head.  0 for no limit */
+  private final int maxChildren;
 
 
   /**
@@ -91,6 +93,9 @@ public class TreeBinarizer implements TreeTransformer  {
 
 
   Tree binarizeLocalTree(Tree t, int headNum, TaggedWord head) {
+    if (maxChildren > 0 && t.numChildren() > maxChildren) {
+      return balancedBinarizeLocalTree(t, t.label().value(), head, 0, t.numChildren());
+    }
     //System.out.println("Working on: "+headNum+" -- "+t.label());
     if (markovFactor) {
       String topCat = t.label().value();
@@ -120,6 +125,27 @@ public class TreeBinarizer implements TreeTransformer  {
       return insideBinarizeLocalTree(t, headNum, head, 0, 0);
     }
     return outsideBinarizeLocalTree(t, t.label().value(), t.label().value(), headNum, head, 0, "", 0, "");
+  }
+
+  /**
+   * Binarizes the children of t from start up to, but not including, end by repeatedly splitting them in half.
+   *<br>
+   * The other methods split off one child at a time, so the height of the result is the number of
+   * children.  With thousands of children, such as from a long list or a sentence which could not be
+   * parsed, code which uses recursion on the result will overflow the stack.
+   *<br>
+   * Each new node is labeled with the head of t, whether or not that node includes the head.
+   */
+  private Tree balancedBinarizeLocalTree(Tree t, String labelStr, TaggedWord head, int start, int end) {
+    if (end - start == 1) {
+      return t.getChild(start);
+    }
+    int middle = (start + end) >>> 1;
+    String childLabelStr = '@' + t.label().value();
+    List<Tree> newChildren = new ArrayList<>(2);
+    newChildren.add(balancedBinarizeLocalTree(t, childLabelStr, head, start, middle));
+    newChildren.add(balancedBinarizeLocalTree(t, childLabelStr, head, middle, end));
+    return tf.newTreeNode(new CategoryWordTag(labelStr, head.word(), head.tag()), newChildren);
   }
 
   private Tree markovOutsideBinarizeLocalTree(Tree t, TaggedWord head, int headLoc, String topCat, LinkedList<Tree> ll, boolean doneLeft) {
@@ -582,7 +608,17 @@ public class TreeBinarizer implements TreeTransformer  {
    * Builds a TreeBinarizer with all of the options set to simple values
    */
   public static TreeBinarizer simpleTreeBinarizer(HeadFinder hf, TreebankLanguagePack tlp) {
-    return new TreeBinarizer(hf, tlp, false, false, 0, false, false, 0.0, false, true, true);
+    return simpleTreeBinarizer(hf, tlp, 0);
+  }
+
+  /**
+   * Builds a TreeBinarizer with all of the options set to simple values, other than a limit on wide nodes
+   *
+   * @param maxChildren nodes with more children than this are split evenly, instead of around the
+   *        head, to keep the result from being too deep for recursion.  0 for no limit
+   */
+  public static TreeBinarizer simpleTreeBinarizer(HeadFinder hf, TreebankLanguagePack tlp, int maxChildren) {
+    return new TreeBinarizer(hf, tlp, false, false, 0, false, false, 0.0, false, true, true, maxChildren);
   }
 
   /** Build a custom binarizer for Trees.
@@ -606,6 +642,17 @@ public class TreeBinarizer implements TreeTransformer  {
                        boolean useWrappingLabels, boolean unaryAtTop,
                        double selectiveSplitThreshold, boolean markFinalStates,
                        boolean simpleLabels, boolean noRebinarization) {
+    this(hf, tlp, insideFactor, markovFactor, markovOrder, useWrappingLabels, unaryAtTop,
+         selectiveSplitThreshold, markFinalStates, simpleLabels, noRebinarization, 0);
+  }
+
+  private TreeBinarizer(HeadFinder hf, TreebankLanguagePack tlp,
+                        boolean insideFactor,
+                        boolean markovFactor, int markovOrder,
+                        boolean useWrappingLabels, boolean unaryAtTop,
+                        double selectiveSplitThreshold, boolean markFinalStates,
+                        boolean simpleLabels, boolean noRebinarization,
+                        int maxChildren) {
     this.hf = hf;
     this.tlp = tlp;
     this.tf = new LabeledScoredTreeFactory(new CategoryWordTagFactory());
@@ -618,6 +665,7 @@ public class TreeBinarizer implements TreeTransformer  {
     this.markFinalStates = markFinalStates;
     this.simpleLabels = simpleLabels;
     this.noRebinarization = noRebinarization;
+    this.maxChildren = maxChildren;
   }
 
 
