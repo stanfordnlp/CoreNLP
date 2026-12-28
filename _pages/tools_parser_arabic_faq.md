@@ -10,7 +10,7 @@ parent: Additional Tools
 
 ### Stanford Arabic Parser [IAQ](http://norvig.com/java-iaq.html)
 
-The grey "GALE ROSETTA" notes are only for people involved in that project;
+The "GALE ROSETTA" notes are only for people involved in that project;
 they don't apply to regular users.
 
 Much of the information here is also applicable to the Arabic part of speech
@@ -21,7 +21,7 @@ tagger, such as discussion of word segmentation and tag sets.
 The parser assumes precisely the tokenization of Arabic used in the [Penn
 Arabic Treebank](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/penn-arabic-tb-guidelines-v4.95.pdf) (ATB). _You must provide
 input to the parser that is tokenized in this way or the resulting parses will
-be terrible._ We do now have a software component for segmenting Arabic,but
+be terrible._ We do now have a software component for segmenting Arabic, but
 you have to download and run it first; it isn't included in the parser (see at
 the end of this answer). The Arabic parser simply uses a whitespace tokenizer.
 As far as we are aware, ATB tokenization has only an extensional definition;
@@ -49,7 +49,7 @@ There are some tools available that can do the necessary clitic segmentation:
 The present release provides a grammar (`arabicFactored.ser.gz`) for real
 Arabic (`arabicFactored.ser.gz`), for which the default encoding is UTF-8, but
 for which another encoding (such as legacy Arabic encodings) can be specified
-on the commmand line with the `-encoding charset` flag. (Previous releases
+on the command line with the `-encoding charset` flag. (Previous releases
 also provided grammars for the [Buckwalter encoding of Arabic in
 ASCII](http://www.ldc.upenn.edu/myl/morph/buckwalter.html) (either
 `atbP3FactoredBuckwalter.ser.gz` or `arabicFactoredBuckwalter.ser.gz` and
@@ -84,9 +84,7 @@ preceded by "Al", so we have DTNN, DTCD, etc. For the original Arabic Treebank
 tags, see the [annotation
 guidelines](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/atb-pos-guidelines-v3.8.pdf).
 The Bies mapping is defined in the file
-[`http://catalog.ldc.upenn.edu/docs/LDC2010T13/atb1-v4.1-taglist-conversion-
-to-PennPOS-
-forrelease.lisp`](http://catalog.ldc.upenn.edu/docs/LDC2010T13/atb1-v4.1-taglist-conversion-to-PennPOS-forrelease.lisp), included with recent ATB releases.
+[`atb1-v4.1-taglist-conversion-to-PennPOS-forrelease.lisp`](http://catalog.ldc.upenn.edu/docs/LDC2010T13/atb1-v4.1-taglist-conversion-to-PennPOS-forrelease.lisp), included with recent ATB releases.
 This revised version now includes a few new tags that are not in the English
 PTB tag set (NOUN_QUANT, ADJ_NUM, and VN). We also include them now.
 
@@ -138,8 +136,8 @@ annotation in the ATB).
 
 | Model | factF1 | factDA | factEx | pcfgF1 | depDA | factTA | num |
 | :---- | -----: | -----: | -----: | -----: | ----: | -----: | --: |
-| `arabicFactored.ser.gz` | 77.44 | 84.05 | 13.27 | 69.49 | 80.07 | 96.09 | 1567 |
-| `atb3FactoredBuckwalter.ser.gz` | 75.76 | 83.08 | 14.41 | 68.09 | 77.75 | 95.91 | 951 |
+| arabicFactored | 77.44 | 84.05 | 13.27 | 69.49 | 80.07 | 96.09 | 1567 |
+| atb3FactoredBuckwalter | 75.76 | 83.08 | 14.41 | 68.09 | 77.75 | 95.91 | 951 |
 
 ### Can you give me some examples of how to use the parser for Arabic?
 
@@ -218,7 +216,5 @@ code and the top level entry to Arabic language resources is found in the
 `ArabicTreebankParserParams` and `ArabicUnknownWordSignatures`.
 
 For general questions, see also the [Parser FAQ](tools_parser_faq.md). Please send
-any other questions or feedback, or extensions and bugfixes to [`parser-
-user@lists.stanford.edu`](mailto:parser-user@lists.stanford.edu) or [`parser-
-support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).
+any other questions or feedback, or extensions and bugfixes to [`parser-user@lists.stanford.edu`](mailto:parser-user@lists.stanford.edu) or [`parser-support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).
 

@@ -32,7 +32,7 @@ This means your Java CLASSPATH isn't set correctly, so the tagger (in
 stanford-tagger.jar) isn't being found. See the examples in the `README.txt`
 file for how to set the classpath with the `-cp` or `-classpath` option. See,
 for example,
-[`http://en.wikipedia.org/wiki/Classpath_(Java)`](http://en.wikipedia.org/wiki/Classpath_\(Java\))
+[Wikipedia](https://en.wikipedia.org/wiki/Classpath_%28Java%29)
 for general discussion of the Java classpath.
 
 ### How can I lemmatize (reduce to a base, dictionary form) words that have been tagged with the POS tagger?
@@ -175,9 +175,9 @@ tokenize part of the text at a time (e.g., perhaps a paragraph at a time).
 
 The output tagged text can be produced in several styles. The tags can be
 separated from the words by a character, which you can specify (this is the
-default, with an underscore as the separator), or you can get two tab-
-separated columns (good for spreadsheets or the Unix `cut` command), or you
-can get ouptput in XML. An example of each option appears below:
+default, with an underscore as the separator), or you can get two
+tab-separated columns (good for spreadsheets or the Unix `cut` command), or you
+can get output in XML. An example of each option appears below:
 
 ```
 $ cat > short.txt
@@ -230,7 +230,7 @@ maximize tagger accuracy. Speed consequently suffers due to choices like using
 In applications, we nearly always use the `english-left3words-distsim.tagger`
 model, and we suggest you do too. It's nearly as accurate (96.97% accuracy vs.
 97.32% on [the standard WSJ22-24 test
-set](https://aclweb.org/aclwiki/POS_Tagging_\(State_of_the_art\)))
+set](https://aclweb.org/aclwiki/POS_Tagging_%28State_of_the_art%29))
 and is an order of magnitude faster. Comparing apples-to-apples, the Stanford
 POS tagger isn't slow. For example, the `wsj-0-18-left3words-distsim.tagger`
 model is directly comparable to the quite well known MXPOST tagger by Adwait
@@ -240,8 +240,8 @@ Java). Compared to MXPOST, the Stanford POS Tagger with this model is **both**
 _more accurate_ and _considerably faster_. Want a number? It all depends, but
 on a 2008 nothing-special Intel server, it tags about 15000 words per second.
 This is also about 4 times faster than [Tsuruoka's C++ tagger](http://www-tsujii.is.s.u-tokyo.ac.jp/~tsuruoka/postagger/) which has an accuracy in
-between our left3words and bidirectional-distsim models. The [LTAG-
-spinal](http://www.cis.upenn.edu/~xtag/spinal/) POS tagger, another recent
+between our left3words and bidirectional-distsim models. The
+[LTAG-spinal](http://www.cis.upenn.edu/~xtag/spinal/) POS tagger, another recent
 Java POS tagger, is minutely more accurate than our best model (97.33%
 accuracy) but it is over 3 times slower than our best model (and hence over 30
 times slower than the `wsj-0-18-bidirectional-distsim.tagger` model).
@@ -429,7 +429,7 @@ The tricky case of this is when people distribute jar files that hide other
 people's classes inside them. People think this will make it easy for users,
 since they can distribute one jar that has everything you need, but, in
 practice, as soon as people are building applications using multiple
-components, this results in a particular bad form of _jar hell_. People just
+components, this results in a particularly bad form of _jar hell_. People just
 shouldn't do this. The only way to check that other jar files do not contain
 conflicting versions of Stanford tools is to look at what is inside them (for
 example, with the `jar -tf` command).
@@ -446,7 +446,7 @@ using [their jar file from Maven
 Central](https://central.sonatype.com/artifact/edu.cmu.cs/ark-tweet-nlp). It doesn't have all
 those other libraries stuffed inside.
 
-Alternatively, if your having it fail to load files with the `.tagger.dict`,
+Alternatively, if you are having it fail to load files with the `.tagger.dict`,
 `.tagger.tags` or `.tagger.ex` extensions, the most common cause (in
 2013-2014) is that you have (Drexel's) The Dragon Toolkit (from 2008!) on your
 classpath. This again contains an (even older) version of the Stanford POS
@@ -456,5 +456,4 @@ this decade.
 You can discuss other topics with [Stanford POS Tagger](tools_pos_tagger.md)
 developers and users by [joining the `java-nlp-user` mailing
 list](https://mailman.stanford.edu/mailman/listinfo/java-nlp-user) (via a
-webpage). Or you can send other questions and feedback to [`java-nlp-
-support@lists.stanford.edu`](mailto:java-nlp-support@lists.stanford.edu).
+webpage). Or you can send other questions and feedback to [`java-nlp-support@lists.stanford.edu`](mailto:java-nlp-support@lists.stanford.edu).

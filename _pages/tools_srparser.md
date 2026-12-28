@@ -10,8 +10,8 @@ parent: Additional Tools
 
 ### Introduction
 
-Previous versions of the Stanford Parser for constituency parsing used chart-
-based algorithms (dynamic programming) to find the highest scoring parse under
+Previous versions of the Stanford Parser for constituency parsing used
+chart-based algorithms (dynamic programming) to find the highest scoring parse under
 a PCFG; this is accurate but slow. Meanwhile, for dependency parsing,
 transition-based parsers that use shift and reduce operations to build
 dependency trees have long been known to get very good performance in a
@@ -38,15 +38,15 @@ prior work of several other researchers:
 
 You must download the following packages:
 
-  1. Either download 
-    * only the [latest Stanford parser](https://nlp.stanford.edu/software/stanford-parser-4.2.1.zip) ([more details](tools_lex_parser.md)) and [latest Stanford tagger](https://nlp.stanford.edu/software/stanford-tagger-4.2.0.zip) ([more details](tools_pos_tagger.html)); or 
-    * all of [Stanford CoreNLP](index.md), which contains the parser, the tagger, and other things which you may or may not need. 
-  2. The [shift-reduce parser models](download.md), part of the English Extra package (these are distributed separately because they are quite large). 
+  1. Either download:
+       * only the [latest Stanford parser](https://nlp.stanford.edu/software/stanford-parser-4.2.1.zip) ([more details](tools_lex_parser.md)) and [latest Stanford tagger](https://nlp.stanford.edu/software/stanford-tagger-4.2.0.zip) ([more details](tools_pos_tagger.html)); or
+       * all of [Stanford CoreNLP](index.md), which contains the parser, the tagger, and other things which you may or may not need.
+  2. The [shift-reduce parser models](download.md), part of the English Extra package (these are distributed separately because they are quite large).
 
 ### Using the Shift-Reduce Parser using Stanford CoreNLP
 
-Read this if you just want to use the Shift-Reduce Parser from the command-
-line.
+Read this if you just want to use the Shift-Reduce Parser from the
+command-line.
 
 The new parser is integrated into [Stanford CoreNLP](index.md). The
 simplest way to use it is to give StanfordCoreNLP the flag
@@ -201,7 +201,7 @@ does not produce its own tags and instead expects to use automatically
 produced tags as features when parsing. The commands above will work, but they
 will train a model using the gold tags in the treebank. It is generally better
 to train on the tags provided by the tagger which will be used as test time.
-This can be done with the flags `-pretag -taggerSerializedFile <tagger>`
+This can be done with the flags `-preTag -taggerSerializedFile <tagger>`:
 
 ```
 java -mx10g edu.stanford.nlp.parser.shiftreduce.ShiftReduceParser -trainTreebank /afs/ir/data/linguistic-data/Treebank/3/parsed/mrg/wsj 200-2199 -devTreebank /afs/ir/data/linguistic-data/Treebank/3/parsed/mrg/wsj 2200-2219 -preTag -taggerSerializedFile /u/nlp/data/pos-tagger/distrib/wsj-0-18-bidirectional-nodistsim.tagger -serializedPath model.ser.gz
@@ -270,7 +270,7 @@ list. For example:
 | `-stalledIterationLimit` | The heuristic for ending training before `-trainingIterations` iterations is to stop when the current dev set score has not improved for this many iterations. Defaults to 20. |
 | `-averagedModels` | When the perceptron has finished training, in general, the model with the best score on the dev set is kept. This flag averages together the best K models and uses that as the final model instead. Defaults to 8. This has the potential to greatly increase the amount of memory needed, so can be set to a lower number if memory is a barrier. |
 | `-featureFrequencyCutoff` | If a feature is not seen this many times when training, it is removed from the final model. This can eliminate rarely seen features without impacting overall accuracy too much. It is especially useful in the case of model training using a beam (or oracle, if that method is ever made to work), as that training method results in many features that were only seen once and don't really have much impact on the final model. |
-| `-saveIntermediateModels` | By default, training does not save the intermediate models any more, since they basically don't do anything. Use this flag to turnit back on. |
+| `-saveIntermediateModels` | By default, training does not save the intermediate models any more, since they basically don't do anything. Use this flag to turn it back on. |
 | `-featureFactory` | The feature factory class to use. |
 
 There are several training methods implemented. The default is

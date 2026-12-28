@@ -17,7 +17,7 @@ generators.
 
 The most important thing you need is a data file with text segmented according
 to the standard you want to use. For example, for the CTB model we
-distribution, which follows the [Penn Chinese
+distribute, which follows the [Penn Chinese
 Treebank](https://verbs.colorado.edu/chinese/ctb.html) segmentation standard, we use
 the [Chinese Treebank 7.0](https://catalog.ldc.upenn.edu/LDC2010T07) data set.
 
@@ -45,7 +45,7 @@ available in the [corenlp](index.md) download.
 
 Another useful tool is a dictionary of known words. This should include named
 entities such as people, places, companies, etc. which the model might segment
-as a single word. This is not actually required, but it will help identity
+as a single word. This is not actually required, but it will help identify
 named entities which the segmenter has not seen before. For example, our file
 of named entities includes names such as
 
@@ -97,8 +97,8 @@ using less memory, if needed.
 You can add new words to the existing segmentation model without retraining
 the entire thing. The tool
 [edu.stanford.nlp.wordseg.ChineseDictionary](https://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/wordseg/ChineseDictionary.html)
-has the functionality to add a new file to the existing dictionary (dict-
-chris6.ser.gz, for example). Please see the linked javadoc or the source code
+has the functionality to add a new file to the existing dictionary
+(dict-chris6.ser.gz, for example). Please see the linked javadoc or the source code
 itself for more information.
 
 Another easier way is to simply use multiple dictionary files at once. The

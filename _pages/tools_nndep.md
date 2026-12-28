@@ -167,7 +167,7 @@ Option | Required for training | Required for testing / parsing | Description
 #### Included demo
 
 It's also possible to use this parser directly in your own Java code. There is
-an `DependencyParserDemo` example class in the package
+a `DependencyParserDemo` example class in the package
 [`edu.stanford.nlp.parser.nndep.demo`](https://github.com/stanfordnlp/CoreNLP/blob/master/src/edu/stanford/nlp/parser/nndep/demo/DependencyParserDemo.java),
 included in the source of the Stanford Parser and the source of CoreNLP.
 
@@ -186,7 +186,7 @@ often trivial.)
 
 There is now a Python package which uses torch to simplify parser training.  It should also be faster, given the GPU capabilities.
 
-https://github.com/stanfordnlp/nn-depparser
+<https://github.com/stanfordnlp/nn-depparser>
 
 #### Basic guidelines
 

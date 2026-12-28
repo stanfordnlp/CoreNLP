@@ -54,7 +54,7 @@ implementation of the CRF-based Chinese Word Segmenter described in:
 
 Two models with two different segmentation standards are included: [Chinese
 Penn Treebank standard](https://repository.upenn.edu/handle/20.500.14332/37641)
-and [ Peking University standard](http://sighan.cs.uchicago.edu/bakeoff2005/data/pku_spec.pdf).
+and [Peking University standard](http://sighan.cs.uchicago.edu/bakeoff2005/data/pku_spec.pdf).
 
 On May 21, 2008, we released a version that makes use of lexicon features.
 With external lexicon features, the segmenter segments more consistently and
@@ -69,7 +69,7 @@ The older version (2006-05-11) without external lexicon features is still
 available for download, but we recommend using the latest version.
 
 Another new feature of recent releases is that the segmenter can now output
-k-best segmentations. [ An example of how to train the
+k-best segmentations. [An example of how to train the
 segmenter](http://nlp.stanford.edu/software/trainSegmenter-20080521.tar.gz) is
 now also available.
 
@@ -85,7 +85,7 @@ and the segmenter package is available in all recent versions of CoreNLP.
 Bugfixes are primarily released through CoreNLP.
 
 Previous versions of the segmenter are also available for download,
-**licensed under the[GNU General Public License](http://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later).
+licensed under the **[GNU General Public License](http://www.gnu.org/licenses/gpl-2.0.html)** (v2 or later).
 Source is included. The package includes components for command-line
 invocation and a Java API. The segmenter code is dual licensed (in a similar
 manner to MySQL, etc.). Open source licensing is under the _full_ GPL, which
@@ -109,15 +109,15 @@ address is at `@lists.stanford.edu`:
 
   1. `java-nlp-user` This is the best list to post to in order to send feature requests, make announcements, or for discussion among JavaNLP users. (Please ask support questions on [Stack Overflow](http://stackoverflow.com) using the `stanford-nlp` tag.) 
 
-You have to subscribe to be able to use this list. Join the list via [this
-webpage](https://mailman.stanford.edu/mailman/listinfo/java-nlp-user) or by
-emailing `java-nlp-user-join@lists.stanford.edu`. (Leave the subject and
-message body empty.) You can also [look at the list
-archives](https://mailman.stanford.edu/pipermail/java-nlp-user/).
+     You have to subscribe to be able to use this list. Join the list via [this
+     webpage](https://mailman.stanford.edu/mailman/listinfo/java-nlp-user) or by
+     emailing `java-nlp-user-join@lists.stanford.edu`. (Leave the subject and
+     message body empty.) You can also [look at the list
+     archives](https://mailman.stanford.edu/pipermail/java-nlp-user/).
 
   2. `java-nlp-announce` This list will be used only to announce new versions of Stanford JavaNLP tools. So it will be very low volume (expect 2-4 messages a year). Join the list via [this webpage](https://mailman.stanford.edu/mailman/listinfo/java-nlp-announce) or by emailing `java-nlp-announce-join@lists.stanford.edu`. (Leave the subject and message body empty.)
 
-  3. `java-nlp-support` This list goes only to the software maintainers. It's a good address for licensing questions, etc. **For general use and support questions, you're better off using Stack Overflow or joining and using`java-nlp-user`.** You cannot join `java-nlp-support`, but you can mail questions to `java-nlp-support@lists.stanford.edu`.
+  3. `java-nlp-support` This list goes only to the software maintainers. It's a good address for licensing questions, etc. **For general use and support questions, you're better off using Stack Overflow or joining and using `java-nlp-user`.** You cannot join `java-nlp-support`, but you can mail questions to `java-nlp-support@lists.stanford.edu`.
 
   
 
@@ -158,4 +158,4 @@ Version| Date| Description
 [1.6.1](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2011-06-19.tar.gz) | 2011-06-19 | Fixed empty document bug when training new models  
 [1.6](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2011-05-15.tar.gz) | 2011-05-15 | Models updated to be slightly more accurate; code correctly released so it now builds; updated for compatibility with other Stanford releases |
 [1.5](https://nlp.stanford.edu/software/stanford-chinese-segmenter-2008-05-21.tar.gz) | 2008-05-21 | (with external lexicon features; able to output k-best segmentations)  
-[1.0](https://nlp.stanford.edu/software/StanfordChineseSegmenter-2006-05-11.tar.gz) | 2006-05-11 | Initial release  
+[1.0](https://nlp.stanford.edu/software/StanfordChineseSegmenter-2006-05-11.tar.gz) | 2006-05-11 | Initial release

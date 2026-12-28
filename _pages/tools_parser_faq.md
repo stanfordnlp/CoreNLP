@@ -99,8 +99,8 @@ command options for training parsers. The supplied file `makeSerialized.csh`
 shows exactly what options we used to train the parsers that are included in
 the distribution. If you want to train the parser on a new language and/or
 treebank format, you can (and people have done so), but you need to spend a
-while learning about the code, especially if you wish to develop language-
-specific features. Start by trying to train a plain PCFG on the data, and then
+while learning about the code, especially if you wish to develop
+language-specific features. Start by trying to train a plain PCFG on the data, and then
 look at the `TreebankLangParserParams` class for how to do language-specific
 processing.
 
@@ -180,7 +180,7 @@ turning parentheses into `-LRB-` and `-RRB-`). In this case, you can use the
 -escaper edu.stanford.nlp.process.PTBEscapingProcessor
 ```
 
-(Note: the original Penn Treebank through the 1999 release also putt a
+(Note: the original Penn Treebank through the 1999 release also put a
 backslash in front of forward slashes and asterisks - presumably a holdover
 from Lisp. This escaping is not used by the Stanford tools and is not
 necessary.)
@@ -188,9 +188,9 @@ necessary.)
 If calling the parser within your own program, the main `parse` methods take a
 List of words which should already be correctly tokenized and escaped before
 calling the parser. You don't need to and cannot give the `-tokenized` option.
-If you have untokenized text, it needs to tokenized before parsing. You may
+If you have untokenized text, it needs to be tokenized before parsing. You may
 use the `parse` method that takes a String argument to have this done for you
-or you may be able to use of classes in the `process` package, such as
+or you may be able to use the classes in the `process` package, such as
 `DocumentPreprocessor` and `PTBTokenizer` for tokenization, much as the main
 method of the parser does. Or you may want to use your own tokenizer.
 
@@ -602,7 +602,7 @@ Bakeoff](http://nlp.stanford.edu/~manning/papers/sighan_seg.pdf)) from our
 [word segmenter page](tools_segmenter.md). However, for convenience, we also provide an
 ability for the parser to do word segmentation. Essentially, it misuses the
 parser as a first-order HMM Chinese word segmentation system. This gives a
-reasonable, but not excellent, Chinese word segmentation system. (It's
+reasonable, but not excellent, Chinese word segmentation system. (Its
 performance _isn't_ as good as the Stanford CRF word segmenter mentioned
 above.) To use it, you use the `-segmentMarkov` option or a grammar trained
 with this option. For example:
@@ -722,8 +722,7 @@ faster, simpler model suitable for the RNN parser:
 
 At present, we don't have any documentation beyond what you get in the
 download and what's on this page. If _you_ would like to help by producing
-better documentation, feel free to write to [`parser-
-support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).
+better documentation, feel free to write to [`parser-support@lists.stanford.edu`](mailto:parser-support@lists.stanford.edu).
 
 Some parser command-line options are documented. See the `parser.lexparser`
 package documentation, the `LexicalizedParser.main` method documentation, the
@@ -743,7 +742,7 @@ People are often confused about how to get from that example to parsing
 paragraphs of text. You need to split the text into sentences first and then
 to pass each sentence to the parser. To do that, we use the included class
 `DocumentPreprocessor`. A second example titled `ParserDemo2.java` is included
-which demostrates how to use the `DocumentPreprocessor`.
+which demonstrates how to use the `DocumentPreprocessor`.
 
 With this code, you should be able to parse the sentence in a file with a
 command like this (details depending on your shell, OS, etc.):
@@ -768,7 +767,7 @@ of the parser).
 You can give the options `-outputFormat typedDependencies` or
 `-outputFormat typedDependenciesCollapsed` to get typed dependencies (or grammatical
 relations) output (for English and Chinese only, currently). You can print out
-lexicalized trees (head words and tags at each phrasal node with the
+lexicalized trees (head words and tags at each phrasal node) with the
 `-outputFormatOptions lexicalize` option. You can see all the other options by
 looking in the Javadoc of the `TreePrint` class.
 
@@ -833,12 +832,12 @@ For Chinese (and Arabic, German, and "WSJ"), you can look at the included file
 makeSerialized.csh , and easily see exactly what files the models are trained
 on, in terms of LDC or Negra file numbers.
 
-The only opaque case is english{Factored|PCFG}. For comparable results with
+The only opaque case is `english{Factored|PCFG}`. For comparable results with
 others, you should use the WSJ models which are trained on standard WSJ
-sections 2-21, but the english* models should work a bit better for anything
+sections 2-21, but the `english*` models should work a bit better for anything
 other than 1980s WSJ text.
 
-english{Factored|PCFG} is currently trained on:
+The `englishFactored` and `englishPCFG` models are currently trained on:
 
 * WSJ sections 1-21
 * Genia (biomedical English). Originally we used the treebank beta version reformatted by Andrew Clegg, his training split, but more recently (1.6.5+?) we've used the official Treebank, and [David McClosky's splits](http://nlp.stanford.edu/~mcclosky/biomedical.html)
@@ -894,9 +893,8 @@ results won't be quite as good.
 
 ### Can I use the parser with Jython?
 
-Absolutely. You can find a helpful tuturial here:
-[`http://blog.gnucom.cc/2010/using-the-stanford-parser-with-
-jython/`](http://blog.gnucom.cc/2010/using-the-stanford-parser-with-jython/).
+Absolutely. You can find a helpful tutorial here:
+[Using the Stanford Parser with Jython](http://blog.gnucom.cc/2010/using-the-stanford-parser-with-jython/).
 
 ### What character encoding does the parser assume/use?
 
@@ -1012,7 +1010,7 @@ System.out.println(tdl);
 ```
 
 Alternatively, if you use `SemanticGraphFactory.makeFromTree()` to build a
-`SemanticGraph` from a constitueny tree, then use the following method with
+`SemanticGraph` from a constituency tree, then use the following method with
 `originalDependencies` set to `true`. (Note: in previous versions of the
 parser, the method had an additional `boolean threadSafe` parameter, which we
 have now eliminated.)
@@ -1052,5 +1050,4 @@ adding the flag:
 (We were originally too linguistic, and the default output did not have
 punctuation tokens and punctuation dependencies. We're gradually moving the
 default option over to have punctuation, but it's still a bit inconsistent as
-to where it is the default or not.
-
+to where it is the default or not.)
