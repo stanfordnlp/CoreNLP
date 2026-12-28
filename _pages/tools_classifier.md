@@ -21,8 +21,8 @@ learning APIs (Amazon, Google, ...). The classification method is described in:
 
 > Christopher Manning and Dan Klein. 2003. Optimization, Maxent Models, and
 > Conditional Estimation without Magic. Tutorial at HLT-NAACL 2003 and ACL 2003.
-> [pdf slides](https://nlp.stanford.edu/pubs/maxent-tutorial-slides.pdf)
-> [pdf handouts](https://nlp.stanford.edu/pubs/maxent-tutorial-slides-6.pdf)
+> [pdf slides](https://people.eecs.berkeley.edu/~klein/papers/maxent-tutorial-slides.pdf)
+> [pdf handouts](https://people.eecs.berkeley.edu/~klein/papers/maxent-tutorial-slides-6.pdf)
 
 Version 2 of the classifier was developed by Anna Rafferty, Alex Kleeman,
 Jenny Finkel, and Christopher Manning.
