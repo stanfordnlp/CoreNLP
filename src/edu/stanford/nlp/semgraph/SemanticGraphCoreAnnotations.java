@@ -2,6 +2,8 @@ package edu.stanford.nlp.semgraph;
 
 import edu.stanford.nlp.ling.CoreAnnotation;
 
+import java.util.Arrays;
+import java.util.Locale;
 
 /** This class collects CoreAnnotations that are used in working with a
  *  SemanticGraph.  (These were originally separated out at a time when
@@ -124,7 +126,11 @@ public class SemanticGraphCoreAnnotations {
   }
 
   /**
-   * An enum to represent the three types of dependencies generally supported
+   * An enum to represent the types of dependencies which can be attached to a sentence.
+   * <br>
+   * The basic, enhanced, and enhanced++ dependencies are generally supported.
+   * The collapsed and CC processed dependencies are mostly useful
+   * when using the original Stanford Dependencies.
    */
   public enum DependenciesType {
     /** Basic dependencies, stored under {@link BasicDependenciesAnnotation} */
@@ -132,7 +138,11 @@ public class SemanticGraphCoreAnnotations {
     /** Enhanced dependencies, stored under {@link EnhancedDependenciesAnnotation} */
     ENHANCED         (EnhancedDependenciesAnnotation.class),
     /** Enhanced++ dependencies, stored under {@link EnhancedPlusPlusDependenciesAnnotation} */
-    ENHANCEDPLUSPLUS (EnhancedPlusPlusDependenciesAnnotation.class);
+    ENHANCEDPLUSPLUS (EnhancedPlusPlusDependenciesAnnotation.class),
+    /** Collapsed dependencies, stored under {@link CollapsedDependenciesAnnotation} */
+    COLLAPSED        (CollapsedDependenciesAnnotation.class),
+    /** Collapsed dependencies with CC processing, stored under {@link CollapsedCCProcessedDependenciesAnnotation} */
+    CCPROCESSED      (CollapsedCCProcessedDependenciesAnnotation.class);
 
     private final Class<? extends CoreAnnotation<SemanticGraph>> annotation;
 
@@ -147,6 +157,25 @@ public class SemanticGraphCoreAnnotations {
      */
     public Class<? extends CoreAnnotation<SemanticGraph>> annotation() {
       return this.annotation;
+    }
+
+    /**
+     * Finds the type with the given name, ignoring case and underscores.
+     * For example, {@code enhancedPlusPlus} and {@code enhanced_plus_plus} are the same type.
+     *
+     * @param name the name of a type of dependencies
+     * @return the type with that name
+     * @throws IllegalArgumentException if there is no such type
+     */
+    public static DependenciesType fromString(String name) {
+      String normalized = name.trim().replace("_", "").toUpperCase(Locale.ROOT);
+      for (DependenciesType type : values()) {
+        if (type.name().equals(normalized)) {
+          return type;
+        }
+      }
+      throw new IllegalArgumentException("Unknown dependencies type " + name + ", expected one of " +
+                                         Arrays.toString(values()).toLowerCase(Locale.ROOT));
     }
   }
 }

@@ -150,31 +150,28 @@ public class TextOutputter extends AnnotationOutputter {
         // case we don't want to recreate them using the dependency
         // printer.  This might be relevant if using CoreNLP for a
         // language which doesn't have dependencies, for example.
-        final SemanticGraph graph;
+        final SemanticGraphCoreAnnotations.DependenciesType dependenciesType = options.dependenciesType == null ?
+          SemanticGraphCoreAnnotations.DependenciesType.ENHANCEDPLUSPLUS : options.dependenciesType;
+        final SemanticGraph graph = sentence.get(dependenciesType.annotation());
         final String graphName;
-        switch (options.semanticGraphMode) {
+        switch (dependenciesType) {
         case BASIC:
-          graph = sentence.get(SemanticGraphCoreAnnotations.BasicDependenciesAnnotation.class);
           graphName = "basic dependencies";
           break;
         case ENHANCED:
-          graph = sentence.get(SemanticGraphCoreAnnotations.EnhancedDependenciesAnnotation.class);
           graphName = "enhanced dependencies";
           break;
-        case ENHANCED_PLUS_PLUS:
-          graph = sentence.get(SemanticGraphCoreAnnotations.EnhancedPlusPlusDependenciesAnnotation.class);
+        case ENHANCEDPLUSPLUS:
           graphName = "enhanced plus plus dependencies";
           break;
         case COLLAPSED:
-          graph = sentence.get(SemanticGraphCoreAnnotations.CollapsedDependenciesAnnotation.class);
           graphName = "collapsed dependencies";
           break;
         case CCPROCESSED:
-          graph = sentence.get(SemanticGraphCoreAnnotations.CollapsedCCProcessedDependenciesAnnotation.class);
           graphName = "cc processed dependencies";
           break;
         default:
-          throw new RuntimeException("Sorry, but " + options.semanticGraphMode + " dependencies cannot be output as part of the TextOutputter");
+          throw new IllegalArgumentException("TextOutputter: unknown dependencies type " + dependenciesType);
         }
         if (graph != null) {
           pw.println();

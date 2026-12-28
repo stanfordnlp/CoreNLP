@@ -2,7 +2,7 @@ package edu.stanford.nlp.pipeline;
 
 import edu.stanford.nlp.ling.AnnotationLookup;
 import edu.stanford.nlp.ling.CoreAnnotation;
-import edu.stanford.nlp.semgraph.SemanticGraphFactory;
+import edu.stanford.nlp.semgraph.SemanticGraphCoreAnnotations;
 import edu.stanford.nlp.trees.TreePrint;
 import edu.stanford.nlp.util.PropertiesUtils;
 
@@ -45,9 +45,6 @@ public abstract class AnnotationOutputter {
 
     private static final String DEFAULT_KEYS = "idx,word,lemma,pos,ner,headidx,deprel";
 
-    /** Some outputters output all of the SemanticGraphs.  Others may just output one */
-    private static final SemanticGraphFactory.Mode DEFAULT_SEMANTIC_GRAPH = SemanticGraphFactory.Mode.ENHANCED_PLUS_PLUS;
-
     /** Should the document text be included as part of the XML output */
     public final boolean includeText;
     /** The output encoding to use */
@@ -73,8 +70,11 @@ public abstract class AnnotationOutputter {
     /** Print some fake dependency info in the CoNLL output.
         Useful for the original conll eval script, for example */
     public final boolean printFakeDeps;
-    /** Which graph to output if we only output one */
-    public final SemanticGraphFactory.Mode semanticGraphMode;
+    /**
+     * Which type of dependencies to output, or null if none was requested.
+     * If null, each outputter uses its own default.
+     */
+    public final SemanticGraphCoreAnnotations.DependenciesType dependenciesType;
 
     public Options() {
       // this creates the default options object
@@ -92,7 +92,7 @@ public abstract class AnnotationOutputter {
       relationsBeam = 0.0;
       keysToPrint = getKeysToPrint(DEFAULT_KEYS);
       printFakeDeps = false;
-      semanticGraphMode = DEFAULT_SEMANTIC_GRAPH;
+      dependenciesType = null;
     }
 
     public Options(Properties properties) {
@@ -108,12 +108,20 @@ public abstract class AnnotationOutputter {
       relationsBeam = PropertiesUtils.getDouble(properties, "output.relation.beam", 0.0);
       keysToPrint = getKeysToPrint(properties.getProperty("output.columns", DEFAULT_KEYS));
       printFakeDeps = PropertiesUtils.getBool(properties, "output.printFakeDeps", false);
-      String graphMode = properties.getProperty("output.dependencyType", null);
-      if (graphMode == null) {
-        semanticGraphMode = DEFAULT_SEMANTIC_GRAPH;
-      } else {
-        semanticGraphMode = SemanticGraphFactory.Mode.valueOf(graphMode.toUpperCase());
-      }
+      dependenciesType = getDependenciesType(properties);
+    }
+
+    /**
+     * Returns the type of dependencies requested with {@code output.dependenciesType}.
+     * {@code output.dependencyType} is an older name for the same option.
+     *
+     * @param properties the properties to read from
+     * @return the type requested, or null if there was no request
+     * @throws IllegalArgumentException if the type requested does not exist
+     */
+    static SemanticGraphCoreAnnotations.DependenciesType getDependenciesType(Properties properties) {
+      String type = properties.getProperty("output.dependenciesType", properties.getProperty("output.dependencyType"));
+      return type == null ? null : SemanticGraphCoreAnnotations.DependenciesType.fromString(type);
     }
 
     private static List<Class<? extends CoreAnnotation<?>>> getKeysToPrint(String columns) {
