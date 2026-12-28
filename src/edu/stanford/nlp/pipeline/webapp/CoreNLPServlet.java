@@ -42,6 +42,10 @@ public class CoreNLPServlet extends HttpServlet {
 
   private static final int MAXIMUM_QUERY_LENGTH = 4096;
 
+  private static final String[] VISUALISE_SCRIPTS = {
+    "jquery-3.8.0.min.js", "chosen-1.8.7.jquery.min.js", "head.load.min.js", "corenlp-brat.js"
+  };
+
   @Override
   public void init() throws ServletException {
     pipeline = new StanfordCoreNLP();
@@ -120,83 +124,61 @@ public class CoreNLPServlet extends HttpServlet {
     }
   }
 
+  /**
+   * Writes the divs for the visualizations, along with the annotation as JSON.
+   * The drawing is done in the browser by the same scripts that the CoreNLP server uses,
+   * which are in edu/stanford/nlp/pipeline/demo
+   */
   public void outputVisualise(PrintWriter out, Annotation annotation)
     throws ServletException, IOException {
-      // Note: A lot of the HTML generation in this method could/should be
-      // done at a templating level, but as-of-yet I am not entirely sure how
-      // this should be done in jsp. Also, a lot of the HTML is unnecessary
-      // for the other outputs such as pretty print and XML.
+    // Note: A lot of the HTML generation in this method could/should be
+    // done at a templating level, but as-of-yet I am not entirely sure how
+    // this should be done in jsp. Also, a lot of the HTML is unnecessary
+    // for the other outputs such as pretty print and XML.
 
-      // Div for potential error messages when fetching the configuration.
-      out.println("<div id=\"config_error\">");
-      out.println("</div>");
+    // Insert divs that will be used for each visualisation type.
+    // The ids are the ones which render() in corenlp-brat.js looks for.
+    final int visualiserDivPxWidth = 700;
+    Map<String, String> nameById = new LinkedHashMap<>();
+    nameById.put("pos", "Part-of-Speech");
+    nameById.put("ner", "Named Entity Recognition");
+    nameById.put("coref", "Coreference");
+    nameById.put("deps", "Basic Dependencies");
+    nameById.put("deps2", "Enhanced++ Dependencies");
+    for (Map.Entry<String, String> entry : nameById.entrySet()) {
+      out.println("<h2>" + entry.getValue() + ":</h2>");
+      out.println("<div id=\"" + entry.getKey() + "\" style=\"width:"
+          + visualiserDivPxWidth + "px\"></div>");
+      out.println();
+    }
 
-      // Insert divs that will be used for each visualisation type.
-      final int visualiserDivPxWidth = 700;
-      Map<String, String> nameByAbbrv = new LinkedHashMap<>();
-      nameByAbbrv.put("pos", "Part-of-Speech");
-      nameByAbbrv.put("ner", "Named Entity Recognition");
-      nameByAbbrv.put("coref", "Coreference");
-      nameByAbbrv.put("basic_dep", "Basic Dependencies");
-      //nameByAbbrv.put("collapsed_dep", "Collapsed dependencies");
-      nameByAbbrv.put("collapsed_ccproc_dep",
-          "Enhanced Dependencies");
-      for (Map.Entry<String, String> entry : nameByAbbrv.entrySet()) {
-        out.println("<h2>" + entry.getValue() + ":</h2>");
-        out.println("<div id=\"" + entry.getKey() + "\" style=\"width:"
-            + visualiserDivPxWidth + "px\">");
-        out.println("    <div id=\"" + entry.getKey() + "_loading\">");
-        out.println("        <p>Loading...</p>");
-        out.println("    </div>");
-        out.println("</div>");
-        out.println("");
-      }
+    // Inject the brat stylesheet (removing this line breaks visualisation).
+    out.println("<link rel=\"stylesheet\" type=\"text/css\" href=\"style-vis.css\"/>");
 
-      // Time to get the XML data into HTML.
-      StringWriter xmlOutput = new StringWriter();
-      pipeline.xmlPrint(annotation, xmlOutput);
-      xmlOutput.flush();
+    // corenlp-brat.js needs the other scripts to be loaded first.
+    // It loads the rest of brat itself.
+    for (String script : VISUALISE_SCRIPTS) {
+      out.println("<script type=\"text/javascript\" src=\"" + script + "\"></script>");
+    }
 
-      // Escape the XML to be embeddable into a Javascript string.
-      String escapedXml = xmlOutput.toString().replaceAll("\\r\\n|\\r|\\n", ""
-          ).replace("\"", "\\\"");
+    StringWriter json = new StringWriter();
+    pipeline.jsonPrint(annotation, json);
+    out.println("<script type=\"text/javascript\">");
+    out.println("render(" + escapeJsonForScript(json.toString()) + ");");
+    out.println("</script>");
 
-      // Inject the XML results into the HTML to be retrieved by the Javascript.
-      out.println("<script type=\"text/javascript\">");
-      out.println("// <![CDATA[");
-      out.println("    stanfordXML = \"" + escapedXml + "\";");
-      out.println("// ]]>");
-      out.println("</script>");
+    // Link to brat, I hope this is okay to have here...
+    out.println("<p>Visualisation provided using the " +
+        "<a href=\"http://brat.nlplab.org/\">brat " +
+        "visualisation/annotation software</a>.</p>");
+  }
 
-      // Relative brat installation location to CoreNLP.
-      final String bratLocation = "../brat";
-
-      // Inject the location variable, we need it in Javascript mode.
-      out.println("<script type=\"text/javascript\">");
-      out.println("// <![CDATA[");
-      out.println("    bratLocation = \"" + bratLocation + "\";");
-      out.println("    webFontURLs = [\n" +
-                  "        '"+ bratLocation + "/static/fonts/Astloch-Bold.ttf',\n" +
-                  "        '"+ bratLocation + "/static/fonts/PT_Sans-Caption-Web-Regular.ttf',\n" +
-                  "        '"+ bratLocation + "/static/fonts/Liberation_Sans-Regular.ttf'];");
-      out.println("// ]]>");
-      out.println("</script>");
-
-      // Inject the brat stylesheet (removing this line breaks visualisation).
-      out.println("<link rel=\"stylesheet\" type=\"text/css\" href=\"" +
-                  bratLocation + "/style-vis.css\"/>");
-
-      // Include the Javascript libraries necessary to run brat.
-      out.println("<script type=\"text/javascript\" src=\"" + bratLocation +
-          "head.load.min.js\"></script>");
-      // Main Javascript that hooks into all that we have introduced so far.
-      out.println("<script type=\"text/javascript\" src=\"brat.js\"></script>");
-
-      // Link to brat, I hope this is okay to have here...
-      out.println("<h>Visualisation provided using the " +
-          "<a href=\"http://brat.nlplab.org/\">brat " +
-          "visualisation/annotation software</a>.</h>");
-      out.println("<br/>");
+  /**
+   * Escapes JSON so that it can be used in a script element.
+   * With no {@code <} characters, text such as {@code </script>} cannot end the script.
+   */
+  static String escapeJsonForScript(String json) {
+    return json.replace("<", "\\u003c");
   }
 
   public void outputPretty(PrintWriter out, Annotation annotation)

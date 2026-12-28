@@ -734,7 +734,19 @@
       </classes>
       <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/webapp/header.jsp"/>
       <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/webapp/footer.jsp"/>
-      <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/webapp/brat.js"/>
+      <!-- The visualizations use the same files as the CoreNLP server.
+           The names of the fonts are the ones expected by visualizer.js -->
+      <zipfileset dir="${source.path}/edu/stanford/nlp/pipeline/demo">
+        <include name="*.js"/>
+        <include name="style-vis.css"/>
+        <include name="web-library-licenses.txt"/>
+      </zipfileset>
+      <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/demo/Astloch-Bold.ttf"
+                  fullpath="static/fonts/Astloch-Bold.ttf"/>
+      <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/demo/PTSansCaption-Regular.ttf"
+                  fullpath="static/fonts/PT_Sans-Caption-Web-Regular.ttf"/>
+      <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/demo/LiberationSans-Regular.ttf"
+                  fullpath="static/fonts/Liberation_Sans-Regular.ttf"/>
       <zipfileset file="${source.path}/edu/stanford/nlp/pipeline/demo/favicon.ico"/>
       <zipfileset prefix="WEB-INF/data"
                   file="${doc.path}/corenlp/CoreNLP-to-HTML.xsl"/>
