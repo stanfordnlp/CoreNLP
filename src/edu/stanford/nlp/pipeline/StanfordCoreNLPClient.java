@@ -220,6 +220,20 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
     }
   } // end static class BackEndScheduler
 
+  /**
+   * Properties which are about what the client itself does, such as where to read and write files.
+   * They mean nothing to the server, and the server refuses requests with paths or URLs.
+   * Properties which start with {@code output.} are harmless, so they are not in this list.
+   */
+  private static final Set<String> CLIENT_PROPERTIES = new HashSet<>(Arrays.asList(
+    // which servers to use
+    "backends", "host", "port", "fallbackToLocalPipeline",
+    // what to read
+    "file", "textFile", "filelist", "fileList", "extension", "inputDirectory", "excludeFiles",
+    // where and how to write
+    "outputDirectory", "outputExtension", "replaceExtension", "noClobber", "continueOnAnnotateError",
+    "serializer", "customOutputter"));
+
   /** The path on the server to connect to. */
   private final String path = "";
   /** The Properties file to annotate with. */
@@ -259,25 +273,38 @@ public class StanfordCoreNLPClient extends AnnotationPipeline  {
                                 String apiKey, String apiSecret) {
     // Save the constructor variables
     this.properties = properties;
-    Properties serverProperties = new Properties();
-    for (String key : properties.stringPropertyNames()) {
-      serverProperties.setProperty(key, properties.getProperty(key));
-    }
+    this.propsAsJSON = PropertiesUtils.propsAsJsonString(getServerProperties(properties));
     Collections.shuffle(backends, new Random(System.currentTimeMillis()));
     this.scheduler = new BackendScheduler(backends);
     this.apiKey = apiKey;
     this.apiSecret = apiSecret;
+
+    // Start 'er up
+    this.scheduler.start();
+  }
+
+  /**
+   * Returns the properties to send to the server with each request.
+   * These are the properties of the client, other than those which only the client uses,
+   * and with the input and output set to the format the client and server exchange.
+   *
+   * @param properties The properties given to the client
+   * @return A new Properties object with the properties for the server
+   */
+  static Properties getServerProperties(Properties properties) {
+    Properties serverProperties = new Properties();
+    for (String key : properties.stringPropertyNames()) {
+      if ( ! CLIENT_PROPERTIES.contains(key)) {
+        serverProperties.setProperty(key, properties.getProperty(key));
+      }
+    }
 
     // Set required serverProperties
     serverProperties.setProperty("inputFormat", "serialized");
     serverProperties.setProperty("outputFormat", "serialized");
     serverProperties.setProperty("inputSerializer", ProtobufAnnotationSerializer.class.getName());
     serverProperties.setProperty("outputSerializer", ProtobufAnnotationSerializer.class.getName());
-
-    this.propsAsJSON = PropertiesUtils.propsAsJsonString(serverProperties);
-
-    // Start 'er up
-    this.scheduler.start();
+    return serverProperties;
   }
 
 

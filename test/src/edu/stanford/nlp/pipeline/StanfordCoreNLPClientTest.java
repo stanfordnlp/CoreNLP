@@ -1,0 +1,143 @@
+package edu.stanford.nlp.pipeline;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Properties;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import edu.stanford.nlp.ling.CoreAnnotations;
+
+/**
+ * Tests that {@link StanfordCoreNLPClient} works with {@link StanfordCoreNLPServer}.
+ *<br>
+ * These only run the tokenizer, so that they do not need any models.
+ */
+public class StanfordCoreNLPClientTest {
+
+  /** Long enough for a slow machine.  The client can otherwise wait forever if something goes wrong */
+  private static final Duration TIMEOUT = Duration.ofSeconds(60);
+
+  private static StanfordCoreNLPServer server;
+  private static String host;
+  private static int port;
+
+  @BeforeAll
+  public static void launchServer() throws IOException {
+    server = StanfordCoreNLPServer.launchServer(new String[] { "-port", "0", "-server_id", "StanfordCoreNLPClientTest" });
+    host = "http://localhost";
+    port = server.getServer().get().getAddress().getPort();
+  }
+
+  @AfterAll
+  public static void stopServer() {
+    if (server != null) {
+      server.getServer().ifPresent(httpServer -> httpServer.stop(0));
+    }
+  }
+
+  private static Path writeText(Path path, String text) throws IOException {
+    return Files.write(path, text.getBytes(StandardCharsets.UTF_8));
+  }
+
+  /** Returns the words in a file in conll format, which are in the second column, with a blank item after each sentence */
+  private static List<String> readWords(Path path) throws IOException {
+    return Files.readAllLines(path, StandardCharsets.UTF_8).stream()
+      .map(line -> line.isEmpty() ? "" : line.split("\t")[1])
+      .collect(Collectors.toList());
+  }
+
+  /** Runs the command line program, writing each document in conll format to outputDir */
+  private static void runClient(Path outputDir, String... args) {
+    String[] common = {
+      "-backends", host + ":" + port,
+      "-annotators", "tokenize",
+      "-outputFormat", "conll",
+      "-outputDirectory", outputDir.toString(),
+    };
+    String[] allArgs = Arrays.copyOf(common, common.length + args.length);
+    System.arraycopy(args, 0, allArgs, common.length, args.length);
+    assertTimeoutPreemptively(TIMEOUT, () -> StanfordCoreNLPClient.main(allArgs));
+  }
+
+  @Test
+  public void testFile(@TempDir Path dir) throws IOException {
+    Path input = writeText(dir.resolve("input.txt"), "The dog barks.  It is loud.");
+    runClient(dir.resolve("out"), "-file", input.toString());
+    assertEquals(Arrays.asList("The", "dog", "barks", ".", "", "It", "is", "loud", ".", ""),
+                 readWords(dir.resolve("out").resolve("input.txt.conll")));
+  }
+
+  /** All of the options for reading and writing files should work, even though the server would refuse many of them */
+  @Test
+  public void testFileOptions(@TempDir Path dir) throws IOException {
+    Path inputDir = Files.createDirectory(dir.resolve("in"));
+    writeText(inputDir.resolve("a.txt"), "Hello there.");
+    writeText(inputDir.resolve("b.txt"), "Goodbye.");
+    writeText(inputDir.resolve("c.dat"), "Not this one.");
+    Path exclude = writeText(dir.resolve("exclude.txt"), "b.txt\n");
+    runClient(dir.resolve("out"), "-file", inputDir.toString(), "-extension", ".txt",
+              "-inputDirectory", inputDir.toString(), "-excludeFiles", exclude.toString(),
+              "-outputExtension", ".words", "-replaceExtension", "true", "-noClobber", "true",
+              "-serializer", GenericAnnotationSerializer.class.getName(),
+              "-customOutputter", TextOutputter.class.getName());
+    assertEquals(Arrays.asList("Hello", "there", ".", ""), readWords(dir.resolve("out").resolve("a.words")));
+    try (Stream<Path> files = Files.list(dir.resolve("out"))) {
+      assertEquals(1, files.count());
+    }
+  }
+
+  @Test
+  public void testAnnotate(@TempDir Path dir) throws Exception {
+    Properties props = new Properties();
+    props.setProperty("annotators", "tokenize");
+    props.setProperty("outputDirectory", dir.toString());
+    StanfordCoreNLPClient client = new StanfordCoreNLPClient(props, host, port);
+    Annotation annotation = assertTimeoutPreemptively(TIMEOUT, () -> client.process("The dog barks.  It is loud."));
+    client.shutdown();
+    assertNull(annotation.get(CoreAnnotations.ExceptionAnnotation.class));
+    assertEquals(2, annotation.get(CoreAnnotations.SentencesAnnotation.class).size());
+    assertEquals(8, annotation.get(CoreAnnotations.TokensAnnotation.class).size());
+  }
+
+  /** What the server gets should be how to annotate, but not what the client does with it */
+  @Test
+  public void testServerProperties() {
+    Properties props = new Properties();
+    props.setProperty("annotators", "tokenize,pos");
+    props.setProperty("pos.model", "edu/stanford/nlp/models/pos-tagger/english-left3words-distsim.tagger");
+    props.setProperty("ssplit.eolonly", "true");
+    props.setProperty("file", "input.txt");
+    props.setProperty("backends", "http://localhost:9000");
+    props.setProperty("outputFormat", "json");
+
+    Properties expected = new Properties();
+    expected.setProperty("annotators", "tokenize,pos");
+    expected.setProperty("pos.model", "edu/stanford/nlp/models/pos-tagger/english-left3words-distsim.tagger");
+    expected.setProperty("ssplit.eolonly", "true");
+    expected.setProperty("inputFormat", "serialized");
+    expected.setProperty("outputFormat", "serialized");
+    expected.setProperty("inputSerializer", ProtobufAnnotationSerializer.class.getName());
+    expected.setProperty("outputSerializer", ProtobufAnnotationSerializer.class.getName());
+    assertEquals(expected, StanfordCoreNLPClient.getServerProperties(props));
+
+    // the client still needs its own
+    assertEquals("input.txt", props.getProperty("file"));
+    assertEquals("json", props.getProperty("outputFormat"));
+  }
+
+}
