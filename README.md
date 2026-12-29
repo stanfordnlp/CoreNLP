@@ -34,9 +34,9 @@ At present, [the current released version of the code](https://stanfordnlp.githu
 #### Build with Maven
 
 1. Make sure you have Maven installed, details here: [https://maven.apache.org/](https://maven.apache.org/)
-2. If you run this command in the CoreNLP directory: `mvn package` , it should run the tests and build this jar file: `CoreNLP/target/stanford-corenlp-4.6.0.jar`
+2. If you run this command in the CoreNLP directory: `mvn package` , it should run the tests and build this jar file: `CoreNLP/target/stanford-corenlp-4.6.1.jar`
 3. When using the latest version of the code make sure to download the latest versions of the [corenlp-models](https://huggingface.co/stanfordnlp/corenlp-english-default/resolve/main/stanford-corenlp-models-english-default.jar), [english-extra-models](https://huggingface.co/stanfordnlp/corenlp-english-extra/resolve/main/stanford-corenlp-models-english-extra.jar), and [english-kbp-models](https://huggingface.co/stanfordnlp/corenlp-english-kbp/resolve/main/stanford-corenlp-models-english-kbp.jar) and include them in your CLASSPATH.  If you are processing languages other than English, make sure to download the latest version of the models jar for the language you are interested in.  
-4. If you want to use Stanford CoreNLP as part of a Maven project you need to install the models jars into your Maven repository.  Below is a sample command for installing the Spanish models jar.  For other languages just change the language name in the command.  To install `stanford-corenlp-models-english-default.jar` you will need to set `-Dclassifier=models`.  Here is the sample command for Spanish: `mvn install:install-file -Dfile=/location/of/stanford-corenlp-models-spanish.jar -DgroupId=edu.stanford.nlp -DartifactId=stanford-corenlp -Dversion=4.6.0 -Dclassifier=models-spanish -Dpackaging=jar`
+4. If you want to use Stanford CoreNLP as part of a Maven project you need to install the models jars into your Maven repository.  Below is a sample command for installing the Spanish models jar.  For other languages just change the language name in the command.  To install `stanford-corenlp-models-english-default.jar` you will need to set `-Dclassifier=models`.  Here is the sample command for Spanish: `mvn install:install-file -Dfile=/location/of/stanford-corenlp-models-spanish.jar -DgroupId=edu.stanford.nlp -DartifactId=stanford-corenlp -Dversion=4.6.1 -Dclassifier=models-spanish -Dpackaging=jar`
 
 #### Models
 
@@ -62,17 +62,17 @@ The jars can be directly downloaded from the links below or the Hugging Face Hub
 
 | Language | Model Jar | Last Updated |
 | --- | --- | --- |
-| Arabic  | [download](https://huggingface.co/stanfordnlp/corenlp-arabic/resolve/main/stanford-corenlp-models-arabic.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-arabic/tree/main) | 4.6.0 |
-| Chinese | [download](https://huggingface.co/stanfordnlp/corenlp-chinese/resolve/main/stanford-corenlp-models-chinese.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese/tree/main)| 4.6.0 |
-| Chinese (extra) | [download](https://huggingface.co/stanfordnlp/corenlp-chinese-extra/resolve/main/stanford-corenlp-models-chinese-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese-extra/tree/main) | 4.6.0 |
-| English (default) | [download](https://huggingface.co/stanfordnlp/corenlp-english-default/resolve/main/stanford-corenlp-models-english-default.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-default/tree/main) | 4.6.0 |
-| English (extra) | [download](https://huggingface.co/stanfordnlp/corenlp-english-extra/resolve/main/stanford-corenlp-models-english-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-extra/tree/main) | 4.6.0 |
-| English (KBP) | [download](https://huggingface.co/stanfordnlp/corenlp-english-kbp/resolve/main/stanford-corenlp-models-english-kbp.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-kbp/tree/main) | 4.6.0 |
-| French | [download](https://huggingface.co/stanfordnlp/corenlp-french/resolve/main/stanford-corenlp-models-french.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-french/tree/main) | 4.6.0 |
-| German | [download](https://huggingface.co/stanfordnlp/corenlp-german/resolve/main/stanford-corenlp-models-german.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-german/tree/main) | 4.6.0 |
-| Hungarian | [download](https://huggingface.co/stanfordnlp/corenlp-hungarian/resolve/main/stanford-corenlp-models-hungarian.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-hungarian/tree/main) | 4.6.0 |
-| Italian | [download](https://huggingface.co/stanfordnlp/corenlp-italian/resolve/main/stanford-corenlp-models-italian.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-italian/tree/main)| 4.6.0 |
-| Spanish | [download](https://huggingface.co/stanfordnlp/corenlp-spanish/resolve/main/stanford-corenlp-models-spanish.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-spanish/tree/main)| 4.6.0 |
+| Arabic  | [download](https://huggingface.co/stanfordnlp/corenlp-arabic/resolve/main/stanford-corenlp-models-arabic.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-arabic/tree/main) | 4.6.1 |
+| Chinese | [download](https://huggingface.co/stanfordnlp/corenlp-chinese/resolve/main/stanford-corenlp-models-chinese.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese/tree/main)| 4.6.1 |
+| Chinese (extra) | [download](https://huggingface.co/stanfordnlp/corenlp-chinese-extra/resolve/main/stanford-corenlp-models-chinese-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese-extra/tree/main) | 4.6.1 |
+| English (default) | [download](https://huggingface.co/stanfordnlp/corenlp-english-default/resolve/main/stanford-corenlp-models-english-default.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-default/tree/main) | 4.6.1 |
+| English (extra) | [download](https://huggingface.co/stanfordnlp/corenlp-english-extra/resolve/main/stanford-corenlp-models-english-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-extra/tree/main) | 4.6.1 |
+| English (KBP) | [download](https://huggingface.co/stanfordnlp/corenlp-english-kbp/resolve/main/stanford-corenlp-models-english-kbp.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-kbp/tree/main) | 4.6.1 |
+| French | [download](https://huggingface.co/stanfordnlp/corenlp-french/resolve/main/stanford-corenlp-models-french.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-french/tree/main) | 4.6.1 |
+| German | [download](https://huggingface.co/stanfordnlp/corenlp-german/resolve/main/stanford-corenlp-models-german.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-german/tree/main) | 4.6.1 |
+| Hungarian | [download](https://huggingface.co/stanfordnlp/corenlp-hungarian/resolve/main/stanford-corenlp-models-hungarian.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-hungarian/tree/main) | 4.6.1 |
+| Italian | [download](https://huggingface.co/stanfordnlp/corenlp-italian/resolve/main/stanford-corenlp-models-italian.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-italian/tree/main)| 4.6.1 |
+| Spanish | [download](https://huggingface.co/stanfordnlp/corenlp-spanish/resolve/main/stanford-corenlp-models-spanish.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-spanish/tree/main)| 4.6.1 |
 
 Thank you to [Hugging Face](https://huggingface.co/) for helping with our hosting!
 
@@ -80,27 +80,27 @@ Thank you to [Hugging Face](https://huggingface.co/) for helping with our hostin
 
 If you don't know Gradle itself, see official site: https://gradle.org
 
-Write the following in your build.gradle according to [Maven Central](https://search.maven.org/artifact/edu.stanford.nlp/stanford-corenlp/4.5.5/jar):
+Write the following in your build.gradle according to [Maven Central](https://central.sonatype.com/artifact/edu.stanford.nlp/stanford-corenlp):
 
 ```Gradle
 dependencies {
-    implementation 'edu.stanford.nlp:stanford-corenlp:4.5.5'
+    implementation 'edu.stanford.nlp:stanford-corenlp:4.6.1'
 }
 ```
 
 If you want to analyse English, add following:
 
 ```Gradle
-    implementation "edu.stanford.nlp:stanford-corenlp:4.5.5:models"
-    implementation "edu.stanford.nlp:stanford-corenlp:4.5.5:models-english"
-    implementation "edu.stanford.nlp:stanford-corenlp:4.5.5:models-english-kbp"
+    implementation "edu.stanford.nlp:stanford-corenlp:4.6.1:models"
+    implementation "edu.stanford.nlp:stanford-corenlp:4.6.1:models-english"
+    implementation "edu.stanford.nlp:stanford-corenlp:4.6.1:models-english-kbp"
 ```
 
-If you use another version, replace "4.5.5" to a version you use.
+If you use another version, replace "4.6.1" to a version you use.
 
 ### Useful resources
 
-You can find releases of Stanford CoreNLP on [Maven Central](https://search.maven.org/artifact/edu.stanford.nlp/stanford-corenlp/4.5.4/jar).
+You can find releases of Stanford CoreNLP on [Maven Central](https://central.sonatype.com/artifact/edu.stanford.nlp/stanford-corenlp).
 
 You can find more explanation and documentation on [the Stanford CoreNLP homepage](http://stanfordnlp.github.io/CoreNLP/).
 
