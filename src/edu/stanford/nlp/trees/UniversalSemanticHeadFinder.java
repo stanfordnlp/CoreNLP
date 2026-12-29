@@ -393,6 +393,38 @@ public class UniversalSemanticHeadFinder extends ModCollinsHeadFinder  {
     TregexPattern.compile("/^(?:ADVP|PRT)/ < (/^(?:RB|RP|IN|NN|JJ|WRB)/ < " + COPULAR_ADVERB_REGEX + ")");
 
   /**
+   * A clause which can be the predicate of a copula with no other
+   * predicate, as in "Our goal is to provide tools", "The problem is
+   * that customers leave", "The question is whether it works", "The
+   * reason is because they are nice" or "The main reason is Google is
+   * cheaper".  The clause is the head, with the copula as cop and the
+   * subject as nsubj:outer, as in EWT and GUM.  An infinitive of "be"
+   * or a perfect "to have", as in "is to be administered", "was not to
+   * be", or "was to have been flown", is the modal "be to", which keeps
+   * the copula as the head, as EWT mostly does for these.  A wh-clause,
+   * as in "That's why I'm here", is a free relative, which is left
+   * alone.
+   *
+   * @param name The name to give the clause in the tregex pattern
+   * @return A tregex node description of the clause
+   */
+  public static String clausalPredicate(String name) {
+    return "/^(?:S|SBAR)(?:-.*)?$/=" + name + " [ == (@S < (VP <, TO !< (VP <, (/^VB/ < /^(?i:be)$/)) !< (VP <, (/^VB/ < /^(?i:have)$/) < (VP <, VBN)))) | " +
+      "== (@S < (NP $++ VP)) | == (@SBAR <, (IN < /^(?i:that|whether|if|because|for)$/)) | == (@SBAR <: (@S < (NP $++ VP))) ]";
+  }
+
+  /**
+   * The categories which are a predicate of a copula ahead of a clause,
+   * as in "the goal is a tool to provide" or "it is important to win".
+   */
+  public static final String COPULAR_PREDICATE_CATEGORIES = "/^(?:VP|ADJP|NP|UCP|PP|WHADJP|WHNP)$/";
+
+  /** A clause which is the predicate of a copula, among the children of a VP. */
+  static final TregexPattern clausalPredicateTregex =
+    TregexPattern.compile("VP < (/^(?:VB|AUX)/ < " + EnglishPatterns.copularWordRegex + " $++ (" + clausalPredicate("head") + ")) " +
+                          "!< " + COPULAR_PREDICATE_CATEGORIES + " !< (/^(?:ADVP|PRT)/ < (/^(?:RB|RP|IN|NN|JJ|WRB)/ < " + COPULAR_ADVERB_REGEX + "))");
+
+  /**
    * We use this to avoid making a -TMP or -ADV the head of a copular phrase.
    * For example, in the sentence "It is hands down the best dessert ...",
    * we want to avoid using "hands down" as the head.
@@ -595,6 +627,16 @@ public class UniversalSemanticHeadFinder extends ModCollinsHeadFinder  {
               pti = kid;
               break;
             }
+          }
+        }
+
+        // A clause is the predicate when there is no other predicate, as
+        // in "our goal is to provide tools" or "the problem is that
+        // customers leave"
+        if (pti == null && motherCat.equals("VP")) {
+          TregexMatcher matcher = clausalPredicateTregex.matcher(t);
+          if (matcher.matchesAt(t)) {
+            pti = matcher.getNode("head");
           }
         }
 
