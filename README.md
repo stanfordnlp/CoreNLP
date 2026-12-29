@@ -64,6 +64,8 @@ The jars can be directly downloaded from the links below or the Hugging Face Hub
 | --- | --- | --- |
 | Arabic  | [download](https://huggingface.co/stanfordnlp/corenlp-arabic/resolve/main/stanford-corenlp-models-arabic.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-arabic/tree/main) | 4.6.0 |
 | Chinese | [download](https://huggingface.co/stanfordnlp/corenlp-chinese/resolve/main/stanford-corenlp-models-chinese.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese/tree/main)| 4.6.0 |
+| Chinese (extra) | [download](https://huggingface.co/stanfordnlp/corenlp-chinese-extra/resolve/main/stanford-corenlp-models-chinese-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-chinese-extra/tree/main) | 4.6.0 |
+| English (default) | [download](https://huggingface.co/stanfordnlp/corenlp-english-default/resolve/main/stanford-corenlp-models-english-default.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-default/tree/main) | 4.6.0 |
 | English (extra) | [download](https://huggingface.co/stanfordnlp/corenlp-english-extra/resolve/main/stanford-corenlp-models-english-extra.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-extra/tree/main) | 4.6.0 |
 | English (KBP) | [download](https://huggingface.co/stanfordnlp/corenlp-english-kbp/resolve/main/stanford-corenlp-models-english-kbp.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-english-kbp/tree/main) | 4.6.0 |
 | French | [download](https://huggingface.co/stanfordnlp/corenlp-french/resolve/main/stanford-corenlp-models-french.jar) [(HF Hub)](https://huggingface.co/stanfordnlp/corenlp-french/tree/main) | 4.6.0 |
