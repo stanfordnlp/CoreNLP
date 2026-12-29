@@ -1441,6 +1441,38 @@ public class UniversalEnglishGrammaticalRelations {
             "NP < NP-TMP=target");
 
   /**
+   * The "nominal noun phrase adverbial modifier" grammatical relation.
+   * This is an npmod whose head is a noun which is not a predicate, as
+   * in "four years in the making" or "Anytime next week works".  The
+   * tree rules find these as {@link #NP_ADVERBIAL_MODIFIER}, and
+   * {@code UniversalEnglishGrammaticalStructure} relabels them by the
+   * head.
+   * <br>
+   * Example: <br>
+   * "a masterpiece four years in the making" &rarr;
+   * {@code nmod:npmod}(making, years)
+   */
+  public static final GrammaticalRelation NOMINAL_NP_ADVERBIAL_MODIFIER =
+    new GrammaticalRelation(Language.UniversalEnglish, "nmod:npmod", "nominal noun phrase adverbial modifier",
+        NOMINAL_MODIFIER);
+
+  /**
+   * The "nominal temporal modifier" grammatical relation.  This is a
+   * tmod whose head is a noun which is not a predicate, as in "Make a
+   * meeting with Bob Thursday at noon".  The tree rules find these as
+   * {@link #TEMPORAL_MODIFIER}, and
+   * {@code UniversalEnglishGrammaticalStructure} relabels them by the
+   * head.
+   * <br>
+   * Example: <br>
+   * "Make a meeting with Bob Thursday" &rarr;
+   * {@code nmod:tmod}(meeting, Thursday)
+   */
+  public static final GrammaticalRelation NOMINAL_TEMPORAL_MODIFIER =
+    new GrammaticalRelation(Language.UniversalEnglish, "nmod:tmod", "nominal temporal modifier",
+        NOMINAL_MODIFIER);
+
+  /**
    * The "multi-word expression" grammatical relation.
    * This covers various multi-word constructions for which it would
    * seem pointless or arbitrary to claim grammatical relations between words:
@@ -1836,6 +1868,7 @@ public class UniversalEnglishGrammaticalRelations {
             MODIFIER,
             ADV_CLAUSE_MODIFIER,
             TEMPORAL_MODIFIER,
+            NOMINAL_TEMPORAL_MODIFIER,
             RELATIVE_CLAUSE_MODIFIER,
             NUMERIC_MODIFIER,
             ADJECTIVAL_MODIFIER,
@@ -1856,6 +1889,7 @@ public class UniversalEnglishGrammaticalRelations {
             SEMANTIC_DEPENDENT,
             AGENT,
             NP_ADVERBIAL_MODIFIER,
+            NOMINAL_NP_ADVERBIAL_MODIFIER,
             PARATAXIS,
             DISCOURSE_ELEMENT,
             GOES_WITH,
@@ -1995,9 +2029,9 @@ public class UniversalEnglishGrammaticalRelations {
 
     /* Check for nmod subtypes which are not stored in the `nmods` map. */
     if (prepositionString.equals("npmod")) {
-      return NP_ADVERBIAL_MODIFIER;
+      return NOMINAL_NP_ADVERBIAL_MODIFIER;
     } else if(prepositionString.equals("tmod")) {
-      return TEMPORAL_MODIFIER;
+      return NOMINAL_TEMPORAL_MODIFIER;
     } else if(prepositionString.equals("poss")) {
       return POSSESSION_MODIFIER;
     }

@@ -217,6 +217,10 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
     if (DEBUG) {
       printListSorted("After processNames:", sg.typedDependencies());
     }
+    relabelNominalUnmarkedModifiers(sg);
+    if (DEBUG) {
+      printListSorted("After relabelNominalUnmarkedModifiers:", sg.typedDependencies());
+    }
     removeExactDuplicates(sg);
     if (DEBUG) {
       printListSorted("After removeExactDuplicates:", sg.typedDependencies());
@@ -1477,6 +1481,46 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
         }
       }
     }
+  }
+
+  /** The tags of a head which takes nmod:npmod or nmod:tmod rather than obl:npmod or obl:tmod. */
+  private static final Pattern NOMINAL_HEAD_TAG = Pattern.compile("NN|NNS|NNP|NNPS|PRP|CD|\\$|#");
+
+  /**
+   * Relabels an npmod or tmod as nmod:npmod or nmod:tmod when its head
+   * is a noun which is not a predicate, as in "four years in the making"
+   * or "Make a meeting with Bob Thursday".  The tree rules label them all
+   * obl:npmod or obl:tmod.  A head with a copula or a subject is a
+   * predicate and keeps the obl, as in "Stocks on the rise today", as do
+   * adjective, adverb and verb heads.
+   *
+   * @param sg SemanticGraph to work on
+   */
+  private static void relabelNominalUnmarkedModifiers(SemanticGraph sg) {
+    for (SemanticGraphEdge edge : sg.edgeListSorted()) {
+      GrammaticalRelation relation = edge.getRelation();
+      if (relation != NP_ADVERBIAL_MODIFIER && relation != TEMPORAL_MODIFIER) {
+        continue;
+      }
+      IndexedWord head = edge.getGovernor();
+      if (head.tag() == null || !NOMINAL_HEAD_TAG.matcher(head.tag()).matches()) {
+        continue;
+      }
+      if (isPredicate(sg, head)) {
+        continue;
+      }
+      sg.updateEdge(edge, relation == NP_ADVERBIAL_MODIFIER ? NOMINAL_NP_ADVERBIAL_MODIFIER : NOMINAL_TEMPORAL_MODIFIER);
+    }
+  }
+
+  /** Whether the word has a copula or a subject, which makes it a predicate. */
+  private static boolean isPredicate(SemanticGraph sg, IndexedWord word) {
+    for (SemanticGraphEdge edge : sg.outgoingEdgeIterable(word)) {
+      if (edge.getRelation() == COPULA || SUBJECT.isAncestor(edge.getRelation())) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private static final SemgrexPattern CORRECT_SUBJPASS_PATTERN = SemgrexPattern.compile("{}=gov >/^aux:pass$/ {} >/^(nsubj|csubj).*$/ {}=subj");

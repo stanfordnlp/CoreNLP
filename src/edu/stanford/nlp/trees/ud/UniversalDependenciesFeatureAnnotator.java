@@ -292,7 +292,8 @@ public class UniversalDependenciesFeatureAnnotator  {
       IndexedWord parent = sg.getParent(word);
       if (parent != null) {
         SemanticGraphEdge edge = sg.getEdge(parent, word);
-        if (edge.getRelation() != UniversalEnglishGrammaticalRelations.NP_ADVERBIAL_MODIFIER) {
+        if (edge.getRelation() != UniversalEnglishGrammaticalRelations.NP_ADVERBIAL_MODIFIER &&
+            edge.getRelation() != UniversalEnglishGrammaticalRelations.NOMINAL_NP_ADVERBIAL_MODIFIER) {
           features.put("Case", "Acc");
           features.put("Reflex", "Yes");
         }

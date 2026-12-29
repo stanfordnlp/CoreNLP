@@ -860,6 +860,38 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "det(rise-4, the-3)\n" +
            "root(ROOT-0, rise-4)\n" +
            "obl:tmod(rise-4, today-5)\n"},
+         // a noun head which is not a predicate takes nmod:npmod or nmod:tmod
+         {TestType.BASIC,
+          "(ROOT (S (NP (DT This) (NN movie)) (VP (VBZ is) (NP (NP (DT a) (NN masterpiece)) (PP (NP-ADV (CD four) (NNS years)) (IN in) (NP (DT the) (NN making))))) (. .)))",
+          "det(movie-2, This-1)\n" +
+           "nsubj(masterpiece-5, movie-2)\n" +
+           "cop(masterpiece-5, is-3)\n" +
+           "det(masterpiece-5, a-4)\n" +
+           "root(ROOT-0, masterpiece-5)\n" +
+           "nummod(years-7, four-6)\n" +
+           "nmod:npmod(making-10, years-7)\n" +
+           "case(making-10, in-8)\n" +
+           "det(making-10, the-9)\n" +
+           "nmod(masterpiece-5, making-10)\n"},
+         {TestType.BASIC,
+          "(ROOT (S (VP (VB Make) (NP (NP (DT a) (NN meeting)) (PP (IN with) (NP (NNP Bob) (NNP Barnett))) (NP-TMP (NNP Thursday) (PP (IN at) (NP (NN noon))))))))",
+          "root(ROOT-0, Make-1)\n" +
+           "det(meeting-3, a-2)\n" +
+           "obj(Make-1, meeting-3)\n" +
+           "case(Barnett-6, with-4)\n" +
+           "compound(Barnett-6, Bob-5)\n" +
+           "nmod(meeting-3, Barnett-6)\n" +
+           "nmod:tmod(meeting-3, Thursday-7)\n" +
+           "case(noon-9, at-8)\n" +
+           "nmod(Thursday-7, noon-9)\n"},
+         {TestType.BASIC,
+          "(ROOT (S (NP-SBJ (NN Anytime) (NP-TMP (JJ next) (NN week))) (VP (VBZ works)) (PP (IN for) (NP (NN lunch)))))",
+          "nsubj(works-4, Anytime-1)\n" +
+           "amod(week-3, next-2)\n" +
+           "nmod:tmod(Anytime-1, week-3)\n" +
+           "root(ROOT-0, works-4)\n" +
+           "case(lunch-6, for-5)\n" +
+           "obl(works-4, lunch-6)\n"},
          {TestType.BASIC,
           "(ROOT (S (NP (NNS Prices)) (ADVP (RBR higher)) (PP (IN in) (NP (NNP Tokyo)))))",
           "nsubj(higher-2, Prices-1)\n" +
@@ -1077,7 +1109,7 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
           "nsubj(left-2, He-1)\n" +
            "root(ROOT-0, left-2)\n" +
            "nummod(days-4, two-3)\n" +
-           "obl:npmod(election-7, days-4)\n" +
+           "nmod:npmod(election-7, days-4)\n" +
            "case(election-7, after-5)\n" +
            "det(election-7, the-6)\n" +
            "obl(left-2, election-7)\n"},
