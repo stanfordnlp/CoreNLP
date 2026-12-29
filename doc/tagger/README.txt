@@ -200,7 +200,7 @@ Thanks to the members of the Stanford Natural Language Processing Lab
 for great collaborative work on Java libraries for natural language
 processing.
 
-  http://nlp.stanford.edu/javanlp/
+  https://stanfordnlp.github.io/CoreNLP/
 
 CHANGES
 -----------------------------------------------
@@ -291,7 +291,7 @@ LICENSE
     USA
     Support/Questions: java-nlp-user@lists.stanford.edu
 	  Licensing: java-nlp-support@lists.stanford.edu
-    http://nlp.stanford.edu/software/tagger.html
+    https://stanfordnlp.github.io/CoreNLP/tools_pos_tagger.html
 
 
 CONTACT

@@ -1,7 +1,7 @@
 This directory contains various forms of documentation.
 
-software: the web pages on our apache httpd installation, ei.e.,
-https://nlp.stanford.edu/software/
+The web pages are not here.  They are in the gh-pages branch, and can be
+read at https://stanfordnlp.github.io/CoreNLP/
 
 releasenotes: the output of running the release scripts to create the
 zips we release

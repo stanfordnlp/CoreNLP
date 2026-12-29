@@ -32,7 +32,7 @@ particularly documentation of the main method.
 
 Secondly, you should also look at the Parser FAQ on the web:
 
-    https://nlp.stanford.edu/software/parser-faq.html
+    https://stanfordnlp.github.io/CoreNLP/tools_parser_faq.html
 
 This software requires Java 8 (JDK 1.8.0+).  (You must have installed it
 separately. Check that the command "java -version" works and gives 1.8+.)
@@ -139,7 +139,7 @@ The parser *requires* segmentation and tokenization of raw text per the ATB stan
 prior to parsing. You can generate this segmentation and tokenization with the Stanford
 Word Segmenter, which is available separately at:
 
-  https://nlp.stanford.edu/software/segmenter.html
+  https://stanfordnlp.github.io/CoreNLP/tools_segmenter.html
 
 Chinese
 
@@ -304,7 +304,7 @@ LICENSE
 //    Stanford CA 94305-9020
 //    USA
 //    parser-support@lists.stanford.edu
-//    https://nlp.stanford.edu/downloads/lex-parser.html
+//    https://stanfordnlp.github.io/CoreNLP/tools_lex_parser.html
 
 
 ---------------------------------

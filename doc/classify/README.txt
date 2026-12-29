@@ -79,7 +79,7 @@ LICENSE
 //    Stanford CA 94305-9020
 //    USA
 //    java-nlp-support@lists.stanford.edu
-//    https://nlp.stanford.edu/software/classifier.html
+//    https://stanfordnlp.github.io/CoreNLP/tools_classifier.html
 
 
 -------------------------

@@ -8,7 +8,7 @@ DOCUMENTATION
 
 Please look at the URL below for documentation for Stanford CoreNLP:
 
-  https://nlp.stanford.edu/software/corenlp.html
+  https://stanfordnlp.github.io/CoreNLP/
 
 LICENSE
 

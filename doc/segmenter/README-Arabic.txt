@@ -120,7 +120,7 @@ You'll need:
 The splits that we use are included in the distribution. You can also find
 them at
 
-http://nlp.stanford.edu/software/parser-arabic-data-splits.shtml
+https://github.com/stanfordnlp/CoreNLP/tree/main/src/edu/stanford/nlp/international/arabic/pipeline/splits
 
 Once you have these, run the tb-preproc script, providing the necessary
 arguments:

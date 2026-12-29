@@ -148,7 +148,7 @@ LICENSE
     Stanford CA 94305-9020
     USA
     parser-support@lists.stanford.edu
-    http://nlp.stanford.edu/software/tregex.html
+    https://stanfordnlp.github.io/CoreNLP/tools_tregex.html
   
 
 ----------------------------

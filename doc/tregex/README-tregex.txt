@@ -390,7 +390,7 @@ Thanks to the members of the Stanford Natural Language Processing Lab
 for great collaborative work on Java libraries for natural language
 processing.
 
-  http://nlp.stanford.edu/javanlp/
+  https://stanfordnlp.github.io/CoreNLP/
   
 LICENSE
 -----------------------------------------------
@@ -418,7 +418,7 @@ LICENSE
     Stanford CA 94305-9020
     USA
     parser-support@lists.stanford.edu
-    http://nlp.stanford.edu/software/tregex.html
+    https://stanfordnlp.github.io/CoreNLP/tools_tregex.html
   
 
 CONTACT

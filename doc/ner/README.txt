@@ -24,7 +24,7 @@ For more information, bug reports, and fixes, contact:
     Stanford CA 94305-9020
     USA
     java-nlp-support@lists.stanford.edu
-    https://nlp.stanford.edu/software/CRF-NER.html
+    https://stanfordnlp.github.io/CoreNLP/tools_crf_ner.html
 
 CONTACT
 
@@ -36,7 +36,7 @@ TUTORIAL
 
 Quickstart guidelines, primarily for end users who wish to use the included NER
 models, are below.  For further instructions on training your own NER model,
-go to https://nlp.stanford.edu/software/crf-faq.html.
+go to https://stanfordnlp.github.io/CoreNLP/tools_crf_faq.html.
 
 INCLUDED SERIALIZED MODELS / TRAINING DATA
 
@@ -71,7 +71,7 @@ Finally, we have models for other languages, including two German models,
 a Chinese model, and a Spanish model.  The files for these models can be
 found at:
 
-http://nlp.stanford.edu/software/CRF-NER.html
+https://stanfordnlp.github.io/CoreNLP/tools_crf_ner.html#models
 
 
 QUICKSTART INSTRUCTIONS
@@ -175,7 +175,7 @@ classifiers/example.serialized.ncc.ncc.ser.gz -map word=0,answer=1 \
 -testFile sample-conll-file.txt
 
 For a more exhaustive description of NERClassifierCombiner go to
-http://nlp.stanford.edu/software/ncc-faq.html
+https://stanfordnlp.github.io/CoreNLP/tools_crf_ner.html#full-stanford-ner-functionality
 
 PROGRAMMATIC USE
 
