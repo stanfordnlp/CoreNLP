@@ -13,8 +13,8 @@ Therefore, we can accept contributions on any of the following terms:
  * You can declare that the contribution is in the public domain (in your commit message or pull request).
  * You can make your contribution available under a non-restrictive open source license, such as the Revised (or 3-clause) BSD license, with appropriate licensing information included with the submitted code.
  * You can sign and return to us a contributor license agreement (CLA), explicitly licensing us to be able to use the code.
-   There is a [Contributor License Agreement for Individuals](http://nlp.stanford.edu/software/CLA/individual.html) and
-   a [Contributor License Agreement for Corporations](http://nlp.stanford.edu/software/CLA/corporate.html).
+   There is a [Contributor License Agreement for Individuals](https://stanfordnlp.github.io/CoreNLP/files/CLA/individual.html) and
+   a [Contributor License Agreement for Corporations](https://stanfordnlp.github.io/CoreNLP/files/CLA/corporate.html).
    You can send them to us or contact us at: java-nlp-support@lists.stanford.edu .
 
 You should do development against our dev branch. The project's source code is in utf-8 character encoding. You should make sure that all unit tests still pass. (In general, you will not be able to run our integration tests, since they rely on resources in our filesystem.)

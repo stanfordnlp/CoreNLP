@@ -104,7 +104,7 @@ You can find releases of Stanford CoreNLP on [Maven Central](https://central.son
 
 You can find more explanation and documentation on [the Stanford CoreNLP homepage](http://stanfordnlp.github.io/CoreNLP/).
 
-For information about making contributions to Stanford CoreNLP, see the file [CONTRIBUTING.md](CONTRIBUTING.md).
+For information about making contributions to Stanford CoreNLP, see [the contributing page](https://stanfordnlp.github.io/CoreNLP/contributing.html).
 
 Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP/issues).
 There are also [mailing lists](https://stanfordnlp.github.io/CoreNLP/contact.html#mailing-lists).
