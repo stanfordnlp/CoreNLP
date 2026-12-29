@@ -1440,6 +1440,7 @@ public class Mention implements CoreAnnotation<Mention>, Serializable {
     if ((relation.toString().startsWith("nmod")
         && getHeadChildren().stream().anyMatch(c -> c.tag().equals("IN")))
         || relation == UniversalEnglishGrammaticalRelations.TEMPORAL_MODIFIER
+        || relation == UniversalEnglishGrammaticalRelations.NOMINAL_TEMPORAL_MODIFIER
         || relation == UniversalEnglishGrammaticalRelations.ADV_CLAUSE_MODIFIER
         || relation == UniversalEnglishGrammaticalRelations.ADVERBIAL_MODIFIER
         || relation == UniversalEnglishGrammaticalRelations.NOMINAL_MODIFIER)

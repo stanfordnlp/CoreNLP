@@ -1416,7 +1416,8 @@ public class Mention implements CoreAnnotation<Mention>, Serializable {
     // adjunct relations
     if(relation != UniversalEnglishGrammaticalRelations.RELATIVE_CLAUSE_MODIFIER //do not match "acl:relcl"
         && relation != UniversalEnglishGrammaticalRelations.POSSESSION_MODIFIER //do not match "nmod:poss"
-        && relation != UniversalEnglishGrammaticalRelations.NP_ADVERBIAL_MODIFIER //do not match "nmod:npmod"
+        && relation != UniversalEnglishGrammaticalRelations.NP_ADVERBIAL_MODIFIER //do not match "obl:npmod"
+        && relation != UniversalEnglishGrammaticalRelations.NOMINAL_NP_ADVERBIAL_MODIFIER //do not match "nmod:npmod"
         && relation != UniversalEnglishGrammaticalRelations.AGENT //do not match "nmod:agent"
         && (relation.toString().startsWith("nmod") //matches all regular nmod, nmods with prepositions in relation name, and "nmod:tmod"
         ||  relation.toString().startsWith("acl")
