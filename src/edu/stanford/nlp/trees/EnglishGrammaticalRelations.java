@@ -176,7 +176,7 @@ public class EnglishGrammaticalRelations {
         "VP < (/^(?:VB|AUX)/=target < " + copularWordRegex + " [ $++ (/^(?:ADJP|NP$|WHNP$)/ !< (VBN|VBD !$++ /^N/)) | $++ (S <: (ADJP < JJ)) ] )",
         "SQ|SINV < (/^(?:VB|AUX)/=target < " + copularWordRegex + " [ $++ (ADJP !< VBN|VBD) | $++ (NP $++ NP) | $++ (S <: (ADJP < JJ)) ] )",
         // matches (what, is) in "what is that" after the SQ has been flattened out of the tree
-        "SBARQ < (/^(?:VB|AUX)/=target < " + copularWordRegex + ") < (WHNP < WP)",
+        "SBARQ < (/^(?:VB|AUX)/=target < " + copularWordRegex + ") < (WHNP " + EnglishPatterns.WHNP_PREDICATE_CONDITION + ")",
         // "Such a great idea this was"
         "SINV <# (NP $++ (NP $++ (VP=target < (/^(?:VB|AUX)/ < " + copularWordRegex + "))))");
 
@@ -326,7 +326,7 @@ public class EnglishGrammaticalRelations {
             // matches subj in existential "there" S
             "S < (NP < EX) <+(VP) (VP < NP=target)",
             // matches (what, that) in "what is that" after the SQ has been flattened out of the tree
-            "SBARQ < (/^(?:VB|AUX)/ < " + copularWordRegex + ") < (WHNP < WP) < NP=target",
+            "SBARQ < (/^(?:VB|AUX)/ < " + copularWordRegex + ") < (WHNP " + EnglishPatterns.WHNP_PREDICATE_CONDITION + ") < NP=target",
             // matches (what, wrong) in "what is wrong with ..." after the SQ has been flattened out of the tree
             // note that in that case "wrong" is taken as the head thanks to SemanticHeadFinder hackery
             // The !$++ matches against (what, worth) in What is UAL stock worth?

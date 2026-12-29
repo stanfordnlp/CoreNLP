@@ -43,6 +43,13 @@ public class EnglishPatterns {
   public static final String copularWordRegex =
     "/^(?i:" + StringUtils.join(copularVerbs, "|") + ")$/";
 
+  /**
+   * The tregex condition on a WHNP which is the predicate of a copular
+   * question, as in "What is your name?", "What time is it?" or "Which
+   * one is yours?": a wh-pronoun, or a wh-determiner and a noun.
+   */
+  public static final String WHNP_PREDICATE_CONDITION = "[< WP | < (/^(?:WDT|WP\\$)$/ $+ /^NN/)]";
+
   public static final String clausalComplementRegex =
     "/^(?i:seem|seems|seemed|seeming|resemble|resembles|resembled|resembling|become|becomes|became|becoming|remain|remains|remained|remaining)$/";
 

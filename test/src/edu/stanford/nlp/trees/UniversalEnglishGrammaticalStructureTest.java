@@ -2432,18 +2432,64 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
                "root(ROOT-0, garden-5)\n"},
              {TestType.BASIC,
               "(ROOT (SBARQ (WHNP (WP What)) (SQ (VBZ 's) (PP (IN on) (NP (DT the) (NN test)))) (. ?)))",
-              "nsubj('s-2, What-1)\n" +
-               "root(ROOT-0, 's-2)\n" +
+              "nsubj(test-5, What-1)\n" +
+               "cop(test-5, 's-2)\n" +
                "case(test-5, on-3)\n" +
                "det(test-5, the-4)\n" +
-               "obl('s-2, test-5)\n"},
+               "root(ROOT-0, test-5)\n"},
              {TestType.NON_COLLAPSED,
               "(ROOT (SBARQ (WHNP (WP What)) (SQ (VBZ 's) (PP (IN on) (NP (DT the) (NN test)))) (. ?)))",
-              "nsubj('s-2, What-1)\n" +
-               "root(ROOT-0, 's-2)\n" +
+              "nsubj(test-5, What-1)\n" +
+               "cop(test-5, 's-2)\n" +
                "case(test-5, on-3)\n" +
                "det(test-5, the-4)\n" +
-               "obl('s-2, test-5)\n"},
+               "root(ROOT-0, test-5)\n"},
+             // a fronted WHPP goes after the subject, where it is the predicate
+             {TestType.BASIC,
+              "(ROOT (SBARQ (WHPP (IN In) (WHNP (WDT which) (NN city))) (SQ (VBZ is) (NP (NP (NNP John) (POS 's)) (NN laptop)) (PP (IN on) (NP (DT the) (NN evening)))) (. ?)))",
+              "case(city-3, In-1)\n" +
+               "det(city-3, which-2)\n" +
+               "root(ROOT-0, city-3)\n" +
+               "cop(city-3, is-4)\n" +
+               "nmod:poss(laptop-7, John-5)\n" +
+               "case(John-5, 's-6)\n" +
+               "nsubj(city-3, laptop-7)\n" +
+               "case(evening-10, on-8)\n" +
+               "det(evening-10, the-9)\n" +
+               "obl(city-3, evening-10)\n"},
+             // a fronted WHNP with a stranded preposition is the predicate
+             {TestType.BASIC,
+              "(ROOT (SBARQ (WHNP (WRB How) (JJ much)) (SQ (VBD was) (NP (DT the) (NN check)) (PP (IN for))) (. ?)))",
+              "advmod(much-2, How-1)\n" +
+               "root(ROOT-0, much-2)\n" +
+               "cop(much-2, was-3)\n" +
+               "det(check-5, the-4)\n" +
+               "nsubj(much-2, check-5)\n" +
+               "case(much-2, for-6)\n"},
+             // a wh-determiner and a noun is the predicate, as in EWT's
+             // "What countries are the best to travel to?"
+             {TestType.BASIC,
+              "(ROOT (SBARQ (WHNP (WDT Which) (NN one)) (SQ (VBZ is) (NP (PRP yours))) (. ?)))",
+              "det(one-2, Which-1)\n" +
+               "root(ROOT-0, one-2)\n" +
+               "cop(one-2, is-3)\n" +
+               "nsubj(one-2, yours-4)\n"},
+             // a WHNP subject with a PP or ADJP predicate
+             {TestType.BASIC,
+              "(ROOT (SBARQ (WHNP (WP What)) (SQ (VBZ 's) (PP (IN on) (NP (PRP$ my) (NN calendar))) (PP (IN for) (NP (NNP Friday)))) (. ?)))",
+              "nsubj(calendar-5, What-1)\n" +
+               "cop(calendar-5, 's-2)\n" +
+               "case(calendar-5, on-3)\n" +
+               "nmod:poss(calendar-5, my-4)\n" +
+               "root(ROOT-0, calendar-5)\n" +
+               "case(Friday-7, for-6)\n" +
+               "obl(calendar-5, Friday-7)\n"},
+             {TestType.BASIC,
+              "(ROOT (SBARQ (WHNP (WDT Which) (NN car)) (SQ (VBZ is) (ADJP (JJS fastest))) (. ?)))",
+              "det(car-2, Which-1)\n" +
+               "nsubj(fastest-4, car-2)\n" +
+               "cop(fastest-4, is-3)\n" +
+               "root(ROOT-0, fastest-4)\n"},
              {TestType.BASIC,
               "(ROOT (SBARQ (WHADVP (WRB Why)) (SQ (VBZ is) (NP (DT the) (NN dog)) (ADJP (JJ pink))) (. ?)))",
               "advmod(pink-5, Why-1)\n" +
