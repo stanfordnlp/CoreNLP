@@ -6,7 +6,7 @@
   <packaging>jar</packaging>
   <name>Stanford Parser</name>
   <description>Stanford Parser processes raw text in English, Chinese, German, Arabic, and French, and extracts constituency parse trees.</description>
-  <url>https://nlp.stanford.edu/software/lex-parser.html</url>
+  <url>https://stanfordnlp.github.io/CoreNLP/tools_lex_parser.html</url>
   <licenses>
     <license>
       <name>GNU General Public License Version 2</name>
@@ -14,8 +14,8 @@
     </license>
   </licenses>
   <scm>
-    <url>http://nlp.stanford.edu/software/stanford-parser-4.2.1.zip</url>
-    <connection>http://nlp.stanford.edu/software/stanford-parser-4.2.1.zip</connection>
+    <url>https://github.com/stanfordnlp/CoreNLP</url>
+    <connection>scm:git:https://github.com/stanfordnlp/CoreNLP.git</connection>
   </scm>
   <developers>
     <developer>
