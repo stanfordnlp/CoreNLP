@@ -743,11 +743,76 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
          {TestType.BASIC,
           "(ROOT (S (NP (DT The) (NN goal)) (VP (VBZ is) (ADVP (RB simply)) (S (VP (TO to) (VP (VB win))))) (. .)))",
           "det(goal-2, The-1)\n" +
-           "nsubj(is-3, goal-2)\n" +
-           "root(ROOT-0, is-3)\n" +
-           "advmod(is-3, simply-4)\n" +
+           "nsubj:outer(win-6, goal-2)\n" +
+           "cop(win-6, is-3)\n" +
+           "advmod(win-6, simply-4)\n" +
            "mark(win-6, to-5)\n" +
-           "xcomp(is-3, win-6)\n"},
+           "root(ROOT-0, win-6)\n"},
+         // a clause after a copula with no other predicate is the head,
+         // with the subject as nsubj:outer or csubj:outer
+         {TestType.BASIC,
+          "(ROOT (S (NP (PRP$ Our) (JJ first) (NN goal)) (VP (VBZ is) (S (VP (TO to) (VP (VB provide) (NP (NNS tools)))))) (. .)))",
+          "nmod:poss(goal-3, Our-1)\n" +
+           "amod(goal-3, first-2)\n" +
+           "nsubj:outer(provide-6, goal-3)\n" +
+           "cop(provide-6, is-4)\n" +
+           "mark(provide-6, to-5)\n" +
+           "root(ROOT-0, provide-6)\n" +
+           "obj(provide-6, tools-7)\n"},
+         {TestType.BASIC,
+          "(ROOT (S (NP (DT The) (NN problem)) (VP (VBZ is) (SBAR (IN that) (S (NP (NNS customers)) (VP (VBP leave))))) (. .)))",
+          "det(problem-2, The-1)\n" +
+           "nsubj:outer(leave-6, problem-2)\n" +
+           "cop(leave-6, is-3)\n" +
+           "mark(leave-6, that-4)\n" +
+           "nsubj(leave-6, customers-5)\n" +
+           "root(ROOT-0, leave-6)\n"},
+         {TestType.BASIC,
+          "(ROOT (S (SBAR (WHNP (WP What)) (S (NP (PRP I)) (VP (VBP want)))) (VP (VBZ is) (S (VP (TO to) (VP (VB leave))))) (. .)))",
+          "obj(want-3, What-1)\n" +
+           "nsubj(want-3, I-2)\n" +
+           "csubj:outer(leave-6, want-3)\n" +
+           "cop(leave-6, is-4)\n" +
+           "mark(leave-6, to-5)\n" +
+           "root(ROOT-0, leave-6)\n"},
+         // the outer subject is not passive, even when the clause is
+         {TestType.BASIC,
+          "(ROOT (S (NP (DT The) (NN point)) (VP (VBZ is) (SBAR (IN that) (S (NP (DT any) (NN piece)) (VP (MD can) (VP (VB be) (VP (VBN used))))))) (. .)))",
+          "det(point-2, The-1)\n" +
+           "nsubj:outer(used-9, point-2)\n" +
+           "cop(used-9, is-3)\n" +
+           "mark(used-9, that-4)\n" +
+           "det(piece-6, any-5)\n" +
+           "nsubj:pass(used-9, piece-6)\n" +
+           "aux(used-9, can-7)\n" +
+           "aux:pass(used-9, be-8)\n" +
+           "root(ROOT-0, used-9)\n"},
+         // the modal "be to" with an infinitive of "be" keeps the copula as the head
+         {TestType.BASIC,
+          "(ROOT (S (CC But) (NP (DT that)) (VP (VBD was) (RB not) (S (VP (TO to) (VP (VB be))))) (. .)))",
+          "cc(was-3, But-1)\n" +
+           "nsubj(was-3, that-2)\n" +
+           "root(ROOT-0, was-3)\n" +
+           "advmod(was-3, not-4)\n" +
+           "mark(be-6, to-5)\n" +
+           "xcomp(was-3, be-6)\n"},
+         {TestType.BASIC,
+          "(ROOT (S (NP (DT The) (NN scheme)) (VP (VBZ is) (S (VP (TO to) (VP (VB be) (VP (VBN administered)))))) (. .)))",
+          "det(scheme-2, The-1)\n" +
+           "nsubj(is-3, scheme-2)\n" +
+           "root(ROOT-0, is-3)\n" +
+           "mark(administered-6, to-4)\n" +
+           "aux:pass(administered-6, be-5)\n" +
+           "xcomp(is-3, administered-6)\n"},
+         // a marker before the copula belongs to the clause as a whole
+         {TestType.BASIC,
+          "(ROOT (S (NP (PRP He)) (VP (VBD left) (SBAR (IN while) (S (NP (PRP he)) (VP (VBD was) (ADJP (JJ sick)))))) (. .)))",
+          "nsubj(left-2, He-1)\n" +
+           "root(ROOT-0, left-2)\n" +
+           "mark(sick-6, while-3)\n" +
+           "nsubj(sick-6, he-4)\n" +
+           "cop(sick-6, was-5)\n" +
+           "advcl(left-2, sick-6)\n"},
          {TestType.BASIC,
           "(ROOT (S (NP (PRP He)) (VP (VBZ is) (ADVP (RB still)) (ADVP (RB there))) (. .)))",
           "nsubj(there-4, He-1)\n" +
@@ -1133,7 +1198,7 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "obj(leaving-6, office-7)\n"},
          {TestType.BASIC,
           "(ROOT (S (NP (PRP It)) (VP (VBZ is) (PP (NP (DT a) (NN bit)) (IN like) (S (VP (VBG straddling) (NP (DT a) (NN recliner)))))) (. .)))",
-          "nsubj(straddling-6, It-1)\n" +
+          "nsubj:outer(straddling-6, It-1)\n" +
            "cop(straddling-6, is-2)\n" +
            "det(bit-4, a-3)\n" +
            "obl:npmod(straddling-6, bit-4)\n" +

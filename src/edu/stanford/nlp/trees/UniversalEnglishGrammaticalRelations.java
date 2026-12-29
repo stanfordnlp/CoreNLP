@@ -204,6 +204,10 @@ public class UniversalEnglishGrammaticalRelations {
         AUX_MODIFIER, "VP|SQ|SINV|SBARQ", tregexCompiler,
         "VP < (/^(?:VB|AUX)/=target < " + copularWordRegex + " [ $++ (/^(?:ADJP|NP$|WHNP$|PP|UCP)/ !< (VBN|VBD !$++ /^N/)) | $++ (S <: (ADJP < JJ)) | $++ " + COPULAR_ADVERB + " !$++ /^VP/ ] )",
         "SQ|SINV < (/^(?:VB|AUX)/=target < " + copularWordRegex + " [ $++ (ADJP !< VBN|VBD) | $++ (NP $++ NP) | $++ (S <: (ADJP < JJ)) | $++ (NP $++ " + COPULAR_ADVERB + ") !$++ /^VP/ | $++ (NP !<: EX $++ PP|UCP) !$++ /^(?:VP|ADJP)/ ] )",
+        // a clause with no other predicate, as in "our goal is to provide
+        // tools" or "the problem is that customers leave"
+        "VP < (/^(?:VB|AUX)/=target < " + copularWordRegex + " $++ (" + UniversalSemanticHeadFinder.clausalPredicate("pred") + ")) " +
+          "!< " + UniversalSemanticHeadFinder.COPULAR_PREDICATE_CATEGORIES + " !< " + COPULAR_ADVERB,
         // the inverted "here's the link", in either of the shapes it can
         // have, with the adverb outside the VP or moved into it
         "SINV < (" + COPULAR_ADVERB + " $++ (VP < (/^(?:VB|AUX)/=target < " + copularWordRegex + ") !< /^(?:VP|ADJP|NP|UCP|PP|ADVP|PRT|S|SBAR)/))",
@@ -1441,6 +1445,36 @@ public class UniversalEnglishGrammaticalRelations {
             "NP < NP-TMP=target");
 
   /**
+   * The "outer nominal subject" grammatical relation.  This is the
+   * subject of a copula whose predicate is a clause, as in "Our goal is
+   * to provide tools" or "The problem is that customers leave".  The
+   * tree rules find these as {@link #NOMINAL_SUBJECT}, and
+   * {@code UniversalEnglishGrammaticalStructure} relabels them.
+   * <br>
+   * Example: <br>
+   * "Our goal is to provide tools" &rarr;
+   * {@code nsubj:outer}(provide, goal)
+   */
+  public static final GrammaticalRelation NOMINAL_OUTER_SUBJECT =
+    new GrammaticalRelation(Language.UniversalEnglish, "nsubj:outer", "outer nominal subject",
+        NOMINAL_SUBJECT);
+
+  /**
+   * The "outer clausal subject" grammatical relation.  This is a clausal
+   * subject of a copula whose predicate is a clause, as in "What I want
+   * is to leave".  The tree rules find these as
+   * {@link #CLAUSAL_SUBJECT}, and {@code UniversalEnglishGrammaticalStructure}
+   * relabels them.
+   * <br>
+   * Example: <br>
+   * "What I want is to leave" &rarr;
+   * {@code csubj:outer}(leave, want)
+   */
+  public static final GrammaticalRelation CLAUSAL_OUTER_SUBJECT =
+    new GrammaticalRelation(Language.UniversalEnglish, "csubj:outer", "outer clausal subject",
+        CLAUSAL_SUBJECT);
+
+  /**
    * The "nominal noun phrase adverbial modifier" grammatical relation.
    * This is an npmod whose head is a noun which is not a predicate, as
    * in "four years in the making" or "Anytime next week works".  The
@@ -1851,8 +1885,10 @@ public class UniversalEnglishGrammaticalRelations {
             ARGUMENT,
             SUBJECT,
             NOMINAL_SUBJECT,
+            NOMINAL_OUTER_SUBJECT,
             NOMINAL_PASSIVE_SUBJECT,
             CLAUSAL_SUBJECT,
+            CLAUSAL_OUTER_SUBJECT,
             CLAUSAL_PASSIVE_SUBJECT,
             COMPLEMENT,
             DIRECT_OBJECT,

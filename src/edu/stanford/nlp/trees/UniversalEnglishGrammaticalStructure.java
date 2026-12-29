@@ -221,6 +221,10 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
     if (DEBUG) {
       printListSorted("After relabelNominalUnmarkedModifiers:", sg.typedDependencies());
     }
+    relabelOuterSubjects(sg);
+    if (DEBUG) {
+      printListSorted("After relabelOuterSubjects:", sg.typedDependencies());
+    }
     removeExactDuplicates(sg);
     if (DEBUG) {
       printListSorted("After removeExactDuplicates:", sg.typedDependencies());
@@ -1510,6 +1514,57 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
         continue;
       }
       sg.updateEdge(edge, relation == NP_ADVERBIAL_MODIFIER ? NOMINAL_NP_ADVERBIAL_MODIFIER : NOMINAL_TEMPORAL_MODIFIER);
+    }
+  }
+
+  /**
+   * Relabels the subject of a copula whose predicate is a clause as
+   * nsubj:outer or csubj:outer, as in "Our goal is to provide tools" or
+   * "The problem is that customers leave".  The head is a clause when it
+   * has a marker such as "to" or "that" or a subject of its own after
+   * the first copula, as in "The main reason is Google is cheaper".  A marker before the copula belongs to the clause as a
+   * whole, as in "while he was sick".  The outer subject comes before
+   * the first copula of the head, so the subject of the clause itself
+   * keeps its relation.  The outer subject is not passive, even when the
+   * clause is, as in "The point is that any piece can be used", where
+   * the passive subject step has already labeled both subjects
+   * nsubj:pass.
+   *
+   * @param sg SemanticGraph to work on
+   */
+  private static void relabelOuterSubjects(SemanticGraph sg) {
+    for (IndexedWord head : sg.vertexListSorted()) {
+      int firstCopula = Integer.MAX_VALUE;
+      for (SemanticGraphEdge edge : sg.outgoingEdgeIterable(head)) {
+        if (edge.getRelation() == COPULA) {
+          firstCopula = Math.min(firstCopula, edge.getDependent().index());
+        }
+      }
+      if (firstCopula == Integer.MAX_VALUE) {
+        continue;
+      }
+      boolean isClause = false;
+      for (SemanticGraphEdge edge : sg.outgoingEdgeIterable(head)) {
+        GrammaticalRelation relation = edge.getRelation();
+        if (edge.getDependent().index() > firstCopula &&
+            (relation == MARKER || SUBJECT.isAncestor(relation))) {
+          isClause = true;
+        }
+      }
+      if (!isClause) {
+        continue;
+      }
+      for (SemanticGraphEdge edge : sg.outgoingEdgeList(head)) {
+        if (edge.getDependent().index() > firstCopula) {
+          continue;
+        }
+        GrammaticalRelation relation = edge.getRelation();
+        if (relation == NOMINAL_SUBJECT || relation == NOMINAL_PASSIVE_SUBJECT) {
+          sg.updateEdge(edge, NOMINAL_OUTER_SUBJECT);
+        } else if (relation == CLAUSAL_SUBJECT || relation == CLAUSAL_PASSIVE_SUBJECT) {
+          sg.updateEdge(edge, CLAUSAL_OUTER_SUBJECT);
+        }
+      }
     }
   }
 
