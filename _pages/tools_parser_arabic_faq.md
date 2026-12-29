@@ -79,8 +79,9 @@ down the full morphological analyses from the Buckwalter analyzer that appear
 in the LDC Arabic Treebanks to a subset of the POS tags used in the Penn
 English Treebank (but some with different meanings). We augment this set to
 represent which words have the determiner "Al" (ال) cliticized to them. These
-extra tags start with "DT", and appear for all parts of speech that can be
-preceded by "Al", so we have DTNN, DTCD, etc. For the original Arabic Treebank
+extra tags start with "DT", and appear for nouns and adjectives, so we have
+DTNN, DTJJ, etc. See the page on [tag sets](tagsets.md#arabic) for a list of
+all the tags. For the original Arabic Treebank
 tags, see the [annotation
 guidelines](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/atb-pos-guidelines-v3.8.pdf).
 The Bies mapping is defined in the file
