@@ -133,6 +133,11 @@ public class CoordinationTransformer implements TreeTransformer  {
       debugLine("After moveWHADVPToCopula:         ", t);
     }
 
+    t = moveWHToCopularQuestion(t);
+    if (VERBOSE) {
+      debugLine("After moveWHToCopularQuestion:    ", t);
+    }
+
     if (performMWETransformation) {
       t = MWETransform(t);
       if (VERBOSE) {
@@ -312,6 +317,61 @@ public class CoordinationTransformer implements TreeTransformer  {
     t = Tsurgeon.processPattern(moveWHADVPTregex, moveWHADVPTsurgeon, t);
     t = Tsurgeon.processPattern(moveWHADVPQuestionTregex, moveWHADVPTsurgeon, t);
     return Tsurgeon.processPattern(moveWHADVPSQTregex, moveWHADVPSQTsurgeon, t);
+  }
+
+  // A copular question with no VP, where the SQ is the copula, its
+  // subject and possibly some adjuncts.  The subject is the first NP
+  // after the copula, and it is not the "there" of an existential.
+  private static final String COPULAR_SQ =
+    "(SQ=sq <, (/^VB/=cop < " + EnglishPatterns.copularWordRegex + ") !< VP < (NP=subj !<: EX $-- =cop))";
+
+  // A fronted WHPP, as in "In which city is John's laptop?"
+  private static final TregexPattern moveWHPPQuestionTregex =
+    TregexPattern.compile("SBARQ < (WHPP=wh $+ " + COPULAR_SQ + ")");
+
+  private static final TsurgeonPattern moveWHPPQuestionTsurgeon =
+    Tsurgeon.parseOperation("[move wh $- subj] [relabel wh PP]");
+
+  // A fronted WHNP whose preposition is stranded at the end, as in "How
+  // much was the check for?" or "What's that about?"
+  private static final TregexPattern moveWHNPToPrepTregex =
+    TregexPattern.compile("SBARQ < (WHNP=wh $+ (" + COPULAR_SQ + " <- (PP=pp <: IN|TO)))");
+
+  private static final TsurgeonPattern moveWHNPToPrepTsurgeon =
+    Tsurgeon.parseOperation("move wh >-1 pp");
+
+  // A WHNP which is the subject of a copula whose predicate is a PP,
+  // ADVP or ADJP, as in "What's on my calendar?", "What's up?" or "Which
+  // car is fastest?"  The SQ has no NP of its own.
+  private static final TregexPattern whSubjectQuestionTregex =
+    TregexPattern.compile("SBARQ < (WHNP=wh $+ (SQ=sq <, (/^VB/ < " + EnglishPatterns.copularWordRegex + ") !< NP|VP < PP|ADVP|ADJP))");
+
+  private static final TsurgeonPattern whSubjectQuestionTsurgeon =
+    Tsurgeon.parseOperation("[relabel sq VP] [createSubtree S wh sq]");
+
+  /**
+   * Puts the parts of a copular question with no VP in the places they
+   * have in a statement, so that the predicate is the head and the
+   * copula is cop, as in UD:
+   * <ul>
+   * <li>a fronted WHPP goes after the subject, where it is the PP
+   *   predicate, as in "In which city is John's laptop?"</li>
+   * <li>a fronted WHNP goes into a stranded preposition at the end, as
+   *   in "How much was the check for?" or "What's that about?", making
+   *   the WHNP the predicate with the preposition as its case</li>
+   * <li>a fronted WHNP which is the subject, when the copula has a PP,
+   *   ADVP or ADJP after it and no NP, as in "What's on my calendar?"
+   *   or "Which car is fastest?", becomes the subject of an S whose VP
+   *   is the rest of the question</li>
+   * </ul>
+   */
+  public static Tree moveWHToCopularQuestion(Tree t) {
+    if (t == null) {
+      return null;
+    }
+    t = Tsurgeon.processPattern(moveWHPPQuestionTregex, moveWHPPQuestionTsurgeon, t);
+    t = Tsurgeon.processPattern(moveWHNPToPrepTregex, moveWHNPToPrepTsurgeon, t);
+    return Tsurgeon.processPattern(whSubjectQuestionTregex, whSubjectQuestionTsurgeon, t);
   }
 
   /** The basic category of a label, without function tags such as -TMP */
@@ -573,7 +633,7 @@ public class CoordinationTransformer implements TreeTransformer  {
   // TODO: maybe we want to catch more complicated tree structures
   // with something in between the WH and the actual question.
   private static final TregexPattern flattenSQTregex =
-    TregexPattern.compile("SBARQ < ((WHNP=what < WP) $+ (SQ=sq < (/^VB/=verb < " + EnglishPatterns.copularWordRegex + ") " +
+    TregexPattern.compile("SBARQ < ((WHNP=what " + EnglishPatterns.WHNP_PREDICATE_CONDITION + ") $+ (SQ=sq < (/^VB/=verb < " + EnglishPatterns.copularWordRegex + ") " +
                           // match against "is running" if the verb is under just a VBG
                           " !< (/^VB/ < !" + EnglishPatterns.copularWordRegex + ") " +
                           // match against "is running" if the verb is under a VP - VBG

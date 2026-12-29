@@ -209,7 +209,7 @@ public class UniversalEnglishGrammaticalRelations {
         "SINV < (" + COPULAR_ADVERB + " $++ (VP < (/^(?:VB|AUX)/=target < " + copularWordRegex + ") !< /^(?:VP|ADJP|NP|UCP|PP|ADVP|PRT|S|SBAR)/))",
         "SINV < (VP < (/^(?:VB|AUX)/=target < " + copularWordRegex + " $-- " + COPULAR_ADVERB + " !$++ __))",
         // matches (what, is) in "what is that" after the SQ has been flattened out of the tree
-        "SBARQ < (/^(?:VB|AUX)/=target < " + copularWordRegex + ") < (WHNP < WP)",
+        "SBARQ < (/^(?:VB|AUX)/=target < " + copularWordRegex + ") < (WHNP " + EnglishPatterns.WHNP_PREDICATE_CONDITION + ")",
         // matches (old, is) in "How old is your cousin?" after the SQ has been flattened out of the tree
         "SBARQ < (/^(?:VB|AUX)/=target < " + copularWordRegex + " $+ NP) < WHADJP",
         // "Such a great idea this was"
@@ -495,7 +495,7 @@ public class UniversalEnglishGrammaticalRelations {
             // matches subj in existential "there" S
             "S < (NP < EX) <+(VP) (VP < NP=target)",
             // matches (what, that) in "what is that" after the SQ has been flattened out of the tree
-            "SBARQ < (/^(?:VB|AUX)/ < " + copularWordRegex + ") < (WHNP < WP) < NP=target",
+            "SBARQ < (/^(?:VB|AUX)/ < " + copularWordRegex + ") < (WHNP " + EnglishPatterns.WHNP_PREDICATE_CONDITION + ") < NP=target",
             // matches (old, cousin) in "How old is your cousin?" after the SQ has been flattened out of the tree
             "SBARQ < (/^(?:VB|AUX)/ < " + copularWordRegex + " $+ NP=target) < WHADJP",
             // matches (what, wrong) in "what is wrong with ..." after the SQ has been flattened out of the tree
