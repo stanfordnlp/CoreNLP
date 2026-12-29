@@ -106,5 +106,5 @@ You can find more explanation and documentation on [the Stanford CoreNLP homepag
 
 For information about making contributions to Stanford CoreNLP, see the file [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Questions about CoreNLP can either be posted on StackOverflow with the tag [stanford-nlp](http://stackoverflow.com/questions/tagged/stanford-nlp),
-  or on the [mailing lists](https://nlp.stanford.edu/software/#Mail).
+Please post any questions, feedback, or bug reports [on our GitHub](https://github.com/stanfordnlp/CoreNLP/issues).
+There are also [mailing lists](https://stanfordnlp.github.io/CoreNLP/contact.html#mailing-lists).
