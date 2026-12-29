@@ -129,6 +129,27 @@ These three tables have all of the tags which the default English tagger uses. T
 
 **Tags:** an "augmented Bies" tag set, based on the Penn Treebank tags. Tags which start with DT, such as DTNN, are for words with the determiner "Al" (ال). See the [Arabic Parser FAQ](tools_parser_arabic_faq.md#what-pos-tag-set-does-the-parser-use) for more details, and the [annotation guidelines](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/atb-pos-guidelines-v3.8.pdf) for the original morphological tags.
 
+These are all of the tags which the Arabic tagger uses. Some of them have different meanings than in [English](#english), especially the verb tags.
+
+| Tag | Description | Tag | Description |
+| :-- | :---------- | :-- | :---------- |
+| ADJ_NUM | ordinal number | NNS | plural or dual noun |
+| CC | coordinating conjunction | NOUN_QUANT | quantifier, such as "all" or "some" |
+| CD | cardinal number | PRP | personal pronoun |
+| DT | determiner, including demonstratives | PRP$ | possessive pronoun |
+| DTJJ | JJ with "Al" | PUNC | punctuation |
+| DTJJR | JJR with "Al" | RB | adverb |
+| DTNN | NN with "Al" | RP | particle, such as for negation |
+| DTNNP | NNP with "Al" | UH | interjection |
+| DTNNPS | NNPS with "Al" | VB | imperative verb |
+| DTNNS | NNS with "Al" | VBD | perfect verb |
+| IN | preposition or subordinating conjunction | VBG | noun acting as a verb (masdar) |
+| JJ | adjective, whether singular or plural | VBN | passive verb, perfect or imperfect |
+| JJR | comparative adjective | VBP | imperfect verb, including the future |
+| NN | singular or mass noun | VN | adjective acting as a verb, such as a participle |
+| NNP | singular proper noun | WP | relative pronoun |
+| NNPS | plural or dual proper noun | WRB | relative adverb |
+
 **Phrases:** the categories in the [Penn Arabic Treebank guidelines](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/penn-arabic-tb-guidelines-v4.95.pdf), which mostly have the same meanings as in [English](#english): S, SBAR, SBARQ, SQ, FRAG, NP, VP, PP, ADVP, ADJP, PRT, WHNP, WHADVP, WHPP, CONJP, PRN, NAC, UCP, LST, and X.
 
 ## Chinese
