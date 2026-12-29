@@ -5,7 +5,8 @@ keywords: questionbank, questions, treebank, corrections, tsurgeon
 permalink: '/questionbank.html'
 nav_order: 8
 toc: true
-parent: Resources
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 ## About

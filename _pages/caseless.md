@@ -27,7 +27,7 @@ java edu.stanford.nlp.pipeline.StanfordCoreNLP -annotators tokenize,truecase,pos
 The other strategy is to use models more suited to ill-capitalized text.
 
 The GATE folk made an English POS tagger model trained on Twitter
-text. You can get it from [the extensions page](extensions.html).
+text. You can get it from [the Model Zoo](model-zoo.html).
 
 We have made slightly different Stanford CoreNLP models for the tagger, parser, and NER
 that ignore capitalization.  We have only trained such models

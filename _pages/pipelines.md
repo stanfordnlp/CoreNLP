@@ -1,11 +1,11 @@
 ---
 layout: page
-title: CoreNLP Pipelines
+title: How Pipelines Work
 keywords: pipeline, annotator
 permalink: '/pipelines.html'
-nav_order: 5
+nav_order: 3
 toc: false
-parent: Resources
+parent: Pipeline
 ---
 
 ## Annotations and Annotators

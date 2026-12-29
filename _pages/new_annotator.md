@@ -3,7 +3,7 @@ layout: page
 title: Custom Annotators
 keywords: custom annotators
 permalink: '/new_annotator.html'
-nav_order: 5
+nav_order: 4.5
 parent: Pipeline
 ---
 

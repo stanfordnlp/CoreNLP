@@ -3,7 +3,7 @@ layout: page
 title: Spanish FAQ
 keywords: spanish, parser, lexparser, pos tagger, ner, ancora
 permalink: '/tools_parser_spanish_faq.html'
-nav_order: 9
+nav_order: 11
 toc: true
 parent: Parsers
 grand_parent: Additional Tools

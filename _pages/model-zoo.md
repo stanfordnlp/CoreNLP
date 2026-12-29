@@ -35,5 +35,13 @@ please open an issue [on our GitHub](https://github.com/stanfordnlp/CoreNLP), or
 | --- | --- | --- | --- | --- | --- | --- |
 | [Tint](https://dh.fbk.eu/research/tint/) | Italian | A complete processing pipeline for Italian, including components not available in CoreNLP | [FBK](https://www.fbk.eu/) | 0.3 | Standalone | - |
 | Russian CoreNLP | Russian | POS and Parsing for Russian.  More info [here](https://github.com/MANASLU8/CoreNLP) | ITMO University | 1.0.0 | latest code on GitHub | [stanford-russian-corenlp-models.jar](https://drive.google.com/file/d/1_0oU8BOiYCqHvItSsz0BjJnSNp8PRWlC/view?usp=sharing) |
-| Swedish CoreNLP | Swedish | A POS model for Swedish.  More info [here](https://medium.com/@klintcho/training-a-swedish-pos-tagger-for-stanford-corenlp-546e954a8ee7) | Andreas Klintberg | 1.0.0 | Stanford CoreNLP 3.9.2 | [corenlp-swedish-1.0.0.jar](https://downloads.cs.stanford.edu/nlp/software/model_zoo/corenlp-swedish-1.0.0.jar) |
-| Danish CoreNLP | Danish | An NER model for Danish.  More info [here](https://arxiv.org/abs/1906.11608) | [ITU Copenhagen](http://nlp.itu.dk/) | 1.0.0 | Stanford CoreNLP 3.9.2 | [da01.model.gz](https://github.com/ITUnlp/daner/blob/master/da01.model.gz) | 
+| Swedish CoreNLP | Swedish | A POS model for Swedish.  More info [here](https://medium.com/@klintcho/training-a-swedish-pos-tagger-for-stanford-corenlp-546e954a8ee7) and [on GitHub](https://github.com/klintan/corenlp-swedish-pos-model) | Andreas Klintberg | 1.0.0 | Stanford CoreNLP 3.9.2 | [corenlp-swedish-1.0.0.jar](https://downloads.cs.stanford.edu/nlp/software/model_zoo/corenlp-swedish-1.0.0.jar) |
+| Danish CoreNLP | Danish | An NER model for Danish.  More info [here](https://arxiv.org/abs/1906.11608) | [ITU Copenhagen](http://nlp.itu.dk/) | 1.0.0 | Stanford CoreNLP 3.9.2 | [da01.model.gz](https://github.com/ITUnlp/daner/blob/master/da01.model.gz) |
+
+## Other annotators and models
+
+* [A stopword removal annotator](https://github.com/jconwell/coreNlp) by John Conwell.
+* English informal text\: a [GATE Twitter part-of-speech tagger](https://gate.ac.uk/wiki/twitter-postagger.html), including [a `pos.model` loadable by CoreNLP.](http://downloads.gate.ac.uk/twitie/gate-EN-twitter.model)
+* [A fork with an Annotator for identifying multiword expressions (MWEs)](https://github.com/toliwa/CoreNLP) using jMWE by Tomasz Oliwa.
+
+There are more models on the page about [other human languages](human-languages.md). For ways to use CoreNLP from Python and other programming languages, see the page about [other languages and packages](other-languages.md).

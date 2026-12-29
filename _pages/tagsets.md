@@ -3,9 +3,9 @@ layout: page
 title: Tag Sets
 keywords: tag sets, tagset, part of speech, constituency, phrasal categories, treebank
 permalink: '/tagsets.html'
-nav_order: 11
+nav_order: 3.5
 toc: true
-parent: Usage
+parent: Resources
 ---
 
 The part-of-speech tags and the phrasal categories in constituency trees depend on the language. They come from the treebanks used to train the models, so for the most part they were decided by the producers of the treebanks, not by us.

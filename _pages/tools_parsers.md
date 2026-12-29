@@ -18,6 +18,7 @@ There are two main kinds of parser. Constituency parsers build a tree of the phr
 | to train a new dependency parser model | the [PyTorch Dependency Parser](pytorch-depparse.md) |
 | constituency trees, as fast and accurately as possible | the [Shift Reduce Parser](tools_srparser.md). The English models are in the English (extra) models jar |
 | constituency trees, with no extra download for English | the [Lexicalized Parser](tools_lex_parser.md), which is the default for the `parse` annotator in English |
+| only the parser, without the rest of CoreNLP | the [Standalone Parser](parser-standalone.md) |
 | a graph of the objects in a description of an image | the [Scenegraph Parser](tools_scenegraph.md) |
 
 The page on [Stanford Dependencies](stanford_dependencies.md) explains the dependencies which the parsers produce, and how to convert trees to dependencies. The [tag sets](tagsets.md) page explains the labels in the trees.

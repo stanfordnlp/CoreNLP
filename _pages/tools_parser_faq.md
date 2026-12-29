@@ -3,7 +3,7 @@ layout: page
 title: Parser FAQ
 keywords: lexparser, parser
 permalink: '/tools_parser_faq.html'
-nav_order: 7
+nav_order: 9
 toc: true
 parent: Parsers
 grand_parent: Additional Tools

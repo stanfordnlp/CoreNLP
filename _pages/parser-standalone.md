@@ -1,11 +1,12 @@
 ---
 layout: page
-title: Parser
+title: Standalone Parser
 keywords: parser standalone
 permalink: '/parser-standalone.html'
 nav_order: 6
 toc: false
-parent: Standalone Distributions
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 ## About
