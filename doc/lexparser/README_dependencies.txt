@@ -43,7 +43,7 @@ presentation in this paper:
 Pi-Chuan Chang, Huihsin Tseng, Dan Jurafsky, and Christopher
 D. Manning. 2009.  Discriminative Reordering with Chinese Grammatical
 Relations Features.  Third Workshop on Syntax and Structure in Statistical
-Translation. http://nlp.stanford.edu/pubs/ssst09-chang.pdf
+Translation. https://aclanthology.org/W09-2307/
 
 --------------------------------------
 DEPENDENCIES SCHEMES
@@ -55,7 +55,7 @@ at:
   Filip Ginter, Joakim Nivre, and Christopher D. Manning. 2014. Universal Stanford
   dependencies: A cross-linguistic typology. 9th International Conference on
   Language Resources and Evaluation (LREC 2014).
-  http://nlp.stanford.edu/~manning/papers/USD_LREC14_UD_revision.pdf
+  https://aclanthology.org/L14-1045/
   
   and
   
@@ -64,7 +64,7 @@ at:
   Reut Tsarfaty, and Daniel Zeman. 2016. Universal Dependencies v1: A Multilingual 
   Treebank Collection. In Proceedings of the Tenth International Conference on Language 
   Resources and Evaluation (LREC 2016).
-  http://nlp.stanford.edu/pubs/nivre2016ud.pdf
+  https://aclanthology.org/L16-1262/
   
 Please note, though, that some of the relations discussed in the first paper
 were subsequently updated and please refer to the online documentation at
@@ -80,7 +80,7 @@ at:
   Dependencies: An Improved Representation for Natural Language Understanding Tasks. 
   In Proceedings of the Tenth International Conference on Language Resources and 
   Evaluation (LREC 2016).
-  http://nlp.stanford.edu/~sebschu/pubs/schuster-manning-lrec2016.pdf
+  https://aclanthology.org/L16-1376/
 
 For an overview of the original typed dependencies scheme, please look
 at:
@@ -89,14 +89,14 @@ at:
   Manning. 2006. Generating Typed Dependency Parses from Phrase
   Structure Parses. 5th International Conference on Language Resources
   and Evaluation (LREC 2006).
-  http://nlp.stanford.edu/~manning/papers/LREC_2.pdf
+  https://aclanthology.org/L06-1260/
 
 For more discussion of the design principles, please see:
 
   Marie-Catherine de Marneffe and Christopher D. Manning. 2008. The
   Stanford typed dependencies representation. In Proceedings of the
   workshop on Cross-Framework and Cross-Domain Parser Evaluation, pp. 1-8.
-  http://nlp.stanford.edu/~manning/papers/dependencies-coling08.pdf
+  https://aclanthology.org/W08-1301/
 
 These papers can be cited as references for the original English Stanford
 Dependencies and Enlgish Universal Dependencies.

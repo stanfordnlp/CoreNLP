@@ -92,7 +92,7 @@ and Christopher Manning.
 "A Conditional Random Field Word Segmenter."
 In Fourth SIGHAN Workshop on Chinese Language Processing. 2005.
 
-http://nlp.stanford.edu/pubs/sighan2005.pdf
+https://aclanthology.org/I05-3027/
 
 (Notice that the training data, features and normalizations 
 used in this distribution are not exactly the same as the systems 
@@ -104,7 +104,7 @@ Pi-Chuan Chang, Michel Gally and Christopher Manning.
 "Optimizing Chinese Word Segmentation for Machine Translation Performance"
 In ACL 2008 Third Workshop on Statistical Machine Translation.
 
-http://nlp.stanford.edu/pubs/acl-wmt08-cws.pdf
+https://aclanthology.org/W08-0336/
 
 
 For more information, look in the included Javadoc, starting with the 
