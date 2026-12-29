@@ -5,6 +5,7 @@ keywords: entity mentions
 permalink: '/entitymentions.html'
 nav_order: 2
 parent: Full List Of Annotators
+grand_parent: Pipeline
 ---
 
 ## Description

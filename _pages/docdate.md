@@ -5,6 +5,7 @@ keywords: docdate
 permalink: '/docdate.html'
 nav_order: 1
 parent: Full List Of Annotators
+grand_parent: Pipeline
 ---
 
 ## Description

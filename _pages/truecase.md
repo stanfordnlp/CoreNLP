@@ -5,6 +5,7 @@ keywords: truecase
 permalink: '/truecase.html'
 nav_order: 7
 parent: Full List Of Annotators
+grand_parent: Pipeline
 ---
 
 ## Description

@@ -5,6 +5,7 @@ keywords: relation
 permalink: '/relation.html'
 nav_order: 6
 parent: Full List Of Annotators
+grand_parent: Pipeline
 ---
 
 ## Description

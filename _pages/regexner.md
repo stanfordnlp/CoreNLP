@@ -5,6 +5,7 @@ keywords: tokensregex ner
 permalink: '/regexner.html'
 nav_order: 5
 parent: Full List Of Annotators
+grand_parent: Pipeline
 ---
 
 ## NERCombinerAnnotator Runs TokensRegexNERAnnotator As A Sub-Annotator

@@ -5,6 +5,7 @@ keywords: dcoref, DeterministicCorefAnnotator, coreference
 permalink: '/dcoref.html'
 nav_order: 5.5
 parent: Full List Of Annotators
+grand_parent: Pipeline
 ---
 
 ## Description
