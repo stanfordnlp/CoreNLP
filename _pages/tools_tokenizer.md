@@ -3,9 +3,10 @@ layout: page
 title: Tokenizer
 keywords: tokenizer, PTBTokenizer, DocumentPreprocessor, sentence splitting
 permalink: '/tools_tokenizer.html'
-nav_order: 17.5
+nav_order: 1
 toc: true
-parent: Additional Tools
+parent: Tokenizers and Segmenters
+grand_parent: Additional Tools
 ---
 
 ## About

@@ -3,9 +3,10 @@ layout: page
 title: Named Entity Recognizer
 keywords: NER, CRF-NER, CRF
 permalink: '/tools_crf_ner.html'
-nav_order: 9
+nav_order: 3
 toc: true
-parent: Additional Tools
+parent: Taggers and Classifiers
+grand_parent: Additional Tools
 ---
 
 ### About

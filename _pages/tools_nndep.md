@@ -3,9 +3,10 @@ layout: page
 title: Dependency Parser
 keywords: parser, dependency
 permalink: '/tools_nndep.html'
-nav_order: 20
+nav_order: 3
 toc: true
-parent: Additional Tools
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 ## Introduction

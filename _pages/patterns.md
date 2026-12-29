@@ -3,8 +3,9 @@ layout: page
 title: Bootstrapped surface patterns
 keywords: patterns
 permalink: '/patterns.html'
-nav_order: 1
-parent: Additional Tools
+nav_order: 5
+parent: Pattern Matching
+grand_parent: Additional Tools
 ---
 
 Stanford Pattern-based Information Extraction and Diagnostics (SPIED) is software for pattern-based entity extraction and visualization. It has two components:

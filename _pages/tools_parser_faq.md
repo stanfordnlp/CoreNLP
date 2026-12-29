@@ -3,9 +3,10 @@ layout: page
 title: Parser FAQ
 keywords: lexparser, parser
 permalink: '/tools_parser_faq.html'
-nav_order: 13
+nav_order: 7
 toc: true
-parent: Additional Tools
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 ### Where are the parser models?

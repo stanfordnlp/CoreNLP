@@ -3,9 +3,10 @@ layout: page
 title: Chinese and Arabic Segmenter
 keywords: crf, segmenter
 permalink: '/tools_segmenter.html'
-nav_order: 16
+nav_order: 2
 toc: true
-parent: Additional Tools
+parent: Tokenizers and Segmenters
+grand_parent: Additional Tools
 ---
 
 This software is for “tokenizing” or “segmenting” the words of Chinese or

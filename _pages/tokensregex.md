@@ -3,8 +3,9 @@ layout: page
 title: TokensRegex
 keywords: tokensregex
 permalink: '/tokensregex.html'
-nav_order: 4
-parent: Additional Tools
+nav_order: 1
+parent: Pattern Matching
+grand_parent: Additional Tools
 ---
 
 StanfordCoreNLP includes TokensRegex, a framework for defining regular expressions over 

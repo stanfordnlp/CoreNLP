@@ -3,9 +3,10 @@ layout: page
 title: Spanish FAQ
 keywords: spanish, parser, lexparser, pos tagger, ner, ancora
 permalink: '/tools_parser_spanish_faq.html'
-nav_order: 14.5
+nav_order: 9
 toc: true
-parent: Additional Tools
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 This FAQ covers the Spanish models for CoreNLP, including the parsers, the part-of-speech tagger, and NER.

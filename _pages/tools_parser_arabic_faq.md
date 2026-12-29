@@ -3,9 +3,10 @@ layout: page
 title: Arabic Parser FAQ
 keywords: lexparser, parser
 permalink: '/tools_parser_arabic_faq.html'
-nav_order: 14
+nav_order: 8
 toc: true
-parent: Additional Tools
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 ### Stanford Arabic Parser [IAQ](http://norvig.com/java-iaq.html)

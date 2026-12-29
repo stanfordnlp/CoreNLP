@@ -3,9 +3,10 @@ layout: page
 title: Stanford Dependencies
 keywords: stanford dependencies, universal dependencies, typed dependencies, grammatical relations, converter
 permalink: '/stanford-dependencies.html'
-nav_order: 21
+nav_order: 6
 toc: true
-parent: Additional Tools
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 Starting in 2005, we developed a linguistically sound, surface-syntax oriented dependency representation for English, which came to be known as **Stanford Dependencies**. This representation was met with interest by many people, and later in 2013 we began collaborating with a broader consortium to propose **Universal Dependencies**, a similar dependency representation suitable for all languages.

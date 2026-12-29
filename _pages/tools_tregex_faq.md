@@ -3,9 +3,10 @@ layout: page
 title: Tregex and Tsurgeon FAQ
 keywords: tregex, tsurgeon, semgrex, ssurgeon
 permalink: '/tools_tregex_faq.html'
-nav_order: 7
+nav_order: 4
 toc: true
-parent: Additional Tools
+parent: Pattern Matching
+grand_parent: Additional Tools
 ---
 
 ### Is there a User Guide?

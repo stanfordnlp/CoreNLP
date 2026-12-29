@@ -3,9 +3,10 @@ layout: page
 title: PyTorch Dependency Parser
 keywords: pytorch, dependency parse
 permalink: '/pytorch-depparse.html'
-nav_order: 5
+nav_order: 4
 toc: false
-parent: Additional Tools
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 ## Overview

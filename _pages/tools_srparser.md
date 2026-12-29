@@ -3,9 +3,10 @@ layout: page
 title: Shift Reduce Parser
 keywords: lexparser, parser, srparser, shift reduce parser, constituency
 permalink: '/tools_srparser.html'
-nav_order: 15
+nav_order: 2
 toc: true
-parent: Additional Tools
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 ### Introduction

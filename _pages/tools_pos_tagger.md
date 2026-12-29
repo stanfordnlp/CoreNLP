@@ -3,9 +3,10 @@ layout: page
 title: POS Tagger
 keywords: pos, tagger
 permalink: '/tools_pos_tagger.html'
-nav_order: 18
+nav_order: 1
 toc: true
-parent: Additional Tools
+parent: Taggers and Classifiers
+grand_parent: Additional Tools
 ---
 
 ### About

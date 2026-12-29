@@ -3,9 +3,10 @@ layout: page
 title: SUTime
 keywords: sutime, time expressions, dates
 permalink: '/sutime.html'
-nav_order: 3
+nav_order: 2
 toc: false
-parent: Additional Tools
+parent: Pattern Matching
+grand_parent: Additional Tools
 ---
 
 StanfordCoreNLP includes SUTime, a library for processing temporal expressions

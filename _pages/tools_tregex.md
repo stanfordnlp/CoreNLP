@@ -3,9 +3,10 @@ layout: page
 title: Tregex, Tsurgeon, Semgrex, and Ssurgeon
 keywords: tregex, tsurgeon, semgrex, ssurgeon
 permalink: '/tools_tregex.html'
-nav_order: 6
+nav_order: 3
 toc: true
-parent: Additional Tools
+parent: Pattern Matching
+grand_parent: Additional Tools
 ---
 
 ### About

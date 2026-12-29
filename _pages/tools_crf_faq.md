@@ -3,9 +3,10 @@ layout: page
 title: NER FAQ
 keywords: NER, CRF-NER, CRF
 permalink: '/tools_crf_faq.html'
-nav_order: 10
+nav_order: 4
 toc: true
-parent: Additional Tools
+parent: Taggers and Classifiers
+grand_parent: Additional Tools
 ---
 
 ### How can I train my own NER model?

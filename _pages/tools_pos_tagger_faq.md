@@ -3,9 +3,10 @@ layout: page
 title: POS Tagger FAQ
 keywords: pos, tagger
 permalink: '/tools_pos_tagger_faq.html'
-nav_order: 19
+nav_order: 2
 toc: true
-parent: Additional Tools
+parent: Taggers and Classifiers
+grand_parent: Additional Tools
 ---
 
 ### What is the tag set used by the Stanford Tagger?

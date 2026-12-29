@@ -3,9 +3,10 @@ layout: page
 title: Scenegraph Parser
 keywords: scenegraph
 permalink: '/tools_scenegraph.html'
-nav_order: 11
+nav_order: 5
 toc: true
-parent: Additional Tools
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 ### About

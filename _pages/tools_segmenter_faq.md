@@ -3,9 +3,10 @@ layout: page
 title: Chinese and Arabic Segmenter FAQ
 keywords: crf, segmenter
 permalink: '/tools_segmenter_faq.html'
-nav_order: 17
+nav_order: 3
 toc: true
-parent: Additional Tools
+parent: Tokenizers and Segmenters
+grand_parent: Additional Tools
 ---
 
 ### How can I retrain the Chinese Segmenter?

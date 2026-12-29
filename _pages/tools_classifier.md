@@ -3,9 +3,10 @@ layout: page
 title: Classifier
 keywords: classifier
 permalink: '/tools_classifier.html'
-nav_order: 8
+nav_order: 5
 toc: true
-parent: Additional Tools
+parent: Taggers and Classifiers
+grand_parent: Additional Tools
 ---
 
 A classifier is a machine learning tool that will take data items and place

@@ -3,9 +3,10 @@ layout: page
 title: Lexicalized Parser
 keywords: lexparser, parser
 permalink: '/tools_lex_parser.html'
-nav_order: 12
+nav_order: 1
 toc: true
-parent: Additional Tools
+parent: Parsers
+grand_parent: Additional Tools
 ---
 
 ### About
