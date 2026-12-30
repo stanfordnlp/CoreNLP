@@ -221,6 +221,10 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
     if (DEBUG) {
       printListSorted("After relabelNominalUnmarkedModifiers:", sg.typedDependencies());
     }
+    relabelCaseMarkedUnmarkedModifiers(sg);
+    if (DEBUG) {
+      printListSorted("After relabelCaseMarkedUnmarkedModifiers:", sg.typedDependencies());
+    }
     relabelOuterSubjects(sg);
     if (DEBUG) {
       printListSorted("After relabelOuterSubjects:", sg.typedDependencies());
@@ -1514,6 +1518,38 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
         continue;
       }
       sg.updateEdge(edge, relation == NP_ADVERBIAL_MODIFIER ? NOMINAL_NP_ADVERBIAL_MODIFIER : NOMINAL_TEMPORAL_MODIFIER);
+    }
+  }
+
+  /**
+   * Relabels an npmod or tmod with a case marker of its own as a plain
+   * obl or nmod, as in "at least three analysts", where "least" has
+   * "at" as its case.  The tree rules label "least" as an npmod, but a
+   * modifier with a case marker is not unmarked: EWT and GUM have
+   * {@code nmod(three, least)} with {@code case(least, at)}.  A
+   * possessive marker makes it nmod:poss instead, as in "yesterday's
+   * edition".
+   *
+   * @param sg SemanticGraph to work on
+   */
+  private static void relabelCaseMarkedUnmarkedModifiers(SemanticGraph sg) {
+    for (SemanticGraphEdge edge : sg.edgeListSorted()) {
+      GrammaticalRelation relation = edge.getRelation();
+      GrammaticalRelation plain;
+      if (relation == NP_ADVERBIAL_MODIFIER || relation == TEMPORAL_MODIFIER) {
+        plain = OBLIQUE_MODIFIER;
+      } else if (relation == NOMINAL_NP_ADVERBIAL_MODIFIER || relation == NOMINAL_TEMPORAL_MODIFIER) {
+        plain = NOMINAL_MODIFIER;
+      } else {
+        continue;
+      }
+      for (SemanticGraphEdge child : sg.outgoingEdgeIterable(edge.getDependent())) {
+        if (child.getRelation() == CASE_MARKER) {
+          boolean possessive = "POS".equals(child.getDependent().tag());
+          sg.updateEdge(edge, possessive ? POSSESSION_MODIFIER : plain);
+          break;
+        }
+      }
     }
   }
 

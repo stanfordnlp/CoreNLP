@@ -938,6 +938,24 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "case(making-10, in-8)\n" +
            "det(making-10, the-9)\n" +
            "nmod(masterpiece-5, making-10)\n"},
+         // a tmod with a possessive marker is nmod:poss
+         {TestType.BASIC,
+          "(ROOT (S (NP (PRP It)) (VP (VBD was) (PP (IN in) (NP (NP-TMP (NN yesterday) (POS 's)) (NN edition)))) (. .)))",
+          "nsubj(edition-6, It-1)\n" +
+           "cop(edition-6, was-2)\n" +
+           "case(edition-6, in-3)\n" +
+           "nmod:poss(edition-6, yesterday-4)\n" +
+           "case(yesterday-4, 's-5)\n" +
+           "root(ROOT-0, edition-6)\n"},
+         // an npmod with a case marker of its own is a plain nmod
+         {TestType.BASIC,
+          "(ROOT (S (NP (PRP They)) (VP (VBD bought) (NP (QP (IN at) (JJS least) (CD three)) (NNS cars))) (. .)))",
+          "nsubj(bought-2, They-1)\n" +
+           "root(ROOT-0, bought-2)\n" +
+           "case(least-4, at-3)\n" +
+           "nmod(three-5, least-4)\n" +
+           "nummod(cars-6, three-5)\n" +
+           "obj(bought-2, cars-6)\n"},
          {TestType.BASIC,
           "(ROOT (S (VP (VB Make) (NP (NP (DT a) (NN meeting)) (PP (IN with) (NP (NNP Bob) (NNP Barnett))) (NP-TMP (NNP Thursday) (PP (IN at) (NP (NN noon))))))))",
           "root(ROOT-0, Make-1)\n" +
