@@ -401,16 +401,20 @@ public class UniversalSemanticHeadFinder extends ModCollinsHeadFinder  {
    * subject as nsubj:outer, as in EWT and GUM.  An infinitive of "be"
    * or a perfect "to have", as in "is to be administered", "was not to
    * be", or "was to have been flown", is the modal "be to", which keeps
-   * the copula as the head, as EWT mostly does for these.  A wh-clause,
-   * as in "That's why I'm here", is a free relative, which is left
-   * alone.
+   * the copula as the head, as EWT mostly does for these.  An embedded
+   * question with "how" or "why" is also a clause predicate here, as in
+   * "A key question is how they acquired the strain".  After a pronoun
+   * subject, as in "That's why I'm here", {@code CoordinationTransformer}
+   * has already made it a free relative, as it has for "what", "when",
+   * and other wh-words after any subject.
    *
    * @param name The name to give the clause in the tregex pattern
    * @return A tregex node description of the clause
    */
   public static String clausalPredicate(String name) {
     return "/^(?:S|SBAR)(?:-.*)?$/=" + name + " [ == (@S < (VP <, TO !< (VP <, (/^VB/ < /^(?i:be)$/)) !< (VP <, (/^VB/ < /^(?i:have)$/) < (VP <, VBN)))) | " +
-      "== (@S < (NP $++ VP)) | == (@SBAR <, (IN < /^(?i:that|whether|if|because|for)$/)) | == (@SBAR <: (@S < (NP $++ VP))) ]";
+      "== (@S < (NP $++ VP)) | == (@SBAR <, (IN < /^(?i:that|whether|if|because|for)$/)) | == (@SBAR <: (@S < (NP $++ VP))) | " +
+      "== (@SBAR <1 (/^WH/ <, (WRB < /^(?i:how|why)$/)) <2 @S !<3 __) ]";
   }
 
   /**
