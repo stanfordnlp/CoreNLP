@@ -1287,6 +1287,23 @@ public class UniversalEnglishGrammaticalRelations {
 
 
   /**
+   * The "adverbial relative clause modifier" grammatical relation.  This
+   * is the clause of a free relative whose head is a wh-adverb, as in
+   * "That's why I'm posting here" or "This is where the problem comes
+   * in", where the wh-adverb is the predicate of the copula.
+   * {@code CoordinationTransformer} makes such a free relative an NP of
+   * the wh-adverb and the clause.
+   * <br>
+   * Example: <br>
+   * "That's why I'm posting here" &rarr;
+   * {@code advcl:relcl}(why, posting)
+   */
+  public static final GrammaticalRelation ADV_RELATIVE_CLAUSE_MODIFIER =
+    new GrammaticalRelation(Language.UniversalEnglish, "advcl:relcl", "adverbial relative clause modifier",
+        ADV_CLAUSE_MODIFIER, "NP", tregexCompiler,
+            "@NP < (/^WHADVP/ $+ (@SBAR=target <: @S))");
+
+  /**
    * The "adverbial modifier" grammatical relation.  An adverbial
    * modifier of a word is a (non-clausal) RB or ADVP that serves to modify
    * the meaning of the word.
@@ -1903,6 +1920,7 @@ public class UniversalEnglishGrammaticalRelations {
             EXPLETIVE,
             MODIFIER,
             ADV_CLAUSE_MODIFIER,
+            ADV_RELATIVE_CLAUSE_MODIFIER,
             TEMPORAL_MODIFIER,
             NOMINAL_TEMPORAL_MODIFIER,
             RELATIVE_CLAUSE_MODIFIER,
@@ -1952,6 +1970,7 @@ public class UniversalEnglishGrammaticalRelations {
               CLAUSAL_COMPLEMENT,
               CLAUSAL_MODIFIER,
               ADV_CLAUSE_MODIFIER,
+              ADV_RELATIVE_CLAUSE_MODIFIER,
               RELATIVE_CLAUSE_MODIFIER,
               PARATAXIS,
               APPOSITIONAL_MODIFIER,

@@ -775,6 +775,82 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "cop(leave-6, is-4)\n" +
            "mark(leave-6, to-5)\n" +
            "root(ROOT-0, leave-6)\n"},
+         // a free relative after a pronoun subject: the wh-word is the
+         // head, with the clause as acl:relcl or advcl:relcl
+         {TestType.BASIC,
+          "(ROOT (S (NP (DT That)) (VP (VBZ 's) (SBAR (WHNP (WP what)) (S (NP (PRP I)) (VP (VBP want))))) (. .)))",
+          "nsubj(what-3, That-1)\n" +
+           "cop(what-3, 's-2)\n" +
+           "root(ROOT-0, what-3)\n" +
+           "nsubj(want-5, I-4)\n" +
+           "acl:relcl(what-3, want-5)\n"},
+         {TestType.BASIC,
+          "(ROOT (S (NP (DT This)) (VP (VBZ is) (SBAR (WHADVP (WRB where)) (S (NP (DT the) (NN problem)) (VP (VBZ comes) (PRT (RP in)))))) (. .)))",
+          "nsubj(where-3, This-1)\n" +
+           "cop(where-3, is-2)\n" +
+           "root(ROOT-0, where-3)\n" +
+           "det(problem-5, the-4)\n" +
+           "nsubj(comes-6, problem-5)\n" +
+           "advcl:relcl(where-3, comes-6)\n" +
+           "compound:prt(comes-6, in-7)\n"},
+         // an adverb may come between the copula and the free relative
+         {TestType.BASIC,
+          "(ROOT (S (NP (DT That)) (VP (VBZ 's) (ADVP (RB just)) (SBAR (WHNP (WP what)) (S (VP (VBD happened))))) (. .)))",
+          "nsubj(what-4, That-1)\n" +
+           "cop(what-4, 's-2)\n" +
+           "advmod(what-4, just-3)\n" +
+           "root(ROOT-0, what-4)\n" +
+           "acl:relcl(what-4, happened-5)\n"},
+         // a fronted wh-adverb is the predicate, so the wh-clause after
+         // the copula is an adjunct
+         {TestType.BASIC,
+          "(ROOT (S (NP (PRP They)) (VP (VBD wondered) (SBAR (WHADVP (WRB where)) (S (NP (PRP it)) (VP (VBD was) (SBAR (WHADVP (WRB when)) (S (NP (PRP they)) (VP (VBD needed) (NP (PRP it)))))))))) (. .)))",
+          "nsubj(wondered-2, They-1)\n" +
+           "root(ROOT-0, wondered-2)\n" +
+           "advmod(was-5, where-3)\n" +
+           "nsubj(was-5, it-4)\n" +
+           "ccomp(wondered-2, was-5)\n" +
+           "advmod(needed-8, when-6)\n" +
+           "nsubj(needed-8, they-7)\n" +
+           "advcl(was-5, needed-8)\n" +
+           "obj(needed-8, it-9)\n"},
+         // after an inverted "here", the free relative is the subject
+         {TestType.BASIC,
+          "(ROOT (SINV (ADVP (RB Here)) (VP (VBZ 's)) (SBAR (WHNP (WP what)) (S (NP (PRP we)) (VP (VBP know)))) (. .)))",
+          "root(ROOT-0, Here-1)\n" +
+           "cop(Here-1, 's-2)\n" +
+           "nsubj(Here-1, what-3)\n" +
+           "nsubj(know-5, we-4)\n" +
+           "acl:relcl(what-3, know-5)\n"},
+         {TestType.BASIC,
+          "(ROOT (S (NP (RB Here)) (VP (VBZ is) (SBAR (WHADVP (WRB why)) (S (NP (PRP I)) (VP (VBP think) (ADVP (RB so)))))) (. .)))",
+          "root(ROOT-0, Here-1)\n" +
+           "cop(Here-1, is-2)\n" +
+           "nsubj(Here-1, why-3)\n" +
+           "nsubj(think-5, I-4)\n" +
+           "advcl:relcl(why-3, think-5)\n" +
+           "advmod(think-5, so-6)\n"},
+         // after a noun subject, a wh-word other than "how" or "why" makes
+         // a free relative
+         {TestType.BASIC,
+          "(ROOT (S (NP (NN Day) (CD six)) (VP (VBD was) (SBAR (WHADVP (WRB when)) (S (NP (PRP I)) (VP (VBD noticed) (NP (PRP it)))))) (. .)))",
+          "nsubj(when-4, Day-1)\n" +
+           "nummod(Day-1, six-2)\n" +
+           "cop(when-4, was-3)\n" +
+           "root(ROOT-0, when-4)\n" +
+           "nsubj(noticed-6, I-5)\n" +
+           "advcl:relcl(when-4, noticed-6)\n" +
+           "obj(noticed-6, it-7)\n"},
+         // after a noun subject, "how" or "why" makes a clause predicate
+         {TestType.BASIC,
+          "(ROOT (S (NP (DT The) (NN question)) (VP (VBZ is) (SBAR (WHADVP (WRB how)) (S (NP (PRP they)) (VP (VBD acquired) (NP (PRP it)))))) (. .)))",
+          "det(question-2, The-1)\n" +
+           "nsubj:outer(acquired-6, question-2)\n" +
+           "cop(acquired-6, is-3)\n" +
+           "advmod(acquired-6, how-4)\n" +
+           "nsubj(acquired-6, they-5)\n" +
+           "root(ROOT-0, acquired-6)\n" +
+           "obj(acquired-6, it-7)\n"},
          // the outer subject is not passive, even when the clause is
          {TestType.BASIC,
           "(ROOT (S (NP (DT The) (NN point)) (VP (VBZ is) (SBAR (IN that) (S (NP (DT any) (NN piece)) (VP (MD can) (VP (VB be) (VP (VBN used))))))) (. .)))",

@@ -128,6 +128,10 @@ public class CoordinationTransformer implements TreeTransformer  {
       debugLine("After moveWHADJPToCopula:         ", t);
     }
 
+    t = freeRelativeAfterCopula(t);
+    if (VERBOSE) {
+      debugLine("After freeRelativeAfterCopula:    ", t);
+    }
     t = moveWHADVPToCopula(t);
     if (VERBOSE) {
       debugLine("After moveWHADVPToCopula:         ", t);
@@ -267,6 +271,90 @@ public class CoordinationTransformer implements TreeTransformer  {
       return null;
     }
     return Tsurgeon.processPattern(moveWHADJPTregex, moveWHADJPTsurgeon, t);
+  }
+
+  // A free relative: an SBAR of a single wh-word and a clause, as in
+  // "what I want" or "why I'm posting here"
+  private static String freeRelative(String whWords) {
+    return "(@SBAR=fr <1 (/^WH(?:NP|ADVP)/ <: (/^W(?:P|RB)$/ < /^(?i:" + whWords + ")$/)) <2 @S=clause !<3 __)";
+  }
+
+  private static final String ALL_WH_WORDS = "what|whatever|who|whom|why|how|where|when";
+
+  // The wh-words which make a free relative after any subject.  After a
+  // noun subject, "how" and "why" make an embedded question instead, as
+  // in "the problem is how to enable ...".
+  private static final String NOMINAL_FREE_RELATIVE_WH_WORDS = "what|whatever|who|whom|where|when";
+
+  private static final String FREE_RELATIVE = freeRelative(ALL_WH_WORDS);
+
+  // A VP of a copula whose only predicate is a free relative.  Other
+  // adverbs may come between them, as in "That's just what happened",
+  // but not an adverb such as "here" which is a predicate itself.
+  private static String copulaFreeRelativeVP(String whWords) {
+    return "(VP=vp < (/^VB/ < " + EnglishPatterns.copularWordRegex + " $++ " + freeRelative(whWords) + ") " +
+      "!< " + UniversalSemanticHeadFinder.COPULAR_PREDICATE_CATEGORIES + " " +
+      "!< (/^(?:ADVP|PRT)/ < (/^(?:RB|RP|IN|NN|JJ|WRB)/ < " + UniversalSemanticHeadFinder.COPULAR_ADVERB_REGEX + ")))";
+  }
+
+  private static final String COPULA_FREE_RELATIVE_VP = copulaFreeRelativeVP(ALL_WH_WORDS);
+
+  // "Here is why I think so", with "Here" as an NP subject.  This
+  // becomes the inverted shape PTB uses, (SINV (ADVP Here) (VP is) ...),
+  // with the free relative after the VP.
+  private static final TregexPattern freeRelativeHereTregex =
+    TregexPattern.compile("@S=s < (NP=subj <: (RB < /^(?i:here|there)$/) $++ " + COPULA_FREE_RELATIVE_VP + ")");
+
+  private static final TsurgeonPattern freeRelativeHereTsurgeon =
+    Tsurgeon.parseOperation("[relabel s SINV] [relabel subj ADVP] [move fr $- vp]");
+
+  // A free relative which is the subject of an inverted "here" or
+  // "there", as in "Here's what we know"
+  private static final TregexPattern freeRelativeSubjectTregex =
+    TregexPattern.compile("SINV < (/^(?:ADVP|PRT)/ < (RB < /^(?i:here|there)$/) $++ (VP < (/^VB/ < " + EnglishPatterns.copularWordRegex + ") " +
+                          "!< /^(?:VP|ADJP|NP|UCP|PP|ADVP|PRT|S|SBAR)/ $++ " + FREE_RELATIVE + "))");
+
+  // A free relative which is the predicate of a copula whose subject is
+  // a pronoun, as in "That's what I want" or "it is what I would
+  // recommend", or which has no subject of its own, as in "which is
+  // what was needed", or which has any subject and a wh-word other than
+  // "how" or "why", as in "Kids are what kids are" or "Day six was when
+  // I noticed it"
+  //
+  // A clause with a fronted wh-adverb, as in "where the greenhouse was
+  // when they needed it", has that wh-adverb as the predicate of its
+  // copula, so the wh-clause after the copula is an adjunct.
+  private static final TregexPattern freeRelativePredicateTregex =
+    TregexPattern.compile("@S !> (@SBAR < /^WH(?:ADVP|ADJP)/) " +
+                          "[ < (NP <: /^(?:PRP|DT)$/ $++ " + COPULA_FREE_RELATIVE_VP + ") | !< NP < " + COPULA_FREE_RELATIVE_VP +
+                          " | < " + copulaFreeRelativeVP(NOMINAL_FREE_RELATIVE_WH_WORDS) + " ]");
+
+  private static final TsurgeonPattern freeRelativeTsurgeon =
+    Tsurgeon.parseOperation("[relabel fr NP] [createSubtree SBAR clause]");
+
+  /**
+   * Makes a free relative after a copula an NP of the wh-word and the
+   * clause, so that the wh-word is the head and the clause is its
+   * relative clause, as in EWT and GUM: "That's what I want" has
+   * {@code acl:relcl(what, want)}, "That's why I'm posting here" has
+   * {@code advcl:relcl(why, posting)}, and the wh-word is the head of
+   * the copula.  This is done when the subject is a pronoun such as
+   * "that", "this", or "it", or the clause has no subject of its own, as
+   * in "which is what was needed", or the wh-word is not "how" or "why",
+   * as in "Kids are what kids are" or "Day six was when I noticed it".
+   * A free relative after an inverted "here" or "there" is the subject
+   * instead, as in "Here's what we know".  After a noun subject, "how"
+   * and "why" make an embedded question, as in "A key question is how
+   * they acquired the strain", which EWT and GUM treat as a clause, so
+   * that wh-clause is left as the clause predicate of the copula.
+   */
+  public static Tree freeRelativeAfterCopula(Tree t) {
+    if (t == null) {
+      return null;
+    }
+    t = Tsurgeon.processPattern(freeRelativeHereTregex, freeRelativeHereTsurgeon, t);
+    t = Tsurgeon.processPattern(freeRelativeSubjectTregex, freeRelativeTsurgeon, t);
+    return Tsurgeon.processPattern(freeRelativePredicateTregex, freeRelativeTsurgeon, t);
   }
 
   // A fronted WHADVP whose clause has a copula with no predicate, as in
