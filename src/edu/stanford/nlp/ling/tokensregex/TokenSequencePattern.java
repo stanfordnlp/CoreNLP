@@ -143,8 +143,6 @@ public class TokenSequencePattern extends SequencePattern<CoreMap> {
 
   public static final TokenSequencePattern ANY_NODE_PATTERN = TokenSequencePattern.compile(ANY_NODE_PATTERN_EXPR);
 
-  private static final Env DEFAULT_ENV = getNewEnv();
-
   public TokenSequencePattern(String patternStr, SequencePattern.PatternExpr nodeSequencePattern) {
     super(patternStr, nodeSequencePattern);
   }
@@ -162,14 +160,15 @@ public class TokenSequencePattern extends SequencePattern<CoreMap> {
 
   /**
    * Compiles a regular expression over tokens into a TokenSequencePattern
-   * using the default environment.
+   * using a new environment with the default settings.
+   * Expressions in a pattern can change its environment, so patterns do not share one unless asked to.
    *
    * @param string Regular expression to be compiled
    * @return Compiled TokenSequencePattern
    */
   public static TokenSequencePattern compile(String string)
   {
-    return compile(DEFAULT_ENV, string);
+    return compile(getNewEnv(), string);
   }
 
   /**
@@ -194,14 +193,14 @@ public class TokenSequencePattern extends SequencePattern<CoreMap> {
 
   /**
    * Compiles a sequence of regular expressions into a TokenSequencePattern
-   * using the default environment.
+   * using a new environment with the default settings.
    *
    * @param strings List of regular expression to be compiled
    * @return Compiled TokenSequencePattern
    */
   public static TokenSequencePattern compile(String... strings)
   {
-    return compile(DEFAULT_ENV, strings);
+    return compile(getNewEnv(), strings);
   }
 
   /**
