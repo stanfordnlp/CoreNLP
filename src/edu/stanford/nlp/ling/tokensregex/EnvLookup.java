@@ -2,6 +2,7 @@ package edu.stanford.nlp.ling.tokensregex;
 
 import edu.stanford.nlp.ling.AnnotationLookup;
 import edu.stanford.nlp.ling.CoreAnnotations;
+import edu.stanford.nlp.ling.tokensregex.types.AllowedClasses;
 import edu.stanford.nlp.ling.tokensregex.types.Value;
 import edu.stanford.nlp.pipeline.CoreMapAggregator;
 import edu.stanford.nlp.pipeline.CoreMapAttributeAggregator;
@@ -38,12 +39,18 @@ public class EnvLookup {
     return AnnotationLookup.toCoreKey(name);
   }
 
+  /**
+   * Look up an annotation key by its short name, such as {@code ner}, or by the name of its class.
+   *
+   * @return The annotation key, or null if there is no such key or class
+   * @throws SecurityException if there is a class with that name, but it is not one which patterns can use
+   * @see AllowedClasses
+   */
   public static Class lookupAnnotationKeyWithClassname(Env env, String name) {
     Class annotationKey = lookupAnnotationKey(env, name);
     if (annotationKey == null) {
       try {
-        Class clazz = Class.forName(name);
-        return clazz;
+        return AllowedClasses.forName(name);
       } catch (ClassNotFoundException ex) {
       }
       return null;

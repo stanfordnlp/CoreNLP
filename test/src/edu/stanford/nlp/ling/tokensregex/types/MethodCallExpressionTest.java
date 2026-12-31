@@ -74,9 +74,19 @@ public class MethodCallExpressionTest {
   public void testUnknownMethod() {
     try {
       call("foo", "bar");
+      fail("Expected a SecurityException");
+    } catch (SecurityException e) {
+      assertTrue(e.getMessage(), e.getMessage().contains("the method bar of class java.lang.String"));
+    }
+  }
+
+  @Test
+  public void testWrongArguments() {
+    try {
+      call("foo", "substring", "bar");
       fail("Expected a RuntimeException");
     } catch (RuntimeException e) {
-      assertTrue(e.getMessage(), e.getMessage().contains("Cannot find method bar"));
+      assertTrue(e.getMessage(), e.getMessage().contains("Cannot find method substring with matching arguments"));
     }
   }
 }

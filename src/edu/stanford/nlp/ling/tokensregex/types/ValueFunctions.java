@@ -1301,6 +1301,7 @@ public class ValueFunctions {
       String fieldName = (String) in.get(1).get();
       try {
         Object obj = v.get();
+        AllowedClasses.checkField(obj, fieldName);
         Field f = obj.getClass().getField(fieldName);
         if (in.size() >= 3) {
           Value fieldValue = in.get(2);
