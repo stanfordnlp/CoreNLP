@@ -3448,7 +3448,7 @@ public class SUTime  {
   public static final int HALFDAY_UNKNOWN = -1;
 
   // Helper time class
-  protected static class IsoTime extends PartialTime {
+  public static class IsoTime extends PartialTime {
     public int hour = -1;
     public int minute = -1;
     public int second = -1;

@@ -14,7 +14,6 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
 import java.util.*;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
@@ -99,6 +98,12 @@ import java.util.regex.Pattern;
  *   <tr><td>{@code EQ(X,Y) or X == Y}</td><td>Returns {@code X == Y}</td></tr>
  *   <tr><td>{@code NE(X,Y) or X != Y}</td><td>Returns {@code X != Y}</td></tr>
  * </table>
+ *
+ * <p>
+ *   Expressions can also use Java classes, in order to construct objects, call their methods, and access their fields.
+ *   Only the classes, methods, and fields listed in {@link AllowedClasses} can be used.
+ *   See there for how to use your own classes in your own rules.
+ * </p>
  *
  * @author Angel Chang
  */
@@ -952,6 +957,7 @@ public class Expressions  {
         throw new RuntimeException(sb.toString());
       } else if (funcValue instanceof Class) {
         Class c = (Class) funcValue;
+        AllowedClasses.checkConstructor(c);
         List<Value> evaled = new ArrayList<>();
         for (Expression param:params) {
           evaled.add(param.evaluate(env, args));
@@ -1087,42 +1093,20 @@ public class Expressions  {
     }
 
     /**
-     * Finds a method of an object which we have permission to call.
-     * <br>
-     * The class of the object might not be public, in which case its methods cannot be
-     * called using reflection, even if they are public.  For example, this is the case for
-     * the MatchResult from {@code Matcher.toMatchResult()}, or for the List from {@code List.of()}.
-     * The same method can still be called if it comes from a public superclass or interface.
+     * Finds a method of an object which expressions are allowed to call.
+     * The method is looked up in the allowed types, not in the class of the object.
      *
-     * @return The method, or null if there is no such method.
-     *         If the method exists, but there is no way to call it, it is still returned,
-     *         so that trying to call it will explain why not.
+     * @see AllowedClasses#typesWithMethod
+     * @return The method, or null if there is no such method
      */
-    private static Method findCallableMethod(Object object, String name, Class<?>[] paramTypes) {
-      Method inaccessible = null;
-      Set<Class<?>> seen = new HashSet<>();
-      Deque<Class<?>> types = new ArrayDeque<>();
-      types.add(object.getClass());
-      while ( ! types.isEmpty()) {
-        Class<?> type = types.remove();
-        if ( ! seen.add(type)) {
-          continue;
-        }
+    private static Method findAllowedMethod(Object object, String name, Class<?>[] paramTypes) {
+      for (Class<?> type : AllowedClasses.typesWithMethod(object, name)) {
         Method method = findMethod(type, name, paramTypes);
         if (method != null) {
-          if (method.canAccess(Modifier.isStatic(method.getModifiers()) ? null : object)) {
-            return method;
-          }
-          if (inaccessible == null) {
-            inaccessible = method;
-          }
+          return method;
         }
-        if (type.getSuperclass() != null) {
-          types.add(type.getSuperclass());
-        }
-        types.addAll(Arrays.asList(type.getInterfaces()));
       }
-      return inaccessible;
+      return null;
     }
 
     public Value evaluate(Env env, Object... args) {
@@ -1151,9 +1135,10 @@ public class Expressions  {
           //throw new RuntimeException("Missing evaluated value for " + params.get(i));
         }
       }
-      Method method = findCallableMethod(mainObj, function, paramTypes);
+      AllowedClasses.checkMethod(mainObj, function);
+      Method method = findAllowedMethod(mainObj, function, paramTypes);
       if (method == null) {
-        throw new RuntimeException("Cannot find method " + function + " on object of class " + c);
+        throw new RuntimeException("Cannot find method " + function + " with matching arguments on object of class " + c);
       }
       try {
         Object res = method.invoke(mainObj, objs);
@@ -1293,6 +1278,7 @@ public class Expressions  {
             if (TYPE_CLASS.equals(typeValue.getType())) {
               // Variable maps to a java class
               Class<?> c = (Class<?>) typeValue.get();
+              AllowedClasses.checkConstructor(c);
               try {
                 Object obj = c.getDeclaredConstructor().newInstance();
                 // for any field other than the "type", set the value of the field
@@ -1300,6 +1286,7 @@ public class Expressions  {
                 for (String s:cv.value.keySet()) {
                   if (!"type".equals(s)) {
                     Value<?> v = cv.value.get(s).evaluate(env, args);
+                    AllowedClasses.checkField(obj, s);
                     try {
                       Field f = c.getField(s);
                       Object objVal =  toCompatibleObject(f, v.get());
@@ -1322,6 +1309,7 @@ public class Expressions  {
               Class<?> c = typeValue.get().getClass();
               try {
                 Method m = c.getMethod("create", CompositeValue.class);
+                AllowedClasses.checkMethod(typeValue.get(), "create");
                 CompositeValue evaluatedCv = cv.evaluateNoTypeConversion(env, args);
                 try {
                   return new PrimitiveValue<>(typeName, m.invoke(typeValue.get(), evaluatedCv));
@@ -1340,7 +1328,7 @@ public class Expressions  {
             case TYPE_ANNOTATION_KEY: {
               String className = (String) value.get();
               try {
-                return new PrimitiveValue<Class>(TYPE_ANNOTATION_KEY, Class.forName(className));
+                return new PrimitiveValue<Class>(TYPE_ANNOTATION_KEY, AllowedClasses.forName(className));
               } catch (ClassNotFoundException ex) {
                 throw new RuntimeException("Unknown class " + className, ex);
               }
@@ -1348,7 +1336,7 @@ public class Expressions  {
             case TYPE_CLASS: {
               String className = (String) value.get();
               try {
-                return new PrimitiveValue<Class>(TYPE_CLASS, Class.forName(className));
+                return new PrimitiveValue<Class>(TYPE_CLASS, AllowedClasses.forName(className));
               } catch (ClassNotFoundException ex) {
                 throw new RuntimeException("Unknown class " + className, ex);
               }
