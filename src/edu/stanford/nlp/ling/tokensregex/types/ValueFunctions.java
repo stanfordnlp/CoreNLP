@@ -1107,6 +1107,17 @@ public class ValueFunctions {
     }
   };
 
+  /**
+   * TRUE, FALSE, and NIL are single objects used by every pattern, so a tag on one of them
+   * would be there for all of the other patterns.  Instead, the tag goes on a copy.
+   */
+  private static Value taggable(Value v) {
+    if (v == Expressions.TRUE || v == Expressions.FALSE || v == Expressions.NIL) {
+      return v.withOwnTags();
+    }
+    return v;
+  }
+
   public static final ValueFunction SET_VALUE_TAG_FUNCTION = new NamedValueFunction("VALUE_TAG") {
     @Override
     public String getParamDesc() {
@@ -1131,7 +1142,7 @@ public class ValueFunctions {
     }
     @Override
     public Value apply(Env env, List<Value> in) {
-      Value v = in.get(0);
+      Value v = taggable(in.get(0));
       Tags tags = v.getTags();
       if (tags == null) {
         v.setTags(tags = new Tags());
@@ -1197,7 +1208,7 @@ public class ValueFunctions {
     }
     @Override
     public Value apply(Env env, List<Value> in) {
-      Value v = in.get(0);
+      Value v = taggable(in.get(0));
       Tags tags = v.getTags();
       if (tags == null) {
         v.setTags(tags = new Tags());
