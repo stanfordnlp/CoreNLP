@@ -386,6 +386,46 @@ public class StanfordCoreNLPServerITest {
     }
   }
 
+  private static boolean initialized = false;
+
+  /** Notices if a request runs any code from a class which it should not be able to use */
+  public static class NotForClients {
+    static {
+      initialized = true;
+    }
+  }
+
+  /** A client should not be able to run Java code by using an expression in a TokensRegex pattern */
+  @Test
+  public void testTokensRegexExpressions() throws IOException {
+    byte[] message = "The dog ate a fish".getBytes("utf-8");
+    String[] refused = {
+      "[ {{ word.getClass() }} ]",
+      "[ {{ ENV.getVariables() }} ]",
+      "[ {{ word == { type:\"CLASS\", value:\"" + NotForClients.class.getName() + "\" } }} ]",
+    };
+    for (String pattern : refused) {
+      String encoded = URLEncoder.encode(pattern, "utf-8");
+      URL url = new URL("http", "localhost", port, "/tokensregex?pattern=" + encoded + "&" + propsQuery("annotators", "tokenize"));
+      Pair<Integer, String> result = postForStatus(url, message);
+      Assert.assertEquals(pattern + " -> " + result.second(), Integer.valueOf(HttpURLConnection.HTTP_BAD_REQUEST), result.first());
+      Assert.assertTrue(result.second(), result.second().contains("TokensRegex expressions are not allowed to use"));
+
+      // this property is also compiled as a TokensRegex pattern
+      url = new URL("http", "localhost", port, "/?annotators=tokenize&ssplit.boundaryMultiTokenRegex=" + encoded);
+      result = postForStatus(url, message);
+      Assert.assertEquals(pattern + " -> " + result.second(), Integer.valueOf(HttpURLConnection.HTTP_INTERNAL_ERROR), result.first());
+      Assert.assertTrue(result.second(), result.second().contains("TokensRegex expressions are not allowed to use"));
+    }
+    Assert.assertFalse(initialized);
+
+    String allowed = URLEncoder.encode("[ {{ word.toUpperCase() == \"DOG\" }} ]", "utf-8");
+    URL url = new URL("http", "localhost", port, "/tokensregex?pattern=" + allowed + "&" + propsQuery("annotators", "tokenize"));
+    Pair<Integer, String> result = postForStatus(url, message);
+    Assert.assertEquals(result.second(), Integer.valueOf(HttpURLConnection.HTTP_OK), result.first());
+    Assert.assertTrue(result.second(), result.second().contains("\"dog\""));
+  }
+
   /** A request to the wrong path should explain which path to use, and how to change it */
   @Test
   public void testUnknownPath() throws IOException {
