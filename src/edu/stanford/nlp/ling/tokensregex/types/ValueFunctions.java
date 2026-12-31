@@ -5,6 +5,7 @@ import edu.stanford.nlp.ling.tokensregex.*;
 import edu.stanford.nlp.pipeline.ChunkAnnotationUtils;
 import edu.stanford.nlp.process.CoreLabelTokenFactory;
 import edu.stanford.nlp.util.*;
+import edu.stanford.nlp.util.logging.Redwood;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.ParameterizedType;
@@ -20,6 +21,9 @@ import java.util.regex.Pattern;
  * @author Angel Chang
  */
 public class ValueFunctions {
+
+  /** A logger for this class */
+  private static final Redwood.RedwoodChannels log = Redwood.channels(ValueFunctions.class);
 
   private ValueFunctions() {} // static methods
 
@@ -457,6 +461,37 @@ public class ValueFunctions {
     }
   };
 
+  /** The largest width or precision which {@code Format} and {@code Print} accept, such as the 2 in {@code %02d} */
+  public static final int MAX_FORMAT_WIDTH = 999;
+
+  /** Matches the start of each format specifier, up to and including the first letter or percent sign */
+  private static final Pattern FORMAT_SPECIFIER = Pattern.compile("%([^A-Za-z%]*)[A-Za-z%]");
+
+  private static final Pattern LONG_NUMBER = Pattern.compile("[0-9]{4}");
+
+  /**
+   * Format the arguments after the first one, using the first one as the format.
+   *<br>
+   * A width takes only a few characters to write, but the result has that many characters.
+   * Without a limit, a very short pattern could use all of the memory.
+   *
+   * @throws IllegalArgumentException if the format is not valid, or if a width is more than {@link #MAX_FORMAT_WIDTH}
+   */
+  private static String format(List<Value> in) {
+    String format = (String) in.get(0).get();
+    Matcher specifiers = FORMAT_SPECIFIER.matcher(format);
+    while (specifiers.find()) {
+      if (LONG_NUMBER.matcher(specifiers.group(1)).find()) {
+        throw new IllegalArgumentException("Width or precision over " + MAX_FORMAT_WIDTH + " in a TokensRegex format: " + specifiers.group());
+      }
+    }
+    Object[] args = new Object[in.size()-1];
+    for (int i = 1; i < in.size(); i++) {
+      args[i-1] = in.get(i).get();
+    }
+    return String.format(format, args);
+  }
+
   public static final ValueFunction PRINT_FUNCTION = new NamedValueFunction("PRINT") {
     @Override
     public String getParamDesc() {
@@ -476,17 +511,9 @@ public class ValueFunctions {
 
     @Override
     public Value apply(Env env, List<Value> in) {
-      if (in.size() > 1) {
-        String format = (String) in.get(0).get();
-        Object[] args = new Object[in.size()-1];
-        for (int i = 1; i < in.size(); i++) {
-          args[i-1] = in.get(i).get();
-        }
-        String res = String.format(format,  args);
-        System.out.print(res);
-      } else {
-        System.out.print(in.get(0));
-      }
+      String res = (in.size() > 1) ? format(in) : String.valueOf(in.get(0));
+      // line breaks would let a pattern from a client write its own lines in the log of a server
+      log.info(res.replaceAll("\\p{Cntrl}", " "));
       return null;
     }
   };
@@ -510,13 +537,7 @@ public class ValueFunctions {
 
     @Override
     public Value apply(Env env, List<Value> in) {
-      String format = (String) in.get(0).get();
-      Object[] args = new Object[in.size()-1];
-      for (int i = 1; i < in.size(); i++) {
-        args[i-1] = in.get(i).get();
-      }
-      String res = String.format(format,  args);
-      return new Expressions.PrimitiveValue(Expressions.TYPE_STRING, res);
+      return new Expressions.PrimitiveValue(Expressions.TYPE_STRING, format(in));
     }
   };
 
