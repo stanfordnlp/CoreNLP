@@ -61,7 +61,7 @@ import java.util.regex.Pattern;
  *   <tr><td>{@code Split(CoreMap, delimRegex, includeMatched)}</td><td>Split one CoreMap into smaller coremaps using the specified delimRegex on the text of the CoreMap.
  *     If includeMatched is true, pieces that matches the delimRegex are included in the final list of CoreMaps</td></tr>
  *   <tr><th colspan="2">Tagging functions</th></tr>
- *   <tr><td>{@code Tag(CoreMap or List&lt;CoreMap&gt;, tag, value)<br>VTag(Value,tag,value)}</td><td>Sets a temporary tag on the CoreMap(s) or Value</td></tr>
+ *   <tr><td>{@code Tag(CoreMap or List&lt;CoreMap&gt;, tag, value)<br>VTag(Value,tag,value)}</td><td>Sets a temporary tag on the CoreMap(s) or Value.  {@code TRUE}, {@code FALSE}, and {@code NIL} cannot be tagged, so {@code VTag} returns a copy with the tag instead</td></tr>
  *   <tr><td>{@code GetTag(CoreMap or List&lt;CoreMap&gt;, tag)<br>GetVTag(Value,tag)}</td><td>Returns the temporary tag on the CoreMap(s) or Value</td></tr>
  *   <tr><td>{@code RemoveTag(CoreMap or List&lt;CoreMap&gt;, tag)<br>RemoveVTag(Value,tag)}</td><td>Removes the temporary tag on the CoreMap(s) or Value</td></tr>
  *   <tr><th colspan="2">Regex functions</th></tr>
@@ -436,6 +436,13 @@ public class Expressions  {
 
     public Value evaluate(Env env, Object... args) {
       return this;
+    }
+
+    @Override
+    public Value<T> withOwnTags() {
+      PrimitiveValue<T> copy = new PrimitiveValue<>(typename, value);
+      copy.setTags((tags != null) ? tags.copy() : null);
+      return copy;
     }
 
     public String toString() {
@@ -1196,6 +1203,13 @@ public class Expressions  {
         evaluated = this;
         disableCaching = !checkValue();
       }
+    }
+
+    @Override
+    public Value<Map<String,Expression>> withOwnTags() {
+      CompositeValue copy = new CompositeValue(value, evaluated == this);
+      copy.setTags((tags != null) ? tags.copy() : null);
+      return copy;
     }
 
     private boolean checkValue() {

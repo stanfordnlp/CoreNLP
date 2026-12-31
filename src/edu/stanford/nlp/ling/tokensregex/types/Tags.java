@@ -29,6 +29,15 @@ public class Tags implements Serializable {
     }
   }
 
+  /** Returns new tags with the same names and values */
+  Tags copy() {
+    Tags copy = new Tags();
+    if (tags != null) {
+      copy.tags.putAll(tags);
+    }
+    return copy;
+  }
+
   public Collection<String> getTags() {
     return tags.keySet();
   }
