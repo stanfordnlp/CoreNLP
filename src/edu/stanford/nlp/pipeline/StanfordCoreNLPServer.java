@@ -1955,7 +1955,9 @@ public class StanfordCoreNLPServer implements Runnable {
               }));
             }
           }), doc);
-        } catch (BadPatternException e) {
+        } catch (BadPatternException | SecurityException e) {
+          // SecurityException is for an expression in the pattern which uses something not in AllowedClasses.
+          // That is not known until the pattern is used, as it depends on the values in the expression
           warn(e.getMessage());
           try {
             respondBadInput(e.getMessage(), httpExchange);
