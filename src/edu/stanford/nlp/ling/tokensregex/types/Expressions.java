@@ -74,7 +74,8 @@ import java.util.regex.Pattern;
  *   <tr><td>{@code Set(object or map, fieldname, value)}<br>{@code Set(list,index,value)}</td><td>Set the field to the specified value</td></tr>
  *   <tr><td>{@code Get(object or map, fieldname) or object.fieldname <br>Get(list,index) or list[index]}</td><td>Returns the value of the specified field</td></tr>
  *   <tr><th colspan="2">String functions</th></tr>
- *   <tr><td>{@code Format(format,arg1,arg2,...)}</td><td>Returns formatted string</td></tr>
+ *   <tr><td>{@code Format(format,arg1,arg2,...)}</td><td>Returns formatted string.  The largest width or precision allowed is 999</td></tr>
+ *   <tr><td>{@code Print(value)<br>Print(format,arg1,arg2,...)}</td><td>Logs the value or the formatted string, for debugging</td></tr>
  *   <tr><td>{@code Concat(str1,str2,...)}</td><td>Returns strings concatenated together</td></tr>
  *   <tr><td>{@code Join(glue,str1,str2,...)}</td><td>Returns strings concatenated together with glue in the middle</td></tr>
  *   <tr><td>{@code Lowercase(str)}</td><td>Returns the lowercase form of the string</td></tr>
