@@ -1803,7 +1803,7 @@ public class UniversalEnglishGrammaticalRelations {
    * The condition on an EDITED group that it has no SAME_LABEL_REPAIR.
    */
   private static final String NO_SAME_LABEL_REPAIR =
-    " !$++ (__ " + REPAIRS_GROUP + " !$-- (!" + REPAIR_SKIPPED_NODES + " $-- =group))";
+    " !$++ (!" + REPAIR_SKIPPED_NODES + " " + REPAIRS_GROUP + " !$-- (!" + REPAIR_SKIPPED_NODES + " $-- =group))";
 
   /**
    * A phrase which is not in REPAIR_SKIPPED_NODES.

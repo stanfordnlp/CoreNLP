@@ -1934,6 +1934,14 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "det(kind-4, what-3)\n" +
            "root(ROOT-0, kind-4)\n" +
            "acl(kind-4, of-5)\n"},
+         // when a filler is the only other thing in the phrase, it is the head,
+         // and the EDITED node is its reparandum
+         {TestType.BASIC,
+          "(ROOT (FRAG (EDITED (XX W-)) (INTJ (XX w-) (UH well) (UH yeah)) (. .)))",
+          "reparandum(w--2, W--1)\n" +
+           "root(ROOT-0, w--2)\n" +
+           "dep(w--2, well-3)\n" +
+           "dep(w--2, yeah-4)\n"},
          // fillers between the EDITED node and the repair are skipped
          {TestType.BASIC,
           "(S (EDITED (NP (PRP i))) (INTJ (UH uh)) (NP (PRP we)) (VP (VBD left)))",
