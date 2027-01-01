@@ -1719,6 +1719,46 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "root(ROOT-0, mail-4)\n" +
            "obj(mail-4, her-5)\n" +
            "advmod(mail-4, sometimes-6)\n"},
+         // with two xcomps under the control verb, the WH-word attaches to
+         // the first of them, "do", where its trace is
+         {TestType.BASIC,
+          "(TOP (S (EDITED (CC and)) (CC and) (NP-SBJ (PRP it)) (VP (VBZ 's) (ADJP-PRD (RB very) (JJ specific) (PP (IN about) (SBAR-NOM (WHNP-2 (WP what)) (S (NP-SBJ-1 (DT the) (NNP United) (NNP States)) (VP (VBZ is) (VP (VBG willing) (S (NP-SBJ (-NONE- *PRO*-1)) (VP (TO to) (VP (VB do) (NP (-NONE- *T*-2))))) (INTJ (UH uh)) (S-PRP (NP-SBJ (-NONE- *PRO*-1)) (VP (TO to) (VP (VB take) (NP (DT a) (NN step)) (ADVP-DIR (RB forward) (PP (IN towards) (NP (PRP them))))))) (SBAR-ADV (SINV (MD should) (NP-SBJ (PRP they)) (VP (VB dismantle) (NP (NP (DT all) (PRP$ their) (JJ nuclear) (NNS programs)) (CC and) (NP (NP (PRP$ their) (NNS weapons)) (PP (IN of) (NP (JJ mass) (NN destruction))))))))))))))) (. /.)))",
+          "reparandum(specific-6, and-1)\n" +
+           "cc(specific-6, and-2)\n" +
+           "conj(specific-6, it-3)\n" +
+           "cop(specific-6, 's-4)\n" +
+           "advmod(specific-6, very-5)\n" +
+           "root(ROOT-0, specific-6)\n" +
+           "mark(willing-13, about-7)\n" +
+           "obj(do-15, what-8)\n" +
+           "det(States-11, the-9)\n" +
+           "compound(States-11, United-10)\n" +
+           "nsubj(willing-13, States-11)\n" +
+           "aux(willing-13, is-12)\n" +
+           "advcl(specific-6, willing-13)\n" +
+           "mark(do-15, to-14)\n" +
+           "xcomp(willing-13, do-15)\n" +
+           "discourse(willing-13, uh-16)\n" +
+           "mark(take-18, to-17)\n" +
+           "xcomp(willing-13, take-18)\n" +
+           "det(step-20, a-19)\n" +
+           "obj(take-18, step-20)\n" +
+           "advmod(take-18, forward-21)\n" +
+           "case(them-23, towards-22)\n" +
+           "obl(forward-21, them-23)\n" +
+           "aux(dismantle-26, should-24)\n" +
+           "nsubj(dismantle-26, they-25)\n" +
+           "advcl(willing-13, dismantle-26)\n" +
+           "det:predet(programs-30, all-27)\n" +
+           "nmod:poss(programs-30, their-28)\n" +
+           "amod(programs-30, nuclear-29)\n" +
+           "obj(dismantle-26, programs-30)\n" +
+           "cc(weapons-33, and-31)\n" +
+           "nmod:poss(weapons-33, their-32)\n" +
+           "conj(programs-30, weapons-33)\n" +
+           "case(destruction-36, of-34)\n" +
+           "amod(destruction-36, mass-35)\n" +
+           "nmod(weapons-33, destruction-36)\n"},
          // issue #832: every word gets a head, including the words after
          // the PRN in this FRAG
          {TestType.BASIC,
