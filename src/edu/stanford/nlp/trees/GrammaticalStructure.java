@@ -435,18 +435,28 @@ public abstract class GrammaticalStructure implements Serializable  {
     return sb.toString();
   }
 
+  /**
+   * Attaches each node which no relation gave a governor to the head of
+   * its parent, with the generic dependent relation.
+   *<br>
+   * A node which already has a governor is left alone, even if that
+   * governor is not attached yet, since it gets attached when its own
+   * turn comes.  For example, a reparandum attaches to a repair after
+   * it, and the repair may only get its governor from this method.
+   * A node is also left alone if attaching it would make a cycle,
+   * which happens when an edge goes from a lower node to a node higher
+   * up.
+   */
   private static void attachStrandedNodes(TreeGraphNode t, TreeGraphNode root, boolean attach, Predicate<String> puncFilter, Predicate<String> tagFilter, DirectedMultiGraph<TreeGraphNode, GrammaticalRelation> basicGraph) {
     if (t.isLeaf()) {
       return;
     }
     if (attach && puncFilter.test(t.headWordNode().label().value()) &&
         tagFilter.test(t.headWordNode().label().tag())) {
-      // make faster by first looking for links from parent
-      // it is necessary to look for paths using all directions
-      // because sometimes there are edges created from lower nodes to
-      // nodes higher up
       TreeGraphNode parent = t.parent().highestNodeWithSameHead();
-      if (!basicGraph.isEdge(parent, t) && basicGraph.getShortestPath(root, t, false) == null) {
+      Set<TreeGraphNode> governors = basicGraph.getParents(t);
+      if ((governors == null || governors.isEmpty()) &&
+          basicGraph.getShortestPath(t, parent, true) == null) {
         basicGraph.add(parent, t, GrammaticalRelation.DEPENDENT);
       }
     }

@@ -1904,6 +1904,27 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "dep(sisters-5, know-8)\n" +
            "cc(things-10, and-9)\n" +
            "conj(sisters-5, things-10)\n"},
+         // the repair gets its governor only when the stranded nodes are
+         // attached, after the EDITED node is already its reparandum.
+         // Every word still gets a head
+         {TestType.BASIC,
+          "(TOP (S (NP (NNS houses)) (VP (VBP have) (NP (NNS leases)) (PP (IN at) (NP (NP (DT a) (JJ meager) (NN rate)) (, ,) (EDITED (XX %pw)) (NP (NP (DT an) (JJ old) (NN rate)) (, ,) (INTJ (UH uh)) (, ,) (SBAR (IN before) (S (NP (DT the) (NN rate)) (VP (VBD increased))))))))))",
+          "nsubj(have-2, houses-1)\n" +
+           "root(ROOT-0, have-2)\n" +
+           "obj(have-2, leases-3)\n" +
+           "case(rate-7, at-4)\n" +
+           "det(rate-7, a-5)\n" +
+           "amod(rate-7, meager-6)\n" +
+           "obl(have-2, rate-7)\n" +
+           "reparandum(rate-12, %pw-9)\n" +
+           "det(rate-12, an-10)\n" +
+           "amod(rate-12, old-11)\n" +
+           "dep(rate-7, rate-12)\n" +
+           "discourse(rate-12, uh-14)\n" +
+           "mark(increased-19, before-16)\n" +
+           "det(rate-18, the-17)\n" +
+           "nsubj(increased-19, rate-18)\n" +
+           "acl(rate-12, increased-19)\n"},
          // fillers between the EDITED node and the repair are skipped
          {TestType.BASIC,
           "(S (EDITED (NP (PRP i))) (INTJ (UH uh)) (NP (PRP we)) (VP (VBD left)))",
