@@ -1821,7 +1821,7 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
           "nsubj(got-2, they-1)\n" +
            "root(ROOT-0, got-2)\n" +
            "obj(got-2, coffee-3)\n" +
-           "reparandum(got-2, and-4)\n" +
+           "reparandum(left-8, and-4)\n" +
            "discourse(and-4, um-5)\n" +
            "cc(and-4, and-6)\n" +
            "cc(left-8, and-7)\n" +
@@ -1835,6 +1835,35 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "reparandum(court-7, the-5)\n" +
            "det(court-7, the-6)\n" +
            "root(ROOT-0, court-7)\n"},
+         // when the head of the parent comes before the EDITED node, the
+         // EDITED node attaches to the next phrase instead
+         {TestType.BASIC,
+          "(S (NP (DT these) (NNS people)) (VP (VBP lack) (NP (NP (DT the) (NN means)) (PP (IN of) (S (VP (VBG paying) (EDITED (XX %pw)) (, ,) (PRN (S (NP (PRP I)) (VP (VBP mean)))) (, ,) (NP (JJ high) (JJ rental) (NNS fees))))))))",
+          "det(people-2, these-1)\n" +
+           "nsubj(lack-3, people-2)\n" +
+           "root(ROOT-0, lack-3)\n" +
+           "det(means-5, the-4)\n" +
+           "obj(lack-3, means-5)\n" +
+           "mark(paying-7, of-6)\n" +
+           "acl(means-5, paying-7)\n" +
+           "reparandum(fees-15, %pw-8)\n" +
+           "nsubj(mean-11, I-10)\n" +
+           "parataxis(paying-7, mean-11)\n" +
+           "amod(fees-15, high-13)\n" +
+           "amod(fees-15, rental-14)\n" +
+           "obj(paying-7, fees-15)\n"},
+         {TestType.BASIC,
+          "(S (NP (PRP she)) (VP (VBD talked) (PP (IN about) (NP (NP (PRP$ her) (NNS sisters)) (EDITED (CC and)) (PRN (S (NP (PRP you)) (VP (VBP know)))) (CC and) (NP (NNS things))))))",
+          "nsubj(talked-2, she-1)\n" +
+           "root(ROOT-0, talked-2)\n" +
+           "case(sisters-5, about-3)\n" +
+           "nmod:poss(sisters-5, her-4)\n" +
+           "obl(talked-2, sisters-5)\n" +
+           "reparandum(things-10, and-6)\n" +
+           "nsubj(know-8, you-7)\n" +
+           "dep(sisters-5, know-8)\n" +
+           "cc(things-10, and-9)\n" +
+           "conj(sisters-5, things-10)\n"},
          // fillers between the EDITED node and the repair are skipped
          {TestType.BASIC,
           "(S (EDITED (NP (PRP i))) (INTJ (UH uh)) (NP (PRP we)) (VP (VBD left)))",

@@ -1800,13 +1800,44 @@ public class UniversalEnglishGrammaticalRelations {
     " !$++ (!" + REPAIR_SKIPPED_NODES + " $++ =repair)%s) " + REPAIRS_GROUP;
 
   /**
-   * The parent of an EDITED group with no SAME_LABEL_REPAIR.  The
-   * repair is then the rest of the parent, so the group attaches to
-   * the head of the parent.
+   * The condition on an EDITED group that it has no SAME_LABEL_REPAIR.
+   */
+  private static final String NO_SAME_LABEL_REPAIR =
+    " !$++ (__ " + REPAIRS_GROUP + " !$-- (!" + REPAIR_SKIPPED_NODES + " $-- =group))";
+
+  /**
+   * A phrase which is not in REPAIR_SKIPPED_NODES.
+   */
+  private static final String LATER_PHRASE =
+    "!" + REPAIR_SKIPPED_NODES + " < (__ < __)";
+
+  /**
+   * A node whose head word is named head.
+   */
+  private static final String HEAD_WORD =
+    "__ <<# (__=head <: (__ !< __))";
+
+  /**
+   * The parent of an EDITED group with no SAME_LABEL_REPAIR, when the
+   * head of the parent comes after the group, or no phrase comes after
+   * the group.  The repair is then the rest of the parent, so the group
+   * attaches to the head of the parent.
    */
   private static final String PARENT_OF_EDITED_GROUP =
-    "__ < (" + EDITED_GROUP +
-    " !$++ (__ " + REPAIRS_GROUP + " !$-- (!" + REPAIR_SKIPPED_NODES + " $-- =group))%s)";
+    HEAD_WORD + " < (" + EDITED_GROUP + NO_SAME_LABEL_REPAIR +
+    " [ !,, =head | !$++ (" + LATER_PHRASE + ") ]%s)";
+
+  /**
+   * The first phrase after an EDITED group with no SAME_LABEL_REPAIR,
+   * when the head of the parent comes before the group.  The repair
+   * comes after the group, so the group attaches to that phrase rather
+   * than to the head of the parent, as in "paying %pw, I mean, high
+   * rental fees" or "her sisters and you know and things".
+   */
+  private static final String NEXT_PHRASE_REPAIR =
+    LATER_PHRASE.replace("!" + REPAIR_SKIPPED_NODES, "!" + REPAIR_SKIPPED_NODES + "=repair") +
+    " > (" + HEAD_WORD + ") $-- (" + EDITED_GROUP + NO_SAME_LABEL_REPAIR +
+    " ,, =head !$++ (" + LATER_PHRASE + " $++ =repair)%s)";
 
   /**
    * The "reparandum" grammatical relation.  A disfluency marked with
@@ -1817,8 +1848,10 @@ public class UniversalEnglishGrammaticalRelations {
    * "in - in the parks", or "the uh the injuries".  Otherwise the repair is
    * the rest of the parent, as in "did you - did you put it",
    * "I think, I think that", or "the the court", and the disfluency
-   * attaches to the head of the parent.  Nested EDITED nodes all
-   * attach to the same word.
+   * attaches to the head of the parent.  When the head of the parent
+   * comes before the disfluency, it attaches to the next phrase instead,
+   * so that it never attaches to a word before it.  Nested EDITED nodes
+   * all attach to the same word.
    * <br>
    * Examples: <br>
    * "i i i'm going to a- you know apr- approach my uh" gives
@@ -1832,7 +1865,9 @@ public class UniversalEnglishGrammaticalRelations {
             String.format(SAME_LABEL_REPAIR, GROUP_TARGETS[0]),
             String.format(SAME_LABEL_REPAIR, GROUP_TARGETS[1]),
             String.format(PARENT_OF_EDITED_GROUP, GROUP_TARGETS[0]),
-            String.format(PARENT_OF_EDITED_GROUP, GROUP_TARGETS[1]));
+            String.format(PARENT_OF_EDITED_GROUP, GROUP_TARGETS[1]),
+            String.format(NEXT_PHRASE_REPAIR, GROUP_TARGETS[0]),
+            String.format(NEXT_PHRASE_REPAIR, GROUP_TARGETS[1]));
 
 
   /**
