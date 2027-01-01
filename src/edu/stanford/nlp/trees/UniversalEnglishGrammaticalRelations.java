@@ -1753,6 +1753,89 @@ public class UniversalEnglishGrammaticalRelations {
 
 
   /**
+   * The nodes which are skipped when looking for the repair which
+   * follows an EDITED node: further EDITED nodes, fillers such as
+   * "uh" and "you know", and punctuation.
+   */
+  private static final String REPAIR_SKIPPED_NODES =
+    "/^(?:EDITED|PRN|INTJ|-DFL-|-NONE-|,|:|\\.|``|''|-LRB-|-RRB-)$/";
+
+  /**
+   * An EDITED node which is not directly inside another EDITED node.
+   * Its head child is named cat.  Nested EDITED nodes form one group
+   * with the outermost of them, and the whole group attaches to the
+   * same word.
+   */
+  private static final String EDITED_GROUP =
+    "EDITED=group !> EDITED <# __=cat";
+
+  /**
+   * Each node of an EDITED group is a target: the group itself, or
+   * any EDITED node inside it through a chain of EDITED nodes.
+   */
+  private static final String[] GROUP_TARGETS = {
+    " == EDITED=target", " <+(EDITED) EDITED=target"
+  };
+
+  /**
+   * The condition on a phrase which repairs an EDITED group: it has
+   * the same label as the group's head child, as in
+   * {@code (EDITED (NP i)) (NP i)}, or the head child is a single word
+   * and the phrase starts with a word of the same tag, as in
+   * {@code (EDITED (DT the)) (NP (DT the) (NNS injuries))}.
+   */
+  private static final String REPAIRS_GROUP =
+    "< (__ < __) [ == ~cat | <<, (~cat <: (__ !< __)) ]";
+
+  /**
+   * The repair of an EDITED group: its first sister after it, not
+   * counting REPAIR_SKIPPED_NODES, when that sister meets REPAIRS_GROUP.
+   * A repair which is a single word, such as the second "the" in
+   * {@code (NP (EDITED (DT the)) (DT the) (NN court))}, is usually a
+   * function word, and the group attaches to the head of the parent
+   * instead.
+   */
+  private static final String SAME_LABEL_REPAIR =
+    "!" + REPAIR_SKIPPED_NODES + "=repair $-- (" + EDITED_GROUP +
+    " !$++ (!" + REPAIR_SKIPPED_NODES + " $++ =repair)%s) " + REPAIRS_GROUP;
+
+  /**
+   * The parent of an EDITED group with no SAME_LABEL_REPAIR.  The
+   * repair is then the rest of the parent, so the group attaches to
+   * the head of the parent.
+   */
+  private static final String PARENT_OF_EDITED_GROUP =
+    "__ < (" + EDITED_GROUP +
+    " !$++ (__ " + REPAIRS_GROUP + " !$-- (!" + REPAIR_SKIPPED_NODES + " $-- =group))%s)";
+
+  /**
+   * The "reparandum" grammatical relation.  A disfluency marked with
+   * an EDITED node in the Switchboard and OntoNotes treebanks attaches
+   * to the head of its repair.  The repair is the next phrase with the
+   * same label as the disfluency, or which starts with the same tag as
+   * a one word disfluency, if there is one, as in "i i i'm going",
+   * "in - in the parks", or "the uh the injuries".  Otherwise the repair is
+   * the rest of the parent, as in "did you - did you put it",
+   * "I think, I think that", or "the the court", and the disfluency
+   * attaches to the head of the parent.  Nested EDITED nodes all
+   * attach to the same word.
+   * <br>
+   * Examples: <br>
+   * "i i i'm going to a- you know apr- approach my uh" gives
+   * {@code reparandum}(i-3, i-1), {@code reparandum}(i-3, i-2),
+   * {@code reparandum}(approach, a-), and {@code reparandum}(approach, apr-) <br>
+   * "did you - did you put it" gives {@code reparandum}(put, did-1)
+   */
+  public static final GrammaticalRelation REPARANDUM =
+    new GrammaticalRelation(Language.UniversalEnglish, "reparandum", "reparandum",
+        DEPENDENT, ".*", tregexCompiler,
+            String.format(SAME_LABEL_REPAIR, GROUP_TARGETS[0]),
+            String.format(SAME_LABEL_REPAIR, GROUP_TARGETS[1]),
+            String.format(PARENT_OF_EDITED_GROUP, GROUP_TARGETS[0]),
+            String.format(PARENT_OF_EDITED_GROUP, GROUP_TARGETS[1]));
+
+
+  /**
    * The "list" relation.
    */
   public static final GrammaticalRelation LIST =
@@ -1947,6 +2030,7 @@ public class UniversalEnglishGrammaticalRelations {
             PARATAXIS,
             DISCOURSE_ELEMENT,
             GOES_WITH,
+            REPARANDUM,
             LIST,
             PREPOSITION,
             QMOD,

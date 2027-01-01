@@ -1745,11 +1745,11 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "compound(functions-24, charity-23)\n" +
            "obj(attend-22, functions-24)\n"},
          // issue #832: every word gets a head, including "apr-" inside the
-         // EDITED node
+         // EDITED node.  Nested EDITED nodes all attach to the same repair
          {TestType.BASIC,
           "(S (S (EDITED (EDITED (NP (PRP i))) (NP (PRP i))) (NP (PRP i)) (VP (VBP 'm) (VP (VBG going) (S (VP (TO to) (INTJ (UH uh)) (PRN (S (NP (PRP you)) (VP (VBP know)))) (EDITED (EDITED (VP (VB a-))) (PRN (S (NP (PRP you)) (VP (VBP know)))) (VP (VB apr-))) (VP (VB approach) (NP (PRP$ my) (INTJ (UH uh)) (PRN (S (NP (PRP you)) (VP (VBP know))))))))))))",
-          "dep(i-2, i-1)\n" +
-           "dep(going-5, i-2)\n" +
+          "reparandum(i-3, i-1)\n" +
+           "reparandum(i-3, i-2)\n" +
            "nsubj(going-5, i-3)\n" +
            "aux(going-5, 'm-4)\n" +
            "root(ROOT-0, going-5)\n" +
@@ -1757,15 +1757,71 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "discourse(approach-14, uh-7)\n" +
            "nsubj(know-9, you-8)\n" +
            "parataxis(approach-14, know-9)\n" +
-           "dep(apr--13, a--10)\n" +
+           "reparandum(approach-14, a--10)\n" +
            "nsubj(know-12, you-11)\n" +
            "parataxis(apr--13, know-12)\n" +
-           "dep(approach-14, apr--13)\n" +
+           "reparandum(approach-14, apr--13)\n" +
            "xcomp(going-5, approach-14)\n" +
            "nmod:poss(know-18, my-15)\n" +
            "discourse(know-18, uh-16)\n" +
            "nsubj(know-18, you-17)\n" +
            "obj(approach-14, know-18)\n"},
+         // an EDITED node with no repair of the same label attaches to the
+         // head of its parent
+         {TestType.BASIC,
+          "(S (EDITED (S (NP (PRP I)) (VP (VBP think)))) (, ,) (NP (PRP I)) (VP (VBP think) (SBAR (IN that) (S (NP (PRP it)) (VP (VBZ works))))))",
+          "nsubj(think-2, I-1)\n" +
+           "reparandum(think-5, think-2)\n" +
+           "nsubj(think-5, I-4)\n" +
+           "root(ROOT-0, think-5)\n" +
+           "mark(works-8, that-6)\n" +
+           "nsubj(works-8, it-7)\n" +
+           "ccomp(think-5, works-8)\n"},
+         {TestType.BASIC,
+          "(SQ (EDITED (SQ (VBD did) (NP (PRP you)))) (: -) (VBD did) (NP (PRP you)) (VP (VB put) (NP (PRP it))) (. ?))",
+          "reparandum(put-6, did-1)\n" +
+           "nsubj(did-1, you-2)\n" +
+           "aux(put-6, did-4)\n" +
+           "nsubj(put-6, you-5)\n" +
+           "root(ROOT-0, put-6)\n" +
+           "obj(put-6, it-7)\n"},
+         // an EDITED node attaches to the next phrase with the same label
+         {TestType.BASIC,
+          "(S (NP (PRP we)) (VP (VBD looked) (EDITED (PP-LOC (IN in))) (, ,) (PP-LOC (IN in) (NP (DT the) (NNS parks)))))",
+          "nsubj(looked-2, we-1)\n" +
+           "root(ROOT-0, looked-2)\n" +
+           "reparandum(parks-7, in-3)\n" +
+           "case(parks-7, in-5)\n" +
+           "det(parks-7, the-6)\n" +
+           "obl(looked-2, parks-7)\n"},
+         // when that next node is a single word, the EDITED node attaches
+         // to the head of the parent instead
+         {TestType.BASIC,
+          "(S (NP (PRP it)) (VP (VBZ is) (PP (IN at) (NP (EDITED (DT the)) (DT the) (NN court)))))",
+          "nsubj(court-6, it-1)\n" +
+           "cop(court-6, is-2)\n" +
+           "case(court-6, at-3)\n" +
+           "reparandum(court-6, the-4)\n" +
+           "det(court-6, the-5)\n" +
+           "root(ROOT-0, court-6)\n"},
+         // a one word EDITED node attaches to the next phrase which starts
+         // with the same tag
+         {TestType.BASIC,
+          "(S (NP (PRP it)) (VP (VBZ is) (PP (IN at) (NP (EDITED (DT the)) (INTJ (UH uh)) (NP (DT the) (NN court))))))",
+          "nsubj(court-7, it-1)\n" +
+           "cop(court-7, is-2)\n" +
+           "case(court-7, at-3)\n" +
+           "reparandum(court-7, the-4)\n" +
+           "discourse(court-7, uh-5)\n" +
+           "det(court-7, the-6)\n" +
+           "root(ROOT-0, court-7)\n"},
+         // fillers between the EDITED node and the repair are skipped
+         {TestType.BASIC,
+          "(S (EDITED (NP (PRP i))) (INTJ (UH uh)) (NP (PRP we)) (VP (VBD left)))",
+          "reparandum(we-3, i-1)\n" +
+           "discourse(left-4, uh-2)\n" +
+           "nsubj(left-4, we-3)\n" +
+           "root(ROOT-0, left-4)\n"},
          {TestType.BASIC,
           "( (S (NP-SBJ (NN Interest)) (VP (VBZ is) (ADJP-PRD (ADJP (NP-ADV (DT a) (JJ great) (NN deal)) (JJR higher)) (SBAR (IN than) (S (NP-SBJ (PRP it)) (VP (VBD was) (ADJP-PRD (-NONE- *?*)) (ADVP-TMP (NP (DT a) (NN year)) (RB ago))))))) (. .)))",
           "nsubj(higher-6, Interest-1)\n" +
