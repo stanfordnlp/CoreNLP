@@ -2446,6 +2446,31 @@ public class SsurgeonTest {
   }
 
   /**
+   * Two clitics in a row make one MWT with the word before them.
+   * Otherwise each CombineMWT takes the middle word over from the
+   * other, and iterate never stops
+   */
+  @Test
+  public void combineMWTOverlapping() {
+    SsurgeonPattern pattern = Ssurgeon.readFromEditText("{}=first . {word:/n't|'ve/}=second\nCombineMWT -node first -node second", "UniversalEnglish").get(0);
+    SemanticGraph sg = SemanticGraph.valueOf("[gone-5 nsubj> I-1 aux> could-2 advmod> n't-3 aux> 've-4]");
+
+    Pair<SemanticGraph, Boolean> result = pattern.iterate(sg);
+    assertTrue(result.second);
+    for (int index = 2; index <= 4; ++index) {
+      IndexedWord word = result.first.getNodeByIndexSafe(index);
+      assertEquals("couldn't've", word.get(CoreAnnotations.MWTTokenTextAnnotation.class));
+      assertTrue(word.get(CoreAnnotations.IsMultiWordTokenAnnotation.class));
+      assertEquals(index == 2, word.get(CoreAnnotations.IsFirstWordOfMWTAnnotation.class));
+    }
+    assertNull(result.first.getNodeByIndexSafe(1).get(CoreAnnotations.IsMultiWordTokenAnnotation.class));
+    assertNull(result.first.getNodeByIndexSafe(5).get(CoreAnnotations.IsMultiWordTokenAnnotation.class));
+
+    result = pattern.iterate(result.first);
+    assertFalse(result.second);
+  }
+
+  /**
    * Put MWT annotations on a couple nodes using CombineMWT
    */
   @Test

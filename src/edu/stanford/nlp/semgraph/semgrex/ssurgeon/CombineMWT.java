@@ -7,6 +7,7 @@ import java.util.List;
 
 import edu.stanford.nlp.ling.CoreAnnotations;
 import edu.stanford.nlp.ling.IndexedWord;
+import edu.stanford.nlp.semgraph.SemanticGraph;
 import edu.stanford.nlp.semgraph.semgrex.SemgrexGraphs;
 import edu.stanford.nlp.semgraph.semgrex.SemgrexMatch;
 import edu.stanford.nlp.util.StringUtils;
@@ -68,6 +69,15 @@ public class CombineMWT extends SsurgeonEdit {
   /**
    * Combine the nodes named in the expression, as long as they are all in a row
    *<br>
+   * When the MWT text is the concatenation of the words, and the nodes
+   * overlap an MWT which is already there, the new MWT covers both.
+   * For example, with {@code {}=first . {word:/n't|'ve/}=second}, the
+   * words "could n't 've" become the one MWT "couldn't've".  Without
+   * that, "couldn't" and "n't've" would each take over the word "n't"
+   * from the other, and a pattern run with
+   * {@link SsurgeonPattern#iterate} would never stop.  An MWT with text
+   * given by {@code -word} covers only the named nodes.
+   *<br>
    * The words of a token are the words of the basic graph.  The graphs
    * share their words, so the MWT is seen in all of them.  An empty or
    * copy word, such as one found only in the enhanced graph, is part of
@@ -91,18 +101,28 @@ public class CombineMWT extends SsurgeonEdit {
       }
     }
 
+    int startIndex = nodes.get(0).index();
+    int endIndex = nodes.get(nodes.size() - 1).index();
+
     String newWord = this.word;
     if (newWord == null || newWord.equals("")) {
+      SemanticGraph sg = graphs.getDefault();
+      // take in the rest of any MWT which the first or last node is part of
+      while (isLaterWordOfMWT(sg.getNodeByIndexSafe(startIndex)) &&
+             sg.getNodeByIndexSafe(startIndex - 1) != null) {
+        --startIndex;
+      }
+      while (isLaterWordOfMWT(sg.getNodeByIndexSafe(endIndex + 1))) {
+        ++endIndex;
+      }
       StringBuilder newWordBuilder = new StringBuilder();
-      for (IndexedWord node : nodes) {
-        newWordBuilder.append(node.word());
+      for (int index = startIndex; index <= endIndex; ++index) {
+        newWordBuilder.append(sg.getNodeByIndex(index).word());
       }
       newWord = newWordBuilder.toString();
     }
 
     boolean changed = false;
-    int startIndex = nodes.get(0).index();
-    int endIndex = nodes.get(nodes.size() - 1).index();
     for (IndexedWord vertex : graphs.getDefault().vertexSet()) {
       if (vertex.index() >= startIndex && vertex.index() <= endIndex) {
         if (!vertex.containsKey(CoreAnnotations.IsMultiWordTokenAnnotation.class) ||
@@ -130,5 +150,14 @@ public class CombineMWT extends SsurgeonEdit {
     }
 
     return changed;
+  }
+
+  /**
+   * Whether the word is part of an MWT, but not its first word.
+   */
+  private static boolean isLaterWordOfMWT(IndexedWord word) {
+    return (word != null &&
+            Boolean.TRUE.equals(word.get(CoreAnnotations.IsMultiWordTokenAnnotation.class)) &&
+            Boolean.FALSE.equals(word.get(CoreAnnotations.IsFirstWordOfMWTAnnotation.class)));
   }
 }
