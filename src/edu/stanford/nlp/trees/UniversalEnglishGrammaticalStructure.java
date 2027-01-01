@@ -17,6 +17,7 @@ import edu.stanford.nlp.semgraph.semgrex.SemgrexPattern;
 import edu.stanford.nlp.trees.ud.EnhancementOptions;
 import edu.stanford.nlp.util.Filters;
 import edu.stanford.nlp.util.Generics;
+import edu.stanford.nlp.util.Pair;
 import edu.stanford.nlp.util.logging.Redwood;
 
 import static edu.stanford.nlp.trees.UniversalEnglishGrammaticalRelations.*;
@@ -784,6 +785,10 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
    * sentences such as "What does Mary seem to have?" in
    * which "What" should attach to "have" instead of the
    * control verb.
+   *<br>
+   * When the control verb has more than one xcomp, as in "what the
+   * United States is willing to do uh to take a step", the WH-word
+   * attaches to the first of them, "do".
    *
    * @param sg The Semantic graph to operate on.
    */
@@ -793,9 +798,15 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
     if (sg.getRoots().isEmpty())
       return;
 
+    // for each WH-word to reattach, its control verb and the first
+    // embedded verb it can attach to
+    Map<IndexedWord, Pair<IndexedWord, IndexedWord>> reattachments = new HashMap<>();
+
     SemanticGraph sgCopy = sg.makeSoftCopy();
     SemgrexMatcher matcher = XCOMP_PATTERN.matcher(sgCopy);
-    while (matcher.findNextMatchingNode()) {
+    // find rather than findNextMatchingNode, so that every xcomp of
+    // the control verb is seen
+    while (matcher.find()) {
       IndexedWord root = matcher.getNode("root");
       IndexedWord embeddedVerb = matcher.getNode("embedded");
       IndexedWord wh = matcher.getNode("wh");
@@ -818,11 +829,19 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
       }
 
       if (reattach) {
-        SemanticGraphEdge edge = sg.getEdge(root, wh);
-        if (edge != null) {
-          sg.removeEdge(edge);
-          sg.addEdge(embeddedVerb, wh, DIRECT_OBJECT, Double.NEGATIVE_INFINITY, false);
+        Pair<IndexedWord, IndexedWord> previous = reattachments.get(wh);
+        if (previous == null || embeddedVerb.index() < previous.second().index()) {
+          reattachments.put(wh, new Pair<>(root, embeddedVerb));
         }
+      }
+    }
+
+    for (Map.Entry<IndexedWord, Pair<IndexedWord, IndexedWord>> entry : reattachments.entrySet()) {
+      IndexedWord wh = entry.getKey();
+      SemanticGraphEdge edge = sg.getEdge(entry.getValue().first(), wh);
+      if (edge != null) {
+        sg.removeEdge(edge);
+        sg.addEdge(entry.getValue().second(), wh, DIRECT_OBJECT, Double.NEGATIVE_INFINITY, false);
       }
     }
   }
