@@ -131,8 +131,15 @@ public class ModCollinsHeadFinder extends CollinsHeadFinder {
       "ADVP", "TO", "CD", "JJR", "JJ", "IN", "NP", "NML", "JJS", "NN"}});
 
     // SWBD
-    // crap rule for Switchboard (if don't delete EDITED nodes)
-    nonTerminalInfo.put("EDITED", new String[][]{{"left", "VP", "SQ", "S", "SINV", "SBAR", "NP", "ADJP", "PP", "ADVP", "INTJ", "WHNP", "NAC", "VBP", "JJ", "NN", "NNP"}});
+    // Switchboard and OntoNotes mark disfluencies with EDITED nodes.
+    // The head is the leftmost child of the first category in the
+    // first list which the EDITED node has, so clauses and phrases
+    // come before single words.  Failing that, it is the leftmost
+    // child which is not a filler or punctuation, so that in
+    // (EDITED (CC and) (INTJ (UH um)) (CC and)) the head is "and".
+    // A filler is the head only when there is nothing else.
+    nonTerminalInfo.put("EDITED", new String[][]{{"left", "VP", "SQ", "S", "SINV", "SBAR", "NP", "ADJP", "PP", "ADVP", "WHNP", "NAC", "VBP", "JJ", "NN", "NNP"},
+                                                 {"leftexcept", "INTJ", "PRN", "UH", ",", ":", ".", "``", "''", "-LRB-", "-RRB-"}});
     // in sw2756, a "VB". (copy "VP" to handle this problem, though should really fix it on reading)
     nonTerminalInfo.put("VB", new String[][]{{"left", "TO", "VBD", "VBN", "MD", "VBZ", "VB", "VBG", "VBP", "VP", "AUX", "AUXG", "ADJP", "JJP", "NN", "NNS", "JJ", "NP", "NNP"}});
 
