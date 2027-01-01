@@ -6,7 +6,6 @@
 var serverAddress = '.';
 
 // Load Brat libraries
-var bratLocation = 'https://nlp.stanford.edu/js/brat/';
 head.js(
   // External libraries
   './jquery.svg.min.js',
