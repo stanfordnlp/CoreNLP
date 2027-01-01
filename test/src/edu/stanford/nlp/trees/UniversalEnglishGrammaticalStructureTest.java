@@ -1925,6 +1925,15 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "det(rate-18, the-17)\n" +
            "nsubj(increased-19, rate-18)\n" +
            "acl(rate-12, increased-19)\n"},
+         // an EDITED node is not the head of a phrase with anything else in it,
+         // and neither is a filler next to it
+         {TestType.BASIC,
+          "(ROOT (SBARQ (EDITED (WHNP (WP What))) (INTJ (UH uh)) (WHNP (WDT what) (NN kind) (PP (IN of)))))",
+          "reparandum(kind-4, What-1)\n" +
+           "discourse(kind-4, uh-2)\n" +
+           "det(kind-4, what-3)\n" +
+           "root(ROOT-0, kind-4)\n" +
+           "acl(kind-4, of-5)\n"},
          // fillers between the EDITED node and the repair are skipped
          {TestType.BASIC,
           "(S (EDITED (NP (PRP i))) (INTJ (UH uh)) (NP (PRP we)) (VP (VBD left)))",
