@@ -1815,6 +1815,26 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "discourse(court-7, uh-5)\n" +
            "det(court-7, the-6)\n" +
            "root(ROOT-0, court-7)\n"},
+         // a filler inside an EDITED node is not its head
+         {TestType.BASIC,
+          "(S (NP (PRP they)) (VP (VP (VBD got) (NP (NN coffee))) (EDITED (CC and) (INTJ (UH um)) (CC and)) (CC and) (VP (VBD left))))",
+          "nsubj(got-2, they-1)\n" +
+           "root(ROOT-0, got-2)\n" +
+           "obj(got-2, coffee-3)\n" +
+           "reparandum(got-2, and-4)\n" +
+           "discourse(and-4, um-5)\n" +
+           "cc(and-4, and-6)\n" +
+           "cc(left-8, and-7)\n" +
+           "conj(got-2, left-8)\n"},
+         {TestType.BASIC,
+          "(S (NP (PRP it)) (VP (VBZ is) (PP (IN at) (NP (EDITED (INTJ (UH uh)) (DT the)) (NP (DT the) (NN court))))))",
+          "nsubj(court-7, it-1)\n" +
+           "cop(court-7, is-2)\n" +
+           "case(court-7, at-3)\n" +
+           "discourse(the-5, uh-4)\n" +
+           "reparandum(court-7, the-5)\n" +
+           "det(court-7, the-6)\n" +
+           "root(ROOT-0, court-7)\n"},
          // fillers between the EDITED node and the repair are skipped
          {TestType.BASIC,
           "(S (EDITED (NP (PRP i))) (INTJ (UH uh)) (NP (PRP we)) (VP (VBD left)))",
