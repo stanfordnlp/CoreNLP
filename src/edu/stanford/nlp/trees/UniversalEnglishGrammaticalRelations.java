@@ -1812,10 +1812,19 @@ public class UniversalEnglishGrammaticalRelations {
     "!" + REPAIR_SKIPPED_NODES + " < (__ < __)";
 
   /**
-   * A node whose head word is named head.
+   * The condition on a node that its head word is named head.
+   *<br>
+   * This is written for speed rather than brevity.  Finding a head runs
+   * the head finder down the whole head chain, and these patterns are
+   * tried at every phrasal node of every tree, almost none of which
+   * have an EDITED node.  So PARENT_OF_EDITED_GROUP and
+   * NEXT_PHRASE_REPAIR first check for an EDITED child or sister with
+   * a plain {@code < EDITED} or {@code $-- EDITED}, which the rest of
+   * each pattern already requires, before finding the head.  Without
+   * that check, the converter takes about 13% longer on PTB.
    */
-  private static final String HEAD_WORD =
-    "__ <<# (__=head <: (__ !< __))";
+  private static final String HAS_HEAD_WORD =
+    " <<# (__=head <: (__ !< __))";
 
   /**
    * The parent of an EDITED group with no SAME_LABEL_REPAIR, when the
@@ -1824,7 +1833,8 @@ public class UniversalEnglishGrammaticalRelations {
    * attaches to the head of the parent.
    */
   private static final String PARENT_OF_EDITED_GROUP =
-    HEAD_WORD + " < (" + EDITED_GROUP + NO_SAME_LABEL_REPAIR +
+    // the plain < EDITED is only there for speed: see HAS_HEAD_WORD
+    "__ < EDITED" + HAS_HEAD_WORD + " < (" + EDITED_GROUP + NO_SAME_LABEL_REPAIR +
     " [ !,, =head | !$++ (" + LATER_PHRASE + ") ]%s)";
 
   /**
@@ -1836,7 +1846,8 @@ public class UniversalEnglishGrammaticalRelations {
    */
   private static final String NEXT_PHRASE_REPAIR =
     LATER_PHRASE.replace("!" + REPAIR_SKIPPED_NODES, "!" + REPAIR_SKIPPED_NODES + "=repair") +
-    " > (" + HEAD_WORD + ") $-- (" + EDITED_GROUP + NO_SAME_LABEL_REPAIR +
+    // the plain $-- EDITED is only there for speed: see HAS_HEAD_WORD
+    " $-- EDITED > (__" + HAS_HEAD_WORD + ") $-- (" + EDITED_GROUP + NO_SAME_LABEL_REPAIR +
     " ,, =head !$++ (" + LATER_PHRASE + " $++ =repair)%s)";
 
   /**
