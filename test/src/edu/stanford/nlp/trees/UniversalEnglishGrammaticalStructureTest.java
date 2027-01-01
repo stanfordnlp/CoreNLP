@@ -1719,6 +1719,53 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "root(ROOT-0, mail-4)\n" +
            "obj(mail-4, her-5)\n" +
            "advmod(mail-4, sometimes-6)\n"},
+         // issue #832: every word gets a head, including the words after
+         // the PRN in this FRAG
+         {TestType.BASIC,
+          "(TOP (FRAG (SBAR (WHNP (WP What)) (S (VP (VBZ 's) (ADJP (JJ interesting))))) (, ,) (PRN (S (NP (PRP I)) (VP (VBP mean)))) (, ,) (S (VP (VBG reading) (NP (DT the) (NN article)))) (, ,) (ADVP (RB basically)) (NP (NP (DT a) (NN lot)) (PP (IN of) (NP (DT the) (NNS celebrities)))) (VP (VBN paid) (PP (IN by) (NP (PRP him))) (S (VP (TO to) (VP (VB attend) (NP (NN charity) (NNS functions)))))) (. .)))",
+          "nsubj(interesting-3, What-1)\n" +
+           "cop(interesting-3, 's-2)\n" +
+           "dep(lot-14, interesting-3)\n" +
+           "nsubj(mean-6, I-5)\n" +
+           "dep(lot-14, mean-6)\n" +
+           "dep(lot-14, reading-8)\n" +
+           "det(article-10, the-9)\n" +
+           "obj(reading-8, article-10)\n" +
+           "dep(lot-14, basically-12)\n" +
+           "det(lot-14, a-13)\n" +
+           "root(ROOT-0, lot-14)\n" +
+           "case(celebrities-17, of-15)\n" +
+           "det(celebrities-17, the-16)\n" +
+           "nmod(lot-14, celebrities-17)\n" +
+           "dep(lot-14, paid-18)\n" +
+           "case(him-20, by-19)\n" +
+           "obl(paid-18, him-20)\n" +
+           "mark(attend-22, to-21)\n" +
+           "xcomp(paid-18, attend-22)\n" +
+           "compound(functions-24, charity-23)\n" +
+           "obj(attend-22, functions-24)\n"},
+         // issue #832: every word gets a head, including "apr-" inside the
+         // EDITED node
+         {TestType.BASIC,
+          "(S (S (EDITED (EDITED (NP (PRP i))) (NP (PRP i))) (NP (PRP i)) (VP (VBP 'm) (VP (VBG going) (S (VP (TO to) (INTJ (UH uh)) (PRN (S (NP (PRP you)) (VP (VBP know)))) (EDITED (EDITED (VP (VB a-))) (PRN (S (NP (PRP you)) (VP (VBP know)))) (VP (VB apr-))) (VP (VB approach) (NP (PRP$ my) (INTJ (UH uh)) (PRN (S (NP (PRP you)) (VP (VBP know))))))))))))",
+          "dep(i-2, i-1)\n" +
+           "dep(going-5, i-2)\n" +
+           "nsubj(going-5, i-3)\n" +
+           "aux(going-5, 'm-4)\n" +
+           "root(ROOT-0, going-5)\n" +
+           "mark(approach-14, to-6)\n" +
+           "discourse(approach-14, uh-7)\n" +
+           "nsubj(know-9, you-8)\n" +
+           "parataxis(approach-14, know-9)\n" +
+           "dep(apr--13, a--10)\n" +
+           "nsubj(know-12, you-11)\n" +
+           "parataxis(apr--13, know-12)\n" +
+           "dep(approach-14, apr--13)\n" +
+           "xcomp(going-5, approach-14)\n" +
+           "nmod:poss(know-18, my-15)\n" +
+           "discourse(know-18, uh-16)\n" +
+           "nsubj(know-18, you-17)\n" +
+           "obj(approach-14, know-18)\n"},
          {TestType.BASIC,
           "( (S (NP-SBJ (NN Interest)) (VP (VBZ is) (ADJP-PRD (ADJP (NP-ADV (DT a) (JJ great) (NN deal)) (JJR higher)) (SBAR (IN than) (S (NP-SBJ (PRP it)) (VP (VBD was) (ADJP-PRD (-NONE- *?*)) (ADVP-TMP (NP (DT a) (NN year)) (RB ago))))))) (. .)))",
           "nsubj(higher-6, Interest-1)\n" +
