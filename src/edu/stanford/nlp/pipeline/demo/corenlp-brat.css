@@ -83,8 +83,10 @@ pre {
   margin-right: auto;
 }
 
+/* Shrinks to fit narrow screens, such as phones */
 #logo-image {
-    height: 20vh;
+  max-width: 100%;
+  max-height: 20vh;
 }
 
 #version-num {
@@ -108,6 +110,14 @@ label {
   color: #777777;
   font-size: small;
   margin-bottom: 0;
+}
+
+/* On narrow screens, each menu goes under its label */
+@media (max-width: 767.98px) {
+  .label {
+    display: block;
+    margin-top: 5px;
+  }
 }
 
 .footer {
