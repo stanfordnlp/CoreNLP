@@ -153,6 +153,56 @@ public class ModCollinsHeadFinder extends CollinsHeadFinder {
     // defaultRule = defaultLeftRule; // Don't exception, take leftmost if no rule defined for a certain parent category
   }
 
+  /**
+   * In a phrase with an EDITED node, when the rules pick an EDITED node
+   * or an INTJ filler as the head, the head is instead the first child
+   * which is neither of those nor punctuation, if there is one.  If
+   * there is not, and the rules picked an EDITED node, the head is the
+   * first filler instead, as in
+   * {@code (FRAG (EDITED (XX W-)) (INTJ (XX w-) (UH well)) (. .))}.
+   *<br>
+   * A disfluency is not the head of the phrase it is in when there is
+   * anything else there.  The rules never ask for an EDITED node, but a
+   * rule which takes the leftmost child can pick one, as in
+   * {@code (SBARQ (EDITED (WHNP What)) (INTJ uh) (WHNP what kind of))},
+   * and the filler after it is no better.  A filler elsewhere keeps the
+   * head the rules give it, so the head of "Hello, sir" is still
+   * "Hello".
+   */
+  @Override
+  protected Tree determineNonTrivialHead(Tree t, Tree parent) {
+    Tree head = super.determineNonTrivialHead(t, parent);
+    if (head == null || !isDisfluencyOrFiller(head)) {
+      return head;
+    }
+    boolean hasEdited = false;
+    for (Tree kid : t.children()) {
+      if (tlp.basicCategory(kid.value()).equals("EDITED")) {
+        hasEdited = true;
+        break;
+      }
+    }
+    if (!hasEdited) {
+      return head;
+    }
+    for (Tree kid : t.children()) {
+      if (!isDisfluencyOrFiller(kid) && !tlp.isPunctuationTag(kid.value())) {
+        return kid;
+      }
+    }
+    for (Tree kid : t.children()) {
+      if (tlp.basicCategory(kid.value()).equals("INTJ")) {
+        return kid;
+      }
+    }
+    return head;
+  }
+
+  private boolean isDisfluencyOrFiller(Tree node) {
+    String category = tlp.basicCategory(node.value());
+    return category.equals("EDITED") || category.equals("INTJ");
+  }
+
   private static final long serialVersionUID = -5870387458902637256L;
 
 }
