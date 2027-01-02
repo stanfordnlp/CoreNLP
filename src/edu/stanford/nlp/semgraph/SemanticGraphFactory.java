@@ -20,6 +20,9 @@ public class SemanticGraphFactory  {
   /** A logger for this class */
   private static final Redwood.RedwoodChannels log = Redwood.channels(SemanticGraphFactory.class);
 
+  private static final Predicate<String> PUNCTUATION_WORD_REJECT_FILTER = new PennTreebankLanguagePack().punctuationWordRejectFilter();
+  private static final Predicate<String> PUNCTUATION_TAG_REJECT_FILTER = new PennTreebankLanguagePack().punctuationTagRejectFilter();
+
   private SemanticGraphFactory() {} // just static factory methods
 
   private static final boolean INCLUDE_PUNCTUATION_DEPENDENCIES = false;
@@ -270,23 +273,20 @@ public class SemanticGraphFactory  {
       if (includePunctuationDependencies) {
         wordFilt = Filters.acceptFilter();
       } else {
-        wordFilt = new PennTreebankLanguagePack().punctuationWordRejectFilter();
+        wordFilt = PUNCTUATION_WORD_REJECT_FILTER;
       }
-      gs = new EnglishGrammaticalStructure(tree,
-          wordFilt,
-          new SemanticHeadFinder(true));
+      // uses a head finder shared by all trees
+      gs = new EnglishGrammaticalStructure(tree, wordFilt);
 
     } else {
       Predicate<String> tagFilt;
       if (includePunctuationDependencies) {
         tagFilt = Filters.acceptFilter();
       } else {
-        tagFilt = new PennTreebankLanguagePack().punctuationTagRejectFilter();
+        tagFilt = PUNCTUATION_TAG_REJECT_FILTER;
       }
-      gs = new UniversalEnglishGrammaticalStructure(tree,
-          tagFilt,
-          new UniversalSemanticHeadFinder(true)
-      );
+      // uses a head finder shared by all trees
+      gs = new UniversalEnglishGrammaticalStructure(tree, tagFilt);
 
     }
     return makeFromTree(gs, mode, includeExtras,
