@@ -126,7 +126,20 @@ public class StanfordCoreNLPServerITest {
   }
 
   /**
-   * The server should have each file used by its web page, with the same contents as the original.
+   * The contents of a web file, without the versions at the end of the addresses of other files,
+   * such as "corenlp-brat.css?v=0123456789abcdef".  The server fills those in
+   */
+  private static byte[] withoutVersions(String extension, byte[] contents) {
+    if ( ! extension.equals("html") && ! extension.equals("js")) {
+      return contents;
+    }
+    String text = new String(contents, StandardCharsets.UTF_8);
+    return text.replaceAll("\\?v[\\w.=]+(?=[\"'])", "").getBytes(StandardCharsets.UTF_8);
+  }
+
+  /**
+   * The server should have each file used by its web page, with the same contents as the original
+   * other than the versions in the addresses of other files.
    *<br>
    * The page should not load anything from other servers, so that it works without an internet connection.
    *<br>
@@ -166,7 +179,7 @@ public class StanfordCoreNLPServerITest {
       if (response.statusCode() != HttpURLConnection.HTTP_OK) {
         errors.add(path + " returned status " + response.statusCode());
       } else {
-        if ( ! Arrays.equals(expected, response.body())) {
+        if ( ! Arrays.equals(withoutVersions(extension, expected), withoutVersions(extension, response.body()))) {
           errors.add(path + " does not have the contents of " + name);
         }
         String contentType = response.headers().firstValue("Content-type").orElse("");
