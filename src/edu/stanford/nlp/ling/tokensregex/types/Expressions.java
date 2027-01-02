@@ -440,7 +440,7 @@ public class Expressions  {
     }
 
     @Override
-    public Value<T> withOwnTags() {
+    public Value<T> copy() {
       PrimitiveValue<T> copy = new PrimitiveValue<>(typename, value);
       copy.setTags((tags != null) ? tags.copy() : null);
       return copy;
@@ -859,8 +859,38 @@ public class Expressions  {
       for (Expression s:exprs) {
         values.add(s.evaluate(env, args));
       };
-      return new PrimitiveValue<>(typename, values);
+      return new ListValue(typename, values);
     }
+  }
+
+  /**
+   * The value of a {@link ListExpression}
+   */
+  public static class ListValue extends PrimitiveValue<List<Value>> {
+    public ListValue(String typename, List<Value> value, String... tags) {
+      super(typename, value, tags);
+    }
+
+    @Override
+    public Value<List<Value>> copy() {
+      ListValue copy = new ListValue(typename, new ArrayList<>(value));
+      copy.setTags((tags != null) ? tags.copy() : null);
+      return copy;
+    }
+  }
+
+  /**
+   * Evaluates the parameters of a function or a method.
+   * If this is for a document which has changed one of the values, such as with {@code VTag},
+   * then the changed value is used.
+   */
+  private static List<Value> evaluateParams(List<? extends Expression> params, Env env, Object... args) {
+    List<Value> evaled = new ArrayList<>(params.size());
+    for (Expression param : params) {
+      Value value = param.evaluate(env, args);
+      evaled.add((env != null) ? env.ownedValue(value) : value);
+    }
+    return evaled;
   }
 
   private static final boolean isArgTypesCompatible(Class[] paramTypes, Class[] targetParamTypes)
@@ -938,16 +968,10 @@ public class Expressions  {
       }
       if (funcValue instanceof ValueFunction) {
         ValueFunction f = (ValueFunction) funcValue;
-        List<Value> evaled = new ArrayList<>();
-        for (Expression param:params) {
-          evaled.add(param.evaluate(env, args));
-        }
+        List<Value> evaled = evaluateParams(params, env, args);
         return f.apply(env, evaled);
       } else if (funcValue instanceof Collection) {
-        List<Value> evaled = new ArrayList<>();
-        for (Expression param:params) {
-          evaled.add(param.evaluate(env, args));
-        }
+        List<Value> evaled = evaluateParams(params, env, args);
         Collection<ValueFunction> fs = (Collection<ValueFunction>) funcValue;
         for (ValueFunction f:fs) {
           if (f.checkArgs(evaled)) {
@@ -966,10 +990,7 @@ public class Expressions  {
       } else if (funcValue instanceof Class) {
         Class c = (Class) funcValue;
         AllowedClasses.checkConstructor(c);
-        List<Value> evaled = new ArrayList<>();
-        for (Expression param:params) {
-          evaled.add(param.evaluate(env, args));
-        }
+        List<Value> evaled = evaluateParams(params, env, args);
         Class[] paramTypes = new Class[params.size()];
         Object[] objs = new Object[params.size()];
         boolean paramsNotNull = true;
@@ -1118,14 +1139,11 @@ public class Expressions  {
     }
 
     public Value evaluate(Env env, Object... args) {
-      Value evaledObj = object.evaluate(env, args);
+      Value evaledObj = evaluateParams(Collections.singletonList(object), env, args).get(0);
       if (evaledObj == null || evaledObj.get() == null) return null;
       Object mainObj = evaledObj.get();
       Class c = mainObj.getClass();
-      List<Value> evaled = new ArrayList<>();
-      for (Expression param:params) {
-        evaled.add(param.evaluate(env, args));
-      }
+      List<Value> evaled = evaluateParams(params, env, args);
       Class[] paramTypes = new Class[params.size()];
       Object[] objs = new Object[params.size()];
       for (int i = 0; i < params.size(); i++) {
@@ -1207,8 +1225,8 @@ public class Expressions  {
     }
 
     @Override
-    public Value<Map<String,Expression>> withOwnTags() {
-      CompositeValue copy = new CompositeValue(value, evaluated == this);
+    public Value<Map<String,Expression>> copy() {
+      CompositeValue copy = new CompositeValue(new HashMap<>(value), evaluated == this);
       copy.setTags((tags != null) ? tags.copy() : null);
       return copy;
     }

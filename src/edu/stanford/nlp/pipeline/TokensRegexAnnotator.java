@@ -114,12 +114,12 @@ public class TokensRegexAnnotator implements Annotator {
     }
   }
 
-  private List<CoreMap> extract(CoreMap annotation) {
+  private List<CoreMap> extract(CoreMapExpressionExtractor<MatchedExpression>.DocumentCursor document, CoreMap annotation) {
     List<CoreMap> cms;
     if (options.extractWithTokens) {
-      cms = extractor.extractCoreMapsMergedWithTokens(annotation);
+      cms = document.extractCoreMapsMergedWithTokens(annotation);
     } else {
-      cms = extractor.extractCoreMaps(annotation);
+      cms = document.extractCoreMaps(annotation);
     }
     if (options.flatten) {
       return extractor.flatten(cms);
@@ -138,12 +138,13 @@ public class TokensRegexAnnotator implements Annotator {
     }
     // just do nothing if no extractor is specified
     if (extractor != null) {
+      CoreMapExpressionExtractor<MatchedExpression>.DocumentCursor document = extractor.newDocument();
       List<CoreMap> allMatched;
       if (annotation.containsKey(CoreAnnotations.SentencesAnnotation.class)) {
         allMatched = new ArrayList<>();
         List<CoreMap> sentences = annotation.get(CoreAnnotations.SentencesAnnotation.class);
         for (CoreMap sentence : sentences) {
-          List<CoreMap> matched = extract(sentence);
+          List<CoreMap> matched = extract(document, sentence);
           if (matched != null && options.matchedExpressionsAnnotationKey != null) {
             allMatched.addAll(matched);
             sentence.set(options.matchedExpressionsAnnotationKey, matched);
@@ -153,7 +154,7 @@ public class TokensRegexAnnotator implements Annotator {
           }
         }
       } else {
-        allMatched = extract(annotation);
+        allMatched = extract(document, annotation);
       }
       if (options.matchedExpressionsAnnotationKey != null) {
         annotation.set(options.matchedExpressionsAnnotationKey, allMatched);

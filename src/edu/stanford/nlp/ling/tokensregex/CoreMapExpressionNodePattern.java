@@ -33,7 +33,7 @@ public class CoreMapExpressionNodePattern extends NodePattern<CoreMap> {
 
   @Override
   public boolean match(CoreMap token) {
-    Value v = expression.evaluate(env, token);
+    Value v = expression.evaluate((env != null) ? env.current() : null, token);
     Boolean matched = Expressions.convertValueToBoolean(v, false);
     return (matched != null)? matched:false;
   }

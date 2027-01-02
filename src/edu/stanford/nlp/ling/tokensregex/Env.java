@@ -2,6 +2,7 @@ package edu.stanford.nlp.ling.tokensregex;
 
 import edu.stanford.nlp.ling.tokensregex.types.Expressions;
 import edu.stanford.nlp.ling.tokensregex.types.Tags;
+import edu.stanford.nlp.ling.tokensregex.types.Value;
 import edu.stanford.nlp.pipeline.CoreMapAggregator;
 import edu.stanford.nlp.pipeline.CoreMapAttributeAggregator;
 import java.util.function.Function;
@@ -135,6 +136,18 @@ public class Env {
   Function<MatchedExpression,?> defaultResultsAnnotationExtractor;
 
   /**
+   * The environment of the document which each thread is working on, if any.
+   * @see #current
+   */
+  private final ThreadLocal<Env> document = new ThreadLocal<>();
+
+  /**
+   * In the environment of a document, maps a value to the version of it which belongs to the document.
+   * Null if this is not the environment of a document.
+   */
+  private Map<Value, Value> ownValues = null;
+
+  /**
    * Interface for performing custom binding of values to the environment
    */
   public interface Binder {
@@ -143,6 +156,104 @@ public class Env {
   }
 
   public Env(SequencePattern.Parser p) { this.parser = p; }
+
+  /**
+   * Returns a new environment for working on one document, which starts as a copy of this one.
+   *<br>
+   * Rules can change things as they are applied: bind a variable, set something in {@code ENV}, change
+   * an item of a list, or use {@code VTag} on a value.  Those changes go in the environment of the
+   * document, so they are there for the rest of the document, but not for any other document.
+   *<br>
+   * The exception is an object which Java code bound to a variable, such as {@code options}.
+   * There is no general way to copy those, so setting a field of one changes it for everything.
+   *<br>
+   * The maps are synchronized because an annotator can work on several sentences of a document at once.
+   */
+  Env forDocument() {
+    Env env = new Env(parser);
+    env.variables = Collections.synchronizedMap(new HashMap<>(variables));
+    if (variables.get("ENV") == this) {
+      env.variables.put("ENV", env);
+    }
+    // the sentence or token being matched, which could be looked up using either environment
+    env.threadLocalVariables = threadLocalVariables;
+    env.stringRegexVariables = Collections.synchronizedMap(new HashMap<>(stringRegexVariables));
+    env.defaults = Collections.synchronizedMap(new HashMap<>(defaults));
+    env.defaultStringPatternFlags = defaultStringPatternFlags;
+    env.defaultStringMatchFlags = defaultStringMatchFlags;
+    env.sequenceMatchResultExtractor = sequenceMatchResultExtractor;
+    env.stringMatchResultExtractor = stringMatchResultExtractor;
+    env.defaultTokensAnnotationKey = defaultTokensAnnotationKey;
+    env.defaultTextAnnotationKey = defaultTextAnnotationKey;
+    env.defaultTokensResultAnnotationKey = defaultTokensResultAnnotationKey;
+    env.defaultResultAnnotationKey = defaultResultAnnotationKey;
+    env.defaultNestedResultsAnnotationKey = defaultNestedResultsAnnotationKey;
+    env.defaultTokensAggregators = (defaultTokensAggregators != null) ? new HashMap<>(defaultTokensAggregators) : null;
+    env.defaultTokensAggregator = defaultTokensAggregator;
+    env.aggregateToTokens = aggregateToTokens;
+    env.defaultResultsAnnotationExtractor = defaultResultsAnnotationExtractor;
+    env.ownValues = Collections.synchronizedMap(new IdentityHashMap<>());
+    return env;
+  }
+
+  /**
+   * Returns the environment to use for evaluating an expression.
+   *<br>
+   * A compiled pattern or rule keeps the environment it was compiled with, and is used for many documents,
+   * possibly in different threads.  If this thread is working on a document, then this is the environment
+   * of that document.  Otherwise, it is this environment.
+   */
+  public Env current() {
+    Env env = document.get();
+    return (env != null) ? env : this;
+  }
+
+  /**
+   * Makes {@link #current} return the environment of a document, in this thread.
+   *
+   * @param env An environment from {@link #forDocument}, or null for no document
+   * @return What it was before, which the caller needs to put back when it is done
+   */
+  Env setDocument(Env env) {
+    Env previous = document.get();
+    if (env != null) {
+      document.set(env);
+    } else {
+      document.remove();
+    }
+    return previous;
+  }
+
+  /**
+   * Returns the version of a value to read from, which is different from the original
+   * if something has changed the value while working on this document.
+   */
+  public Value ownedValue(Value value) {
+    if (ownValues == null || value == null) {
+      return value;
+    }
+    Value own = ownValues.get(value);
+    return (own != null) ? own : value;
+  }
+
+  /**
+   * Returns the version of a value to change.  In the environment of a document, this is a copy
+   * which belongs to the document, and is the same copy each time.
+   */
+  public Value ownValue(Value value) {
+    if (ownValues == null || value == null) {
+      return value;
+    }
+    synchronized (ownValues) {
+      Value own = ownValues.get(value);
+      if (own == null) {
+        own = value.copy();
+        ownValues.put(value, own);
+        ownValues.put(own, own);
+      }
+      return own;
+    }
+  }
 
   public void initDefaultBindings() {
     bind("FALSE", Expressions.FALSE);

@@ -59,12 +59,12 @@ public class ValueTagsTest {
   }
 
   @Test
-  public void testWithOwnTags() {
+  public void testCopy() {
     Expressions.CompositeValue composite = new Expressions.CompositeValue(new HashMap<>(), true);
     composite.set("field", "bar");
     for (Value<?> value : new Value<?>[] { value("bar"), composite.evaluate(ENV) }) {
       value.getTags().setTag("before", value("foo"));
-      Value<?> copy = value.withOwnTags();
+      Value<?> copy = value.copy();
       copy.getTags().setTag("after", value("foo"));
       assertEquals(value.get(), copy.get());
       assertEquals(value.getType(), copy.getType());

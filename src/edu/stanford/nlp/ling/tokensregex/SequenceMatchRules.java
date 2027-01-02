@@ -724,6 +724,9 @@ public class SequenceMatchRules {
 
     @Override
     public Value apply(MatchResult matchResult) {
+      // The result might be used by many documents, such as if it is a variable, so get a version which
+      // belongs to this document.  Other rules can then change it, such as by using VTag on temporal.value
+      Env env = (this.env != null) ? this.env.current() : null;
       Value v = null;
       if (action != null) {
         action.evaluate(env, matchResult);
@@ -731,7 +734,7 @@ public class SequenceMatchRules {
       if (result != null) {
         v = result.evaluate(env, matchResult);
       }
-      return v;
+      return (env != null) ? env.ownValue(v) : v;
     }
   }
 
@@ -753,6 +756,9 @@ public class SequenceMatchRules {
 
     @Override
     public Value apply(SequenceMatchResult<T> matchResult) {
+      // The result might be used by many documents, such as if it is a variable, so get a version which
+      // belongs to this document.  Other rules can then change it, such as by using VTag on temporal.value
+      Env env = (this.env != null) ? this.env.current() : null;
       Value v = null;
       if (action != null) {
         action.evaluate(env, matchResult);
@@ -760,7 +766,7 @@ public class SequenceMatchRules {
       if (result != null) {
         v = result.evaluate(env, matchResult);
       }
-      return v;
+      return (env != null) ? env.ownValue(v) : v;
     }
   }
 

@@ -99,7 +99,7 @@ public class TimeFormatter {
     public O apply(I in) {
       O v = base.apply(in);
       if (action != null) {
-        action.evaluate(env, v);
+        action.evaluate((env != null) ? env.current() : null, v);
       }
       return v;
     }

@@ -364,31 +364,27 @@ public class CoreMapExpressionExtractor<T extends MatchedExpression>  {
     }
   }
 
-  private List<CoreMap> extractCoreMapsToList(List<CoreMap> res, CoreMap annotation) {
-    List<T> exprs = extractExpressions(annotation);
-    for (T expr : exprs) {
-      res.add(expr.getAnnotation());
-    }
-    return res;
-  }
-
   /**
    * Returns list of coremaps that matches the specified rules.
+   * As with {@link #extractExpressions}, this treats the annotation as an entire document.
    *
    * @param annotation
    */
   public List<CoreMap> extractCoreMaps(CoreMap annotation) {
-    List<CoreMap> res = new ArrayList<>();
-    return extractCoreMapsToList(res, annotation);
+    return newDocument().extractCoreMaps(annotation);
   }
 
   /**
    * Returns list of merged tokens and original tokens.
+   * As with {@link #extractExpressions}, this treats the annotation as an entire document.
    *
    * @param annotation
    */
   public List<CoreMap> extractCoreMapsMergedWithTokens(CoreMap annotation) {
-    List<CoreMap> res = extractCoreMaps(annotation);
+    return newDocument().extractCoreMapsMergedWithTokens(annotation);
+  }
+
+  private List<CoreMap> mergeWithTokens(CoreMap annotation, List<CoreMap> res) {
     Integer startTokenOffset = annotation.get(CoreAnnotations.TokenBeginAnnotation.class);
     if (startTokenOffset == null) {
       startTokenOffset = 0;
@@ -532,7 +528,89 @@ public class CoreMapExpressionExtractor<T extends MatchedExpression>  {
     }
   }
 
+  /**
+   * Applies the rules to the sentences of one document, similar to a cursor for a database query.
+   *<br>
+   * Rules can change things for later rules to use, such as with {@code VTag} or by setting
+   * something in {@code ENV}.  Those changes are kept in this object.  So, the sentences of one document
+   * can affect each other, but documents cannot, including documents being processed in other threads.
+   * To forget the changes, get a new cursor.
+   *<br>
+   * If several threads use the same cursor, for different sentences of the same document, that is safe,
+   * but any changes the rules make will depend on which sentence happens to be first.
+   *
+   * @see CoreMapExpressionExtractor#newDocument
+   */
+  public class DocumentCursor {
+
+    private final Env documentEnv = (env != null) ? env.forDocument() : null;
+
+    private DocumentCursor() {} // use newDocument()
+
+    /** The extractor whose rules this uses */
+    public CoreMapExpressionExtractor<T> getExtractor() {
+      return CoreMapExpressionExtractor.this;
+    }
+
+    /**
+     * Returns the expressions in a sentence which match the rules.
+     *
+     * @param sentence The next sentence of the document
+     */
+    public List<T> extractExpressions(CoreMap sentence) {
+      if (env == null) {
+        return applyRules(sentence);
+      }
+      Env previous = env.setDocument(documentEnv);
+      try {
+        return applyRules(sentence);
+      } finally {
+        env.setDocument(previous);
+      }
+    }
+
+    /**
+     * Returns a CoreMap for each expression in a sentence which matches the rules.
+     *
+     * @param sentence The next sentence of the document
+     */
+    public List<CoreMap> extractCoreMaps(CoreMap sentence) {
+      List<CoreMap> res = new ArrayList<>();
+      for (T expr : extractExpressions(sentence)) {
+        res.add(expr.getAnnotation());
+      }
+      return res;
+    }
+
+    /**
+     * Returns list of merged tokens and original tokens.
+     *
+     * @param sentence The next sentence of the document
+     */
+    public List<CoreMap> extractCoreMapsMergedWithTokens(CoreMap sentence) {
+      return mergeWithTokens(sentence, extractCoreMaps(sentence));
+    }
+  }
+
+  /**
+   * Starts a new document.
+   * Use the result for each of the sentences of the document, in order.
+   */
+  public DocumentCursor newDocument() {
+    return new DocumentCursor();
+  }
+
+  /**
+   * Returns the expressions in a document which match the rules.
+   *<br>
+   * This treats the annotation as an entire document, so any changes the rules make, such as with {@code VTag},
+   * are forgotten when it is done.  To go through a document one sentence at a time, use {@link #newDocument}.
+   */
   public List<T> extractExpressions(CoreMap annotation) {
+    return newDocument().extractExpressions(annotation);
+  }
+
+  private List<T> applyRules(CoreMap annotation) {
     // Extract potential expressions
     List<T> matchedExpressions = new ArrayList<>();
     List<Integer> stageIds = new ArrayList<>(stages.keySet());

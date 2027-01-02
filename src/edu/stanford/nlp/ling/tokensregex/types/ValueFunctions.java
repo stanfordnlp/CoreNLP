@@ -1128,13 +1128,18 @@ public class ValueFunctions {
     }
   };
 
+  /** Returns the value which a function should change, which is a copy if this is for a document */
+  private static Value valueToChange(Env env, Value v) {
+    return (env != null) ? env.ownValue(v) : v;
+  }
+
   /**
    * TRUE, FALSE, and NIL are single objects used by every pattern, so a tag on one of them
    * would be there for all of the other patterns.  Instead, the tag goes on a copy.
    */
   private static Value taggable(Value v) {
     if (v == Expressions.TRUE || v == Expressions.FALSE || v == Expressions.NIL) {
-      return v.withOwnTags();
+      return v.copy();
     }
     return v;
   }
@@ -1163,7 +1168,7 @@ public class ValueFunctions {
     }
     @Override
     public Value apply(Env env, List<Value> in) {
-      Value v = taggable(in.get(0));
+      Value v = taggable(valueToChange(env, in.get(0)));
       Tags tags = v.getTags();
       if (tags == null) {
         v.setTags(tags = new Tags());
@@ -1229,7 +1234,7 @@ public class ValueFunctions {
     }
     @Override
     public Value apply(Env env, List<Value> in) {
-      Value v = taggable(in.get(0));
+      Value v = taggable(valueToChange(env, in.get(0)));
       Tags tags = v.getTags();
       if (tags == null) {
         v.setTags(tags = new Tags());
@@ -1406,7 +1411,9 @@ public class ValueFunctions {
     @Override
     public Value apply(Env env, List<Value> in) {
       if (in.get(0) == null || in.get(0).get() == null ) return null;   // Allow for null
-      List list = (List) in.get(0).get();
+      // if this is setting an item, it is in the list which belongs to this document
+      Value listValue = (in.size() >= 3) ? valueToChange(env, in.get(0)) : in.get(0);
+      List list = (List) listValue.get();
       Integer index = (Integer) in.get(1).get();
       if (index < 0) {
         index = list.size() + index;

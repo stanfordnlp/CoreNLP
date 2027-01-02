@@ -63,13 +63,15 @@ public class TokensRegexDemo {
     List<CoreMap> sentences = annotation.get(CoreAnnotations.SentencesAnnotation.class);
 
     int i = 0;
+    // This keeps track of anything the rules remember from one sentence to the next
+    CoreMapExpressionExtractor<MatchedExpression>.DocumentCursor document = extractor.newDocument();
     for (CoreMap sentence : sentences) {
       out.println("Sentence #" + ++i);
       for (CoreLabel token : sentence.get(CoreAnnotations.TokensAnnotation.class)) {
         out.println("  Token: " + "word="+ token.get(CoreAnnotations.TextAnnotation.class) + ",  pos=" +
                 token.get(CoreAnnotations.PartOfSpeechAnnotation.class) + ", ne=" + token.get(CoreAnnotations.NamedEntityTagAnnotation.class));
       }
-      List<MatchedExpression> matchedExpressions = extractor.extractExpressions(sentence);
+      List<MatchedExpression> matchedExpressions = document.extractExpressions(sentence);
       for (MatchedExpression matched : matchedExpressions) {
         // Print out matched text and value
         out.println("Matched expression: " + matched.getText() + " with value " + matched.getValue());
