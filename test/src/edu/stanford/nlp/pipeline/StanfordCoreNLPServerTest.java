@@ -1,5 +1,6 @@
 package edu.stanford.nlp.pipeline;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -9,7 +10,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.Proxy;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
@@ -20,13 +25,17 @@ import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.security.KeyStoreException;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
+import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -101,6 +110,61 @@ public class StanfordCoreNLPServerTest {
     assertEquals("User-agent: *\nDisallow: /tokensregex\nDisallow: /semgrex\nDisallow: /tregex\nDisallow: /scenegraph\nDisallow: /shutdown\n",
                  StanfordCoreNLPServer.robotsText(""));
     assertTrue(StanfordCoreNLPServer.robotsText("/nlp").contains("Disallow: /nlp/tregex\n"));
+  }
+
+  /** Each file the web page uses should have a fingerprint in its address, which matches the file */
+  @Test
+  public void testDemoFingerprints() throws IOException {
+    Pattern address = Pattern.compile("[\"'](?:\\./|img/)?([\\w.-]+\\.(?:css|gif|ico|js|png))(?:\\?v=([0-9a-f]{16}))?[\"']");
+    List<String> names = new ArrayList<>();
+    for (String page : new String[] { "corenlp-brat.html", "corenlp-brat.js" }) {
+      Matcher matcher = address.matcher(new String(StanfordCoreNLPServer.readDemoFile(page), StandardCharsets.UTF_8));
+      while (matcher.find()) {
+        String name = matcher.group(1);
+        names.add(name);
+        assertEquals(StanfordCoreNLPServer.fingerprint(StanfordCoreNLPServer.readDemoFile(name)), matcher.group(2), name);
+      }
+    }
+    for (String name : new String[] { "corenlp-brat.css", "corenlp-brat.js", "corenlp-title.png", "visualizer.js" }) {
+      assertTrue(names.contains(name), name + " not in " + names);
+    }
+  }
+
+  /** A browser which already has the current version of a file should not need to download it again */
+  @Test
+  public void testFileNotModified() throws IOException {
+    byte[] content = "h1 { color: red; }".getBytes(StandardCharsets.UTF_8);
+    HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+    server.createContext("/style.css", new StanfordCoreNLPServer.FileHandler(content, "text/css"));
+    server.start();
+    try {
+      HttpURLConnection connection = requestStyle(server, null);
+      assertEquals(200, connection.getResponseCode());
+      assertEquals("text/css; charset=utf-8", connection.getContentType());
+      assertArrayEquals(content, connection.getInputStream().readAllBytes());
+      String etag = connection.getHeaderField("ETag");
+
+      for (String known : new String[] { etag, "W/" + etag, "\"old\", " + etag }) {
+        connection = requestStyle(server, known);
+        assertEquals(304, connection.getResponseCode(), known);
+        assertEquals(etag, connection.getHeaderField("ETag"));
+      }
+
+      connection = requestStyle(server, "\"old\"");
+      assertEquals(200, connection.getResponseCode());
+      assertArrayEquals(content, connection.getInputStream().readAllBytes());
+    } finally {
+      server.stop(0);
+    }
+  }
+
+  private static HttpURLConnection requestStyle(HttpServer server, String known) throws IOException {
+    URL url = new URL("http", server.getAddress().getHostString(), server.getAddress().getPort(), "/style.css");
+    HttpURLConnection connection = (HttpURLConnection) url.openConnection(Proxy.NO_PROXY);
+    if (known != null) {
+      connection.setRequestProperty("If-None-Match", known);
+    }
+    return connection;
   }
 
   @Test

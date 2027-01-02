@@ -1559,29 +1559,95 @@ public class StanfordCoreNLPServer implements Runnable {
     }
   } // end static class ShutdownHandler
 
+  /** Where the web page and the files it uses are on the classpath */
+  private static final String DEMO_PATH = "edu/stanford/nlp/pipeline/demo/";
+
+  /** The files which have the addresses of other files of the web page */
+  private static final List<String> FILES_WITH_ADDRESSES = Arrays.asList("corenlp-brat.html", "corenlp-brat.js");
+
   /**
-   * Serve a file from the filesystem or classpath
+   * The address of a file in quotes, such as "img/loading.gif" or './util.js?v1'.
+   * Group 1 is the address without the part after the ?, and group 2 is the name of the file.
+   */
+  private static final Pattern FILE_ADDRESS =
+    Pattern.compile("(?<=[\"'])((?:\\./)?(?:img/)?([\\w.-]+\\.(?:css|gif|ico|js|png)))(?:\\?[^\"']*)?(?=[\"'])");
+
+  /**
+   * Read one of the files of the web page.
+   *<br>
+   * Browsers, and proxies such as Cloudflare, can keep a file for hours without checking for a new one.
+   * To make sure they get the new version of a file, the addresses in the web page include a fingerprint
+   * of the file, as in {@code corenlp-brat.css?v=0123456789abcdef}, and change whenever the file does.
+   *
+   * @param name the name of the file, without the directory
+   */
+  static byte[] readDemoFile(String name) throws IOException {
+    byte[] content = readFile(DEMO_PATH + name);
+    if ( ! FILES_WITH_ADDRESSES.contains(name)) {
+      return content;
+    }
+    Matcher matcher = FILE_ADDRESS.matcher(new String(content, StandardCharsets.UTF_8));
+    StringBuffer page = new StringBuffer();
+    while (matcher.find()) {
+      String address = matcher.group(1) + "?v=" + fingerprint(readDemoFile(matcher.group(2)));
+      matcher.appendReplacement(page, Matcher.quoteReplacement(address));
+    }
+    matcher.appendTail(page);
+    return page.toString().getBytes(StandardCharsets.UTF_8);
+  }
+
+  /** Read a file from the filesystem or classpath */
+  private static byte[] readFile(String fileOrClasspath) throws IOException {
+    try (InputStream is = IOUtils.getInputStreamFromURLOrClasspathOrFileSystem(fileOrClasspath)) {
+      return is.readAllBytes();
+    }
+  }
+
+  /** A short description of the contents of a file, which is different if the contents are different */
+  static String fingerprint(byte[] content) {
+    try {
+      byte[] digest = MessageDigest.getInstance("SHA-256").digest(content);
+      return String.format("%016x", ByteBuffer.wrap(digest).getLong());
+    } catch (NoSuchAlgorithmException e) {
+      // every version of Java has SHA-256
+      throw new IllegalStateException(e);
+    }
+  }
+
+  /**
+   * Serve a file from the filesystem or classpath.
+   *<br>
+   * The ETag header has the fingerprint of the file.  Browsers send it back when they check for
+   * a new version, and if they already have this one, the reply does not include the file.
    */
   public static class FileHandler implements HttpHandler {
-    private final String content;
+    private final byte[] content;
     private final String contentType;
+    private final String etag;
     public FileHandler(String fileOrClasspath) throws IOException {
       this(fileOrClasspath, "text/html");
     }
     public FileHandler(String fileOrClasspath, String contentType) throws IOException {
-      try (BufferedReader r = IOUtils.readerFromString(fileOrClasspath, "utf-8")) {
-        this.content = IOUtils.slurpReader(r);
-      }
-      this.contentType = contentType + "; charset=utf-8";  // always encode in utf-8
+      this(readFile(fileOrClasspath), contentType);
+    }
+    /** @param content the contents of the file.  Text should be in utf-8 */
+    FileHandler(byte[] content, String contentType) {
+      this.content = content;
+      this.contentType = contentType + "; charset=utf-8";
+      this.etag = '"' + fingerprint(content) + '"';
     }
     @Override
     public void handle(HttpExchange httpExchange) throws IOException {
       httpExchange.getResponseHeaders().set("Content-type", this.contentType);
-      ByteBuffer buffer = StandardCharsets.UTF_8.encode(content);
-      byte[] bytes = new byte[buffer.remaining()];
-      buffer.get(bytes);
-      httpExchange.sendResponseHeaders(HTTP_OK, bytes.length);
-      httpExchange.getResponseBody().write(bytes);
+      httpExchange.getResponseHeaders().set("ETag", this.etag);
+      // can be a list, and a proxy which compresses the file changes "x" to W/"x"
+      String known = httpExchange.getRequestHeaders().getFirst("If-None-Match");
+      if (known != null && known.contains(this.etag)) {
+        httpExchange.sendResponseHeaders(HTTP_NOT_MODIFIED, -1);
+      } else {
+        httpExchange.sendResponseHeaders(HTTP_OK, content.length);
+        httpExchange.getResponseBody().write(content);
+      }
       httpExchange.close();
     }
   } // end static class FileHandler
@@ -1589,31 +1655,11 @@ public class StanfordCoreNLPServer implements Runnable {
   /**
    * Serve a content file (image, font, etc) from the filesystem or classpath
    */
-  public static class BytesFileHandler implements HttpHandler {
-    private final byte[] content;
-    private final String contentType;
+  public static class BytesFileHandler extends FileHandler {
     public BytesFileHandler(String fileOrClasspath, String contentType) throws IOException {
-      try (InputStream is = IOUtils.getInputStreamFromURLOrClasspathOrFileSystem(fileOrClasspath)) {
-        ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        int available = is.available();
-        while (available > 0) {
-          byte next[] = new byte[available];
-          is.read(next);
-          bos.write(next);
-          available = is.available();
-        }
-        this.content = bos.toByteArray();
-      }
-      this.contentType = contentType + "; charset=utf-8";  // always encode in utf-8
+      super(fileOrClasspath, contentType);
     }
-    @Override
-    public void handle(HttpExchange httpExchange) throws IOException {
-      httpExchange.getResponseHeaders().set("Content-type", this.contentType);
-      httpExchange.sendResponseHeaders(HTTP_OK, content.length);
-      httpExchange.getResponseBody().write(content);
-      httpExchange.close();
-    }
-  } // end static class FileHandler
+  } // end static class BytesFileHandler
 
   private int maybeAlterStanfordTimeout(HttpExchange httpExchange, int timeoutMilliseconds) {
     if ( ! stanford) {
@@ -2663,7 +2709,7 @@ public class StanfordCoreNLPServer implements Runnable {
     try {
       AtomicBoolean live = new AtomicBoolean(false);
       this.livenessServer(live);
-      FileHandler homepage = new FileHandler("edu/stanford/nlp/pipeline/demo/corenlp-brat.html");
+      FileHandler homepage = new FileHandler(readDemoFile("corenlp-brat.html"), "text/html");
       run(Optional.empty(), req -> true, obj -> {}, homepage, false, live);
     } catch (IOException e) {
       throw new RuntimeIOException(e);
@@ -2771,7 +2817,7 @@ public class StanfordCoreNLPServer implements Runnable {
       withAuth(server.createContext(uriContext+"/tregex", new TregexHandler(authenticator, callback)), basicAuth);
       withAuth(server.createContext(uriContext+"/scenegraph", new SceneGraphHandler(authenticator)), basicAuth);
 
-      withAuth(server.createContext(uriContext+"/corenlp-brat.js", new FileHandler("edu/stanford/nlp/pipeline/demo/corenlp-brat.js", "application/javascript")), basicAuth);
+      withAuth(server.createContext(uriContext+"/corenlp-brat.js", new FileHandler(readDemoFile("corenlp-brat.js"), "application/javascript")), basicAuth);
       withAuth(server.createContext(uriContext+"/corenlp-brat.cs", new FileHandler("edu/stanford/nlp/pipeline/demo/corenlp-brat.css", "text/css")), basicAuth);
       withAuth(server.createContext(uriContext+"/corenlp-parseviewer.js", new FileHandler("edu/stanford/nlp/pipeline/demo/corenlp-parseviewer.js", "application/javascript")), basicAuth);
 
@@ -2914,7 +2960,7 @@ public class StanfordCoreNLPServer implements Runnable {
     // Create the homepage
     FileHandler homepage;
     try {
-      homepage = new FileHandler("edu/stanford/nlp/pipeline/demo/corenlp-brat.html");
+      homepage = new FileHandler(readDemoFile("corenlp-brat.html"), "text/html");
     } catch (IOException e) {
       throw new RuntimeIOException(e);
     }
