@@ -156,9 +156,12 @@ public class ModCollinsHeadFinder extends CollinsHeadFinder {
   /**
    * In a phrase with an EDITED node, when the rules pick an EDITED node
    * or an INTJ filler as the head, the head is instead the first child
-   * which is neither of those nor punctuation, if there is one.  If
-   * there is not, and the rules picked an EDITED node, the head is the
-   * first filler instead, as in
+   * which is none of those, a conjunction, or punctuation, if there is
+   * one.  So the head of
+   * {@code (FRAG (EDITED (CC and)) (CC and) (S (VP (VBG trying))))} is
+   * the S, not the second "and".  If there is no such child, and the
+   * rules picked an EDITED node, the head is the first child which is
+   * not an EDITED node or punctuation, as in
    * {@code (FRAG (EDITED (XX W-)) (INTJ (XX w-) (UH well)) (. .))}.
    *<br>
    * A disfluency is not the head of the phrase it is in when there is
@@ -186,16 +189,23 @@ public class ModCollinsHeadFinder extends CollinsHeadFinder {
       return head;
     }
     for (Tree kid : t.children()) {
-      if (!isDisfluencyOrFiller(kid) && !tlp.isPunctuationTag(kid.value())) {
+      if (!isDisfluencyOrFiller(kid) && !isConjunction(kid) && !tlp.isPunctuationTag(kid.value())) {
         return kid;
       }
     }
-    for (Tree kid : t.children()) {
-      if (tlp.basicCategory(kid.value()).equals("INTJ")) {
-        return kid;
+    if (tlp.basicCategory(head.value()).equals("EDITED")) {
+      for (Tree kid : t.children()) {
+        if (!tlp.basicCategory(kid.value()).equals("EDITED") && !tlp.isPunctuationTag(kid.value())) {
+          return kid;
+        }
       }
     }
     return head;
+  }
+
+  private boolean isConjunction(Tree node) {
+    String category = tlp.basicCategory(node.value());
+    return category.equals("CC") || category.equals("CONJP");
   }
 
   private boolean isDisfluencyOrFiller(Tree node) {
