@@ -1942,6 +1942,15 @@ public class UniversalEnglishGrammaticalStructureTest extends Assert {
            "root(ROOT-0, w--2)\n" +
            "dep(w--2, well-3)\n" +
            "dep(w--2, yeah-4)\n"},
+         // a conjunction beside an EDITED node is not the head of the phrase
+         // either
+         {TestType.BASIC,
+          "(ROOT (FRAG (EDITED (CC and) (INTJ (UH um)) (, ,)) (CC and) (S (VP (VBG trying) (NP (PRP it))))))",
+          "reparandum(trying-5, and-1)\n" +
+           "discourse(and-1, um-2)\n" +
+           "cc(trying-5, and-4)\n" +
+           "root(ROOT-0, trying-5)\n" +
+           "obj(trying-5, it-6)\n"},
          // fillers between the EDITED node and the repair are skipped
          {TestType.BASIC,
           "(S (EDITED (NP (PRP i))) (INTJ (UH uh)) (NP (PRP we)) (VP (VBD left)))",
