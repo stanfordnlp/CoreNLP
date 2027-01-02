@@ -133,8 +133,16 @@ public class UniversalEnglishGrammaticalStructure extends GrammaticalStructure  
    * @param tagFilter Filter to remove punctuation dependencies
    */
   public UniversalEnglishGrammaticalStructure(Tree t, Predicate<String> tagFilter) {
-    this(t, tagFilter, new UniversalSemanticHeadFinder(true));
+    this(t, tagFilter, DEFAULT_HEAD_FINDER);
   }
+
+  /**
+   * The head finder used when none is given.  Building one compiles its
+   * rules and tregex patterns, which took a noticeable part of the time
+   * for each tree, and a head finder does not change once it is built,
+   * so one is shared by every tree, even across threads.
+   */
+  private static final HeadFinder DEFAULT_HEAD_FINDER = new UniversalSemanticHeadFinder(true);
 
   /**
    * Construct a new {@code GrammaticalStructure} from an existing parse

@@ -60,8 +60,15 @@ public class EnglishGrammaticalStructure extends GrammaticalStructure  {
    * @param puncFilter Filter to remove punctuation dependencies
    */
   public EnglishGrammaticalStructure(Tree t, Predicate<String> puncFilter) {
-    this(t, puncFilter, new SemanticHeadFinder(true));
+    this(t, puncFilter, DEFAULT_HEAD_FINDER);
   }
+
+  /**
+   * The head finder used when none is given.  A head finder does not
+   * change once it is built, so one is shared by every tree, even
+   * across threads.
+   */
+  private static final HeadFinder DEFAULT_HEAD_FINDER = new SemanticHeadFinder(true);
 
   /**
    * Construct a new {@code GrammaticalStructure} from an existing parse
