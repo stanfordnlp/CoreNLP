@@ -1771,11 +1771,11 @@ public class UniversalEnglishGrammaticalRelations {
 
   /**
    * Each node of an EDITED group is a target: the group itself, or
-   * any EDITED node inside it through a chain of EDITED nodes.
+   * any EDITED node inside it through a chain of EDITED nodes.  One
+   * pattern covers both, since each pattern is tried at every node.
    */
-  private static final String[] GROUP_TARGETS = {
-    " == EDITED=target", " <+(EDITED) EDITED=target"
-  };
+  private static final String GROUP_TARGETS =
+    " [ == EDITED=target | <+(EDITED) EDITED=target ]";
 
   /**
    * The condition on a phrase which repairs an EDITED group: it has
@@ -1797,7 +1797,7 @@ public class UniversalEnglishGrammaticalRelations {
    */
   private static final String SAME_LABEL_REPAIR =
     "!" + REPAIR_SKIPPED_NODES + "=repair $-- (" + EDITED_GROUP +
-    " !$++ (!" + REPAIR_SKIPPED_NODES + " $++ =repair)%s) " + REPAIRS_GROUP;
+    " !$++ (!" + REPAIR_SKIPPED_NODES + " $++ =repair)" + GROUP_TARGETS + ") " + REPAIRS_GROUP;
 
   /**
    * The condition on an EDITED group that it has no SAME_LABEL_REPAIR.
@@ -1835,7 +1835,7 @@ public class UniversalEnglishGrammaticalRelations {
   private static final String PARENT_OF_EDITED_GROUP =
     // the plain < EDITED is only there for speed: see HAS_HEAD_WORD
     "__ < EDITED" + HAS_HEAD_WORD + " < (" + EDITED_GROUP + NO_SAME_LABEL_REPAIR +
-    " [ !,, =head | !$++ (" + LATER_PHRASE + ") ]%s)";
+    " [ !,, =head | !$++ (" + LATER_PHRASE + ") ]" + GROUP_TARGETS + ")";
 
   /**
    * The first phrase after an EDITED group with no SAME_LABEL_REPAIR,
@@ -1845,10 +1845,12 @@ public class UniversalEnglishGrammaticalRelations {
    * rental fees" or "her sisters and you know and things".
    */
   private static final String NEXT_PHRASE_REPAIR =
-    LATER_PHRASE.replace("!" + REPAIR_SKIPPED_NODES, "!" + REPAIR_SKIPPED_NODES + "=repair") +
-    // the plain $-- EDITED is only there for speed: see HAS_HEAD_WORD
-    " $-- EDITED > (__" + HAS_HEAD_WORD + ") $-- (" + EDITED_GROUP + NO_SAME_LABEL_REPAIR +
-    " ,, =head !$++ (" + LATER_PHRASE + " $++ =repair)%s)";
+    // the plain $-- EDITED is only there for speed: see HAS_HEAD_WORD.
+    // It comes before the check that the repair is a phrase, which has
+    // to look through the repair's children
+    "!" + REPAIR_SKIPPED_NODES + "=repair $-- EDITED < (__ < __)" +
+    " > (__" + HAS_HEAD_WORD + ") $-- (" + EDITED_GROUP + NO_SAME_LABEL_REPAIR +
+    " ,, =head !$++ (" + LATER_PHRASE + " $++ =repair)" + GROUP_TARGETS + ")";
 
   /**
    * The "reparandum" grammatical relation.  A disfluency marked with
@@ -1873,12 +1875,7 @@ public class UniversalEnglishGrammaticalRelations {
   public static final GrammaticalRelation REPARANDUM =
     new GrammaticalRelation(Language.UniversalEnglish, "reparandum", "reparandum",
         DEPENDENT, ".*", tregexCompiler,
-            String.format(SAME_LABEL_REPAIR, GROUP_TARGETS[0]),
-            String.format(SAME_LABEL_REPAIR, GROUP_TARGETS[1]),
-            String.format(PARENT_OF_EDITED_GROUP, GROUP_TARGETS[0]),
-            String.format(PARENT_OF_EDITED_GROUP, GROUP_TARGETS[1]),
-            String.format(NEXT_PHRASE_REPAIR, GROUP_TARGETS[0]),
-            String.format(NEXT_PHRASE_REPAIR, GROUP_TARGETS[1]));
+            SAME_LABEL_REPAIR, PARENT_OF_EDITED_GROUP, NEXT_PHRASE_REPAIR);
 
 
   /**
