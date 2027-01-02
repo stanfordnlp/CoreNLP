@@ -58,6 +58,19 @@ public class SUTimeRulesTest {
     checkTimes("The newspaper is published daily.", "daily=P1D");
   }
 
+  /**
+   * A future tense affects later sentences, but not other documents.
+   * https://github.com/stanfordnlp/CoreNLP/issues/1061
+   */
+  @Test
+  public void testDocumentsAreIndependent() {
+    checkTimes("The office is closed Friday.", "Friday=2013-07-12");
+    checkTimes("We will meet Friday. The office is closed Friday.", "Friday=2013-07-19", "Friday=2013-07-19");
+    checkTimes("The office is closed Friday.", "Friday=2013-07-12");
+    checkTimes("The office is closed Friday. We will meet Friday.", "Friday=2013-07-12", "Friday=2013-07-19");
+    checkTimes("The office is closed Friday.", "Friday=2013-07-12");
+  }
+
   /** Decades written as words should work with or without "the" */
   @Test
   public void testDecades() {

@@ -122,6 +122,23 @@ public class TimeExpressionExtractorImpl implements TimeExpressionExtractor {
     docAnnotation.remove(TimeExpression.TimeIndexAnnotation.class);
   }
 
+  /**
+   * Returns the cursor for this document.  The first sentence creates it, and every later sentence
+   * gets the same one, including anything the rules changed in earlier sentences.
+   *<br>
+   * A cursor only applies the rules of the extractor which created it.  If someone uses a second
+   * TimeExpressionExtractorImpl on the same document, without calling {@link #finalize(CoreMap)} on
+   * the first one, the TimeIndex still has the cursor for the first set of rules, so it is replaced.
+   */
+  private CoreMapExpressionExtractor<? extends MatchedExpression>.DocumentCursor getCursor(SUTime.TimeIndex timeIndex) {
+    synchronized (timeIndex) {
+      if (timeIndex.cursor == null || timeIndex.cursor.getExtractor() != expressionExtractor) {
+        timeIndex.cursor = expressionExtractor.newDocument();
+      }
+      return timeIndex.cursor;
+    }
+  }
+
   private List<CoreMap> toCoreMaps(CoreMap annotation, List<TimeExpression> timeExpressions, SUTime.TimeIndex timeIndex)
   {
     if (timeExpressions == null) return null;
@@ -196,7 +213,7 @@ public class TimeExpressionExtractorImpl implements TimeExpressionExtractor {
       }
     }
 
-    List<? extends MatchedExpression> matchedExpressions = expressionExtractor.extractExpressions(annotation);
+    List<? extends MatchedExpression> matchedExpressions = getCursor(timeIndex).extractExpressions(annotation);
     List<TimeExpression> timeExpressions = new ArrayList<>(matchedExpressions.size());
     for (MatchedExpression expr : matchedExpressions) {
       // Make sure we have the correct type (instead of just MatchedExpression)

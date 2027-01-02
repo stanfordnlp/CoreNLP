@@ -1,5 +1,7 @@
 package edu.stanford.nlp.time;
 
+import edu.stanford.nlp.ling.tokensregex.CoreMapExpressionExtractor;
+import edu.stanford.nlp.ling.tokensregex.MatchedExpression;
 import edu.stanford.nlp.ling.tokensregex.types.Expressions;
 import edu.stanford.nlp.util.CollectionUtils;
 import edu.stanford.nlp.util.FuzzyInterval;
@@ -180,6 +182,12 @@ public class SUTime  {
 
     SUTime.Time docDate;
 
+    /**
+     * Applies the rules to this document, and keeps what they need to remember between sentences,
+     * such as which way to resolve a date.  Created by {@link TimeExpressionExtractorImpl}.
+     */
+    CoreMapExpressionExtractor<? extends MatchedExpression>.DocumentCursor cursor;
+
     public TimeIndex() {
       addTemporal(SUTime.TIME_REF);
     }
@@ -188,6 +196,7 @@ public class SUTime  {
       temporalExprIndex.clear();
       temporalIndex.clear();
       temporalFuncIndex.clear();
+      cursor = null;
       // t0 is the document date (reserve)
       temporalExprIndex.add(null);
       addTemporal(SUTime.TIME_REF);
