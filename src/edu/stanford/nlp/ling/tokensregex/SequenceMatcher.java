@@ -902,7 +902,9 @@ public class SequenceMatcher<T> extends BasicSequenceMatchResult<T> {
     // (the branch index is with respect to parent, from 1 to number of branches the parent has)
     // TODO: This index can grow rather large, use index that allows for shrinkage
     //       (has remove function and generate new id every time)
-    HashIndex<Pair<Integer,Integer>> bidIndex = new HashIndex<>(512);
+    // One of these is created each time a pattern tries to match, and most of those only
+    // need a few branches, so it starts out small.
+    HashIndex<Pair<Integer,Integer>> bidIndex = new HashIndex<>(ArrayList::new, HashMap::new);
     // Map of branch id to branch state
     Map<Integer,BranchState> branchStates = new HashMap<>();//Generics.newHashMap();
     // The activeMatchedStates is only kept to determine what branch states are still needed
@@ -1462,11 +1464,16 @@ public class SequenceMatcher<T> extends BasicSequenceMatchResult<T> {
     }
 
 
-    private final Integer[] p1Buffer = new Integer[128];
-    private final Integer[] p2Buffer = new Integer[128];
+    // Used by compareMatches, which is only needed if there is more than one way to match
+    private Integer[] p1Buffer = null;
+    private Integer[] p2Buffer = null;
 
     protected int compareMatches(int bid1, int bid2) {
       if (bid1 == bid2) return 0;
+      if (p1Buffer == null) {
+        p1Buffer = new Integer[128];
+        p2Buffer = new Integer[128];
+      }
       List<Integer> p1 = branchStates.getParents(bid1, p1Buffer);
 //      p1.add(bid1);
       List<Integer> p2 = branchStates.getParents(bid2, p2Buffer);
