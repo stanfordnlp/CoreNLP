@@ -83,6 +83,10 @@ public class SequenceMatcher<T> extends BasicSequenceMatchResult<T> {
   // For FIND_ALL
   private Iterator<Integer> curMatchIter = null;
   private MatchedStates<T> curMatchStates = null;
+
+  /** What each of {@link SequencePattern#startStates} returned for the element at startResultsPosition */
+  Object[] startResults = null;
+  private int startResultsPosition = -1;
   private final Set<String> prevMatchedSignatures = new HashSet<>();
 
   // Branching limit for searching with back tracking. Higher value makes the search faster but uses more memory.
@@ -510,8 +514,43 @@ public class SequenceMatcher<T> extends BasicSequenceMatchResult<T> {
     return cStates.isMatch();
   }
 
+  /**
+   * Check if any of {@link SequencePattern#startStates} match the element at this position.
+   * The results are kept, so that matching the rest of the pattern does not need to do this again.
+   *
+   * @return false if there is no way for a match to start here
+   */
+  private boolean canStart(int position) {
+    SequencePattern.NodePatternState[] startStates = pattern.startStates;
+    if (startStates == null) {
+      return true;
+    }
+    if (startResults == null) {
+      startResults = new Object[startStates.length];
+    }
+    T node = get(position);
+    boolean found = false;
+    for (int i = 0; i < startStates.length; ++i) {
+      startResults[i] = startStates[i].matchNode(node, matchWithResult);
+      found = found || startResults[i] != null;
+    }
+    startResultsPosition = found ? position : -1;
+    return found;
+  }
+
+  /** Whether {@link #startResults} is for this position */
+  boolean hasStartResults(int position) {
+    return startResultsPosition == position;
+  }
+
   // Does some backtracking...
   private boolean findMatchStartBacktracking(int start, boolean matchAllTokens) {
+    if (Thread.interrupted()) {
+      throw new RuntimeInterruptedException();
+    }
+    if (start < regionEnd && ! canStart(start)) {
+      return false;
+    }
     boolean matchAll = true;
     Stack<MatchedStates> todo = new Stack<>();
     MatchedStates cStates = getStartStates();
@@ -526,6 +565,8 @@ public class SequenceMatcher<T> extends BasicSequenceMatchResult<T> {
           throw new RuntimeInterruptedException();
         }
         cStates.match(i);
+        // only the first element uses these
+        startResultsPosition = -1;
         if (cStates.size() == 0) {
           break;
         }

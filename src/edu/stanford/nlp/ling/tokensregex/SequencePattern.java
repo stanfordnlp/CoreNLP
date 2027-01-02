@@ -98,6 +98,13 @@ public class SequencePattern<T> implements Serializable {
   private SequenceMatchAction<T> action;
 
   State root;
+
+  /**
+   * The states which match the first element, if it is always one of these.  If none of them match
+   * an element, then the pattern cannot start there, which is much faster to check than running the NFA.
+   * Null if the pattern does not work that way, such as if it can match without using any elements.
+   */
+  NodePatternState[] startStates;
   int totalGroups = 0;
 
   // binding of group number to variable name
@@ -128,6 +135,7 @@ public class SequencePattern<T> implements Serializable {
     Frag f = nodeSequencePattern.build();
     f.connect(MATCH_STATE);
     this.root = f.start;
+    this.startStates = findStartStates(root);
     varGroupBindings = new VarGroupBindings(totalGroups+1);
     nodeSequencePattern.updateBindings(varGroupBindings);
   }
@@ -1201,6 +1209,37 @@ public class SequencePattern<T> implements Serializable {
     protected State() {}
 
     /**
+     * Collects the states which match an element, if this state is the start of a pattern.
+     *
+     * @param starts Where to put the states
+     * @param seen The states which have been looked at already, including this one
+     * @return Whether those are the only ways to start.  This is false for any type of state
+     *         which does not say otherwise.
+     */
+    protected boolean addStartStates(Set<NodePatternState> starts, Set<State> seen) {
+      // A plain State only connects other states.  The subclasses have their own ways to match.
+      return getClass() == State.class && addNextStartStates(starts, seen);
+    }
+
+    /** Collects the states which match an element for everything which comes after this state */
+    protected boolean addNextStartStates(Set<NodePatternState> starts, Set<State> seen) {
+      if (next == null) {
+        return false;
+      }
+      for (State s : next) {
+        if ( ! s.addStartStatesOnce(starts, seen)) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    /** The same as addStartStates, except states which have been looked at already are skipped */
+    protected boolean addStartStatesOnce(Set<NodePatternState> starts, Set<State> seen) {
+      return ! seen.add(this) || addStartStates(starts, seen);
+    }
+
+    /**
      * Update the set of out states by unlinked states from this state
      * @param out - Current set of out states (to be updated by this function)
      */
@@ -1342,11 +1381,34 @@ public class SequencePattern<T> implements Serializable {
   /**
    * State for matching one element/node.
    */
-  private static class NodePatternState extends State {
+  static class NodePatternState extends State {
     final NodePattern pattern;
+
+    /** Where this is in {@link SequencePattern#startStates}, or -1 if this is not the start of the pattern */
+    private int startIndex = -1;
 
     protected NodePatternState(NodePattern p) {
       this.pattern = p;
+    }
+
+    @Override
+    protected boolean addStartStates(Set<NodePatternState> starts, Set<State> seen) {
+      starts.add(this);
+      return true;
+    }
+
+    /**
+     * Match one element.
+     *
+     * @param withResult Whether the result of the match is needed
+     * @return The result if that is needed, otherwise TRUE, or null if it does not match
+     */
+    Object matchNode(Object node, boolean withResult) {
+      // TODO: Fix type checking
+      if (withResult) {
+        return pattern.matchWithResult(node);
+      }
+      return (node != null && pattern.match(node)) ? Boolean.TRUE : null;
     }
 
     @Override
@@ -1354,28 +1416,22 @@ public class SequencePattern<T> implements Serializable {
     {
       if (consume) {
         // Get element and return if it matched or not
-        T node = matchedStates.get();
-        // TODO: Fix type checking
-        if (matchedStates.matcher.matchWithResult) {
-          Object obj = pattern.matchWithResult(node);
-          if (obj != null) {
-            if (obj != Boolean.TRUE) {
-              matchedStates.branchStates.setMatchedResult(bid, matchedStates.curPosition, obj);
-            }
-            // If matched, need to add next states to the queue of states to be processed
-            matchedStates.addStates(bid, next);
-            return true;
-          } else {
-            return false;
-          }
+        SequenceMatcher<T> matcher = matchedStates.matcher;
+        Object obj;
+        if (startIndex >= 0 && matcher.hasStartResults(matchedStates.curPosition)) {
+          obj = matcher.startResults[startIndex];
         } else {
-          if (node != null && pattern.match(node)) {
-            // If matched, need to add next states to the queue of states to be processed
-            matchedStates.addStates(bid, next);
-            return true;
-          } else {
-            return false;
+          obj = matchNode(matchedStates.get(), matcher.matchWithResult);
+        }
+        if (obj != null) {
+          if (obj != Boolean.TRUE) {
+            matchedStates.branchStates.setMatchedResult(bid, matchedStates.curPosition, obj);
           }
+          // If matched, need to add next states to the queue of states to be processed
+          matchedStates.addStates(bid, next);
+          return true;
+        } else {
+          return false;
         }
       } else {
         // Not consuming element - add this state back to queue of states to be processed
@@ -1481,6 +1537,18 @@ public class SequencePattern<T> implements Serializable {
         throw new IllegalArgumentException("Invalid minMatch=" + minMatch + ", maxMatch=" + maxMatch);
       }
       this.isOptional = this.minMatch <= 0;
+    }
+
+    @Override
+    protected boolean addStartStates(Set<NodePatternState> starts, Set<State> seen) {
+      return repeatStart.addStartStatesOnce(starts, seen) && (minMatch > 0 || addNextStartStates(starts, seen));
+    }
+
+    @Override
+    protected boolean addStartStatesOnce(Set<NodePatternState> starts, Set<State> seen) {
+      // If this was seen already, then the part which repeats can match without using any elements.
+      // So, it is possible to get through all of the repeats and start with whatever is next.
+      return seen.add(this) ? addStartStates(starts, seen) : addNextStartStates(starts, seen);
     }
 
     @Override
@@ -1643,6 +1711,11 @@ public class SequencePattern<T> implements Serializable {
     }
 
     @Override
+    protected boolean addStartStates(Set<NodePatternState> starts, Set<State> seen) {
+      return addNextStartStates(starts, seen);
+    }
+
+    @Override
     protected <T> boolean match(int bid, SequenceMatcher.MatchedStates<T> matchedStates, boolean consume, State prevState)
     {
       // We only mark start when about to consume elements
@@ -1668,6 +1741,11 @@ public class SequencePattern<T> implements Serializable {
     public GroupEndState(int captureGroupId)
     {
       this.captureGroupId = captureGroupId;
+    }
+
+    @Override
+    protected boolean addStartStates(Set<NodePatternState> starts, Set<State> seen) {
+      return addNextStartStates(starts, seen);
     }
 
     @Override
@@ -1824,6 +1902,20 @@ public class SequencePattern<T> implements Serializable {
 
 
 
+  /** Find what goes in {@link #startStates} */
+  private static NodePatternState[] findStartStates(State root) {
+    Set<NodePatternState> starts = new LinkedHashSet<>();
+    Set<State> seen = new HashSet<>();
+    if ( ! root.addStartStatesOnce(starts, seen)) {
+      return null;
+    }
+    NodePatternState[] startStates = starts.toArray(new NodePatternState[0]);
+    for (int i = 0; i < startStates.length; ++i) {
+      startStates[i].startIndex = i;
+    }
+    return startStates;
+  }
+
   private void readObject(ObjectInputStream ois)
     throws IOException, ClassNotFoundException {
     patternStr = (String)ois.readObject();
@@ -1839,6 +1931,7 @@ public class SequencePattern<T> implements Serializable {
     Frag f = patternExpr.build();
     f.connect(MATCH_STATE);
     this.root = f.start;
+    this.startStates = findStartStates(root);
     varGroupBindings = new VarGroupBindings(totalGroups+1);
     patternExpr.updateBindings(varGroupBindings);
   }
@@ -1869,6 +1962,11 @@ public class SequencePattern<T> implements Serializable {
     public ConjStartState(int childCount)
     {
       this.childCount = childCount;
+    }
+
+    @Override
+    protected boolean addStartStates(Set<NodePatternState> starts, Set<State> seen) {
+      return addNextStartStates(starts, seen);
     }
 
     @Override
